@@ -14,6 +14,15 @@ All architectural blueprints, simulator realism plans, robot training mixes, and
 - **[`docs/hyderabad_virtual_society_blueprint.md`](docs/hyderabad_virtual_society_blueprint.md)** — Master architectural & civil-code blueprint modeled on West Hyderabad gated communities (*My Home Bhooja/Avatar*, *Aparna Zenon*, *Prestige High Fields*) & Telangana G.O. Ms. No. 168 / NBC 2016 standards.
 - **[`docs/deccan_heights_monte_carlo_report.md`](docs/deccan_heights_monte_carlo_report.md)** — Full 100-scenario Monte Carlo chaos fuzzing analysis (`71,900` living agents, `2,399` mixed robots, Before `49%` vs. Hardened `89%` pass rate, `-87.8%` collisions) + 12-panel synthetic vision contact sheet.
 - **[`docs/deccan_heights_3d_sim.html`](docs/deccan_heights_3d_sim.html)** — Zero-dependency standalone **GPU WebGL 2.0 3D Digital Twin v3** (open directly in any browser to inspect 1,000+ live agents, 24 mixed robots, 12 live Indian chaos toggles, GLSL RGB/Depth/Semantic first-person robot camera, and `WASD` Manual Teleop).
+- **[`docs/HYDBOT_DATASET_V1_REPORT.md`](docs/HYDBOT_DATASET_V1_REPORT.md)** — Complete Step 1 real-world + synthetic **14-class `HydBot_4W_YOLOv8_Dataset_v1`** audit report (`3,316` clean verified images, `11,620` sanitized bounding boxes across 7 real open-source Indian/robotics datasets + 120 synthetic Hyderabad edge cases, `0` synthetic leakage in Val/Test).
+
+---
+
+## Real-World + Synthetic 14-Class Training Dataset v1 (QA Proof)
+
+![HydBot-4W Real+Synthetic Dataset v1 Visual QA Gallery](docs/images/hydbot_dataset_v1_qa_gallery.png)
+
+![HydBot-4W Unified 14-Class Bounding Box Distribution](docs/images/hydbot_dataset_v1_class_chart.png)
 
 ---
 
@@ -31,12 +40,20 @@ deccan_heights_sim/
 │   ├── society_master_spec.json         # Parametric 20-acre layout (Cellar B1, Podium G, Floor 12)
 │   ├── asset_catalog.json               # 14 reusable 3-layer modular smart assets (Collision + PBR + Semantic)
 │   └── hydbot_4w_spec.json              # 50×66×95 cm HydBot-4W hardware spec & ₹1.97L India BOM
+├── data_pipeline/
+│   ├── gather_datasets.py               # Multi-source open-licensed Indian & ground-robot dataset harvester (7 HF + synthetic)
+│   └── build_training_dataset.py        # 8-step cleaning, dHash dedup, 14-class remapping, stratified YOLOv8/COCO & QA packager
+├── training/
+│   ├── Train_HydBot_YOLOv8_Colab.ipynb  # 1-click Google Colab Free T4 GPU YOLOv8 training & Jetson ONNX export notebook
+│   └── train_hydbot_yolov8.py           # 1-command local GeForce GPU training + ONNX export CLI
 ├── docs/
 │   ├── MASTER_EXECUTION_AND_TRAINING_PLAN.md
+│   ├── HYDBOT_DATASET_V1_REPORT.md      # Complete Step 1 dataset cleaning & 14-class audit report
+│   ├── hydbot_dataset_v1_summary.json   # Machine-readable audit & class-weight summary
 │   ├── hyderabad_virtual_society_blueprint.md
 │   ├── deccan_heights_monte_carlo_report.md
 │   ├── deccan_heights_3d_sim.html       # Standalone GPU WebGL2 3D Digital Twin v3
-│   └── images/                          # Concept render & synthetic dataset gallery
+│   └── images/                          # Concept render, dataset QA proof gallery & class chart
 ├── generator/
 │   ├── build_assets.py                  # 24 standard PBR PNGs + 10 core 3D .obj/.mtl meshes
 │   ├── build_advanced_assets.py         # 18 HD 512×512 PBR PNGs + 12 multi-part 3D .obj/.mtl meshes

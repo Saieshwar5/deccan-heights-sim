@@ -1,0 +1,187 @@
+{
+  "dataset_name": "HydBot_4W_YOLOv8_Dataset_v1",
+  "num_classes": 14,
+  "classes": [
+    "person",
+    "car",
+    "two_wheeler",
+    "three_wheeler",
+    "heavy_vehicle",
+    "dog",
+    "pothole_or_manhole",
+    "speed_breaker",
+    "cone_or_barrier",
+    "stairs_or_curb",
+    "potted_plant_or_tree",
+    "bin_or_furniture",
+    "pole_or_pillar",
+    "puddle_or_glass_trap"
+  ],
+  "total_clean_images": 3316,
+  "total_clean_boxes": 11620,
+  "splits": {
+    "train": 2485,
+    "val": 497,
+    "test": 334
+  },
+  "val_and_test_are_100pct_real_world": true,
+  "cleaning_audit": {
+    "raw_candidates": 3827,
+    "dropped_corrupt_or_unreadable": 0,
+    "dropped_tiny_resolution": 196,
+    "dropped_bad_exposure": 3,
+    "dropped_extreme_blur": 0,
+    "dropped_duplicates_dhash": 286,
+    "dropped_no_valid_boxes": 26,
+    "boxes_sanitized_or_removed": 43,
+    "per_source_raw": {
+      "indian_speed_breakers": 967,
+      "potholes_keremberke": 89,
+      "potholes_ryukijano": 300,
+      "mixed_traffic_visaitech": 289,
+      "iisc_uvh26_indian": 594,
+      "obstacles_abtinzandi": 1088,
+      "road_objects_tharun": 380,
+      "deccan_heights_synthetic": 120
+    },
+    "per_source_kept": {
+      "indian_speed_breakers": 778,
+      "potholes_keremberke": 89,
+      "potholes_ryukijano": 282,
+      "mixed_traffic_visaitech": 286,
+      "iisc_uvh26_indian": 588,
+      "obstacles_abtinzandi": 1021,
+      "road_objects_tharun": 200,
+      "deccan_heights_synthetic": 72
+    }
+  },
+  "class_distribution": [
+    {
+      "id": 0,
+      "name": "person",
+      "train": 280,
+      "val": 48,
+      "test": 37,
+      "total": 365,
+      "recommended_loss_weight": 1.51
+    },
+    {
+      "id": 1,
+      "name": "car",
+      "train": 1590,
+      "val": 398,
+      "test": 207,
+      "total": 2195,
+      "recommended_loss_weight": 0.61
+    },
+    {
+      "id": 2,
+      "name": "two_wheeler",
+      "train": 2761,
+      "val": 568,
+      "test": 408,
+      "total": 3737,
+      "recommended_loss_weight": 0.5
+    },
+    {
+      "id": 3,
+      "name": "three_wheeler",
+      "train": 849,
+      "val": 180,
+      "test": 107,
+      "total": 1136,
+      "recommended_loss_weight": 0.85
+    },
+    {
+      "id": 4,
+      "name": "heavy_vehicle",
+      "train": 749,
+      "val": 133,
+      "test": 97,
+      "total": 979,
+      "recommended_loss_weight": 0.92
+    },
+    {
+      "id": 5,
+      "name": "dog",
+      "train": 78,
+      "val": 16,
+      "test": 11,
+      "total": 105,
+      "recommended_loss_weight": 2.81
+    },
+    {
+      "id": 6,
+      "name": "pothole_or_manhole",
+      "train": 799,
+      "val": 143,
+      "test": 101,
+      "total": 1043,
+      "recommended_loss_weight": 0.89
+    },
+    {
+      "id": 7,
+      "name": "speed_breaker",
+      "train": 652,
+      "val": 113,
+      "test": 85,
+      "total": 850,
+      "recommended_loss_weight": 0.99
+    },
+    {
+      "id": 8,
+      "name": "cone_or_barrier",
+      "train": 247,
+      "val": 49,
+      "test": 33,
+      "total": 329,
+      "recommended_loss_weight": 1.59
+    },
+    {
+      "id": 9,
+      "name": "stairs_or_curb",
+      "train": 110,
+      "val": 22,
+      "test": 17,
+      "total": 149,
+      "recommended_loss_weight": 2.36
+    },
+    {
+      "id": 10,
+      "name": "potted_plant_or_tree",
+      "train": 126,
+      "val": 25,
+      "test": 17,
+      "total": 168,
+      "recommended_loss_weight": 2.22
+    },
+    {
+      "id": 11,
+      "name": "bin_or_furniture",
+      "train": 323,
+      "val": 55,
+      "test": 42,
+      "total": 420,
+      "recommended_loss_weight": 1.41
+    },
+    {
+      "id": 12,
+      "name": "pole_or_pillar",
+      "train": 68,
+      "val": 14,
+      "test": 10,
+      "total": 92,
+      "recommended_loss_weight": 3.0
+    },
+    {
+      "id": 13,
+      "name": "puddle_or_glass_trap",
+      "train": 52,
+      "val": 0,
+      "test": 0,
+      "total": 52,
+      "recommended_loss_weight": 4.0
+    }
+  ],
+  "elapsed_s": 263.0
+}
