@@ -1,0 +1,178 @@
+{
+  "firmware": "HydBot-4W STM32F407 Independent 500 Hz Safety Shield",
+  "protocol_spec": {
+    "sof_hex": "0xAA55",
+    "crc_algorithm": "CRC16-CCITT-FALSE (poly=0x1021, init=0xFFFF)",
+    "cmd_frame_bytes": 18,
+    "telem_frame_bytes": 42,
+    "tick_hz": 500,
+    "tick_ms": 2,
+    "watchdog_timeout_ms": 120
+  },
+  "c99_host_compiler": {
+    "compiler_available": false,
+    "compiler_path": null,
+    "compiled_and_passed": null,
+    "note": "No host C compiler (gcc/clang/cl) on PATH; static C99 audit + bit-exact Python verifier executed."
+  },
+  "c99_static_audit": {
+    "zero_heap_allocation": true,
+    "heap_calls_found": [],
+    "thresholds_synced_with_spec": true,
+    "define_mismatches": [],
+    "all_required_c_symbols_present": true,
+    "missing_symbols": [],
+    "line_counts": {
+      "safety_shield.h": 421,
+      "safety_shield.c": 1019,
+      "main_stm32.c": 327,
+      "test_safety_shield.c": 676
+    },
+    "passed": true
+  },
+  "wire_frame_samples": {
+    "valid_cmd_18B_hex": "aa 55 01 0c 2a 00 52 03 c0 fe 78 00 05 01 02 00 f0 84",
+    "corrupted_cmd_18B_hex": "aa 55 01 0c 2a 00 52 07 c0 fe 78 00 05 01 02 00 f0 84",
+    "valid_telem_42B_hex": "aa 55 02 24 d2 04 02 01 00 05 58 02 6a ff 60 04 a0 00 16 bc cb 02 a0 0f c1 fc 3f 03 3f 03 c1 fc dd f5 23 0a dd f5 23 0a 95 6b"
+  },
+  "safety_tests": [
+    {
+      "test_id": "01_protocol_crc_and_corruption",
+      "title": "0xAA55 + CRC16-CCITT Binary Protocol & Bit-Flip Rejection",
+      "passed": true,
+      "metrics": {
+        "crc16_123456789_hex": "0x29B1",
+        "cmd_frame_bytes": 18,
+        "telem_frame_bytes": 42,
+        "stream_resync_ok": true,
+        "corrupt_packets_rejected": 1
+      }
+    },
+    {
+      "test_id": "02_nominal_and_cargo_interlock",
+      "title": "Nominal Cruise & Moving Cargo-Bay Unlock Interlock",
+      "passed": true,
+      "metrics": {
+        "moving_v_mps": 1.0,
+        "moving_bay_unlock_mask": 0,
+        "stopped_bay_unlock_mask": 2
+      }
+    },
+    {
+      "test_id": "03_frameless_glass_ultrasonic_stop",
+      "title": "Frameless Glass Progressive Slowdown & 4.0 ms Hard Stop",
+      "passed": true,
+      "metrics": {
+        "slowdown_at_1060mm_mps": 0.5,
+        "hard_stop_at_620mm_mps": 0.0,
+        "reaction_time_ms": 4.0
+      }
+    },
+    {
+      "test_id": "04_open_staircase_cliff_4ms_halt",
+      "title": "Open Staircase 4.0 ms Cliff Halt, Hill-Hold & Latch Recovery",
+      "passed": true,
+      "metrics": {
+        "single_tick_glitch_debounced": true,
+        "cliff_reaction_ms": 4.0,
+        "hill_hold_active": true,
+        "latch_persisted_without_reset": true,
+        "recovered_after_clear_cmd": true
+      }
+    },
+    {
+      "test_id": "05_lateral_curb_and_open_drain_cliff",
+      "title": "15 cm Lateral Podium Curb & Open-Drain Abyss Cliff Halt",
+      "passed": true,
+      "metrics": {
+        "curb_411mm_halted_ms": 4.0,
+        "open_drain_0xFFFF_halted_ms": 4.0
+      }
+    },
+    {
+      "test_id": "06_dead_ultrasonic_0_isolation",
+      "title": "Dead Ultrasonic #0 Isolation & Wing Backup on Glass",
+      "passed": true,
+      "metrics": {
+        "isolated_dead_mask_hex": "0x01",
+        "open_corridor_cruise_mps_with_dead_0": 0.9,
+        "wing_backup_glass_stop_mps": 0.0,
+        "all_3_front_dead_failsafe_mps": 0.0
+      }
+    },
+    {
+      "test_id": "07_jetson_watchdog_120ms_smooth_halt",
+      "title": "Jetson Heartbeat Watchdog (>120 ms) Smooth Halt & Recovery",
+      "passed": true,
+      "metrics": {
+        "tripped_at_120ms": false,
+        "tripped_at_122ms": true,
+        "v_first_watchdog_tick_mps": 1.1964,
+        "v_after_smooth_ramp_mps": 0.0,
+        "recovered_v_mps": 0.5
+      }
+    },
+    {
+      "test_id": "08_physical_nc_estop_cutoff",
+      "title": "Physical NC E-Stop 2.0 ms Relay Cutoff & Latch",
+      "passed": true,
+      "metrics": {
+        "estop_reaction_ms": 2.0,
+        "drive_contactor_opened": true,
+        "refused_clear_while_open": true,
+        "recovered_when_closed_and_reset": true
+      }
+    },
+    {
+      "test_id": "09_imu_tip_over_guard",
+      "title": "IMU Tip-Over Guard (|pitch|>26 deg, |roll|>24 deg)",
+      "passed": true,
+      "metrics": {
+        "safe_25p_23r_ok": true,
+        "pitch_26_8deg_cutoff": true,
+        "roll_neg24_6deg_cutoff": true,
+        "reaction_ms": 4.0
+      }
+    },
+    {
+      "test_id": "10_motor_thermal_derating_and_halt",
+      "title": "Motor Thermal Derating (>68 C -> 60%) & Overtemp Halt (>82 C)",
+      "passed": true,
+      "metrics": {
+        "speed_at_65C_mps": 1.0,
+        "speed_at_72C_mps": 0.6,
+        "speed_at_84C_mps": 0.0
+      }
+    },
+    {
+      "test_id": "11_battery_lfp_undervolt_cutoff",
+      "title": "15S LiFePO4 Low-Voltage Warning (46.5V) & Cutoff (<43.2V)",
+      "passed": true,
+      "metrics": {
+        "warn_at_46_0V_drivable": true,
+        "cutoff_at_42_9V_relay_open": true,
+        "cutoff_debounce_ms": 10.0
+      }
+    },
+    {
+      "test_id": "12_four_ws_zero_scrub_kinematics",
+      "title": "Zero-Scrub 4WS IK Exact Numerical Match to sim_core/mujoco_env.py",
+      "passed": true,
+      "metrics": {
+        "max_steer_err_vs_mujoco_rad": 0.0,
+        "max_wheel_omega_err_vs_mujoco_radps": 0.0,
+        "in_place_pivot_angle_deg": 47.6026,
+        "reverse_lift_exit_steer_rad": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "tests_passed": 12,
+    "tests_total": 12,
+    "pass_rate_pct": 100.0,
+    "c99_static_audit_passed": true,
+    "c99_host_compile_and_run": null,
+    "all_passed": true,
+    "elapsed_ms": 17.4
+  }
+}

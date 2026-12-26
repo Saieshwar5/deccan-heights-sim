@@ -1,0 +1,334 @@
+{
+  "schema_version": "7.0.0",
+  "model_backbone": "yolo11n",
+  "num_classes": 55,
+  "device": "0",
+  "gpu_name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+  "epochs": 60,
+  "batch": 8,
+  "imgsz": 640,
+  "close_mosaic": 12,
+  "optimizer": "AdamW",
+  "lr0": 0.0018,
+  "cos_lr": true,
+  "amp": true,
+  "wall_time_s": 375.38,
+  "best_weights_path": "C:\\my_folder\\deccan-heights-sim\\training\\checkpoints\\hydbot_vision_55cls_prod.pt",
+  "mAP50": 0.5498,
+  "mAP50_95": 0.3452,
+  "precision": 0.6906,
+  "recall": 0.4875,
+  "evaluated_classes": 49,
+  "per_class_metrics": [
+    {
+      "class_id": 40,
+      "name": "cloth_drying_stand",
+      "mAP50": 1.0,
+      "mAP50_95": 0.3838
+    },
+    {
+      "class_id": 50,
+      "name": "low_hanging_branch",
+      "mAP50": 0.9717,
+      "mAP50_95": 0.7713
+    },
+    {
+      "class_id": 36,
+      "name": "lpg_cylinder",
+      "mAP50": 0.967,
+      "mAP50_95": 0.817
+    },
+    {
+      "class_id": 53,
+      "name": "chatting_crowd_group",
+      "mAP50": 0.9293,
+      "mAP50_95": 0.5184
+    },
+    {
+      "class_id": 20,
+      "name": "safety_grill_door",
+      "mAP50": 0.8653,
+      "mAP50_95": 0.6226
+    },
+    {
+      "class_id": 27,
+      "name": "service_cart_or_bin",
+      "mAP50": 0.8523,
+      "mAP50_95": 0.5528
+    },
+    {
+      "class_id": 38,
+      "name": "dustbin_small",
+      "mAP50": 0.8515,
+      "mAP50_95": 0.6233
+    },
+    {
+      "class_id": 9,
+      "name": "human_adult",
+      "mAP50": 0.803,
+      "mAP50_95": 0.5625
+    },
+    {
+      "class_id": 45,
+      "name": "narrow_lift_85cm",
+      "mAP50": 0.7525,
+      "mAP50_95": 0.5782
+    },
+    {
+      "class_id": 35,
+      "name": "water_can_20l",
+      "mAP50": 0.7525,
+      "mAP50_95": 0.5608
+    },
+    {
+      "class_id": 46,
+      "name": "revolving_glass_door",
+      "mAP50": 0.7525,
+      "mAP50_95": 0.4782
+    },
+    {
+      "class_id": 34,
+      "name": "wheelchair_or_pram",
+      "mAP50": 0.7525,
+      "mAP50_95": 0.4033
+    },
+    {
+      "class_id": 3,
+      "name": "auto_rickshaw",
+      "mAP50": 0.7215,
+      "mAP50_95": 0.5044
+    },
+    {
+      "class_id": 41,
+      "name": "sleeping_dog",
+      "mAP50": 0.6906,
+      "mAP50_95": 0.4725
+    },
+    {
+      "class_id": 8,
+      "name": "smart_locker",
+      "mAP50": 0.6847,
+      "mAP50_95": 0.4017
+    },
+    {
+      "class_id": 47,
+      "name": "deep_flood_nogo",
+      "mAP50": 0.6676,
+      "mAP50_95": 0.2687
+    },
+    {
+      "class_id": 22,
+      "name": "lift_door",
+      "mAP50": 0.6491,
+      "mAP50_95": 0.4878
+    },
+    {
+      "class_id": 23,
+      "name": "barricade",
+      "mAP50": 0.6429,
+      "mAP50_95": 0.3545
+    },
+    {
+      "class_id": 32,
+      "name": "golf_cart",
+      "mAP50": 0.6224,
+      "mAP50_95": 0.4323
+    },
+    {
+      "class_id": 39,
+      "name": "renovation_clutter",
+      "mAP50": 0.6107,
+      "mAP50_95": 0.4273
+    },
+    {
+      "class_id": 33,
+      "name": "mini_truck",
+      "mAP50": 0.6093,
+      "mAP50_95": 0.2605
+    },
+    {
+      "class_id": 52,
+      "name": "scaffolding_or_mixer",
+      "mAP50": 0.6083,
+      "mAP50_95": 0.3413
+    },
+    {
+      "class_id": 6,
+      "name": "glass_door",
+      "mAP50": 0.5974,
+      "mAP50_95": 0.4229
+    },
+    {
+      "class_id": 37,
+      "name": "mud_tree_pot",
+      "mAP50": 0.5822,
+      "mAP50_95": 0.3
+    },
+    {
+      "class_id": 0,
+      "name": "pillar",
+      "mAP50": 0.578,
+      "mAP50_95": 0.3376
+    },
+    {
+      "class_id": 1,
+      "name": "car",
+      "mAP50": 0.5714,
+      "mAP50_95": 0.3486
+    },
+    {
+      "class_id": 51,
+      "name": "plastic_dust_curtain",
+      "mAP50": 0.5561,
+      "mAP50_95": 0.4262
+    },
+    {
+      "class_id": 7,
+      "name": "puddle",
+      "mAP50": 0.5077,
+      "mAP50_95": 0.2979
+    },
+    {
+      "class_id": 29,
+      "name": "bicycle",
+      "mAP50": 0.5057,
+      "mAP50_95": 0.2461
+    },
+    {
+      "class_id": 4,
+      "name": "water_tanker",
+      "mAP50": 0.505,
+      "mAP50_95": 0.3297
+    },
+    {
+      "class_id": 14,
+      "name": "cat",
+      "mAP50": 0.505,
+      "mAP50_95": 0.2525
+    },
+    {
+      "class_id": 24,
+      "name": "caution_cone",
+      "mAP50": 0.5041,
+      "mAP50_95": 0.3749
+    },
+    {
+      "class_id": 44,
+      "name": "stair_cliff_nogo",
+      "mAP50": 0.4722,
+      "mAP50_95": 0.3381
+    },
+    {
+      "class_id": 15,
+      "name": "pet_leash_pair",
+      "mAP50": 0.4515,
+      "mAP50_95": 0.1436
+    },
+    {
+      "class_id": 48,
+      "name": "open_drain_cliff",
+      "mAP50": 0.4008,
+      "mAP50_95": 0.2773
+    },
+    {
+      "class_id": 28,
+      "name": "motorcycle",
+      "mAP50": 0.4004,
+      "mAP50_95": 0.2457
+    },
+    {
+      "class_id": 25,
+      "name": "water_hose_or_cable",
+      "mAP50": 0.3837,
+      "mAP50_95": 0.2366
+    },
+    {
+      "class_id": 2,
+      "name": "scooter",
+      "mAP50": 0.3593,
+      "mAP50_95": 0.2402
+    },
+    {
+      "class_id": 12,
+      "name": "human_elderly",
+      "mAP50": 0.3564,
+      "mAP50_95": 0.2753
+    },
+    {
+      "class_id": 54,
+      "name": "guard_gesture_signal",
+      "mAP50": 0.3331,
+      "mAP50_95": 0.1367
+    },
+    {
+      "class_id": 18,
+      "name": "potted_plant",
+      "mAP50": 0.297,
+      "mAP50_95": 0.2144
+    },
+    {
+      "class_id": 13,
+      "name": "dog",
+      "mAP50": 0.291,
+      "mAP50_95": 0.2453
+    },
+    {
+      "class_id": 10,
+      "name": "human_child",
+      "mAP50": 0.2762,
+      "mAP50_95": 0.0703
+    },
+    {
+      "class_id": 49,
+      "name": "sprinkler_spray",
+      "mAP50": 0.2739,
+      "mAP50_95": 0.1301
+    },
+    {
+      "class_id": 5,
+      "name": "speed_breaker",
+      "mAP50": 0.2231,
+      "mAP50_95": 0.15
+    },
+    {
+      "class_id": 16,
+      "name": "shoe_rack",
+      "mAP50": 0.1683,
+      "mAP50_95": 0.024
+    },
+    {
+      "class_id": 31,
+      "name": "rolling_ball",
+      "mAP50": 0.0833,
+      "mAP50_95": 0.025
+    },
+    {
+      "class_id": 21,
+      "name": "fire_door",
+      "mAP50": 0.0,
+      "mAP50_95": 0.0
+    },
+    {
+      "class_id": 30,
+      "name": "skateboard",
+      "mAP50": 0.0,
+      "mAP50_95": 0.0
+    }
+  ],
+  "inference_latency": {
+    "device": "cuda:0",
+    "precision": "fp16",
+    "imgsz": 640,
+    "mean_ms": 12.396,
+    "fps": 80.7
+  },
+  "onnx_export": {
+    "onnx_path": "C:\\my_folder\\deccan-heights-sim\\exports\\jetson_models\\hydbot_vision_55cls_prod.onnx",
+    "size_mb": 10.183,
+    "sha256": "22ea3ead9e7717f16cf49a5603d76dd502878b966aa85cb0e868a349d84c83b3",
+    "imgsz": 640,
+    "opset": 17,
+    "num_classes": 55,
+    "onnx_checker_passed": true
+  }
+}

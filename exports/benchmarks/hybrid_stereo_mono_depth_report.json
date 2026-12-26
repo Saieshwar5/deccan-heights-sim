@@ -1,0 +1,438 @@
+{
+  "schema_version": "7.0.0",
+  "model": {
+    "name": "HydBotMonoDepthNet",
+    "architecture": "Mobile-UNet (InvertedResidual + MiniASPP + Skip Decoder + LogMetricHead)",
+    "parameters": 446531,
+    "params_under_1_2m": true,
+    "input_shape": [
+      1,
+      3,
+      180,
+      320
+    ],
+    "output_shape": [
+      1,
+      1,
+      180,
+      320
+    ],
+    "depth_range_m": [
+      0.3,
+      36.0
+    ],
+    "checkpoint_path": "C:\\my_folder\\deccan-heights-sim\\training\\checkpoints\\hydbot_mono_depth.pt",
+    "onnx_export": {
+      "onnx_path": "C:\\my_folder\\deccan-heights-sim\\exports\\jetson_models\\hydbot_mono_depth.onnx",
+      "size_mb": 1.716,
+      "sha256": "95704cd519c5120968da5ed5e9a7794273c587ddc2d3ece1c336b9ace59b71d0",
+      "opset": 17,
+      "input_shape": [
+        1,
+        3,
+        180,
+        320
+      ],
+      "output_shape": [
+        1,
+        1,
+        180,
+        320
+      ],
+      "onnx_checker_passed": true,
+      "dummy_depth_min_m": 0.59,
+      "dummy_depth_max_m": 15.682
+    },
+    "latency_gpu_fp16": {
+      "device": "cuda",
+      "precision": "fp16",
+      "input_shape": [
+        1,
+        3,
+        180,
+        320
+      ],
+      "mean_ms": 6.629,
+      "fps": 150.9,
+      "meets_6ms_target": false
+    },
+    "latency_gpu_fp32": {
+      "device": "cuda",
+      "precision": "fp32",
+      "input_shape": [
+        1,
+        3,
+        180,
+        320
+      ],
+      "mean_ms": 4.624,
+      "fps": 216.3,
+      "meets_6ms_target": true
+    }
+  },
+  "training": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+    "epochs": 100,
+    "batch_size": 16,
+    "lr": 0.0025,
+    "wall_time_s": 487.43,
+    "best_epoch": 94,
+    "best_val_metrics": {
+      "val_mae_15m": 0.5709,
+      "val_mae_all_m": 0.8672,
+      "val_abs_rel": 0.1714,
+      "val_delta1": 0.7982
+    },
+    "dataset": {
+      "total_pairs": 320,
+      "train_pairs": 267,
+      "val_pairs": 53,
+      "v6_w3_w4_strictly_held_out": true,
+      "held_out_stereo_bench_pairs": 16,
+      "by_world": {
+        "world_3_villa_community": {
+          "train": 38,
+          "val": 10
+        },
+        "world_4_luxury_glass_tower": {
+          "train": 38,
+          "val": 10
+        },
+        "random_society_seed_701": {
+          "train": 17,
+          "val": 3
+        },
+        "random_society_seed_802": {
+          "train": 17,
+          "val": 3
+        },
+        "world_1_deccan_highrise": {
+          "train": 75,
+          "val": 13
+        },
+        "world_2_tight_midsize": {
+          "train": 41,
+          "val": 7
+        },
+        "world_5_heavy_renovation": {
+          "train": 41,
+          "val": 7
+        }
+      }
+    }
+  },
+  "live_stereo_vs_hybrid_benchmark": {
+    "overall": {
+      "total_stereo_pairs": 16,
+      "min_raw_stereo_coverage_pct": 8.86,
+      "mean_raw_stereo_coverage_pct": 42.21,
+      "mean_hybrid_coverage_pct": 100.0,
+      "mean_raw_stereo_mae_on_valid_m": 1.7159,
+      "mean_hybrid_mae_on_valid_m": 0.8778,
+      "mean_raw_stereo_dense_mae_15m": 2.859,
+      "mean_mono_only_dense_mae_15m": 0.8171,
+      "mean_hybrid_dense_mae_15m": 0.7682,
+      "dense_mae_reduction_pct": 73.13,
+      "valid_region_mae_reduction_pct": 48.84,
+      "mean_hybrid_delta1_acc": 0.798
+    },
+    "worlds": {
+      "world_3_villa_community": {
+        "pairs_evaluated": 8,
+        "min_raw_stereo_coverage_pct": 22.56,
+        "mean_raw_stereo_coverage_pct": 40.78,
+        "mean_hybrid_coverage_pct": 100.0,
+        "mean_raw_stereo_mae_on_valid_m": 1.5241,
+        "mean_hybrid_mae_on_valid_m": 0.9606,
+        "mean_raw_stereo_dense_mae_15m": 2.3513,
+        "mean_mono_only_dense_mae_15m": 0.9551,
+        "mean_hybrid_dense_mae_15m": 0.8315,
+        "dense_mae_reduction_pct": 64.64,
+        "valid_region_mae_reduction_pct": 36.97,
+        "mean_hybrid_delta1_acc": 0.805,
+        "mean_stereo_sgbm_ms": 22.159,
+        "mean_mono_net_ms": 10.096,
+        "mean_hybrid_fusion_ms": 6.07,
+        "frames": [
+          {
+            "stem": "frame_0000",
+            "raw_stereo_valid_coverage_pct": 53.5,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 0.4226,
+            "hybrid_mae_on_valid_m": 0.5358,
+            "raw_stereo_dense_mae_15m": 1.6748,
+            "mono_only_dense_mae_15m": 0.997,
+            "hybrid_dense_mae_15m": 0.6276,
+            "hybrid_delta1_acc": 0.8997,
+            "applied_scale_ratio": 0.9396,
+            "stereo_outliers_rescued_px": 6051,
+            "stereo_sgbm_ms": 23.946,
+            "mono_net_ms": 7.803,
+            "hybrid_fusion_ms": 17.701
+          },
+          {
+            "stem": "frame_0001",
+            "raw_stereo_valid_coverage_pct": 52.25,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 0.386,
+            "hybrid_mae_on_valid_m": 0.5513,
+            "raw_stereo_dense_mae_15m": 1.4924,
+            "mono_only_dense_mae_15m": 1.081,
+            "hybrid_dense_mae_15m": 0.9537,
+            "hybrid_delta1_acc": 0.7841,
+            "applied_scale_ratio": 1.1624,
+            "stereo_outliers_rescued_px": 20969,
+            "stereo_sgbm_ms": 22.574,
+            "mono_net_ms": 6.915,
+            "hybrid_fusion_ms": 4.779
+          },
+          {
+            "stem": "frame_0002",
+            "raw_stereo_valid_coverage_pct": 42.85,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 0.4096,
+            "hybrid_mae_on_valid_m": 1.0551,
+            "raw_stereo_dense_mae_15m": 1.0929,
+            "mono_only_dense_mae_15m": 0.7668,
+            "hybrid_dense_mae_15m": 0.7667,
+            "hybrid_delta1_acc": 0.8182,
+            "applied_scale_ratio": 1.0646,
+            "stereo_outliers_rescued_px": 17556,
+            "stereo_sgbm_ms": 21.596,
+            "mono_net_ms": 8.098,
+            "hybrid_fusion_ms": 4.837
+          },
+          {
+            "stem": "frame_0003",
+            "raw_stereo_valid_coverage_pct": 42.57,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 2.7255,
+            "hybrid_mae_on_valid_m": 1.383,
+            "raw_stereo_dense_mae_15m": 3.6781,
+            "mono_only_dense_mae_15m": 1.1928,
+            "hybrid_dense_mae_15m": 1.1907,
+            "hybrid_delta1_acc": 0.7462,
+            "applied_scale_ratio": 0.9369,
+            "stereo_outliers_rescued_px": 27254,
+            "stereo_sgbm_ms": 19.406,
+            "mono_net_ms": 13.587,
+            "hybrid_fusion_ms": 4.128
+          },
+          {
+            "stem": "frame_0004",
+            "raw_stereo_valid_coverage_pct": 39.62,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 1.9386,
+            "hybrid_mae_on_valid_m": 1.0918,
+            "raw_stereo_dense_mae_15m": 2.6736,
+            "mono_only_dense_mae_15m": 1.1629,
+            "hybrid_dense_mae_15m": 0.9626,
+            "hybrid_delta1_acc": 0.7596,
+            "applied_scale_ratio": 0.9283,
+            "stereo_outliers_rescued_px": 18244,
+            "stereo_sgbm_ms": 20.231,
+            "mono_net_ms": 14.727,
+            "hybrid_fusion_ms": 4.434
+          },
+          {
+            "stem": "frame_0005",
+            "raw_stereo_valid_coverage_pct": 35.03,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 2.2855,
+            "hybrid_mae_on_valid_m": 0.7726,
+            "raw_stereo_dense_mae_15m": 2.7988,
+            "mono_only_dense_mae_15m": 0.6502,
+            "hybrid_dense_mae_15m": 0.5997,
+            "hybrid_delta1_acc": 0.8277,
+            "applied_scale_ratio": 0.9941,
+            "stereo_outliers_rescued_px": 21944,
+            "stereo_sgbm_ms": 20.519,
+            "mono_net_ms": 9.824,
+            "hybrid_fusion_ms": 4.103
+          },
+          {
+            "stem": "frame_0006",
+            "raw_stereo_valid_coverage_pct": 37.89,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 2.5105,
+            "hybrid_mae_on_valid_m": 0.8213,
+            "raw_stereo_dense_mae_15m": 2.85,
+            "mono_only_dense_mae_15m": 0.6509,
+            "hybrid_dense_mae_15m": 0.6693,
+            "hybrid_delta1_acc": 0.8328,
+            "applied_scale_ratio": 0.9565,
+            "stereo_outliers_rescued_px": 19172,
+            "stereo_sgbm_ms": 25.43,
+            "mono_net_ms": 12.03,
+            "hybrid_fusion_ms": 4.181
+          },
+          {
+            "stem": "frame_0007",
+            "raw_stereo_valid_coverage_pct": 22.56,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 1.514,
+            "hybrid_mae_on_valid_m": 1.4742,
+            "raw_stereo_dense_mae_15m": 2.55,
+            "mono_only_dense_mae_15m": 1.1393,
+            "hybrid_dense_mae_15m": 0.8819,
+            "hybrid_delta1_acc": 0.772,
+            "applied_scale_ratio": 0.8748,
+            "stereo_outliers_rescued_px": 13531,
+            "stereo_sgbm_ms": 23.572,
+            "mono_net_ms": 7.785,
+            "hybrid_fusion_ms": 4.396
+          }
+        ]
+      },
+      "world_4_luxury_glass_tower": {
+        "pairs_evaluated": 8,
+        "min_raw_stereo_coverage_pct": 8.86,
+        "mean_raw_stereo_coverage_pct": 43.65,
+        "mean_hybrid_coverage_pct": 100.0,
+        "mean_raw_stereo_mae_on_valid_m": 1.9078,
+        "mean_hybrid_mae_on_valid_m": 0.795,
+        "mean_raw_stereo_dense_mae_15m": 3.3667,
+        "mean_mono_only_dense_mae_15m": 0.6791,
+        "mean_hybrid_dense_mae_15m": 0.7049,
+        "dense_mae_reduction_pct": 79.06,
+        "valid_region_mae_reduction_pct": 58.33,
+        "mean_hybrid_delta1_acc": 0.7909,
+        "mean_stereo_sgbm_ms": 24.066,
+        "mean_mono_net_ms": 11.038,
+        "mean_hybrid_fusion_ms": 4.956,
+        "frames": [
+          {
+            "stem": "frame_0000",
+            "raw_stereo_valid_coverage_pct": 78.42,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 0.3963,
+            "hybrid_mae_on_valid_m": 0.359,
+            "raw_stereo_dense_mae_15m": 1.2491,
+            "mono_only_dense_mae_15m": 0.8268,
+            "hybrid_dense_mae_15m": 0.4995,
+            "hybrid_delta1_acc": 0.8947,
+            "applied_scale_ratio": 0.9577,
+            "stereo_outliers_rescued_px": 7738,
+            "stereo_sgbm_ms": 24.196,
+            "mono_net_ms": 13.164,
+            "hybrid_fusion_ms": 4.614
+          },
+          {
+            "stem": "frame_0001",
+            "raw_stereo_valid_coverage_pct": 66.77,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 0.5607,
+            "hybrid_mae_on_valid_m": 0.5848,
+            "raw_stereo_dense_mae_15m": 1.7218,
+            "mono_only_dense_mae_15m": 0.9747,
+            "hybrid_dense_mae_15m": 0.7416,
+            "hybrid_delta1_acc": 0.7893,
+            "applied_scale_ratio": 1.055,
+            "stereo_outliers_rescued_px": 12235,
+            "stereo_sgbm_ms": 18.196,
+            "mono_net_ms": 7.328,
+            "hybrid_fusion_ms": 4.703
+          },
+          {
+            "stem": "frame_0002",
+            "raw_stereo_valid_coverage_pct": 67.87,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 0.5364,
+            "hybrid_mae_on_valid_m": 0.3188,
+            "raw_stereo_dense_mae_15m": 2.1648,
+            "mono_only_dense_mae_15m": 0.4939,
+            "hybrid_dense_mae_15m": 0.4122,
+            "hybrid_delta1_acc": 0.976,
+            "applied_scale_ratio": 0.963,
+            "stereo_outliers_rescued_px": 6423,
+            "stereo_sgbm_ms": 21.005,
+            "mono_net_ms": 10.502,
+            "hybrid_fusion_ms": 4.173
+          },
+          {
+            "stem": "frame_0003",
+            "raw_stereo_valid_coverage_pct": 49.24,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 2.0812,
+            "hybrid_mae_on_valid_m": 0.7866,
+            "raw_stereo_dense_mae_15m": 3.8516,
+            "mono_only_dense_mae_15m": 0.8489,
+            "hybrid_dense_mae_15m": 0.8963,
+            "hybrid_delta1_acc": 0.7498,
+            "applied_scale_ratio": 0.9886,
+            "stereo_outliers_rescued_px": 27421,
+            "stereo_sgbm_ms": 20.526,
+            "mono_net_ms": 10.629,
+            "hybrid_fusion_ms": 5.612
+          },
+          {
+            "stem": "frame_0004",
+            "raw_stereo_valid_coverage_pct": 23.8,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 3.1471,
+            "hybrid_mae_on_valid_m": 0.8969,
+            "raw_stereo_dense_mae_15m": 4.867,
+            "mono_only_dense_mae_15m": 0.4446,
+            "hybrid_dense_mae_15m": 0.4639,
+            "hybrid_delta1_acc": 0.9442,
+            "applied_scale_ratio": 1.0623,
+            "stereo_outliers_rescued_px": 13274,
+            "stereo_sgbm_ms": 24.022,
+            "mono_net_ms": 13.205,
+            "hybrid_fusion_ms": 4.192
+          },
+          {
+            "stem": "frame_0005",
+            "raw_stereo_valid_coverage_pct": 30.68,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 2.3388,
+            "hybrid_mae_on_valid_m": 0.9319,
+            "raw_stereo_dense_mae_15m": 4.279,
+            "mono_only_dense_mae_15m": 0.8553,
+            "hybrid_dense_mae_15m": 0.8522,
+            "hybrid_delta1_acc": 0.8287,
+            "applied_scale_ratio": 0.9818,
+            "stereo_outliers_rescued_px": 18060,
+            "stereo_sgbm_ms": 38.367,
+            "mono_net_ms": 15.786,
+            "hybrid_fusion_ms": 7.824
+          },
+          {
+            "stem": "frame_0006",
+            "raw_stereo_valid_coverage_pct": 23.54,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 2.9269,
+            "hybrid_mae_on_valid_m": 1.4767,
+            "raw_stereo_dense_mae_15m": 4.4081,
+            "mono_only_dense_mae_15m": 0.5216,
+            "hybrid_dense_mae_15m": 1.2632,
+            "hybrid_delta1_acc": 0.2521,
+            "applied_scale_ratio": 0.7705,
+            "stereo_outliers_rescued_px": 18726,
+            "stereo_sgbm_ms": 23.669,
+            "mono_net_ms": 7.327,
+            "hybrid_fusion_ms": 4.29
+          },
+          {
+            "stem": "frame_0007",
+            "raw_stereo_valid_coverage_pct": 8.86,
+            "hybrid_valid_coverage_pct": 100.0,
+            "raw_stereo_mae_on_valid_m": 3.2751,
+            "hybrid_mae_on_valid_m": 1.0051,
+            "raw_stereo_dense_mae_15m": 4.392,
+            "mono_only_dense_mae_15m": 0.4671,
+            "hybrid_dense_mae_15m": 0.5104,
+            "hybrid_delta1_acc": 0.8926,
+            "applied_scale_ratio": 0.9813,
+            "stereo_outliers_rescued_px": 6067,
+            "stereo_sgbm_ms": 22.547,
+            "mono_net_ms": 10.361,
+            "hybrid_fusion_ms": 4.242
+          }
+        ]
+      }
+    }
+  },
+  "overall_pass": true
+}

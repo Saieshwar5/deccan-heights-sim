@@ -1,0 +1,397 @@
+{
+  "schema_version": "7.0.0",
+  "dataset_dir": "C:\\my_folder\\deccan-heights-sim\\exports\\blender_dataset_v7_prod",
+  "total_frames": 320,
+  "train_frames": 273,
+  "val_frames": 47,
+  "val_ratio_actual": 0.1469,
+  "total_annotations": 3617,
+  "mean_boxes_per_frame": 11.3,
+  "num_classes": 55,
+  "present_classes": 54,
+  "by_source": {
+    "v7prod": 240,
+    "v5": 48,
+    "v6": 32
+  },
+  "by_world": {
+    "random_society_seed_701": {
+      "total": 20,
+      "train": 17,
+      "val": 3
+    },
+    "random_society_seed_802": {
+      "total": 20,
+      "train": 17,
+      "val": 3
+    },
+    "world_1_deccan_highrise": {
+      "total": 88,
+      "train": 75,
+      "val": 13
+    },
+    "world_2_tight_midsize": {
+      "total": 48,
+      "train": 41,
+      "val": 7
+    },
+    "world_3_villa_community": {
+      "total": 48,
+      "train": 41,
+      "val": 7
+    },
+    "world_4_luxury_glass_tower": {
+      "total": 48,
+      "train": 41,
+      "val": 7
+    },
+    "world_5_heavy_renovation": {
+      "total": 48,
+      "train": 41,
+      "val": 7
+    }
+  },
+  "by_lighting_regime": {
+    "basement_low_light_flicker": 30,
+    "dg_blackout_robot_led": 48,
+    "hdr_ramp_shock": 41,
+    "monsoon_storm_overcast": 35,
+    "night_patrol_streetlamps": 36,
+    "night_suv_highbeam_glare": 40,
+    "summer_45c_high_noon": 47,
+    "sunset_blinding_glare": 43
+  },
+  "per_class": [
+    {
+      "id": 0,
+      "name": "pillar",
+      "instances": 457,
+      "images": 107
+    },
+    {
+      "id": 1,
+      "name": "car",
+      "instances": 194,
+      "images": 118
+    },
+    {
+      "id": 2,
+      "name": "scooter",
+      "instances": 114,
+      "images": 54
+    },
+    {
+      "id": 3,
+      "name": "auto_rickshaw",
+      "instances": 22,
+      "images": 22
+    },
+    {
+      "id": 4,
+      "name": "water_tanker",
+      "instances": 16,
+      "images": 16
+    },
+    {
+      "id": 5,
+      "name": "speed_breaker",
+      "instances": 85,
+      "images": 71
+    },
+    {
+      "id": 6,
+      "name": "glass_door",
+      "instances": 45,
+      "images": 45
+    },
+    {
+      "id": 7,
+      "name": "puddle",
+      "instances": 111,
+      "images": 100
+    },
+    {
+      "id": 8,
+      "name": "smart_locker",
+      "instances": 187,
+      "images": 119
+    },
+    {
+      "id": 9,
+      "name": "human_adult",
+      "instances": 119,
+      "images": 104
+    },
+    {
+      "id": 10,
+      "name": "human_child",
+      "instances": 52,
+      "images": 48
+    },
+    {
+      "id": 11,
+      "name": "human_toddler",
+      "instances": 4,
+      "images": 4
+    },
+    {
+      "id": 12,
+      "name": "human_elderly",
+      "instances": 16,
+      "images": 16
+    },
+    {
+      "id": 13,
+      "name": "dog",
+      "instances": 35,
+      "images": 35
+    },
+    {
+      "id": 14,
+      "name": "cat",
+      "instances": 6,
+      "images": 6
+    },
+    {
+      "id": 15,
+      "name": "pet_leash_pair",
+      "instances": 49,
+      "images": 49
+    },
+    {
+      "id": 16,
+      "name": "shoe_rack",
+      "instances": 20,
+      "images": 18
+    },
+    {
+      "id": 17,
+      "name": "loose_footwear",
+      "instances": 15,
+      "images": 15
+    },
+    {
+      "id": 18,
+      "name": "potted_plant",
+      "instances": 70,
+      "images": 48
+    },
+    {
+      "id": 19,
+      "name": "rangoli_nogo",
+      "instances": 0,
+      "images": 0
+    },
+    {
+      "id": 20,
+      "name": "safety_grill_door",
+      "instances": 87,
+      "images": 34
+    },
+    {
+      "id": 21,
+      "name": "fire_door",
+      "instances": 10,
+      "images": 10
+    },
+    {
+      "id": 22,
+      "name": "lift_door",
+      "instances": 68,
+      "images": 68
+    },
+    {
+      "id": 23,
+      "name": "barricade",
+      "instances": 163,
+      "images": 80
+    },
+    {
+      "id": 24,
+      "name": "caution_cone",
+      "instances": 94,
+      "images": 78
+    },
+    {
+      "id": 25,
+      "name": "water_hose_or_cable",
+      "instances": 46,
+      "images": 46
+    },
+    {
+      "id": 26,
+      "name": "bicycle_or_stroller",
+      "instances": 7,
+      "images": 7
+    },
+    {
+      "id": 27,
+      "name": "service_cart_or_bin",
+      "instances": 72,
+      "images": 57
+    },
+    {
+      "id": 28,
+      "name": "motorcycle",
+      "instances": 103,
+      "images": 54
+    },
+    {
+      "id": 29,
+      "name": "bicycle",
+      "instances": 116,
+      "images": 73
+    },
+    {
+      "id": 30,
+      "name": "skateboard",
+      "instances": 18,
+      "images": 14
+    },
+    {
+      "id": 31,
+      "name": "rolling_ball",
+      "instances": 17,
+      "images": 13
+    },
+    {
+      "id": 32,
+      "name": "golf_cart",
+      "instances": 53,
+      "images": 53
+    },
+    {
+      "id": 33,
+      "name": "mini_truck",
+      "instances": 80,
+      "images": 54
+    },
+    {
+      "id": 34,
+      "name": "wheelchair_or_pram",
+      "instances": 35,
+      "images": 35
+    },
+    {
+      "id": 35,
+      "name": "water_can_20l",
+      "instances": 57,
+      "images": 49
+    },
+    {
+      "id": 36,
+      "name": "lpg_cylinder",
+      "instances": 24,
+      "images": 24
+    },
+    {
+      "id": 37,
+      "name": "mud_tree_pot",
+      "instances": 157,
+      "images": 82
+    },
+    {
+      "id": 38,
+      "name": "dustbin_small",
+      "instances": 62,
+      "images": 43
+    },
+    {
+      "id": 39,
+      "name": "renovation_clutter",
+      "instances": 114,
+      "images": 52
+    },
+    {
+      "id": 40,
+      "name": "cloth_drying_stand",
+      "instances": 16,
+      "images": 10
+    },
+    {
+      "id": 41,
+      "name": "sleeping_dog",
+      "instances": 27,
+      "images": 27
+    },
+    {
+      "id": 42,
+      "name": "tiny_pet_dog",
+      "instances": 14,
+      "images": 14
+    },
+    {
+      "id": 43,
+      "name": "pigeon_flock",
+      "instances": 18,
+      "images": 18
+    },
+    {
+      "id": 44,
+      "name": "stair_cliff_nogo",
+      "instances": 32,
+      "images": 21
+    },
+    {
+      "id": 45,
+      "name": "narrow_lift_85cm",
+      "instances": 24,
+      "images": 24
+    },
+    {
+      "id": 46,
+      "name": "revolving_glass_door",
+      "instances": 16,
+      "images": 16
+    },
+    {
+      "id": 47,
+      "name": "deep_flood_nogo",
+      "instances": 22,
+      "images": 22
+    },
+    {
+      "id": 48,
+      "name": "open_drain_cliff",
+      "instances": 53,
+      "images": 53
+    },
+    {
+      "id": 49,
+      "name": "sprinkler_spray",
+      "instances": 51,
+      "images": 46
+    },
+    {
+      "id": 50,
+      "name": "low_hanging_branch",
+      "instances": 75,
+      "images": 49
+    },
+    {
+      "id": 51,
+      "name": "plastic_dust_curtain",
+      "instances": 66,
+      "images": 56
+    },
+    {
+      "id": 52,
+      "name": "scaffolding_or_mixer",
+      "instances": 105,
+      "images": 36
+    },
+    {
+      "id": 53,
+      "name": "chatting_crowd_group",
+      "instances": 46,
+      "images": 46
+    },
+    {
+      "id": 54,
+      "name": "guard_gesture_signal",
+      "instances": 52,
+      "images": 52
+    }
+  ],
+  "gallery_path": "C:\\my_folder\\deccan-heights-sim\\exports\\blender_dataset_v7_prod\\gallery_v7_prod.png"
+}

@@ -11,12 +11,22 @@ runs/
 training/runs_vision/
 training/runs_vision_v5/
 training/runs_vision_v6/
+training/runs_vision_v7*/
 training/checkpoints/yolo11n_base.pt
 training/checkpoints/hydbot_vision_best.onnx
 training/checkpoints/hydbot_vision_45cls_best.onnx
 training/checkpoints/hydbot_vision_55cls_best.onnx
+training/checkpoints/hydbot_vision_55cls_prod.onnx
+training/checkpoints/hydbot_mono_depth.onnx
 exports/yolo_dataset_28cls/
 exports/real_video_v5_selftest/
+# Heavy v7+ rendered datasets (keep dataset.yaml, classes.txt, class_balance_report.json & gallery_v7_prod.png tracked)
+exports/blender_dataset_v7_prod/raw_worlds/
+exports/blender_dataset_v7_prod/images/
+exports/blender_dataset_v7_prod/labels/
+exports/blender_dataset_v7_prod/depth/
+exports/blender_dataset_v7_prod/procedural_worlds/
+training/demos/dagger_rescues/
 *.blend1
 
 # ROS 2 build artifacts (user builds locally with colcon)

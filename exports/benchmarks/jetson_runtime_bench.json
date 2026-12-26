@@ -1,0 +1,851 @@
+{
+  "schema_version": "6.1.0",
+  "runtime": "jetson_deploy/hydbot_runtime.py",
+  "timestamp_utc": "2026-12-26T20:13:35Z",
+  "hardware": {
+    "host_device": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+    "cuda_enabled": true,
+    "target_edge_device": "NVIDIA Jetson Orin Nano 8 GB (JetPack 6.x / TensorRT 10.x / 15W MAXN)",
+    "vision_backend": "pytorch_cuda",
+    "vision_fp16": true,
+    "policy_backend": "pytorch_cuda"
+  },
+  "dataset": {
+    "root": "C:\\my_folder\\deccan-heights-sim\\exports\\blender_dataset_v6",
+    "available_real_stereo_pairs": 32,
+    "frames_benchmarked": 24,
+    "warmup_frames": 3,
+    "resolution": [
+      640,
+      360
+    ],
+    "worlds_covered": [
+      "world_2_tight_midsize",
+      "world_3_villa_community",
+      "world_4_luxury_glass_tower",
+      "world_5_heavy_renovation"
+    ]
+  },
+  "latency_summary": {
+    "vision_55cls": {
+      "mean_ms": 9.498,
+      "p50_ms": 8.928,
+      "p95_ms": 11.796,
+      "max_ms": 14.82
+    },
+    "stereo_fusion_costmap": {
+      "mean_ms": 8.035,
+      "p50_ms": 8.046,
+      "p95_ms": 8.392,
+      "max_ms": 9.681
+    },
+    "v6_policy_224d": {
+      "mean_ms": 0.993,
+      "p50_ms": 0.942,
+      "p95_ms": 1.423,
+      "max_ms": 1.499
+    },
+    "four_ws_stm32_frame": {
+      "mean_ms": 0.117,
+      "p50_ms": 0.108,
+      "p95_ms": 0.147,
+      "max_ms": 0.271
+    },
+    "end_to_end_total": {
+      "mean_ms": 18.644,
+      "p50_ms": 18.244,
+      "p95_ms": 21.117,
+      "max_ms": 24.12
+    },
+    "mean_fps": 53.64,
+    "target_30hz_budget_ms": 33.33,
+    "meets_realtime_30hz": true
+  },
+  "vram_budget": {
+    "peak_allocated_mb": 44.68,
+    "peak_reserved_mb": 66.0,
+    "budget_limit_mb": 1536.0,
+    "within_budget": true
+  },
+  "stm32_protocol_check": {
+    "sync_header": "0xAA55",
+    "checksum": "CRC16-CCITT (poly=0x1021, init=0xFFFF)",
+    "frame_size_bytes": 26,
+    "frames_verified": 24,
+    "frames_total": 24,
+    "pass_100pct": true
+  },
+  "perception_summary": {
+    "total_yolo_detections": 225,
+    "mean_detections_per_frame": 9.38
+  },
+  "jetson_orin_nano_trt_projection": {
+    "vision_trt_fp16_ms": 5.2,
+    "stereo_vpi_or_sgbm_ms": 8.5,
+    "v6_policy_trt_fp16_ms": 0.25,
+    "four_ws_stm32_uart_ms": 0.4,
+    "projected_total_ms": 14.35,
+    "projected_fps": 69.7
+  },
+  "overall_pass": true,
+  "frames": [
+    {
+      "frame_idx": 1,
+      "world": "world_2_tight_midsize",
+      "source_image": "frame_0000.png",
+      "fault_profile": "nominal",
+      "detections": 3,
+      "detected_classes": [
+        "guard_gesture_signal",
+        "pillar",
+        "smart_locker"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 1.012,
+      "safe_v_mps": 0.0167,
+      "safe_omega_rps": -0.3922,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 9.087,
+        "stereo_fusion_costmap_ms": 7.8,
+        "v6_policy_ms": 0.98,
+        "v6_policy_infer_only_ms": 0.789,
+        "four_ws_stm32_ms": 0.106,
+        "total_ms": 17.973
+      }
+    },
+    {
+      "frame_idx": 2,
+      "world": "world_3_villa_community",
+      "source_image": "frame_0000.png",
+      "fault_profile": "flat_tire_pull",
+      "detections": 7,
+      "detected_classes": [
+        "barricade",
+        "bicycle",
+        "guard_gesture_signal",
+        "low_hanging_branch",
+        "mud_tree_pot"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 1.079,
+      "safe_v_mps": 0.036,
+      "safe_omega_rps": -0.3123,
+      "voice_chime": false,
+      "four_ws_mode": "ackermann_4ws",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.44,
+        "stereo_fusion_costmap_ms": 8.146,
+        "v6_policy_ms": 0.842,
+        "v6_policy_infer_only_ms": 0.669,
+        "four_ws_stm32_ms": 0.11,
+        "total_ms": 17.538
+      }
+    },
+    {
+      "frame_idx": 3,
+      "world": "world_4_luxury_glass_tower",
+      "source_image": "frame_0000.png",
+      "fault_profile": "dead_ultrasonic",
+      "detections": 10,
+      "detected_classes": [
+        "caution_cone",
+        "glass_door",
+        "guard_gesture_signal",
+        "lift_door",
+        "potted_plant",
+        "revolving_glass_door",
+        "smart_locker",
+        "wheelchair_or_pram"
+      ],
+      "overrides": [
+        "glass_hard_stop"
+      ],
+      "costmap_nearest_m": 1.614,
+      "safe_v_mps": 0.0102,
+      "safe_omega_rps": -0.5797,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.415,
+        "stereo_fusion_costmap_ms": 7.896,
+        "v6_policy_ms": 0.887,
+        "v6_policy_infer_only_ms": 0.711,
+        "four_ws_stm32_ms": 0.105,
+        "total_ms": 17.302
+      }
+    },
+    {
+      "frame_idx": 4,
+      "world": "world_5_heavy_renovation",
+      "source_image": "frame_0000.png",
+      "fault_profile": "summer_45c_derate",
+      "detections": 7,
+      "detected_classes": [
+        "barricade",
+        "human_adult",
+        "mini_truck",
+        "renovation_clutter",
+        "scaffolding_or_mixer"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 1.614,
+      "safe_v_mps": 0.0902,
+      "safe_omega_rps": -0.8677,
+      "voice_chime": false,
+      "four_ws_mode": "ackermann_4ws",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 10.37,
+        "stereo_fusion_costmap_ms": 7.376,
+        "v6_policy_ms": 0.873,
+        "v6_policy_infer_only_ms": 0.702,
+        "four_ws_stm32_ms": 0.107,
+        "total_ms": 18.726
+      }
+    },
+    {
+      "frame_idx": 5,
+      "world": "world_2_tight_midsize",
+      "source_image": "frame_0001.png",
+      "fault_profile": "shifting_25kg_load",
+      "detections": 9,
+      "detected_classes": [
+        "auto_rickshaw",
+        "car",
+        "human_adult",
+        "motorcycle",
+        "pillar",
+        "scooter",
+        "speed_breaker"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 1.43,
+      "safe_v_mps": 0.1187,
+      "safe_omega_rps": -0.7419,
+      "voice_chime": false,
+      "four_ws_mode": "ackermann_4ws",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.236,
+        "stereo_fusion_costmap_ms": 8.095,
+        "v6_policy_ms": 0.946,
+        "v6_policy_infer_only_ms": 0.766,
+        "four_ws_stm32_ms": 0.106,
+        "total_ms": 17.383
+      }
+    },
+    {
+      "frame_idx": 6,
+      "world": "world_3_villa_community",
+      "source_image": "frame_0001.png",
+      "fault_profile": "low_battery_sag",
+      "detections": 9,
+      "detected_classes": [
+        "barricade",
+        "low_hanging_branch",
+        "mud_tree_pot",
+        "pet_leash_pair",
+        "pigeon_flock",
+        "sprinkler_spray"
+      ],
+      "overrides": [
+        "glass_ultrasonic_fallback"
+      ],
+      "costmap_nearest_m": 1.151,
+      "safe_v_mps": 0.0,
+      "safe_omega_rps": -0.5933,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.094,
+        "stereo_fusion_costmap_ms": 7.652,
+        "v6_policy_ms": 1.322,
+        "v6_policy_infer_only_ms": 1.152,
+        "four_ws_stm32_ms": 0.112,
+        "total_ms": 17.179
+      }
+    },
+    {
+      "frame_idx": 7,
+      "world": "world_4_luxury_glass_tower",
+      "source_image": "frame_0001.png",
+      "fault_profile": "nominal",
+      "detections": 6,
+      "detected_classes": [
+        "glass_door",
+        "guard_gesture_signal",
+        "human_adult",
+        "lift_door",
+        "smart_locker",
+        "wheelchair_or_pram"
+      ],
+      "overrides": [
+        "glass_hard_stop"
+      ],
+      "costmap_nearest_m": 1.614,
+      "safe_v_mps": 0.0635,
+      "safe_omega_rps": -0.6277,
+      "voice_chime": false,
+      "four_ws_mode": "ackermann_4ws",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 10.815,
+        "stereo_fusion_costmap_ms": 8.107,
+        "v6_policy_ms": 0.939,
+        "v6_policy_infer_only_ms": 0.787,
+        "four_ws_stm32_ms": 0.1,
+        "total_ms": 19.961
+      }
+    },
+    {
+      "frame_idx": 8,
+      "world": "world_5_heavy_renovation",
+      "source_image": "frame_0001.png",
+      "fault_profile": "flat_tire_pull",
+      "detections": 10,
+      "detected_classes": [
+        "caution_cone",
+        "guard_gesture_signal",
+        "mini_truck",
+        "renovation_clutter",
+        "scaffolding_or_mixer"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 1.614,
+      "safe_v_mps": 0.0474,
+      "safe_omega_rps": -0.7521,
+      "voice_chime": false,
+      "four_ws_mode": "ackermann_4ws",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.809,
+        "stereo_fusion_costmap_ms": 7.262,
+        "v6_policy_ms": 0.736,
+        "v6_policy_infer_only_ms": 0.583,
+        "four_ws_stm32_ms": 0.105,
+        "total_ms": 16.911
+      }
+    },
+    {
+      "frame_idx": 9,
+      "world": "world_2_tight_midsize",
+      "source_image": "frame_0002.png",
+      "fault_profile": "dead_ultrasonic",
+      "detections": 8,
+      "detected_classes": [
+        "car",
+        "human_adult",
+        "open_drain_cliff",
+        "pillar",
+        "puddle",
+        "scooter"
+      ],
+      "overrides": [
+        "puddle_reflection_clamp",
+        "cliff_nogo_wall"
+      ],
+      "costmap_nearest_m": 0.667,
+      "safe_v_mps": 0.0,
+      "safe_omega_rps": -0.5728,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.493,
+        "stereo_fusion_costmap_ms": 8.298,
+        "v6_policy_ms": 1.441,
+        "v6_policy_infer_only_ms": 1.21,
+        "four_ws_stm32_ms": 0.11,
+        "total_ms": 18.342
+      }
+    },
+    {
+      "frame_idx": 10,
+      "world": "world_3_villa_community",
+      "source_image": "frame_0002.png",
+      "fault_profile": "summer_45c_derate",
+      "detections": 4,
+      "detected_classes": [
+        "bicycle",
+        "low_hanging_branch",
+        "pet_leash_pair",
+        "sprinkler_spray"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 1.098,
+      "safe_v_mps": -0.0071,
+      "safe_omega_rps": -0.8608,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 10.968,
+        "stereo_fusion_costmap_ms": 7.757,
+        "v6_policy_ms": 1.21,
+        "v6_policy_infer_only_ms": 0.983,
+        "four_ws_stm32_ms": 0.109,
+        "total_ms": 20.043
+      }
+    },
+    {
+      "frame_idx": 11,
+      "world": "world_4_luxury_glass_tower",
+      "source_image": "frame_0002.png",
+      "fault_profile": "shifting_25kg_load",
+      "detections": 12,
+      "detected_classes": [
+        "caution_cone",
+        "chatting_crowd_group",
+        "human_adult",
+        "lift_door",
+        "potted_plant",
+        "puddle",
+        "service_cart_or_bin",
+        "smart_locker"
+      ],
+      "overrides": [
+        "puddle_reflection_clamp"
+      ],
+      "costmap_nearest_m": 0.652,
+      "safe_v_mps": 0.0269,
+      "safe_omega_rps": -0.6268,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.136,
+        "stereo_fusion_costmap_ms": 7.808,
+        "v6_policy_ms": 1.249,
+        "v6_policy_infer_only_ms": 1.095,
+        "four_ws_stm32_ms": 0.109,
+        "total_ms": 17.301
+      }
+    },
+    {
+      "frame_idx": 12,
+      "world": "world_5_heavy_renovation",
+      "source_image": "frame_0002.png",
+      "fault_profile": "low_battery_sag",
+      "detections": 11,
+      "detected_classes": [
+        "caution_cone",
+        "dustbin_small",
+        "guard_gesture_signal",
+        "mini_truck",
+        "puddle",
+        "renovation_clutter",
+        "scaffolding_or_mixer",
+        "water_can_20l"
+      ],
+      "overrides": [
+        "puddle_reflection_clamp"
+      ],
+      "costmap_nearest_m": 1.458,
+      "safe_v_mps": 0.0911,
+      "safe_omega_rps": -0.8198,
+      "voice_chime": false,
+      "four_ws_mode": "ackermann_4ws",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.533,
+        "stereo_fusion_costmap_ms": 7.512,
+        "v6_policy_ms": 1.169,
+        "v6_policy_infer_only_ms": 0.994,
+        "four_ws_stm32_ms": 0.133,
+        "total_ms": 17.347
+      }
+    },
+    {
+      "frame_idx": 13,
+      "world": "world_2_tight_midsize",
+      "source_image": "frame_0003.png",
+      "fault_profile": "nominal",
+      "detections": 13,
+      "detected_classes": [
+        "car",
+        "motorcycle",
+        "open_drain_cliff",
+        "pillar",
+        "puddle",
+        "scooter",
+        "service_cart_or_bin",
+        "sleeping_dog"
+      ],
+      "overrides": [
+        "puddle_reflection_clamp",
+        "cliff_nogo_wall"
+      ],
+      "costmap_nearest_m": 0.828,
+      "safe_v_mps": 0.0,
+      "safe_omega_rps": -0.7852,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 9.919,
+        "stereo_fusion_costmap_ms": 9.681,
+        "v6_policy_ms": 1.499,
+        "v6_policy_infer_only_ms": 1.31,
+        "four_ws_stm32_ms": 0.119,
+        "total_ms": 21.218
+      }
+    },
+    {
+      "frame_idx": 14,
+      "world": "world_3_villa_community",
+      "source_image": "frame_0003.png",
+      "fault_profile": "flat_tire_pull",
+      "detections": 10,
+      "detected_classes": [
+        "barricade",
+        "bicycle",
+        "car",
+        "deep_flood_nogo",
+        "low_hanging_branch",
+        "mud_tree_pot",
+        "open_drain_cliff",
+        "pillar"
+      ],
+      "overrides": [
+        "glass_ultrasonic_fallback",
+        "puddle_reflection_clamp",
+        "deep_flood_nogo_abort",
+        "cliff_nogo_wall"
+      ],
+      "costmap_nearest_m": 0.951,
+      "safe_v_mps": 0.0,
+      "safe_omega_rps": -0.7629,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 14.82,
+        "stereo_fusion_costmap_ms": 8.351,
+        "v6_policy_ms": 0.837,
+        "v6_policy_infer_only_ms": 0.687,
+        "four_ws_stm32_ms": 0.113,
+        "total_ms": 24.12
+      }
+    },
+    {
+      "frame_idx": 15,
+      "world": "world_4_luxury_glass_tower",
+      "source_image": "frame_0003.png",
+      "fault_profile": "dead_ultrasonic",
+      "detections": 10,
+      "detected_classes": [
+        "caution_cone",
+        "chatting_crowd_group",
+        "human_adult",
+        "lift_door",
+        "service_cart_or_bin",
+        "smart_locker",
+        "speed_breaker",
+        "wheelchair_or_pram"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 0.828,
+      "safe_v_mps": -0.0038,
+      "safe_omega_rps": -0.7807,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 11.891,
+        "stereo_fusion_costmap_ms": 7.832,
+        "v6_policy_ms": 0.717,
+        "v6_policy_infer_only_ms": 0.567,
+        "four_ws_stm32_ms": 0.103,
+        "total_ms": 20.543
+      }
+    },
+    {
+      "frame_idx": 16,
+      "world": "world_5_heavy_renovation",
+      "source_image": "frame_0003.png",
+      "fault_profile": "summer_45c_derate",
+      "detections": 7,
+      "detected_classes": [
+        "guard_gesture_signal",
+        "mini_truck",
+        "puddle",
+        "scaffolding_or_mixer"
+      ],
+      "overrides": [
+        "puddle_reflection_clamp"
+      ],
+      "costmap_nearest_m": 0.875,
+      "safe_v_mps": 0.0377,
+      "safe_omega_rps": -0.8861,
+      "voice_chime": false,
+      "four_ws_mode": "ackermann_4ws",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 11.259,
+        "stereo_fusion_costmap_ms": 7.958,
+        "v6_policy_ms": 0.668,
+        "v6_policy_infer_only_ms": 0.529,
+        "four_ws_stm32_ms": 0.099,
+        "total_ms": 19.985
+      }
+    },
+    {
+      "frame_idx": 17,
+      "world": "world_2_tight_midsize",
+      "source_image": "frame_0004.png",
+      "fault_profile": "shifting_25kg_load",
+      "detections": 20,
+      "detected_classes": [
+        "car",
+        "motorcycle",
+        "narrow_lift_85cm",
+        "pillar",
+        "scooter",
+        "sleeping_dog",
+        "smart_locker"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 0.962,
+      "safe_v_mps": 0.0001,
+      "safe_omega_rps": -0.7222,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 9.538,
+        "stereo_fusion_costmap_ms": 8.355,
+        "v6_policy_ms": 1.318,
+        "v6_policy_infer_only_ms": 1.121,
+        "four_ws_stm32_ms": 0.117,
+        "total_ms": 19.328
+      }
+    },
+    {
+      "frame_idx": 18,
+      "world": "world_3_villa_community",
+      "source_image": "frame_0004.png",
+      "fault_profile": "low_battery_sag",
+      "detections": 11,
+      "detected_classes": [
+        "barricade",
+        "car",
+        "deep_flood_nogo",
+        "dog",
+        "low_hanging_branch",
+        "mud_tree_pot",
+        "pillar"
+      ],
+      "overrides": [
+        "deep_flood_nogo_abort"
+      ],
+      "costmap_nearest_m": 1.051,
+      "safe_v_mps": 0.0,
+      "safe_omega_rps": -0.6145,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 10.23,
+        "stereo_fusion_costmap_ms": 8.042,
+        "v6_policy_ms": 1.179,
+        "v6_policy_infer_only_ms": 1.0,
+        "four_ws_stm32_ms": 0.15,
+        "total_ms": 19.602
+      }
+    },
+    {
+      "frame_idx": 19,
+      "world": "world_4_luxury_glass_tower",
+      "source_image": "frame_0004.png",
+      "fault_profile": "nominal",
+      "detections": 11,
+      "detected_classes": [
+        "caution_cone",
+        "chatting_crowd_group",
+        "human_adult",
+        "lift_door",
+        "potted_plant",
+        "puddle",
+        "service_cart_or_bin",
+        "smart_locker"
+      ],
+      "overrides": [
+        "puddle_reflection_clamp"
+      ],
+      "costmap_nearest_m": 1.614,
+      "safe_v_mps": 0.0289,
+      "safe_omega_rps": -0.9025,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.549,
+        "stereo_fusion_costmap_ms": 8.05,
+        "v6_policy_ms": 0.754,
+        "v6_policy_infer_only_ms": 0.604,
+        "four_ws_stm32_ms": 0.103,
+        "total_ms": 17.456
+      }
+    },
+    {
+      "frame_idx": 20,
+      "world": "world_5_heavy_renovation",
+      "source_image": "frame_0004.png",
+      "fault_profile": "flat_tire_pull",
+      "detections": 8,
+      "detected_classes": [
+        "lpg_cylinder",
+        "mini_truck",
+        "plastic_dust_curtain",
+        "renovation_clutter",
+        "scaffolding_or_mixer",
+        "water_can_20l"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 0.875,
+      "safe_v_mps": 0.0608,
+      "safe_omega_rps": -0.6893,
+      "voice_chime": false,
+      "four_ws_mode": "ackermann_4ws",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.764,
+        "stereo_fusion_costmap_ms": 8.398,
+        "v6_policy_ms": 0.881,
+        "v6_policy_infer_only_ms": 0.704,
+        "four_ws_stm32_ms": 0.104,
+        "total_ms": 18.147
+      }
+    },
+    {
+      "frame_idx": 21,
+      "world": "world_2_tight_midsize",
+      "source_image": "frame_0005.png",
+      "fault_profile": "dead_ultrasonic",
+      "detections": 15,
+      "detected_classes": [
+        "car",
+        "motorcycle",
+        "narrow_lift_85cm",
+        "pillar",
+        "scooter",
+        "sleeping_dog"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 0.738,
+      "safe_v_mps": 0.0536,
+      "safe_omega_rps": -0.5049,
+      "voice_chime": false,
+      "four_ws_mode": "ackermann_4ws",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 9.423,
+        "stereo_fusion_costmap_ms": 8.115,
+        "v6_policy_ms": 0.963,
+        "v6_policy_infer_only_ms": 0.785,
+        "four_ws_stm32_ms": 0.108,
+        "total_ms": 18.609
+      }
+    },
+    {
+      "frame_idx": 22,
+      "world": "world_3_villa_community",
+      "source_image": "frame_0005.png",
+      "fault_profile": "summer_45c_derate",
+      "detections": 9,
+      "detected_classes": [
+        "barricade",
+        "car",
+        "deep_flood_nogo",
+        "dog",
+        "low_hanging_branch"
+      ],
+      "overrides": [
+        "glass_ultrasonic_fallback",
+        "deep_flood_nogo_abort"
+      ],
+      "costmap_nearest_m": 0.738,
+      "safe_v_mps": 0.0,
+      "safe_omega_rps": -0.2169,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 8.424,
+        "stereo_fusion_costmap_ms": 7.943,
+        "v6_policy_ms": 0.678,
+        "v6_policy_infer_only_ms": 0.537,
+        "four_ws_stm32_ms": 0.271,
+        "total_ms": 17.316
+      }
+    },
+    {
+      "frame_idx": 23,
+      "world": "world_4_luxury_glass_tower",
+      "source_image": "frame_0005.png",
+      "fault_profile": "shifting_25kg_load",
+      "detections": 11,
+      "detected_classes": [
+        "caution_cone",
+        "chatting_crowd_group",
+        "human_adult",
+        "lift_door",
+        "potted_plant",
+        "puddle",
+        "service_cart_or_bin",
+        "smart_locker"
+      ],
+      "overrides": [
+        "puddle_reflection_clamp"
+      ],
+      "costmap_nearest_m": 1.061,
+      "safe_v_mps": 0.0209,
+      "safe_omega_rps": -0.433,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 7.704,
+        "stereo_fusion_costmap_ms": 8.161,
+        "v6_policy_ms": 0.802,
+        "v6_policy_infer_only_ms": 0.646,
+        "four_ws_stm32_ms": 0.102,
+        "total_ms": 16.768
+      }
+    },
+    {
+      "frame_idx": 24,
+      "world": "world_5_heavy_renovation",
+      "source_image": "frame_0005.png",
+      "fault_profile": "low_battery_sag",
+      "detections": 4,
+      "detected_classes": [
+        "lpg_cylinder",
+        "mini_truck",
+        "plastic_dust_curtain",
+        "scaffolding_or_mixer"
+      ],
+      "overrides": [],
+      "costmap_nearest_m": 0.791,
+      "safe_v_mps": 0.0007,
+      "safe_omega_rps": -0.4955,
+      "voice_chime": false,
+      "four_ws_mode": "in_place_pivot",
+      "stm32_crc_verified": true,
+      "stage_ms": {
+        "vision_ms": 9.047,
+        "stereo_fusion_costmap_ms": 8.253,
+        "v6_policy_ms": 0.944,
+        "v6_policy_infer_only_ms": 0.776,
+        "four_ws_stm32_ms": 0.108,
+        "total_ms": 18.352
+      }
+    }
+  ]
+}
