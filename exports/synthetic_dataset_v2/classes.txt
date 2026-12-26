@@ -1,0 +1,16 @@
+pillar
+car
+scooter
+speed_breaker
+glass_door
+puddle
+smart_locker
+human_adult
+human_child
+corridor_clutter
+plant
+fire_door
+caution_cone
+water_tanker
+festival_tent
+stray_dog

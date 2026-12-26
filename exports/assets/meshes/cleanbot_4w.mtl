@@ -1,0 +1,49 @@
+# Material library for cleanbot_4w
+newmtl shell_white
+Kd 0.930 0.960 0.980
+Ks 0.450 0.480 0.500
+Ns 96.0
+d 1.000
+illum 2
+
+newmtl accent_aqua
+Kd 0.060 0.680 0.780
+Ks 0.500 0.550 0.600
+Ns 110.0
+d 1.000
+illum 2
+
+newmtl chassis_slate
+Kd 0.180 0.220 0.280
+Ks 0.300 0.320 0.360
+Ns 60.0
+d 1.000
+illum 2
+
+newmtl brush_bristle
+Kd 0.140 0.360 0.620
+Ks 0.120 0.140 0.160
+Ns 24.0
+d 1.000
+illum 2
+
+newmtl rubber_squeegee
+Kd 0.120 0.130 0.140
+Ks 0.150 0.150 0.150
+Ns 22.0
+d 1.000
+illum 2
+
+newmtl camera_visor
+Kd 0.050 0.080 0.120
+Ks 0.850 0.900 0.950
+Ns 180.0
+d 1.000
+illum 2
+
+newmtl led_cyan
+Kd 0.220 0.860 0.980
+Ks 0.900 0.950 1.000
+Ns 160.0
+d 1.000
+illum 2

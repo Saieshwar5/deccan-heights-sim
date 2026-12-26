@@ -1,0 +1,605 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="wastebot_hd">
+  <link name="base_footprint" />
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.28" rpy="0 0 0" />
+      <mass value="88.0" />
+      <inertia ixx="8.69733" ixy="0" ixz="0" iyy="13.66053" iyz="0" izz="13.43467" />
+    </inertial>
+    <visual name="wastebot_hd_body_mesh">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../assets/meshes/wastebot_hd.obj" scale="1 1 1" />
+      </geometry>
+      <material name="wastebot_slate_amber">
+        <color rgba="0.94 0.64 0.06 1.0" />
+      </material>
+    </visual>
+    <collision name="body_collision">
+      <origin xyz="-0.08 0 0.48" rpy="0 0 0" />
+      <geometry>
+        <box size="1.18 0.78 0.78" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="wheel_fl_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="4.8" />
+      <inertia ixx="0.0442" ixy="0" ixz="0" iyy="0.08192" iyz="0" izz="0.0442" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../assets/meshes/hydbot_4w_wheel.obj" scale="1.3333 1.3846 1.3333" />
+      </geometry>
+      <material name="heavy_industrial_rubber">
+        <color rgba="0.16 0.17 0.19 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.16" length="0.09" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_fl_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="wheel_fl_link" />
+    <origin xyz="0.33 0.34 0.16" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="wheel_fr_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="4.8" />
+      <inertia ixx="0.0442" ixy="0" ixz="0" iyy="0.08192" iyz="0" izz="0.0442" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../assets/meshes/hydbot_4w_wheel.obj" scale="1.3333 1.3846 1.3333" />
+      </geometry>
+      <material name="heavy_industrial_rubber">
+        <color rgba="0.16 0.17 0.19 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.16" length="0.09" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_fr_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="wheel_fr_link" />
+    <origin xyz="0.33 -0.34 0.16" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="wheel_rl_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="4.8" />
+      <inertia ixx="0.0442" ixy="0" ixz="0" iyy="0.08192" iyz="0" izz="0.0442" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../assets/meshes/hydbot_4w_wheel.obj" scale="1.3333 1.3846 1.3333" />
+      </geometry>
+      <material name="heavy_industrial_rubber">
+        <color rgba="0.16 0.17 0.19 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.16" length="0.09" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_rl_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="wheel_rl_link" />
+    <origin xyz="-0.33 0.34 0.16" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="wheel_rr_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="4.8" />
+      <inertia ixx="0.0442" ixy="0" ixz="0" iyy="0.08192" iyz="0" izz="0.0442" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../assets/meshes/hydbot_4w_wheel.obj" scale="1.3333 1.3846 1.3333" />
+      </geometry>
+      <material name="heavy_industrial_rubber">
+        <color rgba="0.16 0.17 0.19 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.16" length="0.09" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_rr_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="wheel_rr_link" />
+    <origin xyz="-0.33 -0.34 0.16" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="bin_lift_carriage_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="12.0" />
+      <inertia ixx="0.4328" ixy="0" ixz="0" iyy="0.068" iyz="0" izz="0.404" />
+    </inertial>
+  </link>
+  <joint name="bin_lift_joint" type="prismatic">
+    <parent link="base_link" />
+    <child link="bin_lift_carriage_link" />
+    <origin xyz="-0.36 0 0.48" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0.0" upper="0.35" effort="650.0" velocity="0.25" />
+  </joint>
+  <link name="bin_clamp_left_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="3.8" />
+      <inertia ixx="0.00659" ixy="0" ixz="0" iyy="0.05029" iyz="0" izz="0.04775" />
+    </inertial>
+    <collision>
+      <geometry>
+        <box size="0.36 0.07 0.11" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bin_clamp_left_joint" type="prismatic">
+    <parent link="bin_lift_carriage_link" />
+    <child link="bin_clamp_left_link" />
+    <origin xyz="-0.20 0.28 0" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0.0" upper="0.16" effort="400.0" velocity="0.30" />
+  </joint>
+  <link name="bin_clamp_right_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="3.8" />
+      <inertia ixx="0.00659" ixy="0" ixz="0" iyy="0.05029" iyz="0" izz="0.04775" />
+    </inertial>
+    <collision>
+      <geometry>
+        <box size="0.36 0.07 0.11" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="bin_clamp_right_joint" type="prismatic">
+    <parent link="bin_lift_carriage_link" />
+    <child link="bin_clamp_right_link" />
+    <origin xyz="-0.20 -0.28 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0.0" upper="0.16" effort="400.0" velocity="0.30" />
+  </joint>
+  <link name="cam_front_left_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_front_left_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="cam_front_left_link" />
+    <origin xyz="0.49 0.085 0.58" rpy="0.0 0.1396 0.0" />
+  </joint>
+  <gazebo reference="cam_front_left_link">
+    <sensor name="cam_front_left" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/wastebot_hd/cam_front_left/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.9199</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>65.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="cam_front_right_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_front_right_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="cam_front_right_link" />
+    <origin xyz="0.49 -0.085 0.58" rpy="0.0 0.1396 0.0" />
+  </joint>
+  <gazebo reference="cam_front_right_link">
+    <sensor name="cam_front_right" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/wastebot_hd/cam_front_right/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.9199</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>65.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="cam_rear_dock_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_rear_dock_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="cam_rear_dock_link" />
+    <origin xyz="-0.37 0.0 0.84" rpy="0.0 0.4189 3.1416" />
+  </joint>
+  <gazebo reference="cam_rear_dock_link">
+    <sensor name="cam_rear_dock" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/wastebot_hd/cam_rear_dock/image_raw</topic>
+      <camera>
+        <horizontal_fov>2.1817</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>65.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="cam_left_wide_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_left_wide_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="cam_left_wide_link" />
+    <origin xyz="0.12 0.34 0.6" rpy="0.0 0.2443 1.5708" />
+  </joint>
+  <gazebo reference="cam_left_wide_link">
+    <sensor name="cam_left_wide" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/wastebot_hd/cam_left_wide/image_raw</topic>
+      <camera>
+        <horizontal_fov>2.4435</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>65.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="cam_right_wide_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_right_wide_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="cam_right_wide_link" />
+    <origin xyz="0.12 -0.34 0.6" rpy="0.0 0.2443 -1.5708" />
+  </joint>
+  <gazebo reference="cam_right_wide_link">
+    <sensor name="cam_right_wide" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/wastebot_hd/cam_right_wide/image_raw</topic>
+      <camera>
+        <horizontal_fov>2.4435</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>65.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_0_link" />
+  <joint name="ultrasonic_0_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_0_link" />
+    <origin xyz="0.56 0.22 0.24" rpy="0 0 0.0" />
+  </joint>
+  <gazebo reference="ultrasonic_0_link">
+    <sensor name="ultrasonic_0" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/wastebot_hd/ultrasonic_0/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.00</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_1_link" />
+  <joint name="ultrasonic_1_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_1_link" />
+    <origin xyz="0.56 -0.22 0.24" rpy="0 0 0.0" />
+  </joint>
+  <gazebo reference="ultrasonic_1_link">
+    <sensor name="ultrasonic_1" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/wastebot_hd/ultrasonic_1/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.00</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_2_link" />
+  <joint name="ultrasonic_2_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_2_link" />
+    <origin xyz="0.34 0.39 0.24" rpy="0 0 0.7854" />
+  </joint>
+  <gazebo reference="ultrasonic_2_link">
+    <sensor name="ultrasonic_2" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/wastebot_hd/ultrasonic_2/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.00</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_3_link" />
+  <joint name="ultrasonic_3_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_3_link" />
+    <origin xyz="0.34 -0.39 0.24" rpy="0 0 -0.7854" />
+  </joint>
+  <gazebo reference="ultrasonic_3_link">
+    <sensor name="ultrasonic_3" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/wastebot_hd/ultrasonic_3/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.00</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_4_link" />
+  <joint name="ultrasonic_4_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_4_link" />
+    <origin xyz="-0.32 0.39 0.24" rpy="0 0 2.3562" />
+  </joint>
+  <gazebo reference="ultrasonic_4_link">
+    <sensor name="ultrasonic_4" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/wastebot_hd/ultrasonic_4/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.00</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_5_link" />
+  <joint name="ultrasonic_5_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_5_link" />
+    <origin xyz="-0.32 -0.39 0.24" rpy="0 0 -2.3562" />
+  </joint>
+  <gazebo reference="ultrasonic_5_link">
+    <sensor name="ultrasonic_5" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/wastebot_hd/ultrasonic_5/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.00</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_6_link" />
+  <joint name="ultrasonic_6_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_6_link" />
+    <origin xyz="-0.42 0.22 0.28" rpy="0 0 3.1416" />
+  </joint>
+  <gazebo reference="ultrasonic_6_link">
+    <sensor name="ultrasonic_6" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/wastebot_hd/ultrasonic_6/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.00</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_7_link" />
+  <joint name="ultrasonic_7_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_7_link" />
+    <origin xyz="-0.42 -0.22 0.28" rpy="0 0 3.1416" />
+  </joint>
+  <gazebo reference="ultrasonic_7_link">
+    <sensor name="ultrasonic_7" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/wastebot_hd/ultrasonic_7/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.00</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="imu_link" />
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <origin xyz="0 0 0.34" rpy="0 0 0" />
+  </joint>
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>1</always_on>
+      <update_rate>200</update_rate>
+      <topic>/wastebot_hd/imu/data</topic>
+    </sensor>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>wheel_fl_joint</left_joint>
+      <left_joint>wheel_rl_joint</left_joint>
+      <right_joint>wheel_fr_joint</right_joint>
+      <right_joint>wheel_rr_joint</right_joint>
+      <wheel_separation>0.68</wheel_separation>
+      <wheel_radius>0.16</wheel_radius>
+      <max_linear_acceleration>1.2</max_linear_acceleration>
+      <topic>/wastebot_hd/cmd_vel</topic>
+      <odom_topic>/wastebot_hd/diff_odom</odom_topic>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_topic>/wastebot_hd/odom</odom_topic>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" />
+  </gazebo>
+</robot>

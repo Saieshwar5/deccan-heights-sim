@@ -1,0 +1,115 @@
+{
+  "world_name": "DeccanHeights_Sim",
+  "city_reference": "West Hyderabad (HITEC City / Puppalaguda / Kokapet)",
+  "building_codes": ["Telangana G.O. Ms. No. 168", "NBC 2016 Part 4"],
+  "site_m": {
+    "width_x": 290.0,
+    "depth_y": 280.0,
+    "area_acres": 20.06,
+    "open_space_pct": 80.5,
+    "total_flats": 1920,
+    "perimeter_driveway_width": 6.5,
+    "podium_walkway_width": 2.4,
+    "basement_z": -3.6,
+    "podium_z": 0.0,
+    "floor_12_z": 38.0
+  },
+  "gates_and_hubs": {
+    "main_gate": { "x": 92.0, "y": 4.0, "z": 0.0, "width": 12.0, "role": "resident_visitor_entry" },
+    "service_delivery_gate": { "x": 198.0, "y": 4.0, "z": 0.0, "width": 10.0, "role": "mygate_delivery_hub_and_robot_garage" },
+    "robot_charging_garage": { "x": 214.0, "y": 14.0, "z": 0.0, "bays": 6, "socket": "16A_230V_DG_backed" },
+    "gate_smart_lockers": { "x": 188.0, "y": 13.0, "z": 0.0 },
+    "gate_retail_strip": { "x": 244.0, "y": 20.0, "z": 0.0, "width": 32.0, "depth": 14.0, "shops": ["Supermarket", "Pharmacy", "Cafe"] },
+    "utility_owc_stp_yard": { "x": 266.0, "y": 256.0, "z": -3.6, "width": 24.0, "depth": 18.0 }
+  },
+  "towers": [
+    { "id": "T1", "name": "Tower 1 (Orchid)", "x": 58.0, "y": 58.0, "w": 30.0, "d": 24.0, "floors": 30, "flats": 240, "lobby_xy": [58.0, 72.5], "service_lift_xy": [49.0, 58.0], "has_detailed_f12": true },
+    { "id": "T2", "name": "Tower 2 (Lotus)", "x": 116.0, "y": 58.0, "w": 30.0, "d": 24.0, "floors": 30, "flats": 240, "lobby_xy": [116.0, 72.5], "service_lift_xy": [107.0, 58.0], "has_detailed_f12": false },
+    { "id": "T3", "name": "Tower 3 (Jasmine)", "x": 174.0, "y": 58.0, "w": 30.0, "d": 24.0, "floors": 30, "flats": 240, "lobby_xy": [174.0, 72.5], "service_lift_xy": [165.0, 58.0], "has_detailed_f12": false },
+    { "id": "T4", "name": "Tower 4 (Marigold)", "x": 232.0, "y": 58.0, "w": 30.0, "d": 24.0, "floors": 30, "flats": 240, "lobby_xy": [232.0, 72.5], "service_lift_xy": [223.0, 58.0], "has_detailed_f12": false },
+    { "id": "T5", "name": "Tower 5 (Banyan)", "x": 58.0, "y": 218.0, "w": 30.0, "d": 24.0, "floors": 30, "flats": 240, "lobby_xy": [58.0, 203.5], "service_lift_xy": [49.0, 218.0], "has_detailed_f12": true },
+    { "id": "T6", "name": "Tower 6 (Neem)", "x": 116.0, "y": 218.0, "w": 30.0, "d": 24.0, "floors": 30, "flats": 240, "lobby_xy": [116.0, 203.5], "service_lift_xy": [107.0, 218.0], "has_detailed_f12": false },
+    { "id": "T7", "name": "Tower 7 (Gulmohar)", "x": 174.0, "y": 218.0, "w": 30.0, "d": 24.0, "floors": 30, "flats": 240, "lobby_xy": [174.0, 203.5], "service_lift_xy": [165.0, 218.0], "has_detailed_f12": false },
+    { "id": "T8", "name": "Tower 8 (Deccan)", "x": 232.0, "y": 218.0, "w": 30.0, "d": 24.0, "floors": 30, "flats": 240, "lobby_xy": [232.0, 203.5], "service_lift_xy": [223.0, 218.0], "has_detailed_f12": false }
+  ],
+  "podium_amenities": {
+    "clubhouse": { "x": 54.0, "y": 138.0, "w": 36.0, "d": 44.0, "height": 14.0 },
+    "swimming_pool": { "x": 92.0, "y": 138.0, "w": 22.0, "d": 32.0 },
+    "central_park": { "x": 152.0, "y": 138.0, "w": 72.0, "d": 64.0 },
+    "kids_play_zone": { "x": 220.0, "y": 118.0, "w": 28.0, "d": 24.0, "speed_cap_mps": 0.6 },
+    "decorative_steps_nogo": { "x": 152.0, "y": 98.0, "w": 18.0, "d": 8.0, "traversable": false }
+  },
+  "ramps": [
+    {
+      "id": "ramp_east_entry",
+      "type": "basement_car_ramp",
+      "start_xyz": [274.0, 48.0, 0.0],
+      "end_xyz": [274.0, 84.0, -3.6],
+      "width": 6.0,
+      "slope_pct": 10.0,
+      "exposure_transition_zone": true
+    },
+    {
+      "id": "ramp_west_exit",
+      "type": "basement_car_ramp",
+      "start_xyz": [16.0, 196.0, -3.6],
+      "end_xyz": [16.0, 232.0, 0.0],
+      "width": 6.0,
+      "slope_pct": 10.0,
+      "exposure_transition_zone": true
+    },
+    {
+      "id": "podium_ramp_south",
+      "type": "accessible_podium_ramp",
+      "start_xyz": [198.0, 26.0, 0.0],
+      "end_xyz": [198.0, 38.0, 0.6],
+      "width": 2.4,
+      "slope_pct": 5.0,
+      "exposure_transition_zone": false
+    }
+  ],
+  "speed_breakers": [
+    { "id": "sb_service_gate", "x": 198.0, "y": 18.0, "yaw_deg": 0, "height_m": 0.075 },
+    { "id": "sb_main_gate", "x": 92.0, "y": 18.0, "yaw_deg": 0, "height_m": 0.075 },
+    { "id": "sb_east_ring", "x": 274.0, "y": 138.0, "yaw_deg": 90, "height_m": 0.075 },
+    { "id": "sb_west_ring", "x": 16.0, "y": 138.0, "yaw_deg": 90, "height_m": 0.075 },
+    { "id": "sb_north_ring", "x": 145.0, "y": 264.0, "yaw_deg": 0, "height_m": 0.075 }
+  ],
+  "basement_b1": {
+    "x_range": [18.0, 272.0],
+    "y_range": [24.0, 256.0],
+    "column_spacing_x_m": 16.0,
+    "column_spacing_y_m": 16.0,
+    "micro_bay_spacing_m": 8.0,
+    "clear_height_m": 3.4,
+    "ambient_lux": 150,
+    "gps_available": false,
+    "cellular_dead_zones": [
+      { "id": "dead_zone_center", "x": 145.0, "y": 140.0, "radius_m": 62.0 },
+      { "id": "dead_zone_nw", "x": 70.0, "y": 210.0, "radius_m": 38.0 }
+    ]
+  },
+  "representative_floor_12": {
+    "corridor_length_m": 28.0,
+    "corridor_width_m": 1.80,
+    "service_lift_door_width_m": 1.05,
+    "service_lift_cabin_m": { "width": 1.60, "depth": 2.20 },
+    "passenger_lift_door_width_m": 0.85,
+    "flats": [
+      { "flat": "1201", "x": 3.5, "side": "north" },
+      { "flat": "1202", "x": 9.5, "side": "north" },
+      { "flat": "1203", "x": 18.5, "side": "north" },
+      { "flat": "1204", "x": 24.5, "side": "north" },
+      { "flat": "1205", "x": 3.5, "side": "south" },
+      { "flat": "1206", "x": 9.5, "side": "south" },
+      { "flat": "1207", "x": 18.5, "side": "south" },
+      { "flat": "1208", "x": 24.5, "side": "south" }
+    ]
+  },
+  "lighting_presets": {
+    "hyderabad_noon": { "sun_lux": 100000, "sun_elevation_deg": 76, "shadow_hardness": 0.95, "wetness": 0.0, "glare": 0.35 },
+    "sunset_glare": { "sun_lux": 24000, "sun_elevation_deg": 11, "shadow_hardness": 0.70, "wetness": 0.0, "glare": 0.95 },
+    "monsoon_overcast": { "sun_lux": 12000, "sun_elevation_deg": 50, "shadow_hardness": 0.25, "wetness": 0.92, "glare": 0.20 },
+    "night_patrol": { "sun_lux": 20, "sun_elevation_deg": -20, "shadow_hardness": 0.40, "wetness": 0.15, "glare": 0.75, "robot_led_on": true }
+  }
+}

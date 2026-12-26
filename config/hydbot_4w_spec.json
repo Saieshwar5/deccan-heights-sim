@@ -1,0 +1,103 @@
+{
+  "name": "HydBot-4W",
+  "version": "1.0.0",
+  "philosophy": "Slim, Waist-High, Bidirectional, 4-Wheel Zero-Scrub Camera-First Gate-to-Apartment Delivery Robot",
+  "dimensions_m": {
+    "width": 0.50,
+    "length": 0.66,
+    "height": 0.95,
+    "corner_radius": 0.09,
+    "ground_clearance": 0.075,
+    "wheelbase": 0.46,
+    "track_width": 0.42
+  },
+  "mass_distribution": {
+    "empty_mass_kg": 38.0,
+    "max_payload_kg": 25.0,
+    "base_chassis_and_battery_kg": 26.5,
+    "upper_body_and_lockers_kg": 11.5,
+    "center_of_gravity_height_m": 0.29,
+    "center_of_gravity_loaded_height_m": 0.36
+  },
+  "drivetrain": {
+    "type": "4WS_bidirectional_zero_scrub",
+    "wheel_diameter_m": 0.24,
+    "wheel_width_m": 0.065,
+    "tire_material": "non_marking_grey_tpr_rubber",
+    "suspension_travel_m": 0.035,
+    "max_speed_podium_mps": 1.35,
+    "max_speed_corridor_mps": 0.75,
+    "max_speed_lift_mps": 0.40,
+    "max_continuous_grade_pct": 16.0,
+    "bidirectional": true,
+    "spin_in_lift_required": false
+  },
+  "cargo_compartments": [
+    {
+      "id": "bay_bottom_heavy",
+      "label": "Heavy Groceries / Water Cans",
+      "z_range_m": [0.28, 0.54],
+      "volume_liters": 32,
+      "max_weight_kg": 15.0,
+      "insulated": false
+    },
+    {
+      "id": "bay_mid_hot_food",
+      "label": "Hot Food Order A (Insulated)",
+      "z_range_m": [0.55, 0.72],
+      "volume_liters": 15,
+      "max_weight_kg": 5.0,
+      "insulated": true,
+      "spill_tray": true
+    },
+    {
+      "id": "bay_top_hot_food",
+      "label": "Hot Food Order B (Insulated)",
+      "z_range_m": [0.73, 0.89],
+      "volume_liters": 13,
+      "max_weight_kg": 5.0,
+      "insulated": true,
+      "spill_tray": true
+    }
+  ],
+  "power": {
+    "chemistry": "LiFePO4_48V_25Ah",
+    "capacity_wh": 1200.0,
+    "cycle_life": 2800,
+    "base_compute_and_cameras_w": 28.0,
+    "drive_flat_w": 65.0,
+    "drive_ramp_10pct_w": 210.0,
+    "led_headlights_night_w": 12.0,
+    "auto_return_soc_pct": 18.0
+  },
+  "sensors": {
+    "primary_cameras": [
+      { "id": "cam_front_left", "role": "front_stereo_left", "xyz_m": [0.32, 0.07, 0.88], "rpy_deg": [0, 8, 0], "hfov_deg": 110, "res": [1280, 720], "fps": 30, "global_shutter": true },
+      { "id": "cam_front_right", "role": "front_stereo_right", "xyz_m": [0.32, -0.07, 0.88], "rpy_deg": [0, 8, 0], "hfov_deg": 110, "res": [1280, 720], "fps": 30, "global_shutter": true },
+      { "id": "cam_rear_left", "role": "rear_stereo_left", "xyz_m": [-0.32, -0.07, 0.88], "rpy_deg": [0, 8, 180], "hfov_deg": 110, "res": [1280, 720], "fps": 30, "global_shutter": true },
+      { "id": "cam_rear_right", "role": "rear_stereo_right", "xyz_m": [-0.32, 0.07, 0.88], "rpy_deg": [0, 8, 180], "hfov_deg": 110, "res": [1280, 720], "fps": 30, "global_shutter": true },
+      { "id": "cam_left_wide", "role": "side_bev_left", "xyz_m": [0.0, 0.245, 0.86], "rpy_deg": [0, 12, 90], "hfov_deg": 140, "res": [1280, 720], "fps": 30, "global_shutter": true },
+      { "id": "cam_right_wide", "role": "side_bev_right", "xyz_m": [0.0, -0.245, 0.86], "rpy_deg": [0, 12, -90], "hfov_deg": 140, "res": [1280, 720], "fps": 30, "global_shutter": true }
+    ],
+    "led_illumination": [
+      { "id": "led_front", "xyz_m": [0.33, 0.0, 0.78], "beam_range_m": 10.0, "auto_on_below_lux": 300 },
+      { "id": "led_rear", "xyz_m": [-0.33, 0.0, 0.78], "beam_range_m": 10.0, "auto_on_below_lux": 300 }
+    ],
+    "safety_backup": {
+      "ultrasonics_count": 8,
+      "ultrasonic_range_m": [0.05, 2.5],
+      "ultrasonic_purpose": "frameless_glass_doors_and_headlight_blinding_hard_stop",
+      "imu": "6_axis_200hz_vio_bridge",
+      "wheel_encoders": "4x_quadrature_1024cpr"
+    }
+  },
+  "estimated_india_bom_inr": {
+    "chassis_and_frp_shell": 32000,
+    "4ws_hub_motors_and_drivers": 44000,
+    "lifepo4_48v_25ah_pack": 26000,
+    "6x_global_shutter_cameras_and_leds": 28000,
+    "jetson_orin_nano_and_stm32_safety": 45000,
+    "ultrasonics_imu_4g_lockers_misc": 22000,
+    "total_inr": 197000
+  }
+}

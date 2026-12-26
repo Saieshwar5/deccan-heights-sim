@@ -1,0 +1,15 @@
+# RTAB-Map Stereo Visual-Inertial Odometry (VIO) tuned for Hyderabad 100k lux <-> 150 lux Basement Ramps
+hydbot_stereo_vio:
+  ros__parameters:
+    frame_id: "base_footprint"
+    odom_frame_id: "odom"
+    approx_sync: false                # Hardware-triggered global-shutter stereo pair!
+    wait_imu_to_init: true
+    Odom/Strategy: "0"                # Frame-to-Map visual odometry
+    Odom/ResetCountdown: "1"
+    Odom/GuessMotion: "true"          # Bridges 1.2s ramp HDR auto-exposure transition via 200Hz IMU + 4x wheel encoders!
+    Vis/FeatureType: "8"              # ORB-FAST robust to interlocking paver & B1-A4 pillar stencil textures
+    Vis/MaxFeatures: "1200"
+    Vis/MinInliers: "14"
+    Stereo/MaxDisparity: "128"
+    Optimizer/GravitySigma: "0.25"    # Tight gravity alignment on 1:10 (10%) and 1:8 (12.5%) basement ramps

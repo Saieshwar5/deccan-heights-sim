@@ -1,0 +1,37 @@
+{
+  "world": "DeccanHeights_Sim",
+  "robot": "HydBot-4W",
+  "generated_counts": {
+    "towers": 8,
+    "basement_pillars": 195,
+    "parked_suvs": 133,
+    "encroaching_scooters": 7,
+    "reflective_puddles": 5,
+    "f12_corridor_clutter": 10
+  },
+  "clearances_m": {
+    "robot_width_m": 0.5,
+    "service_lift_door_margin_m": 0.55,
+    "passenger_lift_door_margin_m": 0.35,
+    "cluttered_corridor_human_pass_gap_m": 0.92,
+    "square_60cm_turning_circle_m": 0.849,
+    "hydbot_rounded_turning_circle_m": 0.702,
+    "bidirectional_no_lift_spin": true
+  },
+  "physics_safety": {
+    "steepest_ramp_deg": 7.13,
+    "loaded_tip_angle_deg": 32.57,
+    "ramp_tip_safety_factor": 4.57,
+    "ground_clearance_mm": 75,
+    "speed_breaker_height_mm": 75
+  },
+  "fleet_and_battery_8pm_rush": {
+    "avg_roundtrip_distance_m": 460.0,
+    "avg_trip_duration_min": 10.9,
+    "energy_per_trip_wh": 17.57,
+    "trips_per_charge": 56,
+    "batched_orders_per_hour_per_robot": 12.1,
+    "robots_needed_for_80_orders_per_hour": 7,
+    "estimated_india_bom_inr": 197000
+  }
+}

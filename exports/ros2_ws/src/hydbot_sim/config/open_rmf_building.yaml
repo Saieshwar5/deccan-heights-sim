@@ -1,0 +1,40 @@
+# Open-RMF Multi-Floor Building & Lift Configuration for DeccanHeights_Sim
+name: DeccanHeights_Sim
+reference_city: "West Hyderabad (HITEC City / Puppalaguda / Kokapet)"
+levels:
+  B1:
+    elevation_m: -3.6
+    gps_denied: true
+    offline_navigation_required: true
+  G:
+    elevation_m: 0.0
+    vehicle_free_podium: true
+    perimeter_fire_lane_width_m: 6.5
+  F12:
+    elevation_m: 38.0
+    corridor_width_m: 1.8
+    speed_cap_mps: 0.72
+
+lifts:
+  T1_service_lift:
+    doors: [T1_b1_door, T1_f12_door]
+    cabin_width_m: 1.60
+    cabin_depth_m: 2.20
+    door_width_m: 1.05
+    levels: [B1, G, F12]
+    bidirectional_exit_required: true
+  T5_service_lift:
+    doors: [T5_b1_door, T5_f12_door]
+    cabin_width_m: 1.60
+    cabin_depth_m: 2.20
+    door_width_m: 1.05
+    levels: [B1, G, F12]
+    bidirectional_exit_required: true
+
+fleet_config:
+  fleet_name: "hydbot_4w_fleet"
+  max_robots_peak_8pm: 7
+  compartments_per_robot: 3
+  auto_charge_soc_pct: 22.0
+  charging_hub: "charging_garage"
+  traffic_graph_json: "../../rmf/deccan_heights_traffic_graph.json"

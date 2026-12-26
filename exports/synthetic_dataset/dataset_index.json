@@ -1,0 +1,218 @@
+[
+  {
+    "frame": "normal_day_podium",
+    "lighting": "hyderabad_noon",
+    "level": "G",
+    "robot_pose": {
+      "x": 198.0,
+      "y": 12.0,
+      "z": 0.0,
+      "yaw_rad": 1.57
+    },
+    "camera": {
+      "model": "global_shutter_stereo_left",
+      "width": 320,
+      "height": 180,
+      "hfov_deg": 110
+    },
+    "files": {
+      "rgb": "normal_day_podium_rgb.png",
+      "depth": "normal_day_podium_depth.png",
+      "semantic": "normal_day_podium_semantic.png"
+    },
+    "objects": [
+      {
+        "id": "puddle_1",
+        "class": "puddle",
+        "semantic_id": 7,
+        "distance_m": 14.0,
+        "bbox_xyxy": [
+          168,
+          84,
+          198,
+          88
+        ]
+      },
+      {
+        "id": "scooter_2",
+        "class": "scooter",
+        "semantic_id": 3,
+        "distance_m": 9.51,
+        "bbox_xyxy": [
+          18,
+          73,
+          30,
+          91
+        ]
+      },
+      {
+        "id": "sb_service_gate",
+        "class": "speed_breaker",
+        "semantic_id": 4,
+        "distance_m": 6.0,
+        "bbox_xyxy": [
+          84,
+          93,
+          236,
+          97
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "monsoon_wet_puddles",
+    "lighting": "monsoon_overcast",
+    "level": "G",
+    "robot_pose": {
+      "x": 174.0,
+      "y": 82.0,
+      "z": 0.0,
+      "yaw_rad": -1.57
+    },
+    "camera": {
+      "model": "global_shutter_stereo_left",
+      "width": 320,
+      "height": 180,
+      "hfov_deg": 110
+    },
+    "files": {
+      "rgb": "monsoon_wet_puddles_rgb.png",
+      "depth": "monsoon_wet_puddles_depth.png",
+      "semantic": "monsoon_wet_puddles_semantic.png"
+    },
+    "objects": [
+      {
+        "id": "glass_T3",
+        "class": "glass_door",
+        "semantic_id": 6,
+        "distance_m": 8.4,
+        "bbox_xyxy": [
+          139,
+          49,
+          179,
+          92
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "basement_b1_reversing_suv",
+    "lighting": "hyderabad_noon",
+    "level": "B1",
+    "robot_pose": {
+      "x": 95.0,
+      "y": 138.0,
+      "z": -3.6,
+      "yaw_rad": 0.0
+    },
+    "camera": {
+      "model": "global_shutter_stereo_left",
+      "width": 320,
+      "height": 180,
+      "hfov_deg": 110
+    },
+    "files": {
+      "rgb": "basement_b1_reversing_suv_rgb.png",
+      "depth": "basement_b1_reversing_suv_depth.png",
+      "semantic": "basement_b1_reversing_suv_semantic.png"
+    },
+    "objects": [
+      {
+        "id": "suv_B1_4",
+        "class": "car",
+        "semantic_id": 2,
+        "distance_m": 21.5,
+        "bbox_xyxy": [
+          108,
+          74,
+          120,
+          86
+        ]
+      },
+      {
+        "id": "B1-A4",
+        "class": "pillar",
+        "semantic_id": 1,
+        "distance_m": 17.0,
+        "bbox_xyxy": [
+          100,
+          57,
+          106,
+          87
+        ]
+      }
+    ]
+  },
+  {
+    "frame": "direct_f12_lift_and_fire",
+    "lighting": "hyderabad_noon",
+    "level": "F12",
+    "robot_pose": {
+      "x": 14.5,
+      "y": 0.0,
+      "z": 38.0,
+      "yaw_rad": 0.0
+    },
+    "camera": {
+      "model": "global_shutter_stereo_left",
+      "width": 320,
+      "height": 180,
+      "hfov_deg": 110
+    },
+    "files": {
+      "rgb": "direct_f12_lift_and_fire_rgb.png",
+      "depth": "direct_f12_lift_and_fire_depth.png",
+      "semantic": "direct_f12_lift_and_fire_semantic.png"
+    },
+    "objects": [
+      {
+        "id": "f12_clutter_4",
+        "class": "plant",
+        "semantic_id": 11,
+        "distance_m": 8.3,
+        "bbox_xyxy": [
+          142,
+          78,
+          148,
+          92
+        ]
+      },
+      {
+        "id": "f12_clutter_2",
+        "class": "corridor_clutter",
+        "semantic_id": 11,
+        "distance_m": 6.1,
+        "bbox_xyxy": [
+          176,
+          73,
+          184,
+          96
+        ]
+      },
+      {
+        "id": "f12_clutter_3",
+        "class": "plant",
+        "semantic_id": 11,
+        "distance_m": 3.0,
+        "bbox_xyxy": [
+          111,
+          72,
+          127,
+          112
+        ]
+      },
+      {
+        "id": "f12_clutter_1",
+        "class": "corridor_clutter",
+        "semantic_id": 11,
+        "distance_m": 1.9,
+        "bbox_xyxy": [
+          207,
+          53,
+          235,
+          129
+        ]
+      }
+    ]
+  }
+]

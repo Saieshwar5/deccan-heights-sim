@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Reusable 3-Layer Smart Asset Library for Camera-First Indian Robotics Simulation (Collision/Physics + PBR Visuals + AI Semantic Labels)",
+  "assets": {
+    "basement_pillar": {
+      "category": "structure",
+      "dimensions_m": { "width": 0.75, "length": 0.75, "height": 3.4 },
+      "collision": { "shape": "box", "static": true, "friction": 0.7 },
+      "pbr": {
+        "albedo_hex": "#9ea4ad",
+        "accent_band_hex": "#eab308",
+        "roughness": 0.82,
+        "metallic": 0.05,
+        "opacity": 1.0,
+        "texture_pattern": "painted_concrete_with_yellow_black_chevron_and_grid_id"
+      },
+      "semantic": { "class_id": 1, "label": "pillar", "traversable": false, "camera_trap": "perceptual_aliasing" },
+      "randomization": { "paint_wear": [0.0, 0.35], "dirt_height_m": [0.1, 0.4] }
+    },
+    "indian_suv": {
+      "category": "vehicle",
+      "dimensions_m": { "width": 1.85, "length": 4.45, "height": 1.72 },
+      "collision": { "shape": "box", "static": false, "friction": 0.9 },
+      "pbr": {
+        "albedo_hex": "#e2e8f0",
+        "palette_hex": ["#f8fafc", "#1e293b", "#64748b", "#991b1b", "#1d4ed8", "#cbd5e1"],
+        "roughness": 0.22,
+        "metallic": 0.75,
+        "opacity": 1.0,
+        "emissive_headlights_lux": 18000,
+        "texture_pattern": "automotive_clearcoat_reflective"
+      },
+      "semantic": { "class_id": 2, "label": "car", "traversable": false, "camera_trap": "headlight_glare_and_open_boot_overhang" },
+      "randomization": { "color": true, "parked_angle_deg": [-6, 6], "boot_open_prob": 0.08, "reversing_prob": 0.05 }
+    },
+    "parked_scooter": {
+      "category": "vehicle",
+      "dimensions_m": { "width": 0.72, "length": 1.85, "height": 1.15 },
+      "collision": { "shape": "box", "static": false, "friction": 0.85 },
+      "pbr": {
+        "albedo_hex": "#334155",
+        "palette_hex": ["#0f172a", "#dc2626", "#2563eb", "#f1f5f9", "#475569"],
+        "roughness": 0.3,
+        "metallic": 0.55,
+        "opacity": 1.0,
+        "texture_pattern": "indian_two_wheeler_scooter"
+      },
+      "semantic": { "class_id": 3, "label": "scooter", "traversable": false, "camera_trap": "irregular_encroachment_on_driveway" },
+      "randomization": { "color": true, "illegal_parking_offset_m": [0.0, 0.9] }
+    },
+    "speed_breaker": {
+      "category": "road_feature",
+      "dimensions_m": { "width": 6.0, "length": 0.38, "height": 0.075 },
+      "collision": { "shape": "wedge_bump", "static": true, "friction": 0.88 },
+      "pbr": {
+        "albedo_hex": "#18181b",
+        "accent_band_hex": "#facc15",
+        "roughness": 0.75,
+        "metallic": 0.0,
+        "opacity": 1.0,
+        "texture_pattern": "alternating_yellow_black_rubber_blocks"
+      },
+      "semantic": { "class_id": 4, "label": "speed_breaker", "traversable": true, "max_safe_speed_mps": 0.65, "camera_trap": "looks_like_flat_zebra_paint" },
+      "randomization": { "height_m": [0.055, 0.085], "yellow_fade": [0.0, 0.4] }
+    },
+    "zebra_crossing": {
+      "category": "road_marking",
+      "dimensions_m": { "width": 6.0, "length": 2.4, "height": 0.002 },
+      "collision": { "shape": "flat", "static": true, "friction": 0.78 },
+      "pbr": {
+        "albedo_hex": "#facc15",
+        "accent_band_hex": "#1e293b",
+        "roughness": 0.65,
+        "metallic": 0.0,
+        "opacity": 1.0,
+        "texture_pattern": "flat_thermoplastic_stripes"
+      },
+      "semantic": { "class_id": 5, "label": "drivable_marking", "traversable": true, "max_safe_speed_mps": 1.4, "camera_trap": "false_positive_bump_trap" },
+      "randomization": { "paint_fade": [0.0, 0.35] }
+    },
+    "glass_lobby_door": {
+      "category": "building_interface",
+      "dimensions_m": { "width": 1.4, "length": 0.04, "height": 2.4 },
+      "collision": { "shape": "box", "static": false, "friction": 0.2 },
+      "pbr": {
+        "albedo_hex": "#bae6fd",
+        "accent_band_hex": "#e2e8f0",
+        "roughness": 0.04,
+        "metallic": 0.1,
+        "opacity": 0.18,
+        "ior": 1.52,
+        "texture_pattern": "frameless_tempered_glass_with_frosted_midstrip_and_steel_handle"
+      },
+      "semantic": { "class_id": 6, "label": "glass_door", "traversable": false, "camera_trap": "transparent_see_through_requires_ultrasonic_backup" },
+      "randomization": { "open_state": ["closed", "auto_open", "propped_open"] }
+    },
+    "water_puddle": {
+      "category": "weather_hazard",
+      "dimensions_m": { "width": 2.6, "length": 1.9, "height": 0.015 },
+      "collision": { "shape": "flat", "static": true, "friction": 0.25 },
+      "pbr": {
+        "albedo_hex": "#38bdf8",
+        "roughness": 0.02,
+        "metallic": 0.15,
+        "opacity": 0.65,
+        "ior": 1.33,
+        "texture_pattern": "mirror_sky_reflection_puddle"
+      },
+      "semantic": { "class_id": 7, "label": "puddle", "traversable": false, "max_safe_speed_mps": 0.5, "camera_trap": "sky_reflection_fools_stereo_depth_as_pit" },
+      "randomization": { "scale": [0.6, 1.8], "active_in_monsoon": true }
+    },
+    "smart_locker_bank": {
+      "category": "delivery_infra",
+      "dimensions_m": { "width": 2.4, "length": 0.65, "height": 1.95 },
+      "collision": { "shape": "box", "static": true, "friction": 0.6 },
+      "pbr": {
+        "albedo_hex": "#1e3a5f",
+        "accent_band_hex": "#38bdf8",
+        "roughness": 0.35,
+        "metallic": 0.6,
+        "opacity": 1.0,
+        "texture_pattern": "powder_coated_steel_qr_locker_grid"
+      },
+      "semantic": { "class_id": 8, "label": "smart_locker", "traversable": false, "camera_trap": "visual_docking_landmark" },
+      "randomization": {}
+    },
+    "pedestrian_adult": {
+      "category": "dynamic_agent",
+      "dimensions_m": { "width": 0.52, "length": 0.38, "height": 1.70 },
+      "collision": { "shape": "cylinder", "static": false, "friction": 0.8 },
+      "pbr": {
+        "albedo_hex": "#3b82f6",
+        "palette_hex": ["#2563eb", "#0f766e", "#7c3aed", "#b45309", "#1e293b", "#be123c"],
+        "roughness": 0.85,
+        "metallic": 0.0,
+        "opacity": 1.0,
+        "texture_pattern": "casual_indian_attire"
+      },
+      "semantic": { "class_id": 9, "label": "human_adult", "traversable": false, "social_clearance_m": 0.75 },
+      "randomization": { "walk_speed_mps": [0.8, 1.6], "dark_clothing_night_prob": 0.35 }
+    },
+    "child_agent": {
+      "category": "dynamic_agent",
+      "dimensions_m": { "width": 0.38, "length": 0.32, "height": 1.05 },
+      "collision": { "shape": "cylinder", "static": false, "friction": 0.8 },
+      "pbr": {
+        "albedo_hex": "#f97316",
+        "palette_hex": ["#f97316", "#ec4899", "#22c55e", "#eab308"],
+        "roughness": 0.85,
+        "metallic": 0.0,
+        "opacity": 1.0,
+        "texture_pattern": "bright_kids_clothing"
+      },
+      "semantic": { "class_id": 10, "label": "human_child", "traversable": false, "social_clearance_m": 1.1, "camera_trap": "darts_in_front_and_crowds_robot" },
+      "randomization": { "run_speed_mps": [1.2, 2.4], "curiosity_stop_prob": 0.45 }
+    },
+    "corridor_shoe_rack": {
+      "category": "corridor_clutter",
+      "dimensions_m": { "width": 0.85, "length": 0.36, "height": 0.95 },
+      "collision": { "shape": "box", "static": true, "friction": 0.75 },
+      "pbr": {
+        "albedo_hex": "#78350f",
+        "roughness": 0.7,
+        "metallic": 0.05,
+        "opacity": 1.0,
+        "texture_pattern": "wooden_laminate_cabinet"
+      },
+      "semantic": { "class_id": 11, "label": "corridor_clutter", "traversable": false, "camera_trap": "narrows_180cm_corridor_to_125cm" },
+      "randomization": { "spawn_prob_per_flat": 0.65 }
+    },
+    "potted_plant": {
+      "category": "corridor_clutter",
+      "dimensions_m": { "width": 0.38, "length": 0.38, "height": 0.75 },
+      "collision": { "shape": "cylinder", "static": true, "friction": 0.8 },
+      "pbr": {
+        "albedo_hex": "#b45309",
+        "accent_band_hex": "#15803d",
+        "roughness": 0.8,
+        "metallic": 0.0,
+        "opacity": 1.0,
+        "texture_pattern": "terracotta_pot_and_foliage"
+      },
+      "semantic": { "class_id": 12, "label": "plant", "traversable": false, "camera_trap": "overhanging_leaves_trigger_false_obstacle" },
+      "randomization": { "spawn_prob_per_flat": 0.55 }
+    },
+    "fire_door": {
+      "category": "building_interface",
+      "dimensions_m": { "width": 1.20, "length": 0.06, "height": 2.20 },
+      "collision": { "shape": "box", "static": false, "friction": 0.5 },
+      "pbr": {
+        "albedo_hex": "#dc2626",
+        "accent_band_hex": "#f8fafc",
+        "roughness": 0.45,
+        "metallic": 0.4,
+        "opacity": 1.0,
+        "texture_pattern": "red_steel_fire_rated_door_pushbar"
+      },
+      "semantic": { "class_id": 13, "label": "fire_door", "traversable": false, "camera_trap": "requires_iot_hold_open_or_auto_actuator" },
+      "randomization": { "open_state": ["auto_open", "propped_open", "closed_blocked"] }
+    },
+    "wet_floor_cone": {
+      "category": "dynamic_hazard",
+      "dimensions_m": { "width": 0.32, "length": 0.32, "height": 0.62 },
+      "collision": { "shape": "box", "static": true, "friction": 0.6 },
+      "pbr": {
+        "albedo_hex": "#facc15",
+        "roughness": 0.4,
+        "metallic": 0.0,
+        "opacity": 1.0,
+        "texture_pattern": "yellow_caution_wet_floor_aframe"
+      },
+      "semantic": { "class_id": 14, "label": "caution_cone", "traversable": false, "camera_trap": "indicates_low_friction_mopped_granite" },
+      "randomization": { "spawn_prob": 0.3 }
+    }
+  },
+  "surfaces": {
+    "interlocking_paver": { "friction": 0.85, "roughness": 0.88, "bump_mm": 4.0, "albedo_hex": "#948b83", "semantic_id": 20 },
+    "basement_epoxy": { "friction": 0.72, "roughness": 0.38, "bump_mm": 0.5, "albedo_hex": "#64748b", "semantic_id": 21 },
+    "polished_granite_lobby": { "friction": 0.62, "wet_friction": 0.24, "roughness": 0.08, "bump_mm": 0.1, "albedo_hex": "#d6cfc7", "semantic_id": 22 },
+    "vitrified_corridor_tile": { "friction": 0.68, "wet_friction": 0.28, "roughness": 0.18, "bump_mm": 0.2, "albedo_hex": "#e7e5e4", "semantic_id": 23 },
+    "asphalt_ramp": { "friction": 0.88, "wet_friction": 0.48, "roughness": 0.90, "bump_mm": 3.0, "albedo_hex": "#475569", "semantic_id": 24 },
+    "landscaped_lawn": { "friction": 0.50, "roughness": 0.96, "bump_mm": 25.0, "albedo_hex": "#3f7d4c", "semantic_id": 25, "traversable": false }
+  }
+}

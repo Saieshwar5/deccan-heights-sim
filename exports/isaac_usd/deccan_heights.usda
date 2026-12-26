@@ -1,0 +1,2472 @@
+#usda 1.0
+(
+    doc = "DeccanHeights_Sim — Camera-First 20-Acre West Hyderabad Gated Society (Isaac Sim Ready)"
+    metersPerUnit = 1.0
+    upAxis = "Z"
+)
+
+def Xform "World" {
+    def Scope "Looks" {
+        def Material "PaverMat" {
+            token outputs:surface.connect = </World/Looks/PaverMat/Shader.outputs:surface>
+            def Shader "STReader" {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+            def Shader "AlbedoTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/interlocking_paver_albedo.png@
+                float2 inputs:st.connect = </World/Looks/PaverMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+            def Shader "RoughnessTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/interlocking_paver_roughness.png@
+                float2 inputs:st.connect = </World/Looks/PaverMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/PaverMat/AlbedoTex.outputs:rgb>
+                float inputs:roughness.connect = </World/Looks/PaverMat/RoughnessTex.outputs:r>
+                float inputs:metallic = 0.0
+                float inputs:opacity = 1.0
+                token outputs:surface
+            }
+        }
+        def Material "EpoxyMat" {
+            token outputs:surface.connect = </World/Looks/EpoxyMat/Shader.outputs:surface>
+            def Shader "STReader" {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+            def Shader "AlbedoTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/basement_epoxy_albedo.png@
+                float2 inputs:st.connect = </World/Looks/EpoxyMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+            def Shader "RoughnessTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/basement_epoxy_roughness.png@
+                float2 inputs:st.connect = </World/Looks/EpoxyMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/EpoxyMat/AlbedoTex.outputs:rgb>
+                float inputs:roughness.connect = </World/Looks/EpoxyMat/RoughnessTex.outputs:r>
+                float inputs:metallic = 0.05
+                float inputs:opacity = 1.0
+                token outputs:surface
+            }
+        }
+        def Material "GraniteLobbyMat" {
+            token outputs:surface.connect = </World/Looks/GraniteLobbyMat/Shader.outputs:surface>
+            def Shader "STReader" {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+            def Shader "AlbedoTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/polished_granite_albedo.png@
+                float2 inputs:st.connect = </World/Looks/GraniteLobbyMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+            def Shader "RoughnessTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/polished_granite_roughness.png@
+                float2 inputs:st.connect = </World/Looks/GraniteLobbyMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/GraniteLobbyMat/AlbedoTex.outputs:rgb>
+                float inputs:roughness.connect = </World/Looks/GraniteLobbyMat/RoughnessTex.outputs:r>
+                float inputs:metallic = 0.1
+                float inputs:opacity = 1.0
+                token outputs:surface
+            }
+        }
+        def Material "VitrifiedTileMat" {
+            token outputs:surface.connect = </World/Looks/VitrifiedTileMat/Shader.outputs:surface>
+            def Shader "STReader" {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+            def Shader "AlbedoTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/vitrified_corridor_albedo.png@
+                float2 inputs:st.connect = </World/Looks/VitrifiedTileMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+            def Shader "RoughnessTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/vitrified_corridor_roughness.png@
+                float2 inputs:st.connect = </World/Looks/VitrifiedTileMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/VitrifiedTileMat/AlbedoTex.outputs:rgb>
+                float inputs:roughness.connect = </World/Looks/VitrifiedTileMat/RoughnessTex.outputs:r>
+                float inputs:metallic = 0.05
+                float inputs:opacity = 1.0
+                token outputs:surface
+            }
+        }
+        def Material "GlassDoorMat" {
+            token outputs:surface.connect = </World/Looks/GlassDoorMat/Shader.outputs:surface>
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.7294, 0.902, 0.9922)
+                float inputs:roughness = 0.04
+                float inputs:metallic = 0.1
+                float inputs:opacity = 0.18
+                token outputs:surface
+            }
+        }
+        def Material "PuddleMat" {
+            token outputs:surface.connect = </World/Looks/PuddleMat/Shader.outputs:surface>
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.2196, 0.7412, 0.9725)
+                float inputs:roughness = 0.02
+                float inputs:metallic = 0.15
+                float inputs:opacity = 0.65
+                token outputs:surface
+            }
+        }
+        def Material "SpeedBreakerMat" {
+            token outputs:surface.connect = </World/Looks/SpeedBreakerMat/Shader.outputs:surface>
+            def Shader "STReader" {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+            def Shader "AlbedoTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/speed_breaker_albedo.png@
+                float2 inputs:st.connect = </World/Looks/SpeedBreakerMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+            def Shader "RoughnessTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/speed_breaker_roughness.png@
+                float2 inputs:st.connect = </World/Looks/SpeedBreakerMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/SpeedBreakerMat/AlbedoTex.outputs:rgb>
+                float inputs:roughness.connect = </World/Looks/SpeedBreakerMat/RoughnessTex.outputs:r>
+                float inputs:metallic = 0.0
+                float inputs:opacity = 1.0
+                token outputs:surface
+            }
+        }
+        def Material "PillarMat" {
+            token outputs:surface.connect = </World/Looks/PillarMat/Shader.outputs:surface>
+            def Shader "STReader" {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+            def Shader "AlbedoTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/basement_pillar_albedo.png@
+                float2 inputs:st.connect = </World/Looks/PillarMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+            def Shader "RoughnessTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/basement_pillar_roughness.png@
+                float2 inputs:st.connect = </World/Looks/PillarMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/PillarMat/AlbedoTex.outputs:rgb>
+                float inputs:roughness.connect = </World/Looks/PillarMat/RoughnessTex.outputs:r>
+                float inputs:metallic = 0.05
+                float inputs:opacity = 1.0
+                token outputs:surface
+            }
+        }
+        def Material "TowerMat" {
+            token outputs:surface.connect = </World/Looks/TowerMat/Shader.outputs:surface>
+            def Shader "STReader" {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                token inputs:varname = "st"
+                float2 outputs:result
+            }
+            def Shader "AlbedoTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/tower_facade_albedo.png@
+                float2 inputs:st.connect = </World/Looks/TowerMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+            def Shader "RoughnessTex" {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../assets/textures/tower_facade_roughness.png@
+                float2 inputs:st.connect = </World/Looks/TowerMat/STReader.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:r
+            }
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </World/Looks/TowerMat/AlbedoTex.outputs:rgb>
+                float inputs:roughness.connect = </World/Looks/TowerMat/RoughnessTex.outputs:r>
+                float inputs:metallic = 0.0
+                float inputs:opacity = 1.0
+                token outputs:surface
+            }
+        }
+        def Material "ClutterWoodMat" {
+            token outputs:surface.connect = </World/Looks/ClutterWoodMat/Shader.outputs:surface>
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4706, 0.2078, 0.0588)
+                float inputs:roughness = 0.78
+                float inputs:metallic = 0.0
+                float inputs:opacity = 1.0
+                token outputs:surface
+            }
+        }
+        def Material "PlantFoliageMat" {
+            token outputs:surface.connect = </World/Looks/PlantFoliageMat/Shader.outputs:surface>
+            def Shader "Shader" {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.0824, 0.502, 0.2392)
+                float inputs:roughness = 0.85
+                float inputs:metallic = 0.0
+                float inputs:opacity = 1.0
+                token outputs:surface
+            }
+        }
+    }
+    def Cube "PodiumGround" (
+        customData = { string semantic_class = "drivable_paver"; int semantic_id = 20 }
+    ) {
+        double size = 1.0
+        double3 xformOp:translate = (145.0, 140.0, -0.15)
+        float3 xformOp:scale = (290.0, 280.0, 0.3)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        rel material:binding = </World/Looks/PaverMat>
+    }
+    def Cube "BasementB1" (
+        customData = { string semantic_class = "basement_epoxy"; int semantic_id = 21 }
+    ) {
+        double size = 1.0
+        double3 xformOp:translate = (145.0, 140.0, -3.75)
+        float3 xformOp:scale = (260.0, 240.0, 0.3)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        rel material:binding = </World/Looks/EpoxyMat>
+    }
+    def Xform "Towers" {
+        def Cube "T1" (
+            customData = { string semantic_class = "building_tower"; int semantic_id = 30 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 58.0, 46.5)
+            float3 xformOp:scale = (30.0, 24.0, 93.0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/TowerMat>
+        }
+        def Cube "T1_GraniteLobby" (
+            customData = { string semantic_class = "reflective_granite"; int semantic_id = 22 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 72.5, 0.01)
+            float3 xformOp:scale = (12.0, 6.0, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GraniteLobbyMat>
+        }
+        def Cube "T1_GlassDoor" (
+            customData = { string semantic_class = "glass_door"; int semantic_id = 6 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 75.0, 1.2)
+            float3 xformOp:scale = (1.4, 0.04, 2.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GlassDoorMat>
+        }
+        def Cube "T2" (
+            customData = { string semantic_class = "building_tower"; int semantic_id = 30 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (116.0, 58.0, 46.5)
+            float3 xformOp:scale = (30.0, 24.0, 93.0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/TowerMat>
+        }
+        def Cube "T2_GraniteLobby" (
+            customData = { string semantic_class = "reflective_granite"; int semantic_id = 22 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (116.0, 72.5, 0.01)
+            float3 xformOp:scale = (12.0, 6.0, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GraniteLobbyMat>
+        }
+        def Cube "T2_GlassDoor" (
+            customData = { string semantic_class = "glass_door"; int semantic_id = 6 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (116.0, 75.0, 1.2)
+            float3 xformOp:scale = (1.4, 0.04, 2.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GlassDoorMat>
+        }
+        def Cube "T3" (
+            customData = { string semantic_class = "building_tower"; int semantic_id = 30 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (174.0, 58.0, 46.5)
+            float3 xformOp:scale = (30.0, 24.0, 93.0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/TowerMat>
+        }
+        def Cube "T3_GraniteLobby" (
+            customData = { string semantic_class = "reflective_granite"; int semantic_id = 22 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (174.0, 72.5, 0.01)
+            float3 xformOp:scale = (12.0, 6.0, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GraniteLobbyMat>
+        }
+        def Cube "T3_GlassDoor" (
+            customData = { string semantic_class = "glass_door"; int semantic_id = 6 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (174.0, 75.0, 1.2)
+            float3 xformOp:scale = (1.4, 0.04, 2.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GlassDoorMat>
+        }
+        def Cube "T4" (
+            customData = { string semantic_class = "building_tower"; int semantic_id = 30 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (232.0, 58.0, 46.5)
+            float3 xformOp:scale = (30.0, 24.0, 93.0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/TowerMat>
+        }
+        def Cube "T4_GraniteLobby" (
+            customData = { string semantic_class = "reflective_granite"; int semantic_id = 22 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (232.0, 72.5, 0.01)
+            float3 xformOp:scale = (12.0, 6.0, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GraniteLobbyMat>
+        }
+        def Cube "T4_GlassDoor" (
+            customData = { string semantic_class = "glass_door"; int semantic_id = 6 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (232.0, 75.0, 1.2)
+            float3 xformOp:scale = (1.4, 0.04, 2.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GlassDoorMat>
+        }
+        def Cube "T5" (
+            customData = { string semantic_class = "building_tower"; int semantic_id = 30 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 218.0, 46.5)
+            float3 xformOp:scale = (30.0, 24.0, 93.0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/TowerMat>
+        }
+        def Cube "T5_GraniteLobby" (
+            customData = { string semantic_class = "reflective_granite"; int semantic_id = 22 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 203.5, 0.01)
+            float3 xformOp:scale = (12.0, 6.0, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GraniteLobbyMat>
+        }
+        def Cube "T5_GlassDoor" (
+            customData = { string semantic_class = "glass_door"; int semantic_id = 6 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 201.0, 1.2)
+            float3 xformOp:scale = (1.4, 0.04, 2.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GlassDoorMat>
+        }
+        def Cube "T6" (
+            customData = { string semantic_class = "building_tower"; int semantic_id = 30 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (116.0, 218.0, 46.5)
+            float3 xformOp:scale = (30.0, 24.0, 93.0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/TowerMat>
+        }
+        def Cube "T6_GraniteLobby" (
+            customData = { string semantic_class = "reflective_granite"; int semantic_id = 22 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (116.0, 203.5, 0.01)
+            float3 xformOp:scale = (12.0, 6.0, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GraniteLobbyMat>
+        }
+        def Cube "T6_GlassDoor" (
+            customData = { string semantic_class = "glass_door"; int semantic_id = 6 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (116.0, 201.0, 1.2)
+            float3 xformOp:scale = (1.4, 0.04, 2.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GlassDoorMat>
+        }
+        def Cube "T7" (
+            customData = { string semantic_class = "building_tower"; int semantic_id = 30 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (174.0, 218.0, 46.5)
+            float3 xformOp:scale = (30.0, 24.0, 93.0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/TowerMat>
+        }
+        def Cube "T7_GraniteLobby" (
+            customData = { string semantic_class = "reflective_granite"; int semantic_id = 22 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (174.0, 203.5, 0.01)
+            float3 xformOp:scale = (12.0, 6.0, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GraniteLobbyMat>
+        }
+        def Cube "T7_GlassDoor" (
+            customData = { string semantic_class = "glass_door"; int semantic_id = 6 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (174.0, 201.0, 1.2)
+            float3 xformOp:scale = (1.4, 0.04, 2.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GlassDoorMat>
+        }
+        def Cube "T8" (
+            customData = { string semantic_class = "building_tower"; int semantic_id = 30 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (232.0, 218.0, 46.5)
+            float3 xformOp:scale = (30.0, 24.0, 93.0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/TowerMat>
+        }
+        def Cube "T8_GraniteLobby" (
+            customData = { string semantic_class = "reflective_granite"; int semantic_id = 22 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (232.0, 203.5, 0.01)
+            float3 xformOp:scale = (12.0, 6.0, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GraniteLobbyMat>
+        }
+        def Cube "T8_GlassDoor" (
+            customData = { string semantic_class = "glass_door"; int semantic_id = 6 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (232.0, 201.0, 1.2)
+            float3 xformOp:scale = (1.4, 0.04, 2.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/GlassDoorMat>
+        }
+    }
+    def Xform "SpeedBreakers" {
+        def Cube "sb_service_gate" (
+            customData = { string semantic_class = "speed_breaker"; int semantic_id = 4 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (198.0, 18.0, 0.0375)
+            float3 xformOp:rotateXYZ = (0, 0, 0)
+            float3 xformOp:scale = (6.0, 0.38, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            rel material:binding = </World/Looks/SpeedBreakerMat>
+        }
+        def Cube "sb_main_gate" (
+            customData = { string semantic_class = "speed_breaker"; int semantic_id = 4 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (92.0, 18.0, 0.0375)
+            float3 xformOp:rotateXYZ = (0, 0, 0)
+            float3 xformOp:scale = (6.0, 0.38, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            rel material:binding = </World/Looks/SpeedBreakerMat>
+        }
+        def Cube "sb_east_ring" (
+            customData = { string semantic_class = "speed_breaker"; int semantic_id = 4 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (274.0, 138.0, 0.0375)
+            float3 xformOp:rotateXYZ = (0, 0, 90)
+            float3 xformOp:scale = (6.0, 0.38, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            rel material:binding = </World/Looks/SpeedBreakerMat>
+        }
+        def Cube "sb_west_ring" (
+            customData = { string semantic_class = "speed_breaker"; int semantic_id = 4 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (16.0, 138.0, 0.0375)
+            float3 xformOp:rotateXYZ = (0, 0, 90)
+            float3 xformOp:scale = (6.0, 0.38, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            rel material:binding = </World/Looks/SpeedBreakerMat>
+        }
+        def Cube "sb_north_ring" (
+            customData = { string semantic_class = "speed_breaker"; int semantic_id = 4 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (145.0, 264.0, 0.0375)
+            float3 xformOp:rotateXYZ = (0, 0, 0)
+            float3 xformOp:scale = (6.0, 0.38, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateXYZ", "xformOp:scale"]
+            rel material:binding = </World/Looks/SpeedBreakerMat>
+        }
+    }
+    def Xform "BasementPillars" {
+        def Cube "B1_A1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_A15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-A15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 32.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_B15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-B15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 48.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_C15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-C15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 64.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_D15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-D15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 80.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_E15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-E15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 96.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_F15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-F15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 112.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_G15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-G15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 128.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_I15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-I15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 160.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_J15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-J15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 176.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_K15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-K15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 192.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_L15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-L15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 208.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_M15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-M15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 224.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N1" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N1" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (26.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N2" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N2" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (42.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N3" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N3" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (58.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N4" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N4" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (74.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N5" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N5" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (90.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N6" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N6" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (106.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N7" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N7" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (122.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N8" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N8" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (138.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N9" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N9" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (154.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N10" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N10" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (170.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N11" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N11" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (186.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N12" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N12" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (202.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N13" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N13" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (218.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N14" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N14" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (234.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+        def Cube "B1_N15" (
+            customData = { string semantic_class = "pillar"; int semantic_id = 1; string pillar_code = "B1-N15" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (250.0, 240.0, -1.9)
+            float3 xformOp:scale = (0.75, 0.75, 3.4)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PillarMat>
+        }
+    }
+    def Xform "WaterPuddles" {
+        def Cube "puddle_1" (
+            customData = { string semantic_class = "puddle"; int semantic_id = 7 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (196.0, 24.0, 0.008)
+            float3 xformOp:scale = (3.12, 2.28, 0.015)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PuddleMat>
+        }
+        def Cube "puddle_2" (
+            customData = { string semantic_class = "puddle"; int semantic_id = 7 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (273.0, 86.0, -3.592)
+            float3 xformOp:scale = (3.64, 2.66, 0.015)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PuddleMat>
+        }
+        def Cube "puddle_3" (
+            customData = { string semantic_class = "puddle"; int semantic_id = 7 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (124.0, 102.0, 0.008)
+            float3 xformOp:scale = (2.6, 1.9, 0.015)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PuddleMat>
+        }
+        def Cube "puddle_4" (
+            customData = { string semantic_class = "puddle"; int semantic_id = 7 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (176.0, 188.0, 0.008)
+            float3 xformOp:scale = (3.38, 2.47, 0.015)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PuddleMat>
+        }
+        def Cube "puddle_5" (
+            customData = { string semantic_class = "puddle"; int semantic_id = 7 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (17.0, 192.0, -3.592)
+            float3 xformOp:scale = (2.86, 2.09, 0.015)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PuddleMat>
+        }
+    }
+    def Xform "Floor12Corridor" {
+        def Cube "CorridorFloor" (
+            customData = { string semantic_class = "vitrified_corridor"; int semantic_id = 23 }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (14.0, 0.0, 37.9)
+            float3 xformOp:scale = (28.0, 2.2, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/VitrifiedTileMat>
+        }
+        def Cube "shoe_rack_1201" (
+            customData = { string semantic_class = "corridor_clutter"; int semantic_id = 11; string asset_type = "corridor_shoe_rack" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (4.6, 0.71, 38.48)
+            float3 xformOp:scale = (0.85, 0.36, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/ClutterWoodMat>
+        }
+        def Cube "shoe_rack_1202" (
+            customData = { string semantic_class = "corridor_clutter"; int semantic_id = 11; string asset_type = "corridor_shoe_rack" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (10.6, 0.71, 38.48)
+            float3 xformOp:scale = (0.85, 0.36, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/ClutterWoodMat>
+        }
+        def Cube "plant_1203" (
+            customData = { string semantic_class = "corridor_clutter"; int semantic_id = 11; string asset_type = "potted_plant" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (17.5, 0.69, 38.4)
+            float3 xformOp:scale = (0.4, 0.4, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PlantFoliageMat>
+        }
+        def Cube "plant_1204" (
+            customData = { string semantic_class = "corridor_clutter"; int semantic_id = 11; string asset_type = "potted_plant" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (23.5, 0.69, 38.4)
+            float3 xformOp:scale = (0.4, 0.4, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PlantFoliageMat>
+        }
+        def Cube "shoe_rack_1205" (
+            customData = { string semantic_class = "corridor_clutter"; int semantic_id = 11; string asset_type = "corridor_shoe_rack" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (4.6, -0.71, 38.48)
+            float3 xformOp:scale = (0.85, 0.36, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/ClutterWoodMat>
+        }
+        def Cube "plant_1205" (
+            customData = { string semantic_class = "corridor_clutter"; int semantic_id = 11; string asset_type = "potted_plant" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (2.5, -0.69, 38.4)
+            float3 xformOp:scale = (0.4, 0.4, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PlantFoliageMat>
+        }
+        def Cube "shoe_rack_1206" (
+            customData = { string semantic_class = "corridor_clutter"; int semantic_id = 11; string asset_type = "corridor_shoe_rack" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (10.6, -0.71, 38.48)
+            float3 xformOp:scale = (0.85, 0.36, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/ClutterWoodMat>
+        }
+        def Cube "plant_1206" (
+            customData = { string semantic_class = "corridor_clutter"; int semantic_id = 11; string asset_type = "potted_plant" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (8.5, -0.69, 38.4)
+            float3 xformOp:scale = (0.4, 0.4, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PlantFoliageMat>
+        }
+        def Cube "plant_1207" (
+            customData = { string semantic_class = "corridor_clutter"; int semantic_id = 11; string asset_type = "potted_plant" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (17.5, -0.69, 38.4)
+            float3 xformOp:scale = (0.4, 0.4, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/PlantFoliageMat>
+        }
+        def Cube "shoe_rack_1208" (
+            customData = { string semantic_class = "corridor_clutter"; int semantic_id = 11; string asset_type = "corridor_shoe_rack" }
+        ) {
+            double size = 1.0
+            double3 xformOp:translate = (25.6, -0.71, 38.48)
+            float3 xformOp:scale = (0.85, 0.36, 0.95)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+            rel material:binding = </World/Looks/ClutterWoodMat>
+        }
+    }
+}

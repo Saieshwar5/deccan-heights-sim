@@ -1,0 +1,42 @@
+# Material library for wastebot_hd
+newmtl steel_slate
+Kd 0.200 0.230 0.270
+Ks 0.400 0.420 0.460
+Ns 72.0
+d 1.000
+illum 2
+
+newmtl safety_amber
+Kd 0.940 0.640 0.060
+Ks 0.450 0.450 0.380
+Ns 88.0
+d 1.000
+illum 2
+
+newmtl bumper_rubber
+Kd 0.100 0.100 0.110
+Ks 0.100 0.100 0.100
+Ns 18.0
+d 1.000
+illum 2
+
+newmtl hydraulic_chrome
+Kd 0.820 0.850 0.880
+Ks 0.850 0.880 0.900
+Ns 160.0
+d 1.000
+illum 2
+
+newmtl beacon_yellow
+Kd 1.000 0.840 0.050
+Ks 0.950 0.900 0.300
+Ns 170.0
+d 1.000
+illum 2
+
+newmtl sensor_glass
+Kd 0.060 0.080 0.120
+Ks 0.850 0.880 0.920
+Ns 180.0
+d 1.000
+illum 2

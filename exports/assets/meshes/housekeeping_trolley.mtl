@@ -1,0 +1,42 @@
+# Material library for housekeeping_trolley
+newmtl frame_steel
+Kd 0.280 0.320 0.380
+Ks 0.550 0.550 0.600
+Ns 96.0
+d 1.000
+illum 2
+
+newmtl bin_green
+Kd 0.120 0.560 0.260
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.000
+illum 2
+
+newmtl bin_blue
+Kd 0.140 0.380 0.740
+Ks 0.250 0.250 0.250
+Ns 48.0
+d 1.000
+illum 2
+
+newmtl mop_yellow
+Kd 0.960 0.780 0.080
+Ks 0.300 0.300 0.250
+Ns 55.0
+d 1.000
+illum 2
+
+newmtl wheel_dark
+Kd 0.140 0.140 0.160
+Ks 0.150 0.150 0.150
+Ns 24.0
+d 1.000
+illum 2
+
+newmtl shelf_grey
+Kd 0.580 0.620 0.660
+Ks 0.250 0.250 0.250
+Ns 40.0
+d 1.000
+illum 2

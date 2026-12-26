@@ -1,0 +1,2740 @@
+{
+  "world": "DeccanHeights_Sim",
+  "generator": "scenario_fuzzer.py",
+  "base_seed": 1000,
+  "num_scenarios": 100,
+  "duration_s": 240.0,
+  "all_chaos_events": [
+    "FESTIVAL_TENT_BLOCKAGE",
+    "WATER_TANKER_FIRE_LANE",
+    "DG_POWER_CUT_B1_BLACKOUT",
+    "BROKEN_SERVICE_LIFT_T1",
+    "BLIND_REVERSING_SUV_WAVE",
+    "CURIOUS_KIDS_SURROUND",
+    "SWIGGY_SCOOTER_JAM_GATE",
+    "STRAY_DOG_PACK_DART",
+    "WET_LOBBY_MOP_SIGN",
+    "OPEN_SUV_BOOT_PROTRUSION",
+    "FALSE_FIRE_ALARM_DRILL",
+    "CELLULAR_TOWER_GLITCH"
+  ],
+  "chaos_event_catalog": {
+    "FESTIVAL_TENT_BLOCKAGE": {
+      "level": "G",
+      "severity": 8.0,
+      "description": "Ganesh Chaturthi / Diwali shamiana pandal blocks primary podium walkway"
+    },
+    "WATER_TANKER_FIRE_LANE": {
+      "level": "G",
+      "severity": 8.5,
+      "description": "Private HMWSSB water tanker parks across perimeter fire lane near towers"
+    },
+    "DG_POWER_CUT_B1_BLACKOUT": {
+      "level": "B1",
+      "severity": 9.0,
+      "description": "TSSPDCL grid outage plunges B1 into 15s blackout before DG backup engages"
+    },
+    "BROKEN_SERVICE_LIFT_T1": {
+      "level": "F12",
+      "severity": 7.5,
+      "description": "Tower 1 service lift enters maintenance lockout forcing alternate tower/lobby routing"
+    },
+    "BLIND_REVERSING_SUV_WAVE": {
+      "level": "B1",
+      "severity": 9.5,
+      "description": "Multiple SUVs reverse out of B1 bays with high-beam headlight glare & blind spots"
+    },
+    "CURIOUS_KIDS_SURROUND": {
+      "level": "G",
+      "severity": 7.5,
+      "description": "Evening kids swarm around delivery & cleaning robots near play zone and park"
+    },
+    "SWIGGY_SCOOTER_JAM_GATE": {
+      "level": "G",
+      "severity": 7.0,
+      "description": "Peak dinner rush delivery riders double-park scooters at MyGate service hub"
+    },
+    "STRAY_DOG_PACK_DART": {
+      "level": "G",
+      "severity": 8.5,
+      "description": "Pack of stray community dogs darts unpredictably across perimeter driveways"
+    },
+    "WET_LOBBY_MOP_SIGN": {
+      "level": "G",
+      "severity": 6.5,
+      "description": "Freshly mopped polished granite lobby (mu=0.24) with yellow caution A-frame cones"
+    },
+    "OPEN_SUV_BOOT_PROTRUSION": {
+      "level": "B1",
+      "severity": 8.0,
+      "description": "Unloading SUV leaves raised rear tailgate overhanging B1 driving aisle at camera height"
+    },
+    "FALSE_FIRE_ALARM_DRILL": {
+      "level": "ALL",
+      "severity": 9.0,
+      "description": "Society-wide fire alarm evacuation drill triggers mandatory fleet safe-halt & lift recall"
+    },
+    "CELLULAR_TOWER_GLITCH": {
+      "level": "ALL",
+      "severity": 7.0,
+      "description": "4G/5G macro-cell drop degrades cloud telemetry forcing autonomous onboard fallback"
+    }
+  },
+  "scenarios": [
+    {
+      "scenario_id": "DH-MC-01000",
+      "seed": 1000,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "23:40",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 26.6,
+      "num_agents": 364,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 8,
+        "waste": 5,
+        "security": 6
+      },
+      "total_robots": 30,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "CURIOUS_KIDS_SURROUND",
+        "FALSE_FIRE_ALARM_DRILL"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 24.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01001",
+      "seed": 1001,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "22:10",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 26.6,
+      "num_agents": 868,
+      "robot_counts": {
+        "delivery": 13,
+        "cleaning": 5,
+        "waste": 5,
+        "security": 5
+      },
+      "total_robots": 28,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "CELLULAR_TOWER_GLITCH",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 37.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01002",
+      "seed": 1002,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "17:15",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 36.2,
+      "num_agents": 584,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 7,
+        "waste": 5,
+        "security": 8
+      },
+      "total_robots": 31,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "FALSE_FIRE_ALARM_DRILL",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 39.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01003",
+      "seed": 1003,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "17:50",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 23.6,
+      "num_agents": 852,
+      "robot_counts": {
+        "delivery": 12,
+        "cleaning": 7,
+        "waste": 4,
+        "security": 7
+      },
+      "total_robots": 30,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "CURIOUS_KIDS_SURROUND",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 40.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01004",
+      "seed": 1004,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "18:20",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 27.0,
+      "num_agents": 1091,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 4,
+        "waste": 5,
+        "security": 4
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 24.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01005",
+      "seed": 1005,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "17:30",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 24.8,
+      "num_agents": 666,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 21,
+      "chaos_events": [
+        "FALSE_FIRE_ALARM_DRILL",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "OPEN_SUV_BOOT_PROTRUSION"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 25.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01006",
+      "seed": 1006,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "12:40",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 39.0,
+      "num_agents": 975,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 4,
+        "waste": 3,
+        "security": 2
+      },
+      "total_robots": 16,
+      "chaos_events": [
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FALSE_FIRE_ALARM_DRILL",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 34.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01007",
+      "seed": 1007,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "22:30",
+      "lighting_key": "night_patrol",
+      "monsoon": true,
+      "ambient_temp_c": 27.0,
+      "num_agents": 1059,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 21,
+      "chaos_events": [
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 16.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01008",
+      "seed": 1008,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "17:10",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 32.6,
+      "num_agents": 351,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 4,
+        "waste": 2,
+        "security": 4
+      },
+      "total_robots": 20,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "FALSE_FIRE_ALARM_DRILL",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 31.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01009",
+      "seed": 1009,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "11:15",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 29.5,
+      "num_agents": 815,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 6
+      },
+      "total_robots": 23,
+      "chaos_events": [
+        "FALSE_FIRE_ALARM_DRILL",
+        "STRAY_DOG_PACK_DART"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 17.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01010",
+      "seed": 1010,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "19:45",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 30.6,
+      "num_agents": 744,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 6,
+        "waste": 7,
+        "security": 5
+      },
+      "total_robots": 29,
+      "chaos_events": [
+        "FALSE_FIRE_ALARM_DRILL",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 24.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01011",
+      "seed": 1011,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "14:45",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 38.7,
+      "num_agents": 1102,
+      "robot_counts": {
+        "delivery": 15,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 6
+      },
+      "total_robots": 30,
+      "chaos_events": [
+        "CELLULAR_TOWER_GLITCH",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 30.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01012",
+      "seed": 1012,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "15:00",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 38.6,
+      "num_agents": 652,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 24,
+      "chaos_events": [
+        "FESTIVAL_TENT_BLOCKAGE",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 23.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01013",
+      "seed": 1013,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "15:00",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 26.8,
+      "num_agents": 693,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 4,
+        "waste": 2,
+        "security": 4
+      },
+      "total_robots": 17,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 32.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01014",
+      "seed": 1014,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "18:45",
+      "lighting_key": "sunset_glare",
+      "monsoon": true,
+      "ambient_temp_c": 23.9,
+      "num_agents": 992,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 21,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 40.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01015",
+      "seed": 1015,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "07:45",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 27.3,
+      "num_agents": 586,
+      "robot_counts": {
+        "delivery": 13,
+        "cleaning": 7,
+        "waste": 4,
+        "security": 5
+      },
+      "total_robots": 29,
+      "chaos_events": [
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 16.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01016",
+      "seed": 1016,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "15:15",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 39.9,
+      "num_agents": 958,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 4,
+        "waste": 3,
+        "security": 4
+      },
+      "total_robots": 18,
+      "chaos_events": [
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 39.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01017",
+      "seed": 1017,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "14:40",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 25.0,
+      "num_agents": 619,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 19,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "FALSE_FIRE_ALARM_DRILL"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 18.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01018",
+      "seed": 1018,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "14:20",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 24.8,
+      "num_agents": 1105,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 7,
+        "waste": 5,
+        "security": 4
+      },
+      "total_robots": 26,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 38.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01019",
+      "seed": 1019,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "06:50",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 22.6,
+      "num_agents": 924,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 23,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "BROKEN_SERVICE_LIFT_T1",
+        "CELLULAR_TOWER_GLITCH",
+        "FALSE_FIRE_ALARM_DRILL",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 41.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01020",
+      "seed": 1020,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "08:15",
+      "lighting_key": "sunset_glare",
+      "monsoon": true,
+      "ambient_temp_c": 26.6,
+      "num_agents": 602,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 21,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 33.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01021",
+      "seed": 1021,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "18:45",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 33.5,
+      "num_agents": 914,
+      "robot_counts": {
+        "delivery": 13,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 7
+      },
+      "total_robots": 29,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "CURIOUS_KIDS_SURROUND",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 41.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01022",
+      "seed": 1022,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "08:45",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 31.8,
+      "num_agents": 857,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 4,
+        "waste": 3,
+        "security": 3
+      },
+      "total_robots": 18,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "STRAY_DOG_PACK_DART"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 18.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01023",
+      "seed": 1023,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "15:45",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 25.3,
+      "num_agents": 619,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 4,
+        "waste": 2,
+        "security": 3
+      },
+      "total_robots": 16,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "CURIOUS_KIDS_SURROUND",
+        "FALSE_FIRE_ALARM_DRILL",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 33.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01024",
+      "seed": 1024,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "23:10",
+      "lighting_key": "night_patrol",
+      "monsoon": true,
+      "ambient_temp_c": 27.1,
+      "num_agents": 755,
+      "robot_counts": {
+        "delivery": 13,
+        "cleaning": 8,
+        "waste": 6,
+        "security": 5
+      },
+      "total_robots": 32,
+      "chaos_events": [
+        "CELLULAR_TOWER_GLITCH",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 31.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01025",
+      "seed": 1025,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "09:20",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 23.5,
+      "num_agents": 693,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 5,
+        "waste": 6,
+        "security": 4
+      },
+      "total_robots": 26,
+      "chaos_events": [
+        "FALSE_FIRE_ALARM_DRILL",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 17.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01026",
+      "seed": 1026,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "08:30",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 23.6,
+      "num_agents": 526,
+      "robot_counts": {
+        "delivery": 12,
+        "cleaning": 6,
+        "waste": 6,
+        "security": 5
+      },
+      "total_robots": 29,
+      "chaos_events": [
+        "STRAY_DOG_PACK_DART",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 17.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01027",
+      "seed": 1027,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "07:20",
+      "lighting_key": "sunset_glare",
+      "monsoon": true,
+      "ambient_temp_c": 22.5,
+      "num_agents": 302,
+      "robot_counts": {
+        "delivery": 14,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 6
+      },
+      "total_robots": 29,
+      "chaos_events": [
+        "CELLULAR_TOWER_GLITCH",
+        "OPEN_SUV_BOOT_PROTRUSION"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 15.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01028",
+      "seed": 1028,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "16:20",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 28.1,
+      "num_agents": 777,
+      "robot_counts": {
+        "delivery": 12,
+        "cleaning": 6,
+        "waste": 3,
+        "security": 6
+      },
+      "total_robots": 27,
+      "chaos_events": [
+        "CELLULAR_TOWER_GLITCH",
+        "FALSE_FIRE_ALARM_DRILL"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 16.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01029",
+      "seed": 1029,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "17:45",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 33.9,
+      "num_agents": 563,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 7,
+        "waste": 4,
+        "security": 6
+      },
+      "total_robots": 28,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 31.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01030",
+      "seed": 1030,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "08:20",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 25.6,
+      "num_agents": 763,
+      "robot_counts": {
+        "delivery": 16,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 7
+      },
+      "total_robots": 32,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "OPEN_SUV_BOOT_PROTRUSION"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 23.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01031",
+      "seed": 1031,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "19:40",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 24.3,
+      "num_agents": 626,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 4,
+        "waste": 3,
+        "security": 2
+      },
+      "total_robots": 17,
+      "chaos_events": [
+        "CELLULAR_TOWER_GLITCH",
+        "CURIOUS_KIDS_SURROUND",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 30.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01032",
+      "seed": 1032,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "15:40",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 25.0,
+      "num_agents": 518,
+      "robot_counts": {
+        "delivery": 12,
+        "cleaning": 6,
+        "waste": 7,
+        "security": 5
+      },
+      "total_robots": 30,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "BROKEN_SERVICE_LIFT_T1"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 17.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01033",
+      "seed": 1033,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "19:10",
+      "lighting_key": "night_patrol",
+      "monsoon": true,
+      "ambient_temp_c": 24.0,
+      "num_agents": 974,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 5
+      },
+      "total_robots": 23,
+      "chaos_events": [
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 24.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01034",
+      "seed": 1034,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "22:45",
+      "lighting_key": "night_patrol",
+      "monsoon": true,
+      "ambient_temp_c": 22.5,
+      "num_agents": 377,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 5,
+        "waste": 3,
+        "security": 4
+      },
+      "total_robots": 23,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FALSE_FIRE_ALARM_DRILL",
+        "FESTIVAL_TENT_BLOCKAGE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 33.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01035",
+      "seed": 1035,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "22:30",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 26.7,
+      "num_agents": 460,
+      "robot_counts": {
+        "delivery": 6,
+        "cleaning": 3,
+        "waste": 5,
+        "security": 4
+      },
+      "total_robots": 18,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "CURIOUS_KIDS_SURROUND",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 30.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01036",
+      "seed": 1036,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "14:10",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 26.6,
+      "num_agents": 339,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 3,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 18,
+      "chaos_events": [
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 14.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01037",
+      "seed": 1037,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "06:00",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 25.0,
+      "num_agents": 318,
+      "robot_counts": {
+        "delivery": 12,
+        "cleaning": 6,
+        "waste": 5,
+        "security": 4
+      },
+      "total_robots": 27,
+      "chaos_events": [
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 15.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01038",
+      "seed": 1038,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "07:50",
+      "lighting_key": "sunset_glare",
+      "monsoon": true,
+      "ambient_temp_c": 22.9,
+      "num_agents": 348,
+      "robot_counts": {
+        "delivery": 14,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 6
+      },
+      "total_robots": 30,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "FALSE_FIRE_ALARM_DRILL",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 33.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01039",
+      "seed": 1039,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "19:00",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 25.5,
+      "num_agents": 538,
+      "robot_counts": {
+        "delivery": 14,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 6
+      },
+      "total_robots": 28,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 24.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01040",
+      "seed": 1040,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "13:30",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 41.4,
+      "num_agents": 305,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 5,
+        "waste": 5,
+        "security": 4
+      },
+      "total_robots": 24,
+      "chaos_events": [
+        "FALSE_FIRE_ALARM_DRILL",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 24.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01041",
+      "seed": 1041,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "15:10",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 24.7,
+      "num_agents": 511,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 4,
+        "waste": 3,
+        "security": 3
+      },
+      "total_robots": 18,
+      "chaos_events": [
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FALSE_FIRE_ALARM_DRILL",
+        "STRAY_DOG_PACK_DART"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 26.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01042",
+      "seed": 1042,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "10:30",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 22.4,
+      "num_agents": 801,
+      "robot_counts": {
+        "delivery": 14,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 28,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FALSE_FIRE_ALARM_DRILL"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 25.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01043",
+      "seed": 1043,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "19:20",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 32.8,
+      "num_agents": 344,
+      "robot_counts": {
+        "delivery": 12,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 5
+      },
+      "total_robots": 26,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "FALSE_FIRE_ALARM_DRILL",
+        "STRAY_DOG_PACK_DART"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 27.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01044",
+      "seed": 1044,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "23:00",
+      "lighting_key": "night_patrol",
+      "monsoon": true,
+      "ambient_temp_c": 24.7,
+      "num_agents": 1192,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "FALSE_FIRE_ALARM_DRILL",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 39.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01045",
+      "seed": 1045,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "19:45",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 30.5,
+      "num_agents": 766,
+      "robot_counts": {
+        "delivery": 15,
+        "cleaning": 5,
+        "waste": 5,
+        "security": 6
+      },
+      "total_robots": 31,
+      "chaos_events": [
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FALSE_FIRE_ALARM_DRILL",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 41.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01046",
+      "seed": 1046,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "16:40",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 25.5,
+      "num_agents": 1187,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 6,
+        "waste": 3,
+        "security": 5
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "FALSE_FIRE_ALARM_DRILL",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 27.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01047",
+      "seed": 1047,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "07:50",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 23.6,
+      "num_agents": 489,
+      "robot_counts": {
+        "delivery": 12,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 6
+      },
+      "total_robots": 27,
+      "chaos_events": [
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 15.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01048",
+      "seed": 1048,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "11:10",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 36.9,
+      "num_agents": 604,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 5
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "FESTIVAL_TENT_BLOCKAGE",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 15.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01049",
+      "seed": 1049,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "19:20",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 31.4,
+      "num_agents": 789,
+      "robot_counts": {
+        "delivery": 13,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 5
+      },
+      "total_robots": 26,
+      "chaos_events": [
+        "CELLULAR_TOWER_GLITCH",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 15.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01050",
+      "seed": 1050,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "13:10",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 38.8,
+      "num_agents": 1196,
+      "robot_counts": {
+        "delivery": 6,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 17,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 37.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01051",
+      "seed": 1051,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "08:15",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 23.6,
+      "num_agents": 566,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 9,
+        "waste": 6,
+        "security": 5
+      },
+      "total_robots": 30,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 38.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01052",
+      "seed": 1052,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "09:50",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 28.0,
+      "num_agents": 766,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 5
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "CELLULAR_TOWER_GLITCH",
+        "FALSE_FIRE_ALARM_DRILL",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 39.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01053",
+      "seed": 1053,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "23:20",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 27.7,
+      "num_agents": 657,
+      "robot_counts": {
+        "delivery": 13,
+        "cleaning": 7,
+        "waste": 5,
+        "security": 4
+      },
+      "total_robots": 29,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "CELLULAR_TOWER_GLITCH",
+        "FALSE_FIRE_ALARM_DRILL",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 40.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01054",
+      "seed": 1054,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "08:20",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 27.3,
+      "num_agents": 476,
+      "robot_counts": {
+        "delivery": 12,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 26,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "CELLULAR_TOWER_GLITCH",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "OPEN_SUV_BOOT_PROTRUSION"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 30.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01055",
+      "seed": 1055,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "08:20",
+      "lighting_key": "sunset_glare",
+      "monsoon": true,
+      "ambient_temp_c": 27.6,
+      "num_agents": 747,
+      "robot_counts": {
+        "delivery": 14,
+        "cleaning": 6,
+        "waste": 5,
+        "security": 5
+      },
+      "total_robots": 30,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FALSE_FIRE_ALARM_DRILL",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 44.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01056",
+      "seed": 1056,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "07:20",
+      "lighting_key": "sunset_glare",
+      "monsoon": true,
+      "ambient_temp_c": 27.1,
+      "num_agents": 663,
+      "robot_counts": {
+        "delivery": 15,
+        "cleaning": 7,
+        "waste": 5,
+        "security": 4
+      },
+      "total_robots": 31,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "CELLULAR_TOWER_GLITCH",
+        "FALSE_FIRE_ALARM_DRILL",
+        "STRAY_DOG_PACK_DART",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 40.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01057",
+      "seed": 1057,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "23:40",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 25.3,
+      "num_agents": 1121,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 5,
+        "waste": 3,
+        "security": 6
+      },
+      "total_robots": 23,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 38.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01058",
+      "seed": 1058,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "11:50",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 36.8,
+      "num_agents": 454,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 4,
+        "waste": 6,
+        "security": 4
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "CELLULAR_TOWER_GLITCH",
+        "FALSE_FIRE_ALARM_DRILL",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 39.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01059",
+      "seed": 1059,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "08:00",
+      "lighting_key": "sunset_glare",
+      "monsoon": true,
+      "ambient_temp_c": 22.6,
+      "num_agents": 727,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 5
+      },
+      "total_robots": 24,
+      "chaos_events": [
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 14.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01060",
+      "seed": 1060,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "09:15",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 27.3,
+      "num_agents": 1179,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 3,
+        "waste": 3,
+        "security": 4
+      },
+      "total_robots": 18,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 14.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01061",
+      "seed": 1061,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "18:40",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 30.0,
+      "num_agents": 868,
+      "robot_counts": {
+        "delivery": 6,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 19,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 31.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01062",
+      "seed": 1062,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "06:00",
+      "lighting_key": "sunset_glare",
+      "monsoon": true,
+      "ambient_temp_c": 25.1,
+      "num_agents": 865,
+      "robot_counts": {
+        "delivery": 14,
+        "cleaning": 5,
+        "waste": 6,
+        "security": 5
+      },
+      "total_robots": 30,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 14.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01063",
+      "seed": 1063,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "11:20",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 32.9,
+      "num_agents": 916,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 6,
+        "waste": 5,
+        "security": 5
+      },
+      "total_robots": 27,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 38.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01064",
+      "seed": 1064,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "09:50",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 29.9,
+      "num_agents": 395,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 20,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 32.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01065",
+      "seed": 1065,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "21:20",
+      "lighting_key": "night_patrol",
+      "monsoon": true,
+      "ambient_temp_c": 28.2,
+      "num_agents": 932,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 18,
+      "chaos_events": [
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FALSE_FIRE_ALARM_DRILL",
+        "STRAY_DOG_PACK_DART"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 26.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01066",
+      "seed": 1066,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "17:30",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 25.2,
+      "num_agents": 994,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 20,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 30.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01067",
+      "seed": 1067,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "07:40",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 24.3,
+      "num_agents": 807,
+      "robot_counts": {
+        "delivery": 13,
+        "cleaning": 7,
+        "waste": 5,
+        "security": 6
+      },
+      "total_robots": 31,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "FALSE_FIRE_ALARM_DRILL",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 33.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01068",
+      "seed": 1068,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "16:50",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 25.0,
+      "num_agents": 1043,
+      "robot_counts": {
+        "delivery": 6,
+        "cleaning": 5,
+        "waste": 3,
+        "security": 3
+      },
+      "total_robots": 17,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 30.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01069",
+      "seed": 1069,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "15:50",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 42.9,
+      "num_agents": 365,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 5,
+        "waste": 3,
+        "security": 3
+      },
+      "total_robots": 19,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "STRAY_DOG_PACK_DART",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 39.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01070",
+      "seed": 1070,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "13:15",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 39.3,
+      "num_agents": 502,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 7,
+        "waste": 5,
+        "security": 7
+      },
+      "total_robots": 29,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "STRAY_DOG_PACK_DART",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 40.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01071",
+      "seed": 1071,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "08:00",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 24.6,
+      "num_agents": 918,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 3,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 17,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "BROKEN_SERVICE_LIFT_T1",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "OPEN_SUV_BOOT_PROTRUSION"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 33.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01072",
+      "seed": 1072,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "22:45",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 27.9,
+      "num_agents": 576,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 4,
+        "waste": 5,
+        "security": 3
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "CELLULAR_TOWER_GLITCH",
+        "FALSE_FIRE_ALARM_DRILL",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 39.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01073",
+      "seed": 1073,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "15:10",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 38.3,
+      "num_agents": 856,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 4,
+        "waste": 3,
+        "security": 3
+      },
+      "total_robots": 17,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 18.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01074",
+      "seed": 1074,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "22:15",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 23.9,
+      "num_agents": 374,
+      "robot_counts": {
+        "delivery": 14,
+        "cleaning": 6,
+        "waste": 5,
+        "security": 6
+      },
+      "total_robots": 31,
+      "chaos_events": [
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 24.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01075",
+      "seed": 1075,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "18:30",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 23.5,
+      "num_agents": 1022,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 5,
+        "waste": 5,
+        "security": 3
+      },
+      "total_robots": 21,
+      "chaos_events": [
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "STRAY_DOG_PACK_DART"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 17.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01076",
+      "seed": 1076,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "15:30",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 39.5,
+      "num_agents": 347,
+      "robot_counts": {
+        "delivery": 14,
+        "cleaning": 7,
+        "waste": 6,
+        "security": 3
+      },
+      "total_robots": 30,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "CURIOUS_KIDS_SURROUND",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 25.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01077",
+      "seed": 1077,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "22:20",
+      "lighting_key": "night_patrol",
+      "monsoon": true,
+      "ambient_temp_c": 24.6,
+      "num_agents": 668,
+      "robot_counts": {
+        "delivery": 13,
+        "cleaning": 5,
+        "waste": 5,
+        "security": 6
+      },
+      "total_robots": 29,
+      "chaos_events": [
+        "FALSE_FIRE_ALARM_DRILL",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 15.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01078",
+      "seed": 1078,
+      "time_of_day_profile": "early_morning_joggers",
+      "clock_time_hhmm": "07:00",
+      "lighting_key": "sunset_glare",
+      "monsoon": true,
+      "ambient_temp_c": 24.3,
+      "num_agents": 561,
+      "robot_counts": {
+        "delivery": 14,
+        "cleaning": 6,
+        "waste": 7,
+        "security": 4
+      },
+      "total_robots": 31,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "BROKEN_SERVICE_LIFT_T1",
+        "CELLULAR_TOWER_GLITCH",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 31.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01079",
+      "seed": 1079,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "19:15",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 29.4,
+      "num_agents": 921,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 4,
+        "waste": 3,
+        "security": 4
+      },
+      "total_robots": 21,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 40.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01080",
+      "seed": 1080,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "23:10",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 25.3,
+      "num_agents": 442,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 6,
+        "waste": 6,
+        "security": 6
+      },
+      "total_robots": 28,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "DG_POWER_CUT_B1_BLACKOUT"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 16.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01081",
+      "seed": 1081,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "18:10",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 28.6,
+      "num_agents": 890,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "CURIOUS_KIDS_SURROUND",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FESTIVAL_TENT_BLOCKAGE"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 24.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01082",
+      "seed": 1082,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "08:50",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 31.3,
+      "num_agents": 584,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 5,
+        "waste": 7,
+        "security": 4
+      },
+      "total_robots": 24,
+      "chaos_events": [
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "STRAY_DOG_PACK_DART"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 25.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01083",
+      "seed": 1083,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "10:20",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 29.8,
+      "num_agents": 471,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 5,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 33.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01084",
+      "seed": 1084,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "22:50",
+      "lighting_key": "night_patrol",
+      "monsoon": true,
+      "ambient_temp_c": 28.9,
+      "num_agents": 546,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "CURIOUS_KIDS_SURROUND",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 40.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01085",
+      "seed": 1085,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "21:10",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 31.1,
+      "num_agents": 403,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 5,
+        "waste": 5,
+        "security": 7
+      },
+      "total_robots": 26,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 40.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01086",
+      "seed": 1086,
+      "time_of_day_profile": "late_night_security_patrol",
+      "clock_time_hhmm": "23:15",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 24.3,
+      "num_agents": 665,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "CURIOUS_KIDS_SURROUND",
+        "FESTIVAL_TENT_BLOCKAGE",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 38.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01087",
+      "seed": 1087,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "08:30",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 34.3,
+      "num_agents": 1110,
+      "robot_counts": {
+        "delivery": 13,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 5
+      },
+      "total_robots": 28,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "OPEN_SUV_BOOT_PROTRUSION"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 17.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01088",
+      "seed": 1088,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "18:15",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 32.9,
+      "num_agents": 622,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 4,
+        "waste": 5,
+        "security": 4
+      },
+      "total_robots": 24,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "CURIOUS_KIDS_SURROUND"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 15.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01089",
+      "seed": 1089,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "14:50",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 39.7,
+      "num_agents": 650,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 20,
+      "chaos_events": [
+        "FESTIVAL_TENT_BLOCKAGE",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 16.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01090",
+      "seed": 1090,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "15:10",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 24.5,
+      "num_agents": 1047,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 4,
+        "waste": 3,
+        "security": 3
+      },
+      "total_robots": 18,
+      "chaos_events": [
+        "CELLULAR_TOWER_GLITCH",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 32.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01091",
+      "seed": 1091,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "13:00",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 42.7,
+      "num_agents": 665,
+      "robot_counts": {
+        "delivery": 10,
+        "cleaning": 5,
+        "waste": 3,
+        "security": 4
+      },
+      "total_robots": 22,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "STRAY_DOG_PACK_DART",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 35.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01092",
+      "seed": 1092,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "17:15",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 32.8,
+      "num_agents": 567,
+      "robot_counts": {
+        "delivery": 11,
+        "cleaning": 6,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 25,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "SWIGGY_SCOOTER_JAM_GATE"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 16.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01093",
+      "seed": 1093,
+      "time_of_day_profile": "deccan_midday_heat",
+      "clock_time_hhmm": "13:15",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 38.5,
+      "num_agents": 762,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 3,
+        "waste": 3,
+        "security": 3
+      },
+      "total_robots": 16,
+      "chaos_events": [
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 23.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01094",
+      "seed": 1094,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "19:50",
+      "lighting_key": "sunset_glare",
+      "monsoon": false,
+      "ambient_temp_c": 33.3,
+      "num_agents": 361,
+      "robot_counts": {
+        "delivery": 12,
+        "cleaning": 7,
+        "waste": 7,
+        "security": 5
+      },
+      "total_robots": 31,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "CELLULAR_TOWER_GLITCH",
+        "STRAY_DOG_PACK_DART",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 4,
+      "chaos_severity_score": 31.5,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01095",
+      "seed": 1095,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "09:45",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 34.0,
+      "num_agents": 885,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 4,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 21,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "BROKEN_SERVICE_LIFT_T1",
+        "CURIOUS_KIDS_SURROUND",
+        "DG_POWER_CUT_B1_BLACKOUT",
+        "STRAY_DOG_PACK_DART"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 42.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01096",
+      "seed": 1096,
+      "time_of_day_profile": "peak_8pm_dinner_rush",
+      "clock_time_hhmm": "22:50",
+      "lighting_key": "night_patrol",
+      "monsoon": false,
+      "ambient_temp_c": 31.2,
+      "num_agents": 864,
+      "robot_counts": {
+        "delivery": 7,
+        "cleaning": 3,
+        "waste": 4,
+        "security": 4
+      },
+      "total_robots": 18,
+      "chaos_events": [
+        "BROKEN_SERVICE_LIFT_T1",
+        "OPEN_SUV_BOOT_PROTRUSION",
+        "STRAY_DOG_PACK_DART",
+        "WATER_TANKER_FIRE_LANE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 39.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01097",
+      "seed": 1097,
+      "time_of_day_profile": "golden_sunset_kids_play",
+      "clock_time_hhmm": "18:50",
+      "lighting_key": "sunset_glare",
+      "monsoon": true,
+      "ambient_temp_c": 28.0,
+      "num_agents": 1140,
+      "robot_counts": {
+        "delivery": 13,
+        "cleaning": 5,
+        "waste": 6,
+        "security": 3
+      },
+      "total_robots": 27,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "BROKEN_SERVICE_LIFT_T1",
+        "STRAY_DOG_PACK_DART",
+        "SWIGGY_SCOOTER_JAM_GATE",
+        "WET_LOBBY_MOP_SIGN"
+      ],
+      "num_chaos_events": 5,
+      "chaos_severity_score": 39.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01098",
+      "seed": 1098,
+      "time_of_day_profile": "morning_school_office_rush",
+      "clock_time_hhmm": "11:20",
+      "lighting_key": "hyderabad_noon",
+      "monsoon": false,
+      "ambient_temp_c": 33.2,
+      "num_agents": 1137,
+      "robot_counts": {
+        "delivery": 8,
+        "cleaning": 3,
+        "waste": 4,
+        "security": 3
+      },
+      "total_robots": 18,
+      "chaos_events": [
+        "CELLULAR_TOWER_GLITCH",
+        "CURIOUS_KIDS_SURROUND",
+        "WATER_TANKER_FIRE_LANE"
+      ],
+      "num_chaos_events": 3,
+      "chaos_severity_score": 23.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    },
+    {
+      "scenario_id": "DH-MC-01099",
+      "seed": 1099,
+      "time_of_day_profile": "hyderabad_monsoon_squall",
+      "clock_time_hhmm": "15:50",
+      "lighting_key": "monsoon_overcast",
+      "monsoon": true,
+      "ambient_temp_c": 26.7,
+      "num_agents": 750,
+      "robot_counts": {
+        "delivery": 9,
+        "cleaning": 4,
+        "waste": 3,
+        "security": 3
+      },
+      "total_robots": 19,
+      "chaos_events": [
+        "BLIND_REVERSING_SUV_WAVE",
+        "CURIOUS_KIDS_SURROUND"
+      ],
+      "num_chaos_events": 2,
+      "chaos_severity_score": 17.0,
+      "duration_s": 240.0,
+      "dt_s": 0.25
+    }
+  ]
+}

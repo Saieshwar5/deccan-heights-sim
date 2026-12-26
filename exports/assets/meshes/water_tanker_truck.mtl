@@ -1,0 +1,63 @@
+# Material library for water_tanker_truck
+newmtl cab_blue
+Kd 0.120 0.340 0.620
+Ks 0.450 0.450 0.480
+Ns 80.0
+d 1.000
+illum 2
+
+newmtl cab_trim_orange
+Kd 0.920 0.440 0.100
+Ks 0.350 0.350 0.350
+Ns 60.0
+d 1.000
+illum 2
+
+newmtl steel_tank
+Kd 0.740 0.780 0.820
+Ks 0.650 0.680 0.720
+Ns 110.0
+d 1.000
+illum 2
+
+newmtl tank_stripe_cyan
+Kd 0.100 0.560 0.780
+Ks 0.400 0.400 0.450
+Ns 75.0
+d 1.000
+illum 2
+
+newmtl chassis_dark
+Kd 0.140 0.160 0.180
+Ks 0.200 0.200 0.220
+Ns 36.0
+d 1.000
+illum 2
+
+newmtl tire_rubber
+Kd 0.100 0.100 0.110
+Ks 0.080 0.080 0.080
+Ns 16.0
+d 1.000
+illum 2
+
+newmtl rim_steel
+Kd 0.680 0.700 0.720
+Ks 0.600 0.600 0.620
+Ns 96.0
+d 1.000
+illum 2
+
+newmtl windshield_glass
+Kd 0.160 0.260 0.340
+Ks 0.850 0.880 0.920
+Ns 160.0
+d 0.880
+illum 2
+
+newmtl headlight
+Kd 0.980 0.950 0.820
+Ks 0.900 0.900 0.850
+Ns 180.0
+d 1.000
+illum 2

@@ -1,0 +1,35 @@
+# Material library for festival_tent_pandal
+newmtl canopy_saffron
+Kd 0.940 0.420 0.100
+Ks 0.100 0.100 0.100
+Ns 16.0
+d 1.000
+illum 2
+
+newmtl canopy_crimson
+Kd 0.760 0.120 0.160
+Ks 0.120 0.120 0.120
+Ns 18.0
+d 1.000
+illum 2
+
+newmtl drape_cream
+Kd 0.960 0.910 0.780
+Ks 0.080 0.080 0.080
+Ns 14.0
+d 1.000
+illum 2
+
+newmtl marigold_gold
+Kd 0.980 0.720 0.060
+Ks 0.150 0.150 0.100
+Ns 22.0
+d 1.000
+illum 2
+
+newmtl pole_metal
+Kd 0.640 0.660 0.700
+Ks 0.500 0.500 0.550
+Ns 80.0
+d 1.000
+illum 2

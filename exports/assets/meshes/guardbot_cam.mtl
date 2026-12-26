@@ -1,0 +1,42 @@
+# Material library for guardbot_cam
+newmtl armor_navy
+Kd 0.100 0.160 0.260
+Ks 0.450 0.480 0.550
+Ns 96.0
+d 1.000
+illum 2
+
+newmtl trim_silver
+Kd 0.760 0.800 0.840
+Ks 0.650 0.680 0.720
+Ns 120.0
+d 1.000
+illum 2
+
+newmtl patrol_blue_led
+Kd 0.140 0.580 1.000
+Ks 0.900 0.950 1.000
+Ns 170.0
+d 1.000
+illum 2
+
+newmtl ptz_dome_smoke
+Kd 0.040 0.060 0.100
+Ks 0.920 0.950 0.980
+Ns 200.0
+d 0.860
+illum 2
+
+newmtl floodlight_emit
+Kd 0.980 0.990 1.000
+Ks 1.000 1.000 1.000
+Ns 200.0
+d 1.000
+illum 2
+
+newmtl bumper_matte
+Kd 0.120 0.130 0.150
+Ks 0.120 0.120 0.120
+Ns 20.0
+d 1.000
+illum 2

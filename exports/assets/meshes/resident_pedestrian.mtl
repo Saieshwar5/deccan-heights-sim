@@ -1,0 +1,35 @@
+# Material library for resident_pedestrian
+newmtl skin_tone
+Kd 0.640 0.440 0.320
+Ks 0.120 0.100 0.080
+Ns 24.0
+d 1.000
+illum 2
+
+newmtl hair_dark
+Kd 0.100 0.090 0.090
+Ks 0.150 0.150 0.150
+Ns 32.0
+d 1.000
+illum 2
+
+newmtl kurta_shirt
+Kd 0.180 0.440 0.680
+Ks 0.100 0.100 0.120
+Ns 16.0
+d 1.000
+illum 2
+
+newmtl trousers
+Kd 0.200 0.240 0.300
+Ks 0.080 0.080 0.100
+Ns 14.0
+d 1.000
+illum 2
+
+newmtl shoes
+Kd 0.140 0.120 0.120
+Ks 0.200 0.200 0.200
+Ns 30.0
+d 1.000
+illum 2

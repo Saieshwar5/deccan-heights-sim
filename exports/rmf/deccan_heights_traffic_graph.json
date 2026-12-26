@@ -1,0 +1,875 @@
+{
+  "world": "DeccanHeights_Sim",
+  "levels": [
+    "B1",
+    "G",
+    "F12"
+  ],
+  "cellular_dead_zones": [
+    {
+      "id": "dead_zone_center",
+      "x": 145.0,
+      "y": 140.0,
+      "radius_m": 62.0
+    },
+    {
+      "id": "dead_zone_nw",
+      "x": 70.0,
+      "y": 210.0,
+      "radius_m": 38.0
+    }
+  ],
+  "nodes": [
+    {
+      "id": "service_gate_hub",
+      "level": "G",
+      "xyz": [
+        198.0,
+        12.0,
+        0.0
+      ],
+      "type": "loading_hub"
+    },
+    {
+      "id": "charging_garage",
+      "level": "G",
+      "xyz": [
+        214.0,
+        14.0,
+        0.0
+      ],
+      "type": "charger",
+      "bays": 6
+    },
+    {
+      "id": "gate_supermarket",
+      "level": "G",
+      "xyz": [
+        238.0,
+        20.0,
+        0.0
+      ],
+      "type": "pickup_retail"
+    },
+    {
+      "id": "ring_se",
+      "level": "G",
+      "xyz": [
+        274.0,
+        18.0,
+        0.0
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "ring_sw",
+      "level": "G",
+      "xyz": [
+        16.0,
+        18.0,
+        0.0
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "ring_ne",
+      "level": "G",
+      "xyz": [
+        274.0,
+        264.0,
+        0.0
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "ring_nw",
+      "level": "G",
+      "xyz": [
+        16.0,
+        264.0,
+        0.0
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "podium_south_mid",
+      "level": "G",
+      "xyz": [
+        145.0,
+        88.0,
+        0.0
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "podium_north_mid",
+      "level": "G",
+      "xyz": [
+        145.0,
+        188.0,
+        0.0
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "b1_ramp_east_bottom",
+      "level": "B1",
+      "xyz": [
+        274.0,
+        84.0,
+        -3.6
+      ],
+      "type": "ramp_portal"
+    },
+    {
+      "id": "b1_aisle_east",
+      "level": "B1",
+      "xyz": [
+        274.0,
+        140.0,
+        -3.6
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "b1_ramp_west_bottom",
+      "level": "B1",
+      "xyz": [
+        16.0,
+        196.0,
+        -3.6
+      ],
+      "type": "ramp_portal"
+    },
+    {
+      "id": "b1_aisle_west",
+      "level": "B1",
+      "xyz": [
+        16.0,
+        140.0,
+        -3.6
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "b1_center_hub",
+      "level": "B1",
+      "xyz": [
+        145.0,
+        140.0,
+        -3.6
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "b1_aisle_south",
+      "level": "B1",
+      "xyz": [
+        145.0,
+        58.0,
+        -3.6
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "b1_aisle_north",
+      "level": "B1",
+      "xyz": [
+        145.0,
+        218.0,
+        -3.6
+      ],
+      "type": "waypoint"
+    },
+    {
+      "id": "b1_owc_waste_bay",
+      "level": "B1",
+      "xyz": [
+        266.0,
+        252.0,
+        -3.6
+      ],
+      "type": "waste_drop"
+    },
+    {
+      "id": "T1_lobby_g",
+      "level": "G",
+      "xyz": [
+        58.0,
+        72.5,
+        0.0
+      ],
+      "type": "tower_lobby"
+    },
+    {
+      "id": "T1_lift_b1",
+      "level": "B1",
+      "xyz": [
+        49.0,
+        58.0,
+        -3.6
+      ],
+      "type": "service_lift"
+    },
+    {
+      "id": "T1_f12_lift",
+      "level": "F12",
+      "xyz": [
+        14.0,
+        0.0,
+        38.0
+      ],
+      "type": "service_lift"
+    },
+    {
+      "id": "T1_flat_1201",
+      "level": "F12",
+      "xyz": [
+        3.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T1_flat_1202",
+      "level": "F12",
+      "xyz": [
+        9.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T1_flat_1203",
+      "level": "F12",
+      "xyz": [
+        18.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T1_flat_1204",
+      "level": "F12",
+      "xyz": [
+        24.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T1_flat_1205",
+      "level": "F12",
+      "xyz": [
+        3.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T1_flat_1206",
+      "level": "F12",
+      "xyz": [
+        9.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T1_flat_1207",
+      "level": "F12",
+      "xyz": [
+        18.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T1_flat_1208",
+      "level": "F12",
+      "xyz": [
+        24.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T2_lobby_g",
+      "level": "G",
+      "xyz": [
+        116.0,
+        72.5,
+        0.0
+      ],
+      "type": "tower_lobby"
+    },
+    {
+      "id": "T2_lift_b1",
+      "level": "B1",
+      "xyz": [
+        107.0,
+        58.0,
+        -3.6
+      ],
+      "type": "service_lift"
+    },
+    {
+      "id": "T3_lobby_g",
+      "level": "G",
+      "xyz": [
+        174.0,
+        72.5,
+        0.0
+      ],
+      "type": "tower_lobby"
+    },
+    {
+      "id": "T3_lift_b1",
+      "level": "B1",
+      "xyz": [
+        165.0,
+        58.0,
+        -3.6
+      ],
+      "type": "service_lift"
+    },
+    {
+      "id": "T4_lobby_g",
+      "level": "G",
+      "xyz": [
+        232.0,
+        72.5,
+        0.0
+      ],
+      "type": "tower_lobby"
+    },
+    {
+      "id": "T4_lift_b1",
+      "level": "B1",
+      "xyz": [
+        223.0,
+        58.0,
+        -3.6
+      ],
+      "type": "service_lift"
+    },
+    {
+      "id": "T5_lobby_g",
+      "level": "G",
+      "xyz": [
+        58.0,
+        203.5,
+        0.0
+      ],
+      "type": "tower_lobby"
+    },
+    {
+      "id": "T5_lift_b1",
+      "level": "B1",
+      "xyz": [
+        49.0,
+        218.0,
+        -3.6
+      ],
+      "type": "service_lift"
+    },
+    {
+      "id": "T5_f12_lift",
+      "level": "F12",
+      "xyz": [
+        14.0,
+        0.0,
+        38.0
+      ],
+      "type": "service_lift"
+    },
+    {
+      "id": "T5_flat_1201",
+      "level": "F12",
+      "xyz": [
+        3.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T5_flat_1202",
+      "level": "F12",
+      "xyz": [
+        9.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T5_flat_1203",
+      "level": "F12",
+      "xyz": [
+        18.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T5_flat_1204",
+      "level": "F12",
+      "xyz": [
+        24.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T5_flat_1205",
+      "level": "F12",
+      "xyz": [
+        3.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T5_flat_1206",
+      "level": "F12",
+      "xyz": [
+        9.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T5_flat_1207",
+      "level": "F12",
+      "xyz": [
+        18.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T5_flat_1208",
+      "level": "F12",
+      "xyz": [
+        24.5,
+        0.0,
+        38.0
+      ],
+      "type": "apartment_door"
+    },
+    {
+      "id": "T6_lobby_g",
+      "level": "G",
+      "xyz": [
+        116.0,
+        203.5,
+        0.0
+      ],
+      "type": "tower_lobby"
+    },
+    {
+      "id": "T6_lift_b1",
+      "level": "B1",
+      "xyz": [
+        107.0,
+        218.0,
+        -3.6
+      ],
+      "type": "service_lift"
+    },
+    {
+      "id": "T7_lobby_g",
+      "level": "G",
+      "xyz": [
+        174.0,
+        203.5,
+        0.0
+      ],
+      "type": "tower_lobby"
+    },
+    {
+      "id": "T7_lift_b1",
+      "level": "B1",
+      "xyz": [
+        165.0,
+        218.0,
+        -3.6
+      ],
+      "type": "service_lift"
+    },
+    {
+      "id": "T8_lobby_g",
+      "level": "G",
+      "xyz": [
+        232.0,
+        203.5,
+        0.0
+      ],
+      "type": "tower_lobby"
+    },
+    {
+      "id": "T8_lift_b1",
+      "level": "B1",
+      "xyz": [
+        223.0,
+        218.0,
+        -3.6
+      ],
+      "type": "service_lift"
+    }
+  ],
+  "edges": [
+    {
+      "from": "service_gate_hub",
+      "to": "charging_garage",
+      "width_m": 4.0,
+      "speed_cap_mps": 0.9
+    },
+    {
+      "from": "service_gate_hub",
+      "to": "gate_supermarket",
+      "width_m": 4.0,
+      "speed_cap_mps": 1.1
+    },
+    {
+      "from": "service_gate_hub",
+      "to": "ring_se",
+      "width_m": 6.5,
+      "speed_cap_mps": 1.35
+    },
+    {
+      "from": "service_gate_hub",
+      "to": "ring_sw",
+      "width_m": 6.5,
+      "speed_cap_mps": 1.35
+    },
+    {
+      "from": "service_gate_hub",
+      "to": "podium_south_mid",
+      "width_m": 3.2,
+      "speed_cap_mps": 1.15
+    },
+    {
+      "from": "podium_south_mid",
+      "to": "podium_north_mid",
+      "width_m": 3.2,
+      "speed_cap_mps": 1.15
+    },
+    {
+      "from": "ring_sw",
+      "to": "podium_south_mid",
+      "width_m": 3.2,
+      "speed_cap_mps": 1.15
+    },
+    {
+      "from": "ring_se",
+      "to": "podium_south_mid",
+      "width_m": 3.2,
+      "speed_cap_mps": 1.15
+    },
+    {
+      "from": "ring_nw",
+      "to": "podium_north_mid",
+      "width_m": 3.2,
+      "speed_cap_mps": 1.15
+    },
+    {
+      "from": "ring_ne",
+      "to": "podium_north_mid",
+      "width_m": 3.2,
+      "speed_cap_mps": 1.15
+    },
+    {
+      "from": "ring_se",
+      "to": "ring_ne",
+      "width_m": 6.5,
+      "speed_cap_mps": 1.35
+    },
+    {
+      "from": "ring_sw",
+      "to": "ring_nw",
+      "width_m": 6.5,
+      "speed_cap_mps": 1.35
+    },
+    {
+      "from": "ring_ne",
+      "to": "ring_nw",
+      "width_m": 6.5,
+      "speed_cap_mps": 1.35
+    },
+    {
+      "from": "ring_se",
+      "to": "b1_ramp_east_bottom",
+      "width_m": 6.0,
+      "speed_cap_mps": 0.9,
+      "ramp_pct": 10.0
+    },
+    {
+      "from": "b1_ramp_east_bottom",
+      "to": "b1_aisle_east",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "b1_aisle_east",
+      "to": "b1_center_hub",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "b1_center_hub",
+      "to": "b1_aisle_west",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "b1_aisle_west",
+      "to": "b1_ramp_west_bottom",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "b1_ramp_west_bottom",
+      "to": "ring_nw",
+      "width_m": 6.0,
+      "speed_cap_mps": 0.9,
+      "ramp_pct": 10.0
+    },
+    {
+      "from": "b1_center_hub",
+      "to": "b1_aisle_south",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "b1_center_hub",
+      "to": "b1_aisle_north",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "b1_aisle_east",
+      "to": "b1_owc_waste_bay",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.15
+    },
+    {
+      "from": "podium_south_mid",
+      "to": "T1_lobby_g",
+      "width_m": 2.4,
+      "speed_cap_mps": 1.05
+    },
+    {
+      "from": "b1_aisle_south",
+      "to": "T1_lift_b1",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "T1_lift_b1",
+      "to": "T1_f12_lift",
+      "type": "elevator_shaft",
+      "door_width_m": 1.05
+    },
+    {
+      "from": "T1_f12_lift",
+      "to": "T1_flat_1201",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T1_f12_lift",
+      "to": "T1_flat_1202",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T1_f12_lift",
+      "to": "T1_flat_1203",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T1_f12_lift",
+      "to": "T1_flat_1204",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T1_f12_lift",
+      "to": "T1_flat_1205",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T1_f12_lift",
+      "to": "T1_flat_1206",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T1_f12_lift",
+      "to": "T1_flat_1207",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T1_f12_lift",
+      "to": "T1_flat_1208",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "podium_south_mid",
+      "to": "T2_lobby_g",
+      "width_m": 2.4,
+      "speed_cap_mps": 1.05
+    },
+    {
+      "from": "b1_aisle_south",
+      "to": "T2_lift_b1",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "podium_south_mid",
+      "to": "T3_lobby_g",
+      "width_m": 2.4,
+      "speed_cap_mps": 1.05
+    },
+    {
+      "from": "b1_aisle_south",
+      "to": "T3_lift_b1",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "podium_south_mid",
+      "to": "T4_lobby_g",
+      "width_m": 2.4,
+      "speed_cap_mps": 1.05
+    },
+    {
+      "from": "b1_aisle_south",
+      "to": "T4_lift_b1",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "podium_north_mid",
+      "to": "T5_lobby_g",
+      "width_m": 2.4,
+      "speed_cap_mps": 1.05
+    },
+    {
+      "from": "b1_aisle_north",
+      "to": "T5_lift_b1",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "T5_lift_b1",
+      "to": "T5_f12_lift",
+      "type": "elevator_shaft",
+      "door_width_m": 1.05
+    },
+    {
+      "from": "T5_f12_lift",
+      "to": "T5_flat_1201",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T5_f12_lift",
+      "to": "T5_flat_1202",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T5_f12_lift",
+      "to": "T5_flat_1203",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T5_f12_lift",
+      "to": "T5_flat_1204",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T5_f12_lift",
+      "to": "T5_flat_1205",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T5_f12_lift",
+      "to": "T5_flat_1206",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T5_f12_lift",
+      "to": "T5_flat_1207",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "T5_f12_lift",
+      "to": "T5_flat_1208",
+      "width_m": 1.25,
+      "speed_cap_mps": 0.75
+    },
+    {
+      "from": "podium_north_mid",
+      "to": "T6_lobby_g",
+      "width_m": 2.4,
+      "speed_cap_mps": 1.05
+    },
+    {
+      "from": "b1_aisle_north",
+      "to": "T6_lift_b1",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "podium_north_mid",
+      "to": "T7_lobby_g",
+      "width_m": 2.4,
+      "speed_cap_mps": 1.05
+    },
+    {
+      "from": "b1_aisle_north",
+      "to": "T7_lift_b1",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    },
+    {
+      "from": "podium_north_mid",
+      "to": "T8_lobby_g",
+      "width_m": 2.4,
+      "speed_cap_mps": 1.05
+    },
+    {
+      "from": "b1_aisle_north",
+      "to": "T8_lift_b1",
+      "width_m": 6.0,
+      "speed_cap_mps": 1.25
+    }
+  ]
+}

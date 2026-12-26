@@ -1,0 +1,671 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="guardbot_cam">
+  <link name="base_footprint" />
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0.34" rpy="0 0 0" />
+      <mass value="46.0" />
+      <inertia ixx="6.44958" ixy="0" ixz="0" iyy="7.01998" iyz="0" izz="2.97467" />
+    </inertial>
+    <visual name="guardbot_cam_body_mesh">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../assets/meshes/guardbot_cam.obj" scale="1 1 1" />
+      </geometry>
+      <material name="guardbot_armor_navy">
+        <color rgba="0.10 0.16 0.26 1.0" />
+      </material>
+    </visual>
+    <collision name="body_collision">
+      <origin xyz="0 0 0.665" rpy="0 0 0" />
+      <geometry>
+        <box size="0.68 0.56 1.17" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="steer_fl_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="0.9" />
+      <inertia ixx="0.00123" ixy="0" ixz="0" iyy="0.00123" iyz="0" izz="0.00096" />
+    </inertial>
+  </link>
+  <joint name="steer_fl_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="steer_fl_link" />
+    <origin xyz="0.24 0.23 0.14" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="35.0" velocity="3.2" />
+  </joint>
+  <link name="wheel_fl_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="2.8" />
+      <inertia ixx="0.01961" ixy="0" ixz="0" iyy="0.03659" iyz="0" izz="0.01961" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../assets/meshes/hydbot_4w_wheel.obj" scale="1.1667 1.1538 1.1667" />
+      </geometry>
+      <material name="non_marking_tpr">
+        <color rgba="0.18 0.20 0.22 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.075" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_fl_joint" type="continuous">
+    <parent link="steer_fl_link" />
+    <child link="wheel_fl_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="steer_fr_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="0.9" />
+      <inertia ixx="0.00123" ixy="0" ixz="0" iyy="0.00123" iyz="0" izz="0.00096" />
+    </inertial>
+  </link>
+  <joint name="steer_fr_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="steer_fr_link" />
+    <origin xyz="0.24 -0.23 0.14" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="35.0" velocity="3.2" />
+  </joint>
+  <link name="wheel_fr_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="2.8" />
+      <inertia ixx="0.01961" ixy="0" ixz="0" iyy="0.03659" iyz="0" izz="0.01961" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../assets/meshes/hydbot_4w_wheel.obj" scale="1.1667 1.1538 1.1667" />
+      </geometry>
+      <material name="non_marking_tpr">
+        <color rgba="0.18 0.20 0.22 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.075" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_fr_joint" type="continuous">
+    <parent link="steer_fr_link" />
+    <child link="wheel_fr_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="steer_rl_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="0.9" />
+      <inertia ixx="0.00123" ixy="0" ixz="0" iyy="0.00123" iyz="0" izz="0.00096" />
+    </inertial>
+  </link>
+  <joint name="steer_rl_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="steer_rl_link" />
+    <origin xyz="-0.24 0.23 0.14" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="35.0" velocity="3.2" />
+  </joint>
+  <link name="wheel_rl_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="2.8" />
+      <inertia ixx="0.01961" ixy="0" ixz="0" iyy="0.03659" iyz="0" izz="0.01961" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../assets/meshes/hydbot_4w_wheel.obj" scale="1.1667 1.1538 1.1667" />
+      </geometry>
+      <material name="non_marking_tpr">
+        <color rgba="0.18 0.20 0.22 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.075" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_rl_joint" type="continuous">
+    <parent link="steer_rl_link" />
+    <child link="wheel_rl_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="steer_rr_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="0.9" />
+      <inertia ixx="0.00123" ixy="0" ixz="0" iyy="0.00123" iyz="0" izz="0.00096" />
+    </inertial>
+  </link>
+  <joint name="steer_rr_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="steer_rr_link" />
+    <origin xyz="-0.24 -0.23 0.14" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="35.0" velocity="3.2" />
+  </joint>
+  <link name="wheel_rr_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="2.8" />
+      <inertia ixx="0.01961" ixy="0" ixz="0" iyy="0.03659" iyz="0" izz="0.01961" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../assets/meshes/hydbot_4w_wheel.obj" scale="1.1667 1.1538 1.1667" />
+      </geometry>
+      <material name="non_marking_tpr">
+        <color rgba="0.18 0.20 0.22 1.0" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.14" length="0.075" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wheel_rr_joint" type="continuous">
+    <parent link="steer_rr_link" />
+    <child link="wheel_rr_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="ptz_pan_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="1.4" />
+      <inertia ixx="0.00747" ixy="0" ixz="0" iyy="0.00747" iyz="0" izz="0.01344" />
+    </inertial>
+  </link>
+  <joint name="ptz_pan_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="ptz_pan_link" />
+    <origin xyz="0 0 1.12" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+  </joint>
+  <link name="ptz_tilt_link">
+    <inertial>
+      <origin xyz="0 0 0.0" rpy="0 0 0" />
+      <mass value="0.9" />
+      <inertia ixx="0.003" ixy="0" ixz="0" iyy="0.003" iyz="0" izz="0.00384" />
+    </inertial>
+  </link>
+  <joint name="ptz_tilt_joint" type="revolute">
+    <parent link="ptz_pan_link" />
+    <child link="ptz_tilt_link" />
+    <origin xyz="0 0 0.06" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.5236" upper="1.0472" effort="10.0" velocity="2.5" />
+  </joint>
+  <link name="cam_ptz_360_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_ptz_360_joint" type="fixed">
+    <parent link="ptz_tilt_link" />
+    <child link="cam_ptz_360_link" />
+    <origin xyz="0.08 0.0 0.0" rpy="0.0 0.0 0.0" />
+  </joint>
+  <gazebo reference="cam_ptz_360_link">
+    <sensor name="cam_ptz_360" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/guardbot_cam/cam_ptz_360/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.1345</horizontal_fov>
+        <image>
+          <width>1920</width>
+          <height>1080</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>120.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="cam_ptz_night_ir_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_ptz_night_ir_joint" type="fixed">
+    <parent link="ptz_tilt_link" />
+    <child link="cam_ptz_night_ir_link" />
+    <origin xyz="0.08 0.03 -0.02" rpy="0.0 0.0 0.0" />
+  </joint>
+  <gazebo reference="cam_ptz_night_ir_link">
+    <sensor name="cam_ptz_night_ir" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/guardbot_cam/cam_ptz_night_ir/image_raw</topic>
+      <camera>
+        <horizontal_fov>1.5708</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>80.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="cam_front_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_front_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="cam_front_link" />
+    <origin xyz="0.17 0.0 0.96" rpy="0.0 0.1745 0.0" />
+  </joint>
+  <gazebo reference="cam_front_link">
+    <sensor name="cam_front" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/guardbot_cam/cam_front/image_raw</topic>
+      <camera>
+        <horizontal_fov>2.0944</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>65.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="cam_rear_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_rear_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="cam_rear_link" />
+    <origin xyz="-0.17 0.0 0.96" rpy="0.0 0.1745 3.1416" />
+  </joint>
+  <gazebo reference="cam_rear_link">
+    <sensor name="cam_rear" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/guardbot_cam/cam_rear/image_raw</topic>
+      <camera>
+        <horizontal_fov>2.0944</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>65.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="cam_left_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_left_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="cam_left_link" />
+    <origin xyz="0.0 0.17 0.96" rpy="0.0 0.2094 1.5708" />
+  </joint>
+  <gazebo reference="cam_left_link">
+    <sensor name="cam_left" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/guardbot_cam/cam_left/image_raw</topic>
+      <camera>
+        <horizontal_fov>2.0944</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>65.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="cam_right_link">
+    <visual>
+      <geometry>
+        <box size="0.03 0.04 0.03" />
+      </geometry>
+      <material name="camera_lens">
+        <color rgba="0.06 0.09 0.14 1.0" />
+      </material>
+    </visual>
+  </link>
+  <joint name="cam_right_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="cam_right_link" />
+    <origin xyz="0.0 -0.17 0.96" rpy="0.0 0.2094 -1.5708" />
+  </joint>
+  <gazebo reference="cam_right_link">
+    <sensor name="cam_right" type="camera">
+      <always_on>1</always_on>
+      <update_rate>30</update_rate>
+      <topic>/guardbot_cam/cam_right/image_raw</topic>
+      <camera>
+        <horizontal_fov>2.0944</horizontal_fov>
+        <image>
+          <width>1280</width>
+          <height>720</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.06</near>
+          <far>65.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+  <link name="led_floodlight_left_link" />
+  <joint name="led_floodlight_left_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="led_floodlight_left_link" />
+    <origin xyz="0.11 0.21 0.92" rpy="0 0.12 0" />
+  </joint>
+  <link name="led_floodlight_right_link" />
+  <joint name="led_floodlight_right_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="led_floodlight_right_link" />
+    <origin xyz="0.11 -0.21 0.92" rpy="0 0.12 0" />
+  </joint>
+  <link name="ultrasonic_0_link" />
+  <joint name="ultrasonic_0_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_0_link" />
+    <origin xyz="0.35 0.16 0.22" rpy="0 0 0.0" />
+  </joint>
+  <gazebo reference="ultrasonic_0_link">
+    <sensor name="ultrasonic_0" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/guardbot_cam/ultrasonic_0/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.50</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_1_link" />
+  <joint name="ultrasonic_1_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_1_link" />
+    <origin xyz="0.35 -0.16 0.22" rpy="0 0 0.0" />
+  </joint>
+  <gazebo reference="ultrasonic_1_link">
+    <sensor name="ultrasonic_1" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/guardbot_cam/ultrasonic_1/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.50</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_2_link" />
+  <joint name="ultrasonic_2_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_2_link" />
+    <origin xyz="0.22 0.29 0.22" rpy="0 0 0.7854" />
+  </joint>
+  <gazebo reference="ultrasonic_2_link">
+    <sensor name="ultrasonic_2" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/guardbot_cam/ultrasonic_2/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.50</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_3_link" />
+  <joint name="ultrasonic_3_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_3_link" />
+    <origin xyz="0.22 -0.29 0.22" rpy="0 0 -0.7854" />
+  </joint>
+  <gazebo reference="ultrasonic_3_link">
+    <sensor name="ultrasonic_3" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/guardbot_cam/ultrasonic_3/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.50</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_4_link" />
+  <joint name="ultrasonic_4_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_4_link" />
+    <origin xyz="-0.22 0.29 0.22" rpy="0 0 2.3562" />
+  </joint>
+  <gazebo reference="ultrasonic_4_link">
+    <sensor name="ultrasonic_4" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/guardbot_cam/ultrasonic_4/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.50</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_5_link" />
+  <joint name="ultrasonic_5_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_5_link" />
+    <origin xyz="-0.22 -0.29 0.22" rpy="0 0 -2.3562" />
+  </joint>
+  <gazebo reference="ultrasonic_5_link">
+    <sensor name="ultrasonic_5" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/guardbot_cam/ultrasonic_5/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.50</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_6_link" />
+  <joint name="ultrasonic_6_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_6_link" />
+    <origin xyz="-0.35 0.16 0.22" rpy="0 0 3.1416" />
+  </joint>
+  <gazebo reference="ultrasonic_6_link">
+    <sensor name="ultrasonic_6" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/guardbot_cam/ultrasonic_6/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.50</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="ultrasonic_7_link" />
+  <joint name="ultrasonic_7_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="ultrasonic_7_link" />
+    <origin xyz="-0.35 -0.16 0.22" rpy="0 0 3.1416" />
+  </joint>
+  <gazebo reference="ultrasonic_7_link">
+    <sensor name="ultrasonic_7" type="gpu_lidar">
+      <always_on>1</always_on>
+      <update_rate>20</update_rate>
+      <topic>/guardbot_cam/ultrasonic_7/range</topic>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>5</samples>
+            <min_angle>-0.22</min_angle>
+            <max_angle>0.22</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.05</min>
+          <max>3.50</max>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+  <link name="imu_link" />
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <origin xyz="0 0 0.38" rpy="0 0 0" />
+  </joint>
+  <gazebo reference="imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>1</always_on>
+      <update_rate>200</update_rate>
+      <topic>/guardbot_cam/imu/data</topic>
+    </sensor>
+  </gazebo>
+  <gazebo>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher">
+      <odom_frame>odom</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_topic>/guardbot_cam/odom</odom_topic>
+    </plugin>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher" />
+  </gazebo>
+</robot>

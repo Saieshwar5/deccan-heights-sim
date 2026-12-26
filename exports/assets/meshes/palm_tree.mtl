@@ -1,0 +1,49 @@
+# Material library for palm_tree
+newmtl planter_stone
+Kd 0.620 0.440 0.320
+Ks 0.120 0.120 0.120
+Ns 18.0
+d 1.000
+illum 2
+
+newmtl soil_dark
+Kd 0.260 0.200 0.150
+Ks 0.050 0.050 0.050
+Ns 10.0
+d 1.000
+illum 2
+
+newmtl trunk_bark
+Kd 0.500 0.440 0.380
+Ks 0.100 0.100 0.100
+Ns 14.0
+d 1.000
+illum 2
+
+newmtl crownshaft
+Kd 0.240 0.500 0.200
+Ks 0.180 0.200 0.150
+Ns 28.0
+d 1.000
+illum 2
+
+newmtl frond_green
+Kd 0.140 0.460 0.160
+Ks 0.160 0.220 0.140
+Ns 30.0
+d 1.000
+illum 2
+
+newmtl frond_bright
+Kd 0.220 0.580 0.200
+Ks 0.180 0.240 0.160
+Ns 32.0
+d 1.000
+illum 2
+
+newmtl coconut_brown
+Kd 0.360 0.240 0.120
+Ks 0.140 0.120 0.100
+Ns 22.0
+d 1.000
+illum 2

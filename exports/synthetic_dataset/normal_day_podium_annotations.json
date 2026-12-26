@@ -1,0 +1,60 @@
+{
+  "frame": "normal_day_podium",
+  "lighting": "hyderabad_noon",
+  "level": "G",
+  "robot_pose": {
+    "x": 198.0,
+    "y": 12.0,
+    "z": 0.0,
+    "yaw_rad": 1.57
+  },
+  "camera": {
+    "model": "global_shutter_stereo_left",
+    "width": 320,
+    "height": 180,
+    "hfov_deg": 110
+  },
+  "files": {
+    "rgb": "normal_day_podium_rgb.png",
+    "depth": "normal_day_podium_depth.png",
+    "semantic": "normal_day_podium_semantic.png"
+  },
+  "objects": [
+    {
+      "id": "puddle_1",
+      "class": "puddle",
+      "semantic_id": 7,
+      "distance_m": 14.0,
+      "bbox_xyxy": [
+        168,
+        84,
+        198,
+        88
+      ]
+    },
+    {
+      "id": "scooter_2",
+      "class": "scooter",
+      "semantic_id": 3,
+      "distance_m": 9.51,
+      "bbox_xyxy": [
+        18,
+        73,
+        30,
+        91
+      ]
+    },
+    {
+      "id": "sb_service_gate",
+      "class": "speed_breaker",
+      "semantic_id": 4,
+      "distance_m": 6.0,
+      "bbox_xyxy": [
+        84,
+        93,
+        236,
+        97
+      ]
+    }
+  ]
+}

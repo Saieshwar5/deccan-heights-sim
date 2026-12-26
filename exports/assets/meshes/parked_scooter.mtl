@@ -1,0 +1,4 @@
+newmtl scooter_mat
+Kd 0.250 0.320 0.420
+Ks 0.25 0.25 0.25
+Ns 64.0

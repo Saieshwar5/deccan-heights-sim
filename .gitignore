@@ -1,0 +1,20 @@
+# Python caches & virtualenvs
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# ROS 2 build artifacts (user builds locally with colcon)
+exports/ros2_ws/build/
+exports/ros2_ws/install/
+exports/ros2_ws/log/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log

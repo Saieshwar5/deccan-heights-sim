@@ -1,0 +1,43 @@
+# Material library for tower_30f_modular
+newmtl facade_concrete
+Kd 0.880 0.850 0.800
+Ks 0.120 0.120 0.120
+Ns 24.0
+d 1.000
+illum 2
+map_Kd ../textures_hd/tower_facade_hd_albedo.png
+
+newmtl slab_ledge
+Kd 0.760 0.740 0.700
+Ks 0.150 0.150 0.150
+Ns 20.0
+d 1.000
+illum 2
+
+newmtl balcony_glass
+Kd 0.200 0.340 0.460
+Ks 0.700 0.780 0.850
+Ns 140.0
+d 0.820
+illum 2
+
+newmtl portico_stone
+Kd 0.340 0.360 0.400
+Ks 0.350 0.350 0.380
+Ns 64.0
+d 1.000
+illum 2
+
+newmtl rooftop_metal
+Kd 0.520 0.560 0.600
+Ks 0.600 0.600 0.640
+Ns 96.0
+d 1.000
+illum 2
+
+newmtl aviation_red
+Kd 0.920 0.140 0.120
+Ks 0.500 0.500 0.500
+Ns 90.0
+d 1.000
+illum 2

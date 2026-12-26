@@ -1,0 +1,36 @@
+{
+  "frame": "monsoon_wet_puddles",
+  "lighting": "monsoon_overcast",
+  "level": "G",
+  "robot_pose": {
+    "x": 174.0,
+    "y": 82.0,
+    "z": 0.0,
+    "yaw_rad": -1.57
+  },
+  "camera": {
+    "model": "global_shutter_stereo_left",
+    "width": 320,
+    "height": 180,
+    "hfov_deg": 110
+  },
+  "files": {
+    "rgb": "monsoon_wet_puddles_rgb.png",
+    "depth": "monsoon_wet_puddles_depth.png",
+    "semantic": "monsoon_wet_puddles_semantic.png"
+  },
+  "objects": [
+    {
+      "id": "glass_T3",
+      "class": "glass_door",
+      "semantic_id": 6,
+      "distance_m": 8.4,
+      "bbox_xyxy": [
+        139,
+        49,
+        179,
+        92
+      ]
+    }
+  ]
+}
