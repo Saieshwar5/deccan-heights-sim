@@ -1,0 +1,57 @@
+# Material library for human_security_guard
+
+newmtl aluminum
+Ka 0.1900 0.1950 0.2025
+Kd 0.7600 0.7800 0.8100
+Ks 0.7500 0.7500 0.7800
+Ns 130.00
+d 1.0000
+illum 2
+
+newmtl brass
+Ka 0.2050 0.1650 0.0650
+Kd 0.8200 0.6600 0.2600
+Ks 0.8500 0.7500 0.4200
+Ns 180.00
+d 1.0000
+illum 2
+
+newmtl cloth_navy
+Ka 0.0300 0.0500 0.0900
+Kd 0.1200 0.2000 0.3600
+Ks 0.0800 0.0800 0.1000
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl plastic_dark
+Ka 0.0400 0.0425 0.0475
+Kd 0.1600 0.1700 0.1900
+Ks 0.2200 0.2200 0.2400
+Ns 36.00
+d 1.0000
+illum 2
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl skin_indian_2
+Ka 0.1450 0.0950 0.0675
+Kd 0.5800 0.3800 0.2700
+Ks 0.1400 0.1200 0.1000
+Ns 22.00
+d 1.0000
+illum 2
+
+newmtl wood_dark
+Ka 0.0700 0.0400 0.0225
+Kd 0.2800 0.1600 0.0900
+Ks 0.2200 0.1800 0.1400
+Ns 38.00
+d 1.0000
+illum 2

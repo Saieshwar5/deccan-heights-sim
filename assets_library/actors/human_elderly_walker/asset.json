@@ -1,0 +1,29 @@
+{
+  "id": "human_elderly_walker",
+  "category": "actors",
+  "dims_m": [
+    0.54,
+    0.48,
+    1.64
+  ],
+  "actual_bbox_m": [
+    0.54,
+    0.504,
+    1.65509
+  ],
+  "semantic_id": 12,
+  "semantic_name": "human_elderly",
+  "triangle_count": 2272,
+  "collision_triangle_count": 40,
+  "vertex_count": 1638,
+  "movable_parts": [
+    "leg_l",
+    "leg_r"
+  ],
+  "traps": [
+    "slow_speed_needs_early_yield"
+  ],
+  "friction": 0.65,
+  "mass_kg": 62.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

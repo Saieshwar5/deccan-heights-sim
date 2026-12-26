@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="pet_dog_leash_pair">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.8578 0 0 0</pose>
+        <mass>78.000</mass>
+        <inertia>
+          <ixx>20.83604</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>55.69910</iyy><iyz>0</iyz>
+          <izz>38.27067</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.650</mu>
+              <mu2>0.650</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

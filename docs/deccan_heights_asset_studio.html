@@ -1,0 +1,2161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DeccanHeights_Sim v4 — GPU WebGL2 Modular Asset Studio &amp; 3-Arena Inspector</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #111827;
+    --card: #161f31;
+    --card-hover: #1e293b;
+    --border: #263348;
+    --text: #e5edf8;
+    --muted: #8ea0b8;
+    --primary: #38bdf8;
+    --primary-fg: #06131f;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --violet: #a855f7;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+    font-size: 13px;
+    user-select: none;
+  }
+  .app { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+
+  /* HEADER */
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+    flex-shrink: 0; flex-wrap: wrap; z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #fff; font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
+  }
+  .brand-title { font-weight: 700; font-size: 14px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .badge-emerald { background: rgba(16,185,129,0.14); color: #34d399; border-color: rgba(16,185,129,0.35); }
+  .badge-sky { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
+  .badge-amber { background: rgba(245,158,11,0.14); color: #fbbf24; border-color: rgba(245,158,11,0.35); }
+  .badge-rose { background: rgba(244,63,94,0.16); color: #fda4af; border-color: rgba(244,63,94,0.40); }
+
+  .tab-bar {
+    display: inline-flex; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 3px; gap: 3px;
+  }
+  .tab-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 6px 13px; border-radius: 7px; font-weight: 600; font-size: 12px;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn[data-active="true"] {
+    background: var(--primary); color: var(--primary-fg);
+    box-shadow: 0 2px 8px rgba(56,189,248,0.30);
+  }
+
+  .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  select, input[type="text"] {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 9px; font-size: 12px; outline: none;
+  }
+  select:focus, input[type="text"]:focus { border-color: var(--primary); }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.14s ease; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { background: var(--card-hover); border-color: #3a4c6a; }
+  .btn[data-active="true"] { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  .btn-sm { padding: 4px 8px; font-size: 11px; }
+
+  /* MAIN SPLIT */
+  .workspace { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+  .viewport-wrap { flex: 1; position: relative; min-width: 0; background: #070a10; }
+  canvas#glCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+  /* OVERLAYS ON VIEWPORT */
+  .hud-top-left {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: calc(100% - 240px);
+  }
+  .hud-pill-group {
+    display: inline-flex; background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px;
+  }
+  .hud-top-right {
+    position: absolute; top: 10px; right: 10px; z-index: 10;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none;
+  }
+  .hud-stat-box {
+    background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 9px; padding: 6px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px;
+    color: var(--text); pointer-events: auto;
+  }
+
+  /* ROBOT POV RETICLE & SENSOR ALERTS */
+  .pov-overlay {
+    position: absolute; inset: 0; pointer-events: none; z-index: 8; display: none;
+  }
+  .pov-overlay.active { display: block; }
+  .pov-crosshair {
+    position: absolute; top: 50%; left: 50%; width: 46px; height: 46px;
+    transform: translate(-50%, -50%); border: 1.5px solid rgba(56,189,248,0.65); border-radius: 50%;
+  }
+  .pov-crosshair::before, .pov-crosshair::after {
+    content: ""; position: absolute; background: rgba(56,189,248,0.75);
+  }
+  .pov-crosshair::before { left: 50%; top: -8px; width: 1.5px; height: 62px; transform: translateX(-50%); }
+  .pov-crosshair::after { top: 50%; left: -8px; height: 1.5px; width: 62px; transform: translateY(-50%); }
+  .pov-bar {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(10, 15, 25, 0.86); backdrop-filter: blur(8px);
+    border: 1px solid rgba(56,189,248,0.45); border-radius: 10px; padding: 7px 14px;
+    display: flex; align-items: center; gap: 14px; font-family: ui-monospace, monospace; font-size: 11px;
+  }
+  .pov-alerts {
+    position: absolute; top: 56px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+  }
+
+  /* DRIVE PAD BOTTOM LEFT (TAB 2) */
+  .drive-pad {
+    position: absolute; bottom: 12px; left: 12px; z-index: 12;
+    background: rgba(17, 24, 39, 0.90); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 11px; padding: 8px;
+    display: none; flex-direction: column; gap: 6px;
+  }
+  .drive-pad.active { display: flex; }
+  .dpad-grid { display: grid; grid-template-columns: repeat(3, 34px); gap: 4px; justify-content: center; }
+  .dpad-btn {
+    height: 30px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  .dpad-btn:active, .dpad-btn.pressed { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+  /* RIGHT INSPECTOR SIDEBAR */
+  aside.inspector {
+    width: 370px; max-width: 42vw; background: var(--panel);
+    border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0;
+  }
+  .insp-section { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .insp-scroll { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .insp-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+
+  .cat-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .asset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 280px; overflow-y: auto; padding-right: 2px; }
+  .asset-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 8px; cursor: pointer; transition: all 0.12s ease; text-align: left;
+  }
+  .asset-card:hover { background: var(--card-hover); border-color: #425573; }
+  .asset-card[data-selected="true"] {
+    border-color: var(--primary); background: rgba(56, 189, 248, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
+  .asset-card-name { font-weight: 600; font-size: 11.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .asset-card-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 3px; font-size: 10px; color: var(--muted); }
+  .swatch { width: 9px; height: 9px; border-radius: 3px; display: inline-block; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
+
+  .spec-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .kv-box { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; }
+  .kv-label { font-size: 10px; color: var(--muted); }
+  .kv-val { font-size: 12px; font-weight: 700; font-family: ui-monospace, monospace; margin-top: 1px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .path-box {
+    background: #080c14; border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 8px; font-family: ui-monospace, monospace; font-size: 10.5px;
+    color: #93c5fd; word-break: break-all; line-height: 1.45;
+  }
+
+  .slider-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--primary); }
+
+  .arena-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 10px; cursor: pointer; transition: all 0.14s ease;
+  }
+  .arena-card:hover { background: var(--card-hover); }
+  .arena-card[data-selected="true"] { border-color: var(--primary); background: rgba(56, 189, 248, 0.12); }
+
+  .hidden { display: none !important; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #2d3d57; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP COMMAND BAR -->
+  <header>
+    <div class="brand">
+      <div class="logo">DH4</div>
+      <div>
+        <div class="brand-title">
+          DeccanHeights_Sim v4 — Modular Asset Studio &amp; 3-Arena Inspector
+          <span class="badge badge-emerald">WebGL2 GPU · Zero-Dep</span>
+          <span class="badge badge-sky">39 Smart Assets + HydBot-4W</span>
+        </div>
+        <div class="brand-sub">28-Class Indian Society Taxonomy · 10 Real Indian Floorings · Articulated Parts · 1st-Person Stereo POV</div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button id="tabBtnStudio" class="tab-btn" data-active="true">1. Modular Asset Inspector (40)</button>
+      <button id="tabBtnArenas" class="tab-btn" data-active="false">2. 3-Arena Walkthrough &amp; Robot POV</button>
+    </div>
+
+    <div class="header-controls">
+      <select id="selShader" title="Render Shader Mode">
+        <option value="0">Shader: PBR Lit 3D</option>
+        <option value="1">Shader: 28-Class Semantic</option>
+        <option value="2">Shader: Metric Depth (0..36m)</option>
+      </select>
+      <button id="btnToggleBBox" class="btn" data-active="false">Collision Boxes</button>
+      <button id="btnToggleAnim" class="btn" data-active="true">Animate Parts: ON</button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <!-- GPU WEBGL2 CANVAS VIEWPORT -->
+    <div class="viewport-wrap">
+      <canvas id="glCanvas"></canvas>
+
+      <!-- FLOATING TOP-LEFT CONTROLS -->
+      <div class="hud-top-left">
+        <!-- Studio Cam Presets (Tab 1) -->
+        <div id="hudStudioCams" class="hud-pill-group">
+          <button class="btn btn-sm" data-cam-preset="iso">Iso</button>
+          <button class="btn btn-sm" data-cam-preset="front">Front (+X)</button>
+          <button class="btn btn-sm" data-cam-preset="side">Side (+Y)</button>
+          <button class="btn btn-sm" data-cam-preset="top">Top (+Z)</button>
+        </div>
+
+        <!-- Arena Controls (Tab 2) -->
+        <div id="hudArenaCams" class="hud-pill-group hidden">
+          <button id="btnArenaCamOrbit" class="btn btn-sm" data-active="true">3D Orbit</button>
+          <button id="btnArenaCamPOV" class="btn btn-sm" data-active="false">HydBot 1st-Person POV</button>
+          <button id="btnArenaCamChase" class="btn btn-sm" data-active="false">Chase Bot</button>
+        </div>
+
+        <select id="selLighting" class="hidden" title="Arena Lighting Preset">
+          <option value="hyderabad_noon">Hyderabad Noon (100k lux)</option>
+          <option value="sunset_glare">Sunset Glare (24k lux)</option>
+          <option value="monsoon_overcast">Monsoon Overcast (Wet μ=0.22)</option>
+          <option value="night_patrol">Night Patrol (25 lux + LEDs)</option>
+          <option value="b1_blackout">B1 Blackout (Emergency + LEDs)</option>
+        </select>
+
+        <button id="btnCutaway" class="btn btn-sm hidden" data-active="true" title="Hide ceiling slab in Orbit view to inspect interior">Cutaway Ceiling: ON</button>
+      </div>
+
+      <!-- FLOATING TOP-RIGHT TELEMETRY -->
+      <div class="hud-top-right">
+        <div id="hudFps" class="hud-stat-box">WebGL2 · 60 FPS · 0 tris</div>
+        <div id="hudHint" class="hud-stat-box" style="color:var(--muted)">Drag: Orbit · Right/Shift-Drag: Pan · Scroll: Zoom</div>
+      </div>
+
+      <!-- HYDBOT-4W 1ST-PERSON STEREO POV OVERLAY -->
+      <div id="povOverlay" class="pov-overlay">
+        <div class="pov-crosshair"></div>
+        <div id="povAlerts" class="pov-alerts"></div>
+        <div class="pov-bar">
+          <span>CAM: <b>HydBot-4W Stereo (z=0.88m · 110° HFOV)</b></span>
+          <span>SPEED: <b id="povSpeed">0.00 m/s</b></span>
+          <span>NEAREST OBSTACLE: <b id="povClearance" style="color:#34d399">-- m</b></span>
+          <span>POSE: <b id="povPose">(0.0, 0.0)</b></span>
+        </div>
+      </div>
+
+      <!-- WASD ON-SCREEN DRIVE PAD (TAB 2) -->
+      <div id="drivePad" class="drive-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)">
+          <span><b style="color:var(--text)">Drive HydBot-4W</b> (WASD)</span>
+          <button id="btnRespawnBot" class="btn btn-sm" style="padding:2px 6px">Reset</button>
+        </div>
+        <div class="dpad-grid">
+          <div></div>
+          <button class="dpad-btn" data-key="KeyW">W</button>
+          <div></div>
+          <button class="dpad-btn" data-key="KeyA">A</button>
+          <button class="dpad-btn" data-key="KeyS">S</button>
+          <button class="dpad-btn" data-key="KeyD">D</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT INSPECTOR SIDEBAR -->
+    <aside class="inspector">
+
+      <!-- TAB 1 SIDEBAR: MODULAR ASSET INSPECTOR -->
+      <div id="sideStudio" style="display:flex;flex-direction:column;height:100%;min-height:0">
+        <div class="insp-section">
+          <div class="insp-title">39 Modular Smart Assets + HydBot-4W</div>
+          <input id="inpSearchAsset" type="text" placeholder="Search SUV, lift, rangoli, dog, grill, hose..." style="width:100%" />
+          <div id="catPills" class="cat-pills"></div>
+        </div>
+
+        <div class="insp-section" style="padding-top:8px;padding-bottom:8px">
+          <div id="assetGrid" class="asset-grid"></div>
+        </div>
+
+        <div class="insp-scroll">
+          <div class="spec-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+              <div>
+                <div id="specName" style="font-size:14px;font-weight:700">indian_suv_creta</div>
+                <div id="specCat" style="font-size:11px;color:var(--muted)">Category: vehicles</div>
+              </div>
+              <span id="specSemBadge" class="badge badge-sky">ID 1 · car</span>
+            </div>
+
+            <div class="kv-grid">
+              <div class="kv-box">
+                <div class="kv-label">Dimensions (L × W × H)</div>
+                <div id="specDims" class="kv-val">4.35 × 1.82 × 1.66 m</div>
+              </div>
+              <div class="kv-box">
+                <div class="kv-label">Mass / Traversable</div>
+                <div id="specMass" class="kv-val">1420 kg · NO</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="insp-title">Articulated Movable Parts</div>
+              <div id="specParts" class="chip-row"></div>
+              <div class="slider-row" style="margin-top:8px">
+                <span style="color:var(--muted)">Manual Pose:</span>
+                <input id="rngArticulate" type="range" min="0" max="100" value="65" />
+                <span id="lblArticulate" style="font-family:monospace;width:34px;text-align:right">65%</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="insp-title">Indian Society Sensor Traps</div>
+              <div id="specTraps" class="chip-row"></div>
+            </div>
+
+            <div>
+              <div class="insp-title">Shared Contract Paths</div>
+              <div id="specPaths" class="path-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2 SIDEBAR: 3-ARENA WALKTHROUGH & ROBOT POV -->
+      <div id="sideArenas" class="hidden" style="display:flex;flex-direction:column;height:100%;min-height:0">
+        <div class="insp-section">
+          <div class="insp-title">Select Focused Training Arena</div>
+          <div id="arenaList" style="display:flex;flex-direction:column;gap:7px"></div>
+        </div>
+
+        <div class="insp-scroll">
+          <div class="spec-card">
+            <div class="insp-title">Active Arena Blueprint &amp; Skills</div>
+            <div id="arenaDesc" style="font-size:12px;color:var(--muted);line-height:1.45"></div>
+            <div class="kv-grid">
+              <div class="kv-box">
+                <div class="kv-label">Footprint (L × W × H)</div>
+                <div id="arenaFootprint" class="kv-val">--</div>
+              </div>
+              <div class="kv-box">
+                <div class="kv-label">Instanced Assets</div>
+                <div id="arenaCount" class="kv-val">--</div>
+              </div>
+            </div>
+            <div>
+              <div class="insp-title">Primary Skills Trained</div>
+              <div id="arenaSkills" class="chip-row"></div>
+            </div>
+            <div>
+              <div class="insp-title">Real Indian Floorings &amp; Friction (μ)</div>
+              <div id="arenaFloors" class="chip-row"></div>
+            </div>
+          </div>
+
+          <div class="spec-card">
+            <div class="insp-title">HydBot-4W Live Telemetry &amp; Safety</div>
+            <div class="kv-grid">
+              <div class="kv-box">
+                <div class="kv-label">Robot Position (m)</div>
+                <div id="botPosBox" class="kv-val">0.00, 0.00</div>
+              </div>
+              <div class="kv-box">
+                <div class="kv-label">Heading / Speed</div>
+                <div id="botVelBox" class="kv-val">0° · 0.0 m/s</div>
+              </div>
+            </div>
+            <div>
+              <div class="insp-title">Nearby Sensor Hazards (&lt; 4.5 m)</div>
+              <div id="arenaHazardFeed" class="chip-row"></div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.4">
+              Tip: Switch to <b>HydBot 1st-Person POV</b> and press <b>W / A / S / D</b> to drive straight out of the Service Lift, weave past Rangolis &amp; outward grill doors, inspect open SUV boots in Cellar B1, or approach the frameless glass lobby!
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================================
+ * 1. SINGLE SOURCE OF TRUTH: 28 SEMANTIC CLASSES, 10 FLOORINGS, 39+1 ASSETS
+ * ============================================================================ */
+const SEMANTIC_CLASSES = [
+  { id: 0,  name: "pillar",              rgb: [168, 85, 247],  traversable: false },
+  { id: 1,  name: "car",                 rgb: [239, 68, 68],   traversable: false },
+  { id: 2,  name: "scooter",             rgb: [244, 63, 94],   traversable: false },
+  { id: 3,  name: "auto_rickshaw",       rgb: [250, 204, 21],  traversable: false },
+  { id: 4,  name: "water_tanker",        rgb: [6, 182, 212],   traversable: false },
+  { id: 5,  name: "speed_breaker",       rgb: [234, 179, 8],   traversable: true  },
+  { id: 6,  name: "glass_door",          rgb: [56, 189, 248],  traversable: false },
+  { id: 7,  name: "puddle",              rgb: [14, 165, 233],  traversable: false },
+  { id: 8,  name: "smart_locker",        rgb: [37, 99, 235],   traversable: false },
+  { id: 9,  name: "human_adult",         rgb: [249, 115, 22],  traversable: false },
+  { id: 10, name: "human_child",         rgb: [251, 146, 60],  traversable: false },
+  { id: 11, name: "human_toddler",       rgb: [253, 186, 116], traversable: false },
+  { id: 12, name: "human_elderly",       rgb: [194, 65, 12],   traversable: false },
+  { id: 13, name: "dog",                 rgb: [180, 83, 9],    traversable: false },
+  { id: 14, name: "cat",                 rgb: [217, 119, 6],   traversable: false },
+  { id: 15, name: "pet_leash_pair",      rgb: [245, 158, 11],  traversable: false },
+  { id: 16, name: "shoe_rack",           rgb: [147, 51, 234],  traversable: false },
+  { id: 17, name: "loose_footwear",      rgb: [192, 132, 252], traversable: false },
+  { id: 18, name: "potted_plant",        rgb: [34, 197, 94],   traversable: false },
+  { id: 19, name: "rangoli_nogo",        rgb: [236, 72, 153],  traversable: false },
+  { id: 20, name: "safety_grill_door",   rgb: [124, 58, 237],  traversable: false },
+  { id: 21, name: "fire_door",           rgb: [220, 38, 38],   traversable: false },
+  { id: 22, name: "lift_door",           rgb: [99, 102, 241],  traversable: false },
+  { id: 23, name: "barricade",           rgb: [248, 113, 113], traversable: false },
+  { id: 24, name: "caution_cone",        rgb: [254, 240, 138], traversable: false },
+  { id: 25, name: "water_hose_or_cable", rgb: [2, 132, 199],   traversable: false },
+  { id: 26, name: "bicycle_or_stroller", rgb: [20, 184, 166],  traversable: false },
+  { id: 27, name: "service_cart_or_bin", rgb: [16, 185, 129],  traversable: false },
+];
+
+const FLOORING_MATERIALS = {
+  vdf_basement_concrete:   { label: "VDF Concrete (B1)",       dry: 0.72, wet: 0.28, rough: 0.48, rgb: [0.42, 0.45, 0.49] },
+  grooved_ramp_concrete:   { label: "Chevron Ramp (1:10)",     dry: 0.88, wet: 0.48, rough: 0.86, rgb: [0.34, 0.37, 0.41] },
+  interlocking_pavers:     { label: "Interlocking Pavers",     dry: 0.85, wet: 0.54, rough: 0.84, rgb: [0.55, 0.51, 0.48] },
+  flamed_podium_granite:   { label: "Flamed Podium Granite",   dry: 0.82, wet: 0.42, rough: 0.65, rgb: [0.66, 0.63, 0.61] },
+  epdm_kids_rubber:        { label: "EPDM Kids Rubber",        dry: 0.90, wet: 0.60, rough: 0.90, rgb: [0.76, 0.35, 0.25] },
+  polished_lobby_marble:   { label: "Mirror Lobby Marble",     dry: 0.62, wet: 0.20, rough: 0.06, rgb: [0.87, 0.85, 0.81] },
+  kota_service_stone:      { label: "Kota Service Stone",      dry: 0.68, wet: 0.28, rough: 0.42, rgb: [0.37, 0.43, 0.42] },
+  vitrified_corridor_tile: { label: "Vitrified Tile (F12)",    dry: 0.68, wet: 0.24, rough: 0.16, rgb: [0.92, 0.90, 0.86] },
+  lift_chequered_steel:    { label: "Chequered Steel (Lift)",  dry: 0.76, wet: 0.35, rough: 0.28, rgb: [0.60, 0.64, 0.68] },
+  monsoon_puddle_water:    { label: "Monsoon Puddle (IOR1.33)",dry: 0.22, wet: 0.18, rough: 0.02, rgb: [0.16, 0.40, 0.54] },
+};
+
+const MODULAR_ASSETS = [
+  // Architecture (7)
+  { id: "corridor_segment_f12",    cat: "architecture",   dims: [3.0, 1.80, 2.90], sem: -1, mass: 0,     parts: [], traps: ["vitrified_glare", "narrow_width"] },
+  { id: "flat_door_with_grill",    cat: "architecture",   dims: [0.18, 1.05, 2.15],sem: 20, mass: 0,     parts: ["grill_door_leaf"], traps: ["outward_swing_mesh_grill"] },
+  { id: "service_lift_module",     cat: "architecture",   dims: [2.20, 1.80, 2.55],sem: 22, mass: 0,     parts: ["cabin", "cabin_door_l", "cabin_door_r", "landing_door_l", "landing_door_r"], traps: ["mirror_reflection", "metal_sill_gap_2cm", "plywood_variant"] },
+  { id: "basement_bay_8x8",        cat: "architecture",   dims: [8.0, 8.0, 3.40],  sem: 0,  mass: 0,     parts: [], traps: ["overhead_pipes", "repeating_pillars", "dim_150lux"] },
+  { id: "ramp_tunnel_1_to_10",     cat: "architecture",   dims: [18.0, 6.0, 3.80], sem: -1, mass: 0,     parts: [], traps: ["hdr_100k_to_150_lux", "rainwater_grate", "blind_curve"] },
+  { id: "lobby_glass_entrance",    cat: "architecture",   dims: [4.5, 4.0, 3.60],  sem: 6,  mass: 0,     parts: ["glass_leaf_l", "glass_leaf_r"], traps: ["transparent_glass", "mirror_granite", "coir_mat_lip"] },
+  { id: "gate_security_hub",       cat: "architecture",   dims: [6.5, 4.2, 3.00],  sem: 8,  mass: 0,     parts: ["boom_arm"], traps: ["boom_gate", "tyre_killer", "mygate_congestion"] },
+  // Vehicles (6)
+  { id: "indian_suv_creta",        cat: "vehicles",       dims: [4.35, 1.82, 1.66],sem: 1,  mass: 1420,  parts: ["rear_boot_hatch", "wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"], traps: ["open_boot_overhang", "led_headlight_glare", "reversing_blindspot"] },
+  { id: "indian_hatchback_swift",  cat: "vehicles",       dims: [3.86, 1.74, 1.52],sem: 1,  mass: 960,   parts: ["rear_boot_hatch"], traps: ["compact_reversing", "flapping_car_cover"] },
+  { id: "indian_scooter_activa",   cat: "vehicles",       dims: [1.84, 0.71, 1.15],sem: 2,  mass: 108,   parts: [], traps: ["crooked_driveway_parking"] },
+  { id: "delivery_scooter_swiggy", cat: "vehicles",       dims: [1.92, 0.74, 1.38],sem: 2,  mass: 122,   parts: [], traps: ["gate_cluster_jam", "fast_darting"] },
+  { id: "indian_auto_rickshaw",    cat: "vehicles",       dims: [2.65, 1.32, 1.72],sem: 3,  mass: 380,   parts: [], traps: ["sudden_u_turn_at_gate"] },
+  { id: "indian_water_tanker",     cat: "vehicles",       dims: [7.20, 2.38, 2.95],sem: 4,  mass: 12000, parts: [], traps: ["blocks_fire_lane", "attached_rubber_hose"] },
+  // Actors (10)
+  { id: "human_toddler_2yr",       cat: "actors",         dims: [0.34, 0.30, 0.85],sem: 11, mass: 13,    parts: ["leg_l", "leg_r"], traps: ["below_waist_height", "erratic_waddle"] },
+  { id: "human_child_7yr",         cat: "actors",         dims: [0.42, 0.34, 1.20],sem: 10, mass: 25,    parts: ["leg_l", "leg_r", "arm_l", "arm_r"], traps: ["darts_from_cover", "curious_surround"] },
+  { id: "human_adult_saree",       cat: "actors",         dims: [0.48, 0.44, 1.60],sem: 9,  mass: 58,    parts: ["leg_l", "leg_r", "arm_l", "arm_r"], traps: ["flowing_drape_silhouette"] },
+  { id: "human_adult_casual",      cat: "actors",         dims: [0.52, 0.40, 1.76],sem: 9,  mass: 72,    parts: ["leg_l", "leg_r", "arm_l", "arm_r"], traps: ["phone_distracted_walk"] },
+  { id: "human_elderly_walker",    cat: "actors",         dims: [0.54, 0.48, 1.64],sem: 12, mass: 62,    parts: ["leg_l", "leg_r"], traps: ["slow_speed_needs_early_yield"] },
+  { id: "human_delivery_rider",    cat: "actors",         dims: [0.58, 0.46, 1.74],sem: 9,  mass: 74,    parts: ["leg_l", "leg_r"], traps: ["bulky_insulated_backpack"] },
+  { id: "human_security_guard",    cat: "actors",         dims: [0.52, 0.42, 1.75],sem: 9,  mass: 75,    parts: ["arm_r"], traps: ["hand_stop_gesture"] },
+  { id: "stray_dog_indian",        cat: "actors",         dims: [0.88, 0.30, 0.54],sem: 13, mass: 18,    parts: ["leg_fl", "leg_fr", "leg_rl", "leg_rr"], traps: ["sleeping_mid_road", "fast_dart"] },
+  { id: "society_cat",             cat: "actors",         dims: [0.52, 0.18, 0.28],sem: 14, mass: 4.2,   parts: ["tail"], traps: ["under_car_dart", "tiny_profile"] },
+  { id: "pet_dog_leash_pair",      cat: "actors",         dims: [2.40, 0.50, 1.70],sem: 15, mass: 78,    parts: [], traps: ["invisible_retractable_leash_barrier"] },
+  // Corridor Props (7)
+  { id: "wooden_shoe_rack",        cat: "props_corridor", dims: [0.85, 0.36, 0.92],sem: 16, mass: 18,    parts: [], traps: ["narrows_corridor"] },
+  { id: "loose_chappals_cluster",  cat: "props_corridor", dims: [0.60, 0.45, 0.08],sem: 17, mass: 0.8,   parts: [], traps: ["low_wheel_jam"] },
+  { id: "potted_plant_tulsi",      cat: "props_corridor", dims: [0.42, 0.42, 0.82],sem: 18, mass: 9.5,   parts: [], traps: ["overhanging_foliage"] },
+  { id: "rangoli_kolam_decal",     cat: "props_corridor", dims: [1.10, 1.10, 0.004],sem:19, mass: 0,     parts: [], traps: ["cultural_no_drive_zone"] },
+  { id: "delivery_boxes_milkbag",  cat: "props_corridor", dims: [0.55, 0.42, 0.46],sem: 16, mass: 4.0,   parts: [], traps: ["doorstep_occlusion"] },
+  { id: "kids_tricycle_stroller",  cat: "props_corridor", dims: [0.82, 0.52, 0.72],sem: 26, mass: 7.5,   parts: [], traps: ["thin_spokes_depth_hole"] },
+  { id: "fire_hose_cabinet",       cat: "props_corridor", dims: [0.28, 0.75, 0.90],sem: 21, mass: 0,     parts: [], traps: ["vslam_landmark"] },
+  // Society Props (9)
+  { id: "society_barricade_steel", cat: "props_society",  dims: [1.80, 0.65, 1.15],sem: 23, mass: 28,    parts: [], traps: ["path_blockage_reroute"] },
+  { id: "traffic_cone_set",        cat: "props_society",  dims: [0.36, 0.36, 0.72],sem: 24, mass: 2.5,   parts: [], traps: ["maintenance_cordon"] },
+  { id: "wet_floor_aframe",        cat: "props_society",  dims: [0.32, 0.34, 0.64],sem: 24, mass: 1.2,   parts: [], traps: ["slick_granite_warning"] },
+  { id: "speed_breaker_rubber",    cat: "props_society",  dims: [0.38, 6.00, 0.075],sem:5,  mass: 0,     parts: [], traps: ["curry_spill_bump"] },
+  { id: "water_tanker_hose",       cat: "props_society",  dims: [4.20, 0.14, 0.10],sem: 25, mass: 12,    parts: [], traps: ["cross_driveway_bump_pipe"] },
+  { id: "ev_wallbox_and_cable",    cat: "props_society",  dims: [1.60, 0.50, 1.40],sem: 25, mass: 14,    parts: [], traps: ["floor_cable_hazard"] },
+  { id: "housekeeping_mop_cart",   cat: "props_society",  dims: [1.10, 0.56, 0.98],sem: 27, mass: 32,    parts: [], traps: ["lobby_and_corridor_blocker"] },
+  { id: "wheeled_waste_bin",       cat: "props_society",  dims: [0.72, 0.62, 1.08],sem: 27, mass: 24,    parts: [], traps: ["b1_alcove_obstacle"] },
+  { id: "smart_locker_bank",       cat: "props_society",  dims: [0.68, 2.40, 1.98],sem: 8,  mass: 0,     parts: [], traps: ["visual_docking_target"] },
+  // Hero Robot (1)
+  { id: "hydbot_4w",               cat: "robot",          dims: [0.66, 0.50, 0.95],sem: -1, mass: 38,    parts: ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"], traps: ["4ws_bidirectional_0deg_lift_exit", "6x_global_shutter_cams", "8x_ultrasonics"] },
+];
+
+const ASSET_MAP = Object.fromEntries(MODULAR_ASSETS.map(a => [a.id, a]));
+const SEM_MAP = Object.fromEntries(SEMANTIC_CLASSES.map(s => [s.id, s]));
+
+/* ============================================================================
+ * 2. EXACT 3-ARENA LAYOUT DEFINITIONS (MIRRORS arena_layouts.json)
+ * ============================================================================ */
+const ARENAS = {
+  arena_1_lift_f12: {
+    id: "arena_1_lift_f12",
+    short: "Arena 1 · Service Lift & F12 Corridor",
+    title: "Arena 1 — Working Service Lift & Enclosed Floor 12 Apartment Interior",
+    desc: "24m enclosed Floor 12 vitrified-tile corridor (8 instanced segments), Kota-stone lift lobby with working Service Lift T1, 8 flat doors (2 outward-swung iron safety grills), Rangoli no-go zones, shoe racks, loose chappals, tulsi pots, tricycle, mop cart & living residents.",
+    footprint: "28.0 × 10.0 × 3.2 m",
+    defaultLighting: "hyderabad_noon",
+    orbitTarget: [8.5, 0.0, 1.0],
+    orbitDist: 20.0,
+    spawn: { x: -2.85, y: 0.0, z: 0.0, yaw: 0.0 },
+    skills: ["lift_door_detection", "bidirectional_0deg_lift_exit", "corridor_clutter_weaving", "rangoli_avoidance", "outward_grill_door_safety"],
+    floorings: ["vitrified_corridor_tile", "lift_chequered_steel", "kota_service_stone"],
+    floors: [
+      { mat: "vitrified_corridor_tile", c: [12.0, 0.0, 0.0], s: [24.0, 1.84, 0.08] },
+      { mat: "kota_service_stone",      c: [-1.1, 0.0, 0.0], s: [2.2, 5.2, 0.08] },
+      { mat: "lift_chequered_steel",    c: [-3.3, 0.0, 0.006], s: [2.2, 1.8, 0.04] },
+    ],
+    enclosures: [
+      { c: [-1.1, 0.0, 2.95], s: [2.4, 5.2, 0.12], rgb: [0.90, 0.89, 0.86], ceiling: true },
+      { c: [-1.1, 2.60, 1.48], s: [2.4, 0.15, 2.95], rgb: [0.87, 0.85, 0.80] },
+      { c: [-1.1, -2.60, 1.48], s: [2.4, 0.15, 2.95], rgb: [0.87, 0.85, 0.80] },
+      { c: [-2.22, 1.75, 1.48], s: [0.15, 1.70, 2.95], rgb: [0.84, 0.82, 0.78] },
+      { c: [-2.22, -1.75, 1.48], s: [0.15, 1.70, 2.95], rgb: [0.84, 0.82, 0.78] },
+      { c: [0.0, 1.75, 1.48], s: [0.15, 1.70, 2.95], rgb: [0.87, 0.85, 0.80] },
+      { c: [0.0, -1.75, 1.48], s: [0.15, 1.70, 2.95], rgb: [0.87, 0.85, 0.80] },
+      { c: [24.08, 0.0, 1.48], s: [0.16, 2.10, 2.95], rgb: [0.87, 0.85, 0.80] },
+    ],
+    pointLights: [[-1.1, 0, 2.7], [3, 0, 2.7], [9, 0, 2.7], [15, 0, 2.7], [21, 0, 2.7]],
+    instances: [
+      ...[1.5, 4.5, 7.5, 10.5, 13.5, 16.5, 19.5, 22.5].map((x, i) => ({ id: "corridor_segment_f12", pos: [x, 0, 0], yaw: 0, name: `corr_${i}` })),
+      { id: "service_lift_module", pos: [-3.3, 0, 0], yaw: 0, name: "service_lift_T1", anim: "lift" },
+      { id: "flat_door_with_grill", pos: [3.0, 0.90, 0], yaw: -1.5708, name: "flat_1201" },
+      { id: "flat_door_with_grill", pos: [9.0, 0.90, 0], yaw: -1.5708, name: "flat_1203" },
+      { id: "flat_door_with_grill", pos: [15.0, 0.90, 0], yaw: -1.5708, name: "flat_1205_open", grillOpen: 0.72 },
+      { id: "flat_door_with_grill", pos: [21.0, 0.90, 0], yaw: -1.5708, name: "flat_1207" },
+      { id: "flat_door_with_grill", pos: [3.0, -0.90, 0], yaw: 1.5708, name: "flat_1202" },
+      { id: "flat_door_with_grill", pos: [9.0, -0.90, 0], yaw: 1.5708, name: "flat_1204_target" },
+      { id: "flat_door_with_grill", pos: [15.0, -0.90, 0], yaw: 1.5708, name: "flat_1206" },
+      { id: "flat_door_with_grill", pos: [21.0, -0.90, 0], yaw: 1.5708, name: "flat_1208_open", grillOpen: 0.80 },
+      { id: "fire_hose_cabinet", pos: [-1.1, -2.38, 0.90], yaw: 1.5708, name: "fire_hose_lobby" },
+      { id: "fire_hose_cabinet", pos: [23.84, 0.0, 0.90], yaw: 3.1416, name: "fire_hose_east" },
+      { id: "wooden_shoe_rack", pos: [1.65, 0.70, 0], yaw: 0, name: "shoe_rack_1201" },
+      { id: "wooden_shoe_rack", pos: [13.4, -0.70, 0], yaw: 3.1416, name: "shoe_rack_1206" },
+      { id: "loose_chappals_cluster", pos: [3.2, -0.58, 0], yaw: 0.25, name: "chappals_1202" },
+      { id: "loose_chappals_cluster", pos: [18.4, 0.56, 0], yaw: -0.35, name: "chappals_1207" },
+      { id: "potted_plant_tulsi", pos: [4.15, 0.66, 0], yaw: 0, name: "tulsi_1201" },
+      { id: "potted_plant_tulsi", pos: [19.65, -0.66, 0], yaw: 0.8, name: "tulsi_1208" },
+      { id: "rangoli_kolam_decal", pos: [9.0, -0.36, 0.004], yaw: 0, scale: 0.86, name: "rangoli_1204" },
+      { id: "rangoli_kolam_decal", pos: [21.0, 0.36, 0.004], yaw: 0.45, scale: 0.84, name: "rangoli_1207" },
+      { id: "delivery_boxes_milkbag", pos: [8.1, 0.64, 0], yaw: 0.12, name: "boxes_1203" },
+      { id: "delivery_boxes_milkbag", pos: [20.15, 0.64, 0], yaw: -0.18, name: "boxes_1207" },
+      { id: "kids_tricycle_stroller", pos: [6.2, -0.58, 0], yaw: 0.15, name: "tricycle_1202" },
+      { id: "housekeeping_mop_cart", pos: [11.8, 0.56, 0], yaw: 0, name: "mop_cart_f12" },
+      { id: "human_adult_saree", pos: [5.4, 0.35, 0], yaw: 3.14, name: "saree_walker", patrol: [[5.4, 0.35], [1.2, 0.30]], speed: 0.8 },
+      { id: "human_child_7yr", pos: [16.9, -0.40, 0], yaw: -2.4, name: "child_f12", patrol: [[16.9, -0.40], [18.3, 0.25]], speed: 1.1 },
+      { id: "human_elderly_walker", pos: [-0.95, 1.35, 0], yaw: -1.35, name: "elderly_lobby", patrol: [[-0.95, 1.35], [-1.35, 0.70]], speed: 0.35 },
+    ],
+  },
+
+  arena_2_basement_ramp: {
+    id: "arena_2_basement_ramp",
+    short: "Arena 2 · Cellar B1 & 1:10 Ramp",
+    title: "Arena 2 — Enclosed Cellar B1 (Pipes/Pillars) & Carved 1:10 Ramp Tunnel",
+    desc: "4x3 instanced 8x8m enclosed VDF cellar bays with overhead pipes, repeating pillars & fluorescent tubes, joined East by an 18m 1:10 chevron-grooved ramp tunnel. 12 instanced SUVs/hatchbacks (open boots, active headlights, reversing), scooters, EV cable, waste bins, cones, stray dog, darting cat & guard.",
+    footprint: "48.0 × 32.0 × 4.2 m",
+    defaultLighting: "night_patrol",
+    orbitTarget: [21.0, 0.0, 1.2],
+    orbitDist: 34.0,
+    spawn: { x: 3.5, y: 0.0, z: 0.0, yaw: 0.0 },
+    skills: ["hdr_100k_to_150_lux_bridge", "open_suv_boot_detection", "reversing_suv_avoidance", "under_car_cat_dog_dart", "ev_cable_and_wet_ramp_4ws"],
+    floorings: ["vdf_basement_concrete", "grooved_ramp_concrete"],
+    floors: [
+      { mat: "vdf_basement_concrete", c: [16.0, 0.0, 0.0], s: [32.0, 24.0, 0.12] },
+    ],
+    enclosures: [
+      { c: [16.0, 0.0, 3.46], s: [32.2, 24.2, 0.16], rgb: [0.46, 0.49, 0.53], ceiling: true },
+      { c: [-0.1, 0.0, 1.72], s: [0.2, 24.2, 3.45], rgb: [0.55, 0.58, 0.62] },
+      { c: [16.0, 12.1, 1.72], s: [32.2, 0.2, 3.45], rgb: [0.55, 0.58, 0.62] },
+      { c: [16.0, -12.1, 1.72], s: [32.2, 0.2, 3.45], rgb: [0.55, 0.58, 0.62] },
+      { c: [32.1, 7.55, 1.72], s: [0.2, 9.1, 3.45], rgb: [0.55, 0.58, 0.62] },
+      { c: [32.1, -7.55, 1.72], s: [0.2, 9.1, 3.45], rgb: [0.55, 0.58, 0.62] },
+    ],
+    pointLights: [[4, 0, 3.2], [12, 0, 3.2], [20, 0, 3.2], [28, 0, 3.2], [47, 0, 3.5]],
+    instances: [
+      ...[4, 12, 20, 28].flatMap(x => [-8, 0, 8].map(y => ({ id: "basement_bay_8x8", pos: [x, y, 0], yaw: 0, name: `bay_${x}_${y}` }))),
+      { id: "ramp_tunnel_1_to_10", pos: [41.0, 0.0, 0.0], yaw: 0, name: "ramp_1_to_10" },
+      // 12 Cars
+      { id: "indian_suv_creta",       pos: [2.7, 7.7, 0],  yaw: 1.5708,  paint: [0.92,0.93,0.95], name: "suv_n1" },
+      { id: "indian_hatchback_swift", pos: [5.4, 7.8, 0],  yaw: -1.5708, paint: [0.78,0.12,0.15], name: "hatch_n2" },
+      { id: "indian_suv_creta",       pos: [10.6, 6.7, 0], yaw: 1.5708,  paint: [0.34,0.38,0.42], bootOpen: 0.92, name: "suv_n3_openboot" },
+      { id: "indian_hatchback_swift", pos: [13.4, 7.8, 0], yaw: 1.5708,  paint: [0.12,0.28,0.62], name: "hatch_n4" },
+      { id: "indian_suv_creta",       pos: [18.6, 6.0, 0], yaw: -1.5708, paint: [0.12,0.13,0.16], headlights: true, patrol: [[18.6, 6.5], [18.6, 4.5]], speed: 0.55, name: "suv_n5_reversing" },
+      { id: "indian_suv_creta",       pos: [26.6, 7.6, 0], yaw: 1.5708,  paint: [0.90,0.92,0.95], name: "suv_n6_ev" },
+      { id: "indian_hatchback_swift", pos: [2.7, -7.8, 0], yaw: 1.5708,  paint: [0.68,0.72,0.76], name: "hatch_s1" },
+      { id: "indian_suv_creta",       pos: [5.4, -6.7, 0], yaw: -1.5708, paint: [0.72,0.14,0.18], bootOpen: 0.88, name: "suv_s2_openboot" },
+      { id: "indian_suv_creta",       pos: [10.6, -6.3, 0],yaw: 1.5708,  paint: [0.94,0.94,0.92], headlights: true, name: "suv_s3_headlights" },
+      { id: "indian_hatchback_swift", pos: [13.4, -7.0, 0],yaw: -1.5708, paint: [0.85,0.36,0.12], bootOpen: 0.78, name: "hatch_s4_openboot" },
+      { id: "indian_suv_creta",       pos: [21.4, -7.6, 0],yaw: 1.5708,  paint: [0.14,0.24,0.46], name: "suv_s5" },
+      { id: "indian_hatchback_swift", pos: [26.6, -7.8, 0],yaw: -1.5708, paint: [0.32,0.35,0.38], name: "hatch_s6" },
+      // Scooters, EV, Bins, Cones, Actors
+      { id: "indian_scooter_activa",  pos: [29.3, 7.2, 0], yaw: -1.45, name: "activa_1" },
+      { id: "indian_scooter_activa",  pos: [30.4, 7.5, 0], yaw: -1.72, name: "activa_2" },
+      { id: "indian_scooter_activa",  pos: [29.4, -5.8, 0],yaw: 1.15,  name: "activa_crooked" },
+      { id: "ev_wallbox_and_cable",   pos: [24.9, 4.7, 0], yaw: 0.55,  name: "ev_wallbox_b1" },
+      { id: "wheeled_waste_bin",      pos: [1.1, 1.9, 0],  yaw: 0.0,   name: "waste_bin_1" },
+      { id: "wheeled_waste_bin",      pos: [1.1, 2.8, 0],  yaw: 0.15,  name: "waste_bin_2" },
+      { id: "traffic_cone_set",       pos: [30.1, -2.2, 0],yaw: 0,     name: "cone_1" },
+      { id: "traffic_cone_set",       pos: [30.8, -1.5, 0],yaw: 0,     name: "cone_2" },
+      { id: "traffic_cone_set",       pos: [31.5, -2.2, 0],yaw: 0,     name: "cone_3" },
+      { id: "stray_dog_indian",       pos: [16.5, -1.1, 0],yaw: 0.4,   patrol: [[16.5, -1.1], [19.2, 0.4]], speed: 0.75, name: "stray_dog_b1" },
+      { id: "society_cat",            pos: [11.9, -4.3, 0],yaw: 1.35,  patrol: [[11.9, -4.3], [12.3, -1.7]], speed: 1.35, name: "cat_under_car" },
+      { id: "human_security_guard",   pos: [30.6, 2.5, 0], yaw: -2.4,  name: "guard_ramp" },
+    ],
+  },
+
+  arena_3_gate_podium_lobby: {
+    id: "arena_3_gate_podium_lobby",
+    short: "Arena 3 · Gate, Podium & Glass Lobby",
+    title: "Arena 3 — Main/Service Gate, Barricades, Podium & Frameless Glass Lobby",
+    desc: "54m × 40m exterior West Hyderabad society slice: Security Boom Gate, Smart Locker Bank, rubber speed breakers, Water Tanker + snaking driveway hose, Auto-Rickshaw, Swiggy cluster, steel barricade reroute, EPDM kids zone, reflective monsoon puddles, dog-on-leash pair & Frameless Glass Lobby.",
+    footprint: "54.0 × 40.0 × 6.0 m",
+    defaultLighting: "hyderabad_noon",
+    orbitTarget: [0.0, 0.0, 1.0],
+    orbitDist: 42.0,
+    spawn: { x: -17.2, y: 0.0, z: 0.0, yaw: 0.0 },
+    skills: ["frameless_glass_ultrasonic_stop", "barricade_rerouting", "pet_leash_invisible_barrier", "water_tanker_hose_crossing", "monsoon_puddle_override", "toddler_kid_elderly_etiquette"],
+    floorings: ["interlocking_pavers", "flamed_podium_granite", "epdm_kids_rubber", "polished_lobby_marble", "monsoon_puddle_water"],
+    floors: [
+      { mat: "interlocking_pavers",   c: [-16.5, 0.0, 0.0],   s: [21.0, 38.0, 0.10] },
+      { mat: "flamed_podium_granite", c: [4.0, 0.0, 0.01],    s: [20.0, 34.0, 0.10] },
+      { mat: "epdm_kids_rubber",      c: [3.5, 11.0, 0.025],  s: [11.0, 8.0, 0.04] },
+      { mat: "polished_lobby_marble", c: [20.0, 0.0, 0.02],   s: [12.0, 16.0, 0.10] },
+      { mat: "epdm_kids_rubber",      c: [15.5, 0.0, 0.032],  s: [1.1, 2.2, 0.02], rgbOverride: [0.36, 0.25, 0.15] },
+      { mat: "monsoon_puddle_water",  c: [-6.5, 1.6, 0.018],  s: [3.2, 2.1, 0.012], puddle: true, sem: 7 },
+      { mat: "monsoon_puddle_water",  c: [6.4, -2.6, 0.024],  s: [3.8, 2.4, 0.012], puddle: true, sem: 7 },
+      { mat: "monsoon_puddle_water",  c: [12.6, 1.9, 0.024],  s: [2.8, 1.9, 0.012], puddle: true, sem: 7 },
+    ],
+    enclosures: [
+      { c: [-26.8, 11.5, 1.35], s: [0.35, 16.0, 2.7], rgb: [0.82, 0.78, 0.72] },
+      { c: [-26.8, -11.5, 1.35],s: [0.35, 16.0, 2.7], rgb: [0.82, 0.78, 0.72] },
+      { c: [18.5, 5.5, 2.6],    s: [0.40, 7.0, 5.2],  rgb: [0.85, 0.82, 0.77] },
+      { c: [18.5, -5.5, 2.6],   s: [0.40, 7.0, 5.2],  rgb: [0.85, 0.82, 0.77] },
+      { c: [19.8, 0.0, 3.85],   s: [10.0, 15.0, 0.30],rgb: [0.78, 0.76, 0.73], ceiling: true },
+    ],
+    pointLights: [[-20, 3.2, 4.2], [2, -4.5, 3.5], [19.5, 0, 3.5]],
+    instances: [
+      { id: "gate_security_hub",       pos: [-21.0, 0, 0],    yaw: 0,       name: "main_gate_hub" },
+      { id: "lobby_glass_entrance",    pos: [18.2, 0, 0],     yaw: 0,       name: "tower_glass_lobby" },
+      { id: "smart_locker_bank",       pos: [-16.6, 5.4, 0],  yaw: -1.5708, name: "smart_locker_gate" },
+      { id: "speed_breaker_rubber",    pos: [-14.2, 0, 0],    yaw: 0,       name: "speed_breaker_gate" },
+      { id: "speed_breaker_rubber",    pos: [-8.0, -7.2, 0],  yaw: 1.5708,  name: "speed_breaker_lane" },
+      { id: "indian_water_tanker",     pos: [-8.2, -13.2, 0], yaw: 0,       name: "water_tanker_1" },
+      { id: "water_tanker_hose",       pos: [-6.4, -9.8, 0],  yaw: 1.48,    name: "tanker_hose" },
+      { id: "indian_auto_rickshaw",    pos: [-10.8, -2.6, 0], yaw: 0.42,    name: "auto_rickshaw_gate" },
+      { id: "delivery_scooter_swiggy", pos: [-19.4, 6.4, 0],  yaw: -0.35,   name: "swiggy_1" },
+      { id: "delivery_scooter_swiggy", pos: [-18.1, 7.2, 0],  yaw: -0.78,   name: "swiggy_2" },
+      { id: "delivery_scooter_swiggy", pos: [-15.2, 7.0, 0],  yaw: -1.15,   name: "swiggy_3" },
+      { id: "society_barricade_steel", pos: [1.5, -0.95, 0],  yaw: 1.5708,  name: "barricade_s" },
+      { id: "society_barricade_steel", pos: [1.5, 1.15, 0],   yaw: 1.46,    name: "barricade_n" },
+      { id: "traffic_cone_set",        pos: [0.2, -2.1, 0],   yaw: 0,       name: "cone_p1" },
+      { id: "traffic_cone_set",        pos: [0.2, 2.4, 0],    yaw: 0,       name: "cone_p2" },
+      { id: "traffic_cone_set",        pos: [2.8, -2.1, 0],   yaw: 0,       name: "cone_p3" },
+      { id: "traffic_cone_set",        pos: [2.8, 2.4, 0],    yaw: 0,       name: "cone_p4" },
+      { id: "wet_floor_aframe",        pos: [16.9, -1.55, 0.02], yaw: 2.55, name: "wet_floor_lobby" },
+      { id: "potted_plant_tulsi",      pos: [15.5, -2.5, 0.01],  yaw: 0,    name: "tulsi_s" },
+      { id: "potted_plant_tulsi",      pos: [15.5, 2.5, 0.01],   yaw: 1.1,  name: "tulsi_n" },
+      { id: "housekeeping_mop_cart",   pos: [20.5, 3.2, 0.02],   yaw: -1.57,name: "mop_lobby" },
+      { id: "human_delivery_rider",    pos: [-15.8, 4.1, 0],  yaw: 1.4,  patrol: [[-15.8, 4.1], [-17.5, 4.6]], speed: 0.9, name: "rider_locker" },
+      { id: "human_security_guard",    pos: [-19.4, -2.8, 0], yaw: 0.65, name: "guard_gate" },
+      { id: "human_toddler_2yr",       pos: [3.8, 8.2, 0.02], yaw: -1.25,patrol: [[3.8, 8.2], [4.9, 6.9]], speed: 0.45, name: "toddler_kids" },
+      { id: "human_child_7yr",         pos: [5.6, 5.8, 0.01], yaw: -1.75,patrol: [[5.6, 5.8], [5.2, 2.2]], speed: 1.4, name: "child_dart" },
+      { id: "human_adult_casual",      pos: [8.8, 0.9, 0.01], yaw: 3.05, patrol: [[8.8, 0.9], [4.2, 0.6]], speed: 0.95, name: "casual_walker" },
+      { id: "pet_dog_leash_pair",      pos: [4.8, -5.0, 0.01],yaw: 0.55, patrol: [[4.8, -5.0], [9.5, -2.5]], speed: 0.85, name: "dog_leash_pair" },
+      { id: "stray_dog_indian",        pos: [-10.6, 4.6, 0],  yaw: -0.55,patrol: [[-10.6, 4.6], [-8.5, 3.2]], speed: 0.7, name: "stray_dog_gate" },
+      { id: "human_elderly_walker",    pos: [13.2, -4.4, 0.01],yaw: 1.65,patrol: [[13.2, -4.4], [14.2, -1.6]], speed: 0.4, name: "elderly_lobby" },
+    ],
+  },
+};
+
+const LIGHTING_PRESETS = {
+  hyderabad_noon:   { bg: [0.56, 0.76, 0.96], sunDir: [0.35, 0.25, 0.90], sunCol: [1.0, 0.97, 0.90], amb: [0.46, 0.50, 0.56], ptStr: 0.25, botLed: 0.0, wet: 0.0 },
+  sunset_glare:     { bg: [0.76, 0.42, 0.24], sunDir: [-0.90, 0.22, 0.24],sunCol: [1.0, 0.56, 0.28], amb: [0.34, 0.24, 0.22], ptStr: 0.45, botLed: 0.2, wet: 0.0 },
+  monsoon_overcast: { bg: [0.30, 0.36, 0.44], sunDir: [0.15, 0.20, 0.96], sunCol: [0.58, 0.66, 0.78], amb: [0.36, 0.40, 0.46], ptStr: 0.55, botLed: 0.35,wet: 1.0 },
+  night_patrol:     { bg: [0.04, 0.06, 0.11], sunDir: [0.20, 0.10, 0.95], sunCol: [0.16, 0.22, 0.36], amb: [0.12, 0.15, 0.22], ptStr: 1.05, botLed: 1.0, wet: 0.15 },
+  b1_blackout:      { bg: [0.02, 0.025, 0.04],sunDir: [0.0, 0.0, 1.0],    sunCol: [0.04, 0.05, 0.08], amb: [0.04, 0.05, 0.07], ptStr: 0.12, botLed: 1.5, wet: 0.10 },
+};
+
+/* ============================================================================
+ * 3. MINIMAL 3D MATRIX MATH (COLUMN-MAJOR FLOAT32 FOR WEBGL2)
+ * ============================================================================ */
+function mat4Identity() {
+  const m = new Float32Array(16);
+  m[0] = m[5] = m[10] = m[15] = 1;
+  return m;
+}
+function mat4Mul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) {
+    const b0 = b[c*4], b1 = b[c*4+1], b2 = b[c*4+2], b3 = b[c*4+3];
+    o[c*4]   = a[0]*b0 + a[4]*b1 + a[8]*b2  + a[12]*b3;
+    o[c*4+1] = a[1]*b0 + a[5]*b1 + a[9]*b2  + a[13]*b3;
+    o[c*4+2] = a[2]*b0 + a[6]*b1 + a[10]*b2 + a[14]*b3;
+    o[c*4+3] = a[3]*b0 + a[7]*b1 + a[11]*b2 + a[15]*b3;
+  }
+  return o;
+}
+function mat4Perspective(fovyRad, aspect, near, far) {
+  const f = 1 / Math.tan(fovyRad * 0.5), nf = 1 / (near - far);
+  const m = new Float32Array(16);
+  m[0] = f / aspect; m[5] = f; m[10] = (far + near) * nf; m[11] = -1; m[14] = 2 * far * near * nf;
+  return m;
+}
+function mat4LookAt(eye, target, up) {
+  let zx = eye[0]-target[0], zy = eye[1]-target[1], zz = eye[2]-target[2];
+  let len = Math.hypot(zx, zy, zz) || 1; zx /= len; zy /= len; zz /= len;
+  let xx = up[1]*zz - up[2]*zy, xy = up[2]*zx - up[0]*zz, xz = up[0]*zy - up[1]*zx;
+  len = Math.hypot(xx, xy, xz) || 1; xx /= len; xy /= len; xz /= len;
+  const yx = zy*xz - zz*xy, yy = zz*xx - zx*xz, yz = zx*xy - zy*xx;
+  const m = new Float32Array(16);
+  m[0]=xx; m[1]=yx; m[2]=zx; m[3]=0;
+  m[4]=xy; m[5]=yy; m[6]=zy; m[7]=0;
+  m[8]=xz; m[9]=yz; m[10]=zz; m[11]=0;
+  m[12]=-(xx*eye[0]+xy*eye[1]+xz*eye[2]);
+  m[13]=-(yx*eye[0]+yy*eye[1]+yz*eye[2]);
+  m[14]=-(zx*eye[0]+zy*eye[1]+zz*eye[2]);
+  m[15]=1;
+  return m;
+}
+function mat4TRS(tx, ty, tz, rx, ry, rz, sx, sy, sz) {
+  const cx = Math.cos(rx), sxr = Math.sin(rx);
+  const cy = Math.cos(ry), syr = Math.sin(ry);
+  const cz = Math.cos(rz), szr = Math.sin(rz);
+  // R = Rz * Ry * Rx
+  const r00 = cz*cy, r01 = cz*syr*sxr - szr*cx, r02 = cz*syr*cx + szr*sxr;
+  const r10 = szr*cy, r11 = szr*syr*sxr + cz*cx, r12 = szr*syr*cx - cz*sxr;
+  const r20 = -syr, r21 = cy*sxr, r22 = cy*cx;
+  const m = new Float32Array(16);
+  m[0]=r00*sx; m[1]=r10*sx; m[2]=r20*sx; m[3]=0;
+  m[4]=r01*sy; m[5]=r11*sy; m[6]=r21*sy; m[7]=0;
+  m[8]=r02*sz; m[9]=r12*sz; m[10]=r22*sz; m[11]=0;
+  m[12]=tx; m[13]=ty; m[14]=tz; m[15]=1;
+  return m;
+}
+
+/* ============================================================================
+ * 4. WEBGL2 ENGINE & SHADERS (PBR LIT + 28-CLASS SEMANTIC + METRIC DEPTH + WIRE)
+ * ============================================================================ */
+const canvas = document.getElementById("glCanvas");
+const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+if (!gl) { alert("WebGL2 is required for DeccanHeights Asset Studio."); }
+
+const VS_MAIN = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNorm;
+uniform mat4 uProj;
+uniform mat4 uView;
+uniform mat4 uModel;
+out vec3 vWorldPos;
+out vec3 vWorldNorm;
+out float vViewDist;
+void main() {
+  vec4 wp = uModel * vec4(aPos, 1.0);
+  vWorldPos = wp.xyz;
+  vWorldNorm = normalize(mat3(uModel) * aNorm);
+  vec4 vp = uView * wp;
+  vViewDist = -vp.z;
+  gl_Position = uProj * vp;
+}`;
+
+const FS_MAIN = `#version 300 es
+precision highp float;
+in vec3 vWorldPos;
+in vec3 vWorldNorm;
+in float vViewDist;
+
+uniform int uShaderMode;       // 0 = PBR, 1 = Semantic, 2 = Depth
+uniform vec3 uCamPos;
+uniform vec4 uColor;           // rgb + alpha
+uniform vec3 uSemColor;
+uniform float uRoughness;
+uniform float uMetallic;
+uniform float uEmissive;
+
+uniform vec3 uSunDir;
+uniform vec3 uSunCol;
+uniform vec3 uAmbient;
+uniform float uPtStrength;
+uniform vec3 uPtLights[6];
+uniform int uNumPtLights;
+uniform vec3 uBotLedPos;
+uniform vec3 uBotLedDir;
+uniform float uBotLedStr;
+uniform float uWetness;
+
+out vec4 outColor;
+
+vec3 turboDepth(float d) {
+  float t = 1.0 - clamp(d / 36.0, 0.0, 1.0);
+  float r = clamp(1.5 - abs(4.0*t - 3.0), 0.0, 1.0);
+  float g = clamp(1.5 - abs(4.0*t - 2.0), 0.0, 1.0);
+  float b = clamp(1.5 - abs(4.0*t - 1.0), 0.0, 1.0);
+  return vec3(r, g, b);
+}
+
+void main() {
+  if (uShaderMode == 1) {
+    outColor = vec4(uSemColor, 1.0);
+    return;
+  }
+  if (uShaderMode == 2) {
+    outColor = vec4(turboDepth(vViewDist), 1.0);
+    return;
+  }
+
+  vec3 N = normalize(vWorldNorm);
+  vec3 V = normalize(uCamPos - vWorldPos);
+  vec3 L = normalize(uSunDir);
+  float rough = mix(uRoughness, min(uRoughness, 0.14), uWetness * step(0.85, N.z));
+  float shininess = mix(96.0, 8.0, clamp(rough, 0.02, 1.0));
+
+  // Hemisphere ambient + subtle ground bounce
+  float hemi = N.z * 0.5 + 0.5;
+  vec3 lit = uColor.rgb * mix(uAmbient * 0.55, uAmbient * 1.15, hemi);
+
+  // Sun directional diffuse + Blinn-Phong specular
+  float ndl = max(dot(N, L), 0.0);
+  vec3 H = normalize(L + V);
+  float spec = pow(max(dot(N, H), 0.0), shininess) * mix(0.25, 0.95, 1.0 - rough);
+  lit += (uColor.rgb * ndl + vec3(spec) * mix(vec3(1.0), uColor.rgb, uMetallic)) * uSunCol;
+
+  // Local point lights (ceiling LED tubes, lamp posts, ramp daylight)
+  for (int i = 0; i < 6; i++) {
+    if (i >= uNumPtLights) break;
+    vec3 toL = uPtLights[i] - vWorldPos;
+    float dist = length(toL);
+    vec3 pl = toL / max(dist, 0.001);
+    float att = uPtStrength / (1.0 + 0.09*dist + 0.025*dist*dist);
+    float pndl = max(dot(N, pl), 0.0);
+    vec3 ph = normalize(pl + V);
+    float pspec = pow(max(dot(N, ph), 0.0), shininess) * (1.0 - rough) * 0.45;
+    lit += (uColor.rgb * pndl + vec3(pspec)) * vec3(0.95, 0.97, 1.0) * att;
+  }
+
+  // HydBot-4W Dual LED Headlight Cone (Night Patrol & B1 Blackout!)
+  if (uBotLedStr > 0.01) {
+    vec3 toB = uBotLedPos - vWorldPos;
+    float d = length(toB);
+    vec3 ld = toB / max(d, 0.001);
+    float spotCos = dot(-ld, normalize(uBotLedDir));
+    float cone = smoothstep(0.60, 0.90, spotCos);
+    float att = uBotLedStr * cone * 2.2 / (1.0 + 0.12*d + 0.03*d*d);
+    float bndl = max(dot(N, ld), 0.0);
+    lit += uColor.rgb * bndl * vec3(0.94, 0.98, 1.0) * att;
+  }
+
+  // Fresnel rim sheen for glass & wet puddles
+  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+  if (uColor.a < 0.95) {
+    lit += vec3(0.55, 0.80, 0.96) * fresnel * 0.65;
+  } else if (rough < 0.18) {
+    lit += uAmbient * fresnel * 0.35;
+  }
+
+  // Emissive surfaces (LEDs, headlights, displays)
+  lit += uColor.rgb * uEmissive;
+
+  // Mild ACES-like tone map
+  lit = lit / (lit + vec3(0.85)) * 1.18;
+  outColor = vec4(lit, uColor.a);
+}`;
+
+const VS_LINE = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+uniform mat4 uProj;
+uniform mat4 uView;
+uniform mat4 uModel;
+void main() {
+  gl_Position = uProj * uView * uModel * vec4(aPos, 1.0);
+}`;
+
+const FS_LINE = `#version 300 es
+precision highp float;
+uniform vec4 uColor;
+out vec4 outColor;
+void main() { outColor = uColor; }`;
+
+function compileProg(vsSrc, fsSrc) {
+  const vs = gl.createShader(gl.VERTEX_SHADER);
+  gl.shaderSource(vs, vsSrc); gl.compileShader(vs);
+  if (!gl.getShaderParameter(vs, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(vs));
+  const fs = gl.createShader(gl.FRAGMENT_SHADER);
+  gl.shaderSource(fs, fsSrc); gl.compileShader(fs);
+  if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(fs));
+  const p = gl.createProgram();
+  gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+
+const progMain = compileProg(VS_MAIN, FS_MAIN);
+const progLine = compileProg(VS_LINE, FS_LINE);
+const U_MAIN = {
+  proj: gl.getUniformLocation(progMain, "uProj"),
+  view: gl.getUniformLocation(progMain, "uView"),
+  model: gl.getUniformLocation(progMain, "uModel"),
+  shaderMode: gl.getUniformLocation(progMain, "uShaderMode"),
+  camPos: gl.getUniformLocation(progMain, "uCamPos"),
+  color: gl.getUniformLocation(progMain, "uColor"),
+  semColor: gl.getUniformLocation(progMain, "uSemColor"),
+  roughness: gl.getUniformLocation(progMain, "uRoughness"),
+  metallic: gl.getUniformLocation(progMain, "uMetallic"),
+  emissive: gl.getUniformLocation(progMain, "uEmissive"),
+  sunDir: gl.getUniformLocation(progMain, "uSunDir"),
+  sunCol: gl.getUniformLocation(progMain, "uSunCol"),
+  ambient: gl.getUniformLocation(progMain, "uAmbient"),
+  ptStr: gl.getUniformLocation(progMain, "uPtStrength"),
+  ptLights: gl.getUniformLocation(progMain, "uPtLights[0]"),
+  numPt: gl.getUniformLocation(progMain, "uNumPtLights"),
+  botLedPos: gl.getUniformLocation(progMain, "uBotLedPos"),
+  botLedDir: gl.getUniformLocation(progMain, "uBotLedDir"),
+  botLedStr: gl.getUniformLocation(progMain, "uBotLedStr"),
+  wetness: gl.getUniformLocation(progMain, "uWetness"),
+};
+const U_LINE = {
+  proj: gl.getUniformLocation(progLine, "uProj"),
+  view: gl.getUniformLocation(progLine, "uView"),
+  model: gl.getUniformLocation(progLine, "uModel"),
+  color: gl.getUniformLocation(progLine, "uColor"),
+};
+
+/* ============================================================================
+ * 5. UNIT PRIMITIVE MESHES (BOX, CYLINDER, SPHERE, WIREFRAME BOX, GRID)
+ * ============================================================================ */
+function makeMeshVAO(posArr, normArr) {
+  const vao = gl.createVertexArray();
+  gl.bindVertexArray(vao);
+  const pb = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, pb);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(posArr), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  if (normArr) {
+    const nb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, nb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(normArr), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1);
+    gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+  }
+  gl.bindVertexArray(null);
+  return { vao, count: posArr.length / 3 };
+}
+
+function createUnitBox() {
+  const p = [], n = [];
+  const faces = [
+    [[0,0,1],  [[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]]],
+    [[0,0,-1], [[-.5,.5,-.5],[.5,.5,-.5],[.5,-.5,-.5],[-.5,-.5,-.5]]],
+    [[1,0,0],  [[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5],[.5,-.5,.5]]],
+    [[-1,0,0], [[-.5,.5,-.5],[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5]]],
+    [[0,1,0],  [[.5,.5,-.5],[-.5,.5,-.5],[-.5,.5,.5],[.5,.5,.5]]],
+    [[0,-1,0], [[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5],[-.5,-.5,.5]]],
+  ];
+  for (const [nm, q] of faces) {
+    for (const idx of [0,1,2, 0,2,3]) {
+      p.push(...q[idx]); n.push(...nm);
+    }
+  }
+  return makeMeshVAO(p, n);
+}
+
+function createUnitCylinder(seg = 16) {
+  const p = [], n = [];
+  for (let i = 0; i < seg; i++) {
+    const a0 = (i / seg) * Math.PI * 2, a1 = ((i + 1) / seg) * Math.PI * 2;
+    const c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+    const r = 0.5;
+    // Side quad
+    p.push(c0*r,s0*r,-0.5, c1*r,s1*r,-0.5, c1*r,s1*r,0.5);
+    n.push(c0,s0,0, c1,s1,0, c1,s1,0);
+    p.push(c0*r,s0*r,-0.5, c1*r,s1*r,0.5, c0*r,s0*r,0.5);
+    n.push(c0,s0,0, c1,s1,0, c0,s0,0);
+    // Top & bottom caps
+    p.push(0,0,0.5, c0*r,s0*r,0.5, c1*r,s1*r,0.5); n.push(0,0,1, 0,0,1, 0,0,1);
+    p.push(0,0,-0.5, c1*r,s1*r,-0.5, c0*r,s0*r,-0.5); n.push(0,0,-1, 0,0,-1, 0,0,-1);
+  }
+  return makeMeshVAO(p, n);
+}
+
+function createUnitSphere(lat = 8, lon = 12) {
+  const p = [], n = [];
+  for (let i = 0; i < lat; i++) {
+    const t0 = (i / lat) * Math.PI, t1 = ((i + 1) / lat) * Math.PI;
+    for (let j = 0; j < lon; j++) {
+      const f0 = (j / lon) * Math.PI * 2, f1 = ((j + 1) / lon) * Math.PI * 2;
+      const pt = (t, f) => [Math.sin(t)*Math.cos(f), Math.sin(t)*Math.sin(f), Math.cos(t)];
+      const v00 = pt(t0,f0), v10 = pt(t1,f0), v11 = pt(t1,f1), v01 = pt(t0,f1);
+      for (const v of [v00, v10, v11, v00, v11, v01]) {
+        p.push(v[0]*0.5, v[1]*0.5, v[2]*0.5); n.push(v[0], v[1], v[2]);
+      }
+    }
+  }
+  return makeMeshVAO(p, n);
+}
+
+function createWireBox() {
+  const c = [
+    [-.5,-.5,-.5],[.5,-.5,-.5], [.5,-.5,-.5],[.5,.5,-.5], [.5,.5,-.5],[-.5,.5,-.5], [-.5,.5,-.5],[-.5,-.5,-.5],
+    [-.5,-.5,.5],[.5,-.5,.5],   [.5,-.5,.5],[.5,.5,.5],   [.5,.5,.5],[-.5,.5,.5],   [-.5,.5,.5],[-.5,-.5,.5],
+    [-.5,-.5,-.5],[-.5,-.5,.5], [.5,-.5,-.5],[.5,-.5,.5], [.5,.5,-.5],[.5,.5,.5],   [-.5,.5,-.5],[-.5,.5,.5],
+  ];
+  return makeMeshVAO(c.flat(), null);
+}
+
+function createGridLines(halfSize = 10, step = 1) {
+  const pts = [];
+  for (let i = -halfSize; i <= halfSize; i += step) {
+    pts.push(i, -halfSize, 0.002, i, halfSize, 0.002);
+    pts.push(-halfSize, i, 0.002, halfSize, i, 0.002);
+  }
+  return makeMeshVAO(pts, null);
+}
+
+const MESH_BOX = createUnitBox();
+const MESH_CYL = createUnitCylinder(16);
+const MESH_SPH = createUnitSphere(8, 12);
+const MESH_WIRE = createWireBox();
+const MESH_GRID = createGridLines(12, 1);
+
+/* ============================================================================
+ * 6. PROCEDURAL 3D SMART ASSET RENDERER (ALL 39 CATALOG ASSETS + HYDBOT-4W)
+ * ============================================================================ */
+function semRgbNorm(semId) {
+  const s = SEM_MAP[semId];
+  return s ? [s.rgb[0]/255, s.rgb[1]/255, s.rgb[2]/255] : [0.16, 0.19, 0.25];
+}
+
+class DrawBatch {
+  constructor() { this.opaque = []; this.trans = []; this.wires = []; this.triCount = 0; }
+  clear() { this.opaque.length = 0; this.trans.length = 0; this.wires.length = 0; this.triCount = 0; }
+  add(mesh, model, color, opts = {}) {
+    const a = color.length > 3 ? color[3] : 1.0;
+    const item = {
+      mesh, model,
+      color: [color[0], color[1], color[2], a],
+      sem: opts.sem || [0.18, 0.21, 0.27],
+      rough: opts.rough ?? 0.5,
+      metal: opts.metal ?? 0.0,
+      emissive: opts.emissive ?? 0.0,
+    };
+    this.triCount += mesh.count / 3;
+    if (a < 0.99) this.trans.push(item); else this.opaque.push(item);
+  }
+  addWire(model, color = [0.22, 0.92, 0.65, 0.95]) {
+    this.wires.push({ model, color });
+  }
+}
+
+function emitAsset3D(batch, assetId, rootMat, opts = {}) {
+  const spec = ASSET_MAP[assetId] || { dims: [1,1,1], sem: -1 };
+  const [L, W, H] = spec.dims;
+  const sem = semRgbNorm(spec.sem);
+  const t = opts.t || 0;
+  const anim = opts.animPhase ?? (0.5 + 0.5 * Math.sin(t * 1.9));
+  const cutaway = !!opts.cutaway;
+
+  const box = (x, y, z, sx, sy, sz, col, extra = {}) => {
+    const m = mat4Mul(rootMat, mat4TRS(x, y, z, extra.rx||0, extra.ry||0, extra.rz||0, sx, sy, sz));
+    batch.add(MESH_BOX, m, col, { sem, ...extra });
+  };
+  const cyl = (x, y, z, d, h, col, extra = {}) => {
+    const m = mat4Mul(rootMat, mat4TRS(x, y, z, extra.rx||0, extra.ry||0, extra.rz||0, d, d, h));
+    batch.add(MESH_CYL, m, col, { sem, ...extra });
+  };
+  const sph = (x, y, z, sx, sy, sz, col, extra = {}) => {
+    const m = mat4Mul(rootMat, mat4TRS(x, y, z, extra.rx||0, extra.ry||0, extra.rz||0, sx, sy, sz));
+    batch.add(MESH_SPH, m, col, { sem, ...extra });
+  };
+
+  if (opts.showBBox) {
+    const bm = mat4Mul(rootMat, mat4TRS(0, 0, Math.max(0.04, H) * 0.5, 0, 0, 0, L, W, Math.max(0.04, H)));
+    batch.addWire(bm, spec.sem >= 0 ? [...sem, 0.95] : [0.35, 0.85, 1.0, 0.85]);
+  }
+
+  switch (assetId) {
+    /* -------------------- ARCHITECTURE -------------------- */
+    case "corridor_segment_f12": {
+      box(0,  0.94, H*0.5, L, 0.08, H, [0.89, 0.87, 0.82], { rough: 0.72 });
+      box(0, -0.94, H*0.5, L, 0.08, H, [0.89, 0.87, 0.82], { rough: 0.72 });
+      // Granite skirting
+      box(0,  0.89, 0.06, L, 0.02, 0.12, [0.36, 0.34, 0.32], { rough: 0.25 });
+      box(0, -0.89, 0.06, L, 0.02, 0.12, [0.36, 0.34, 0.32], { rough: 0.25 });
+      if (!cutaway) {
+        box(0, 0, H - 0.04, L, 1.96, 0.08, [0.92, 0.92, 0.90], { rough: 0.80 });
+        box(0, 0, H - 0.10, 1.15, 0.14, 0.03, [0.98, 0.98, 1.0], { emissive: 0.95 });
+      }
+      break;
+    }
+    case "flat_door_with_grill": {
+      // Teak wood door + frame
+      box(-0.04, 0, H*0.5, 0.09, W, H, [0.44, 0.24, 0.12], { rough: 0.42 });
+      box(0.01, -W*0.48, H*0.5, 0.12, 0.06, H, [0.30, 0.17, 0.09]);
+      box(0.01,  W*0.48, H*0.5, 0.12, 0.06, H, [0.30, 0.17, 0.09]);
+      box(0.01, 0, H - 0.04, 0.12, W, 0.08, [0.30, 0.17, 0.09]);
+      // Brass flat nameplate
+      box(0.02, 0, 1.56, 0.02, 0.28, 0.12, [0.86, 0.68, 0.22], { metal: 0.85, rough: 0.2 });
+      // Outward swinging black iron diamond-mesh grill leaf!
+      const openFrac = opts.grillOpen !== undefined ? opts.grillOpen : anim;
+      const ang = openFrac * 1.28; // up to ~73 deg outward into corridor (+X)!
+      const hingeMat = mat4Mul(rootMat, mat4TRS(0.07, -0.46, 0, 0, 0, ang, 1, 1, 1));
+      const gBox = (x, y, z, sx, sy, sz, col) => batch.add(MESH_BOX, mat4Mul(hingeMat, mat4TRS(x,y,z,0,0,0,sx,sy,sz)), col, { sem, metal: 0.72, rough: 0.35 });
+      gBox(0, 0.46, 0.04, 0.04, 0.94, 0.05, [0.14, 0.16, 0.20]);
+      gBox(0, 0.46, 2.04, 0.04, 0.94, 0.05, [0.14, 0.16, 0.20]);
+      gBox(0, 0.02, 1.04, 0.04, 0.04, 2.05, [0.14, 0.16, 0.20]);
+      gBox(0, 0.92, 1.04, 0.04, 0.04, 2.05, [0.14, 0.16, 0.20]);
+      for (let i = 1; i <= 5; i++) gBox(0, i*0.15, 1.04, 0.02, 0.022, 1.98, [0.18, 0.20, 0.25]);
+      for (let j = 1; j <= 6; j++) gBox(0, 0.46, j*0.28, 0.02, 0.90, 0.022, [0.18, 0.20, 0.25]);
+      break;
+    }
+    case "service_lift_module": {
+      const slide = (opts.slideOpen !== undefined ? opts.slideOpen : anim) * 0.48;
+      // Chequered steel cabin floor & stainless walls
+      box(0, 0, 0.03, L, W, 0.06, [0.56, 0.60, 0.65], { metal: 0.80, rough: 0.28 });
+      box(-L*0.48, 0, H*0.5, 0.08, W, H, [0.68, 0.72, 0.76], { metal: 0.85, rough: 0.14 }); // mirror back wall
+      box(0,  W*0.48, H*0.5, L, 0.08, H, [0.58, 0.62, 0.66], { metal: 0.75, rough: 0.30 });
+      box(0, -W*0.48, H*0.5, L, 0.08, H, [0.58, 0.62, 0.66], { metal: 0.75, rough: 0.30 });
+      if (!cutaway) {
+        box(0, 0, H - 0.04, L, W, 0.08, [0.76, 0.79, 0.82], { rough: 0.4 });
+        box(0, 0, H - 0.09, 1.1, 0.75, 0.03, [0.92, 0.98, 1.0], { emissive: 0.95 });
+      }
+      // Front portal jambs + header + F12 green LED floor display
+      box(L*0.48, -0.74, H*0.5, 0.14, 0.34, H, [0.45, 0.48, 0.52], { metal: 0.7, rough: 0.32 });
+      box(L*0.48,  0.74, H*0.5, 0.14, 0.34, H, [0.45, 0.48, 0.52], { metal: 0.7, rough: 0.32 });
+      box(L*0.48, 0, 2.34, 0.16, W, 0.42, [0.42, 0.45, 0.50], { metal: 0.7, rough: 0.32 });
+      box(L*0.55, 0, 2.32, 0.03, 0.34, 0.14, [0.06, 0.09, 0.12]);
+      box(L*0.57, 0, 2.32, 0.02, 0.22, 0.08, [0.12, 0.95, 0.45], { emissive: 1.0 });
+      // 4 Sliding Doors (cabin_door_l/r & landing_door_l/r)
+      box(L*0.43, -0.28 - slide, 1.08, 0.04, 0.55, 2.10, [0.52, 0.56, 0.62], { metal: 0.85, rough: 0.22 });
+      box(L*0.43,  0.28 + slide, 1.08, 0.04, 0.55, 2.10, [0.52, 0.56, 0.62], { metal: 0.85, rough: 0.22 });
+      box(L*0.50, -0.28 - slide, 1.08, 0.04, 0.55, 2.10, [0.64, 0.68, 0.74], { metal: 0.85, rough: 0.20 });
+      box(L*0.50,  0.28 + slide, 1.08, 0.04, 0.55, 2.10, [0.64, 0.68, 0.74], { metal: 0.85, rough: 0.20 });
+      break;
+    }
+    case "basement_bay_8x8": {
+      // 4 Corner Pillars with iconic Hyderabad Yellow/Black hazard chevrons
+      for (const px of [-3.72, 3.72]) for (const py of [-3.72, 3.72]) {
+        box(px, py, H*0.5, 0.56, 0.56, H, [0.56, 0.59, 0.63], { rough: 0.78 });
+        box(px, py, 0.45, 0.58, 0.58, 0.16, [0.95, 0.76, 0.08], { rough: 0.45 });
+        box(px, py, 0.75, 0.58, 0.58, 0.16, [0.10, 0.11, 0.13], { rough: 0.5 });
+        box(px, py, 1.05, 0.58, 0.58, 0.16, [0.95, 0.76, 0.08], { rough: 0.45 });
+      }
+      // Painted parking bay yellow lane markings
+      box(0,  3.5, 0.008, 7.2, 0.10, 0.01, [0.92, 0.74, 0.12], { rough: 0.5 });
+      box(0, -3.5, 0.008, 7.2, 0.10, 0.01, [0.92, 0.74, 0.12], { rough: 0.5 });
+      // Overhead concrete beams + red fire sprinkler pipe + fluorescent tube lights
+      if (!cutaway) {
+        box(0,  3.72, H - 0.28, 8.0, 0.45, 0.45, [0.50, 0.53, 0.57]);
+        box(0, -3.72, H - 0.28, 8.0, 0.45, 0.45, [0.50, 0.53, 0.57]);
+        cyl(0, 1.4, H - 0.42, 0.14, 8.0, [0.80, 0.14, 0.14], { ry: Math.PI*0.5, metal: 0.5, rough: 0.35 });
+        cyl(0, -1.4, H - 0.46, 0.18, 8.0, [0.58, 0.62, 0.66], { ry: Math.PI*0.5, metal: 0.4, rough: 0.45 });
+        box(0, 0, H - 0.20, 1.8, 0.14, 0.06, [0.92, 0.97, 1.0], { emissive: 0.9 });
+      }
+      break;
+    }
+    case "ramp_tunnel_1_to_10": {
+      // Inclined 1:10 ramp deck (18m long, climbs 1.8m!)
+      const pitch = -Math.atan2(1.8, 18.0);
+      box(0, 0, 0.90, 18.1, 6.0, 0.16, [0.34, 0.37, 0.42], { ry: pitch, rough: 0.86 });
+      // Chevron anti-skid strips + rainwater grate at bottom
+      box(-8.6, 0, 0.03, 0.45, 5.8, 0.04, [0.22, 0.24, 0.28], { metal: 0.75 });
+      for (let i = -7; i <= 7; i += 2) {
+        const z = 0.90 + (i / 18.0) * 1.8 + 0.09;
+        box(i, 0, z, 0.18, 5.6, 0.02, [0.52, 0.55, 0.58], { ry: pitch });
+      }
+      // Side retaining walls
+      box(0,  3.1, 2.3, 18.0, 0.22, 3.4, [0.60, 0.62, 0.65], { ry: pitch*0.5 });
+      box(0, -3.1, 2.3, 18.0, 0.22, 3.4, [0.60, 0.62, 0.65], { ry: pitch*0.5 });
+      if (!cutaway) {
+        box(-2.5, 0, 3.85, 13.0, 6.4, 0.24, [0.52, 0.55, 0.60]);
+      }
+      break;
+    }
+    case "lobby_glass_entrance": {
+      const slide = anim * 0.65;
+      // Granite portico columns & canopy
+      box(-2.0, -1.85, H*0.5, 0.45, 0.45, H, [0.30, 0.28, 0.27], { rough: 0.18 });
+      box(-2.0,  1.85, H*0.5, 0.45, 0.45, H, [0.30, 0.28, 0.27], { rough: 0.18 });
+      box(0.0, 0.0, H - 0.18, L, W + 0.4, 0.34, [0.78, 0.76, 0.72], { rough: 0.35 });
+      // Stainless patch fittings + Frameless transparent glass side panels + sliding glass leaves!
+      box(-2.0, -1.35, 1.35, 0.03, 0.65, 2.65, [0.76, 0.92, 0.98, 0.28], { rough: 0.03 });
+      box(-2.0,  1.35, 1.35, 0.03, 0.65, 2.65, [0.76, 0.92, 0.98, 0.28], { rough: 0.03 });
+      box(-2.0, -0.52 - slide, 1.24, 0.03, 1.00, 2.45, [0.72, 0.92, 0.99, 0.26], { rough: 0.03 });
+      box(-2.0,  0.52 + slide, 1.24, 0.03, 1.00, 2.45, [0.72, 0.92, 0.99, 0.26], { rough: 0.03 });
+      // Frosted safety eye-level strip & chrome handles on glass leaves
+      box(-2.02, -0.52 - slide, 1.15, 0.04, 0.98, 0.10, [0.92, 0.96, 0.98, 0.55]);
+      box(-2.02,  0.52 + slide, 1.15, 0.04, 0.98, 0.10, [0.92, 0.96, 0.98, 0.55]);
+      cyl(-2.06, -0.10 - slide, 1.05, 0.035, 0.55, [0.85, 0.88, 0.92], { metal: 0.95, rough: 0.12 });
+      cyl(-2.06,  0.10 + slide, 1.05, 0.035, 0.55, [0.85, 0.88, 0.92], { metal: 0.95, rough: 0.12 });
+      // Coir entrance mat
+      box(-2.55, 0, 0.014, 0.95, 2.1, 0.024, [0.42, 0.29, 0.16], { rough: 0.95 });
+      break;
+    }
+    case "gate_security_hub": {
+      // Security cabin booth on south side
+      box(0, -1.8, 1.35, 2.6, 1.8, 2.7, [0.84, 0.86, 0.88], { rough: 0.5 });
+      box(0, -1.8, 2.82, 3.1, 2.3, 0.24, [0.16, 0.34, 0.58], { rough: 0.4 });
+      box(0, -0.88, 1.65, 1.9, 0.06, 0.95, [0.65, 0.88, 0.98, 0.38], { rough: 0.05 });
+      // Boom barrier pedestal
+      box(0, -0.70, 0.52, 0.36, 0.36, 1.04, [0.95, 0.68, 0.06], { rough: 0.32 });
+      // Animated raising boom arm!
+      const boomAng = anim * 1.35;
+      const bm = mat4Mul(rootMat, mat4TRS(0, -0.68, 0.95, boomAng, 0, 0, 1, 1, 1));
+      for (let k = 0; k < 6; k++) {
+        const col = k % 2 === 0 ? [0.92, 0.16, 0.16] : [0.96, 0.96, 0.96];
+        batch.add(MESH_BOX, mat4Mul(bm, mat4TRS(0, 0.35 + k * 0.65, 0, 0, 0, 0, 0.08, 0.64, 0.10)), col, { sem, rough: 0.3 });
+      }
+      // Tyre killer strip across road
+      box(1.1, 1.1, 0.03, 0.36, 3.8, 0.06, [0.92, 0.72, 0.08]);
+      break;
+    }
+
+    /* -------------------- VEHICLES -------------------- */
+    case "indian_suv_creta":
+    case "indian_hatchback_swift": {
+      const isSuv = assetId === "indian_suv_creta";
+      const paint = opts.paint || (isSuv ? [0.88, 0.90, 0.93] : [0.78, 0.13, 0.16]);
+      const bootFrac = opts.bootOpen !== undefined ? opts.bootOpen : anim;
+      // Lower chassis body
+      box(0, 0, 0.58, L*0.98, W*0.95, 0.68, paint, { rough: 0.18, metal: 0.42 });
+      // Greenhouse cabin
+      box(-0.22, 0, 1.24, L*0.54, W*0.82, 0.68, paint, { rough: 0.18, metal: 0.42 });
+      // Tinted windshield & side windows
+      box(0.88, 0, 1.20, 0.52, W*0.78, 0.54, [0.12, 0.18, 0.26, 0.85], { ry: -0.45, rough: 0.05 });
+      box(-0.22, W*0.42, 1.24, L*0.48, 0.03, 0.46, [0.12, 0.18, 0.26, 0.85], { rough: 0.05 });
+      box(-0.22,-W*0.42, 1.24, L*0.48, 0.03, 0.46, [0.12, 0.18, 0.26, 0.85], { rough: 0.05 });
+      // Front grill & LED headlights
+      box(L*0.49, 0, 0.54, 0.05, W*0.62, 0.30, [0.12, 0.13, 0.15], { metal: 0.6 });
+      const hlEm = opts.headlights ? 1.6 : 0.35;
+      box(L*0.49,  W*0.34, 0.66, 0.07, 0.28, 0.14, [1.0, 0.98, 0.88], { emissive: hlEm });
+      box(L*0.49, -W*0.34, 0.66, 0.07, 0.28, 0.14, [1.0, 0.98, 0.88], { emissive: hlEm });
+      box(-L*0.49,  W*0.34, 0.68, 0.06, 0.26, 0.13, [0.95, 0.12, 0.12], { emissive: 0.45 });
+      box(-L*0.49, -W*0.34, 0.68, 0.06, 0.26, 0.13, [0.95, 0.12, 0.12], { emissive: 0.45 });
+      // Animated openable rear_boot_hatch pivoting from rear roofline!
+      const bootAng = bootFrac * 1.32;
+      const pivot = mat4Mul(rootMat, mat4TRS(-L*0.36, 0, H - 0.10, 0, bootAng, 0, 1, 1, 1));
+      batch.add(MESH_BOX, mat4Mul(pivot, mat4TRS(-0.22, 0, -0.42, 0, 0.30, 0, 0.08, W*0.80, 0.86)), paint, { sem, rough: 0.18, metal: 0.42 });
+      batch.add(MESH_BOX, mat4Mul(pivot, mat4TRS(-0.26, 0, -0.26, 0, 0.30, 0, 0.04, W*0.70, 0.38)), [0.10, 0.15, 0.22, 0.85], { sem, rough: 0.05 });
+      // 4 Wheels
+      const wr = isSuv ? 0.35 : 0.31;
+      for (const wx of [L*0.31, -L*0.31]) for (const wy of [-W*0.46, W*0.46]) {
+        cyl(wx, wy, wr, wr*2, 0.22, [0.11, 0.12, 0.14], { rx: Math.PI*0.5, rough: 0.82 });
+        cyl(wx, wy + (wy>0?0.02:-0.02), wr, wr*1.15, 0.20, [0.76, 0.79, 0.84], { rx: Math.PI*0.5, metal: 0.85, rough: 0.2 });
+      }
+      break;
+    }
+    case "indian_scooter_activa":
+    case "delivery_scooter_swiggy": {
+      const isDel = assetId === "delivery_scooter_swiggy";
+      const bodyCol = isDel ? [0.18, 0.20, 0.24] : [0.85, 0.87, 0.90];
+      box(0, 0, 0.45, 1.35, 0.46, 0.36, bodyCol, { rough: 0.28, metal: 0.35 });
+      box(0.58, 0, 0.82, 0.26, 0.40, 0.62, bodyCol, { rough: 0.28 });
+      box(0.56, 0, 1.06, 0.10, 0.68, 0.06, [0.15, 0.16, 0.18]);
+      box(0.70, 0, 0.96, 0.08, 0.18, 0.12, [1.0, 0.97, 0.85], { emissive: 0.7 });
+      box(-0.15, 0, 0.72, 0.72, 0.34, 0.14, [0.14, 0.14, 0.16], { rough: 0.75 });
+      if (isDel) {
+        // Iconic Swiggy orange insulated cargo box on pillion rack
+        box(-0.66, 0, 1.04, 0.50, 0.48, 0.54, [0.98, 0.46, 0.08], { rough: 0.42 });
+        box(-0.66, 0, 1.06, 0.52, 0.34, 0.12, [0.98, 0.98, 0.98]);
+      }
+      cyl(0.62, 0, 0.24, 0.48, 0.12, [0.12, 0.12, 0.14], { rx: Math.PI*0.5 });
+      cyl(-0.56, 0, 0.24, 0.48, 0.12, [0.12, 0.12, 0.14], { rx: Math.PI*0.5 });
+      break;
+    }
+    case "indian_auto_rickshaw": {
+      // Classic Hyderabad Green lower + Yellow top auto-rickshaw
+      box(-0.1, 0, 0.52, 2.35, 1.24, 0.58, [0.06, 0.48, 0.24], { rough: 0.32 });
+      box(0.95, 0, 0.64, 0.52, 1.12, 0.76, [0.06, 0.48, 0.24], { rough: 0.32 });
+      box(-0.22, 0, 1.56, 1.95, 1.26, 0.28, [0.98, 0.80, 0.08], { rough: 0.45 });
+      box(0.68, 0, 1.20, 0.08, 1.08, 0.58, [0.70, 0.88, 0.96, 0.45], { ry: -0.20, rough: 0.08 });
+      for (const py of [-0.56, 0.56]) {
+        box(-1.12, py, 1.12, 0.08, 0.08, 0.85, [0.12, 0.13, 0.15]);
+        box(0.62, py, 1.12, 0.08, 0.08, 0.85, [0.12, 0.13, 0.15]);
+      }
+      box(1.22, 0, 0.56, 0.08, 0.22, 0.18, [1.0, 0.98, 0.82], { emissive: 0.8 });
+      cyl(0.96, 0, 0.22, 0.44, 0.14, [0.12, 0.12, 0.14], { rx: Math.PI*0.5 });
+      cyl(-0.84, -0.58, 0.22, 0.44, 0.14, [0.12, 0.12, 0.14], { rx: Math.PI*0.5 });
+      cyl(-0.84,  0.58, 0.22, 0.44, 0.14, [0.12, 0.12, 0.14], { rx: Math.PI*0.5 });
+      break;
+    }
+    case "indian_water_tanker": {
+      // Truck chassis & cab + massive cylindrical water tank
+      box(0, 0, 0.76, 6.8, 2.1, 0.32, [0.22, 0.24, 0.28], { metal: 0.5 });
+      box(2.45, 0, 1.65, 2.0, 2.24, 1.75, [0.90, 0.48, 0.12], { rough: 0.35 });
+      box(3.46, 0, 1.95, 0.06, 1.9, 0.72, [0.16, 0.26, 0.36, 0.82], { rough: 0.08 });
+      cyl(-1.05, 0, 1.92, 2.05, 4.75, [0.12, 0.56, 0.76], { ry: Math.PI*0.5, metal: 0.45, rough: 0.32 });
+      // White stripe & rear discharge pipe
+      cyl(-1.05, 0, 1.92, 2.08, 0.36, [0.95, 0.95, 0.96], { ry: Math.PI*0.5 });
+      cyl(-3.55, 0, 1.15, 0.24, 0.55, [0.25, 0.27, 0.30], { ry: Math.PI*0.5 });
+      for (const wx of [2.35, -1.45, -2.55]) for (const wy of [-1.06, 1.06]) {
+        cyl(wx, wy, 0.48, 0.96, 0.30, [0.11, 0.12, 0.14], { rx: Math.PI*0.5 });
+      }
+      break;
+    }
+
+    /* -------------------- LIVING ACTORS (10) -------------------- */
+    case "human_toddler_2yr":
+    case "human_child_7yr":
+    case "human_adult_saree":
+    case "human_adult_casual":
+    case "human_elderly_walker":
+    case "human_delivery_rider":
+    case "human_security_guard": {
+      const swing = (anim - 0.5) * 0.65;
+      const skin = [0.72, 0.50, 0.36];
+      const topCols = {
+        human_toddler_2yr: [0.96, 0.76, 0.18],
+        human_child_7yr: [0.22, 0.64, 0.94],
+        human_adult_saree: [0.84, 0.14, 0.46],
+        human_adult_casual: [0.24, 0.46, 0.72],
+        human_elderly_walker: [0.88, 0.86, 0.80],
+        human_delivery_rider: [0.96, 0.44, 0.10],
+        human_security_guard: [0.14, 0.26, 0.48],
+      };
+      const legCols = {
+        human_toddler_2yr: [0.22, 0.44, 0.78],
+        human_child_7yr: [0.18, 0.22, 0.30],
+        human_adult_saree: [0.88, 0.18, 0.50],
+        human_adult_casual: [0.18, 0.22, 0.28],
+        human_elderly_walker: [0.58, 0.55, 0.50],
+        human_delivery_rider: [0.14, 0.16, 0.20],
+        human_security_guard: [0.12, 0.16, 0.26],
+      };
+      const headR = H * 0.13;
+      const legH = H * 0.45, torsoH = H * 0.34;
+      // Legs
+      if (assetId === "human_adult_saree") {
+        // Flowing saree skirt + diagonal gold pallu drape!
+        cyl(0, 0, legH*0.52, W*0.92, legH*1.04, topCols[assetId], { rough: 0.62 });
+        box(0.06, 0.04, legH + torsoH*0.5, 0.24, W*0.92, torsoH, [0.92, 0.72, 0.18], { rx: 0.25, rough: 0.45 });
+      } else {
+        box(0, -W*0.20, legH*0.5, W*0.32, W*0.28, legH, legCols[assetId], { ry: swing });
+        box(0,  W*0.20, legH*0.5, W*0.32, W*0.28, legH, legCols[assetId], { ry: -swing });
+      }
+      // Torso & Head
+      box(0, 0, legH + torsoH*0.5, W*0.56, W*0.86, torsoH, topCols[assetId], { rough: 0.65 });
+      sph(0, 0, H - headR*0.65, headR*1.4, headR*1.3, headR*1.5, skin, { rough: 0.55 });
+      // Arms
+      const rArmPitch = assetId === "human_security_guard" ? -(1.1 + anim*0.55) : -swing*0.7;
+      box(0.02, -W*0.54, legH + torsoH*0.45, W*0.22, W*0.20, torsoH*0.92, topCols[assetId], { ry: rArmPitch });
+      box(0.02,  W*0.54, legH + torsoH*0.45, W*0.22, W*0.20, torsoH*0.92, topCols[assetId], { ry: swing*0.7 });
+      // Role-specific accessories
+      if (assetId === "human_delivery_rider") {
+        box(-0.26, 0, legH + torsoH*0.55, 0.34, 0.42, 0.52, [0.98, 0.45, 0.06]); // insulated backpack
+        sph(0, 0, H - headR*0.45, headR*1.65, headR*1.55, headR*1.55, [0.14, 0.16, 0.20], { rough: 0.2 }); // helmet
+      } else if (assetId === "human_security_guard") {
+        cyl(0, 0, H - 0.04, 0.24, 0.09, [0.10, 0.20, 0.42]); // security cap
+      } else if (assetId === "human_elderly_walker") {
+        // Aluminum 4-leg walker frame in front of elderly resident
+        for (const wy of [-0.24, 0.24]) {
+          cyl(0.38, wy, 0.44, 0.03, 0.88, [0.78, 0.82, 0.86], { metal: 0.85 });
+          cyl(0.18, wy, 0.44, 0.03, 0.88, [0.78, 0.82, 0.86], { metal: 0.85 });
+        }
+        box(0.38, 0, 0.84, 0.03, 0.50, 0.03, [0.78, 0.82, 0.86], { metal: 0.85 });
+      } else if (assetId === "human_adult_casual") {
+        box(0.24, 0.08, legH + torsoH*0.45, 0.03, 0.08, 0.14, [0.45, 0.82, 1.0], { emissive: 0.85 }); // phone glare
+      }
+      break;
+    }
+    case "stray_dog_indian": {
+      const s = (anim - 0.5) * 0.7;
+      const fur = [0.74, 0.50, 0.26];
+      box(0, 0, 0.34, 0.56, 0.24, 0.22, fur, { rough: 0.8 });
+      box(0.34, 0, 0.46, 0.24, 0.18, 0.18, fur, { rough: 0.8 }); // head + snout
+      box(0.46, 0, 0.42, 0.12, 0.10, 0.09, [0.22, 0.16, 0.12]);
+      box(-0.34, 0, 0.44, 0.22, 0.05, 0.05, fur, { ry: -0.6 + s*0.5 }); // tail
+      for (const [lx, ly, ph] of [[0.20,-0.09,s],[0.20,0.09,-s],[-0.20,-0.09,-s],[-0.20,0.09,s]]) {
+        box(lx, ly, 0.14, 0.07, 0.06, 0.28, fur, { ry: ph });
+      }
+      break;
+    }
+    case "society_cat": {
+      const fur = [0.85, 0.56, 0.26];
+      box(0, 0, 0.15, 0.34, 0.14, 0.14, fur, { rough: 0.75 });
+      sph(0.20, 0, 0.22, 0.14, 0.13, 0.13, fur);
+      // Animated wagging tail
+      box(-0.22, 0, 0.24, 0.20, 0.035, 0.035, fur, { ry: -0.9, rz: (anim - 0.5) * 0.9 });
+      for (const lx of [0.12, -0.12]) for (const ly of [-0.05, 0.05]) box(lx, ly, 0.06, 0.04, 0.04, 0.12, fur);
+      break;
+    }
+    case "pet_dog_leash_pair": {
+      // Owner on -X, pet dog on +X, taut thin retractable leash cord between them!
+      const oMat = mat4Mul(rootMat, mat4TRS(-0.85, 0, 0, 0, 0, 0, 1, 1, 1));
+      const dMat = mat4Mul(rootMat, mat4TRS(0.85, 0, 0, 0, 0, 0, 1, 1, 1));
+      emitAsset3D(batch, "human_adult_casual", oMat, { ...opts, showBBox: false });
+      emitAsset3D(batch, "stray_dog_indian", dMat, { ...opts, showBBox: false });
+      // Retractable leash chord (the dangerous invisible tripwire!)
+      box(0.0, 0, 0.72, 1.55, 0.024, 0.024, [0.95, 0.18, 0.22], { ry: 0.32, emissive: 0.45 });
+      break;
+    }
+
+    /* -------------------- CORRIDOR & SOCIETY PROPS -------------------- */
+    case "wooden_shoe_rack": {
+      box(0, 0, H*0.5, L, W, H, [0.48, 0.28, 0.14], { rough: 0.55 });
+      for (let s = 0; s < 3; s++) box(0, 0.03, 0.20 + s*0.26, L*0.88, W*0.92, 0.04, [0.34, 0.20, 0.10]);
+      break;
+    }
+    case "loose_chappals_cluster": {
+      const cols = [[0.20,0.48,0.85],[0.88,0.22,0.34],[0.18,0.20,0.22],[0.85,0.68,0.16]];
+      [[-0.16,-0.10,0.3],[-0.10,0.12,-0.2],[0.14,-0.08,0.8],[0.18,0.14,-0.5]].forEach(([x,y,rz], i) => {
+        box(x, y, 0.025, 0.25, 0.10, 0.04, cols[i], { rz, rough: 0.8 });
+      });
+      break;
+    }
+    case "potted_plant_tulsi": {
+      cyl(0, 0, 0.20, 0.34, 0.40, [0.76, 0.36, 0.20], { rough: 0.78 });
+      sph(0, 0, 0.56, 0.42, 0.42, 0.46, [0.16, 0.62, 0.26], { rough: 0.85 });
+      sph(0.10, 0.08, 0.68, 0.24, 0.24, 0.26, [0.22, 0.72, 0.30], { rough: 0.85 });
+      break;
+    }
+    case "rangoli_kolam_decal": {
+      // Vibrant festive geometric petal Rangoli / Kolam on floor (cultural no-go zone!)
+      cyl(0, 0, 0.004, L, 0.008, [0.95, 0.94, 0.92], { rough: 0.9 });
+      cyl(0, 0, 0.006, L*0.76, 0.008, [0.92, 0.20, 0.56], { rough: 0.9 });
+      cyl(0, 0, 0.008, L*0.48, 0.008, [0.98, 0.78, 0.10], { rough: 0.9 });
+      cyl(0, 0, 0.010, L*0.22, 0.008, [0.10, 0.78, 0.82], { rough: 0.9 });
+      for (let k = 0; k < 8; k++) {
+        const a = (k / 8) * Math.PI * 2;
+        cyl(Math.cos(a)*L*0.36, Math.sin(a)*L*0.36, 0.009, 0.16, 0.008, k%2===0?[0.98,0.45,0.12]:[0.58,0.22,0.90]);
+      }
+      break;
+    }
+    case "delivery_boxes_milkbag": {
+      box(-0.08, 0, 0.18, 0.38, 0.32, 0.36, [0.72, 0.54, 0.34], { rough: 0.85 });
+      box(0.16, 0.06, 0.12, 0.24, 0.24, 0.24, [0.66, 0.48, 0.30], { rz: 0.25, rough: 0.85 });
+      box(-0.06, -0.02, 0.40, 0.20, 0.14, 0.09, [0.22, 0.62, 0.96], { rough: 0.25 }); // milk packet
+      break;
+    }
+    case "kids_tricycle_stroller": {
+      cyl(0.28, 0, 0.16, 0.32, 0.06, [0.14,0.14,0.16], { rx: Math.PI*0.5 });
+      cyl(-0.24, -0.22, 0.14, 0.28, 0.06, [0.14,0.14,0.16], { rx: Math.PI*0.5 });
+      cyl(-0.24,  0.22, 0.14, 0.28, 0.06, [0.14,0.14,0.16], { rx: Math.PI*0.5 });
+      box(0, 0, 0.32, 0.62, 0.08, 0.08, [0.92, 0.18, 0.22]);
+      box(-0.08, 0, 0.44, 0.24, 0.24, 0.10, [0.96, 0.78, 0.12]);
+      box(0.26, 0, 0.62, 0.08, 0.46, 0.06, [0.18, 0.72, 0.64]);
+      break;
+    }
+    case "fire_hose_cabinet": {
+      box(0, 0, H*0.5, L, W, H, [0.84, 0.12, 0.12], { rough: 0.32, metal: 0.45 });
+      box(L*0.52, 0, H*0.52, 0.02, W*0.68, H*0.64, [0.76, 0.92, 0.98, 0.42], { rough: 0.05 });
+      cyl(L*0.20, 0, H*0.50, 0.38, 0.14, [0.94, 0.92, 0.86], { ry: Math.PI*0.5 });
+      break;
+    }
+    case "society_barricade_steel": {
+      box(0, 0, 0.84, L, 0.09, 0.56, [0.95, 0.74, 0.06], { rough: 0.38, metal: 0.45 });
+      for (let i = -3; i <= 3; i += 2) box(i*0.24, 0, 0.84, 0.18, 0.11, 0.54, [0.12, 0.13, 0.15]);
+      box(-L*0.44, 0, 0.55, 0.07, 0.58, 1.10, [0.22, 0.25, 0.30], { metal: 0.7 });
+      box( L*0.44, 0, 0.55, 0.07, 0.58, 1.10, [0.22, 0.25, 0.30], { metal: 0.7 });
+      break;
+    }
+    case "traffic_cone_set": {
+      box(0, 0, 0.03, 0.36, 0.36, 0.06, [0.14, 0.15, 0.17]);
+      cyl(0, 0, 0.36, 0.22, 0.66, [0.98, 0.38, 0.06], { rough: 0.42 });
+      cyl(0, 0, 0.44, 0.23, 0.14, [0.96, 0.98, 0.99], { emissive: 0.25 });
+      break;
+    }
+    case "wet_floor_aframe": {
+      box(-0.08, 0, 0.32, 0.04, 0.32, 0.64, [0.98, 0.82, 0.08], { ry: 0.22 });
+      box( 0.08, 0, 0.32, 0.04, 0.32, 0.64, [0.98, 0.82, 0.08], { ry: -0.22 });
+      break;
+    }
+    case "speed_breaker_rubber": {
+      const segs = 12, segW = W / segs;
+      for (let i = 0; i < segs; i++) {
+        const y = -W*0.5 + (i + 0.5) * segW;
+        box(0, y, H*0.5, L, segW*0.96, H, i%2===0?[0.96,0.78,0.08]:[0.12,0.13,0.15], { rough: 0.82 });
+      }
+      break;
+    }
+    case "water_tanker_hose": {
+      cyl(0, 0, 0.05, 0.11, L, [0.12, 0.14, 0.18], { ry: Math.PI*0.5, rough: 0.75 });
+      for (let x = -L*0.45; x <= L*0.45; x += 0.45) cyl(x, 0, 0.05, 0.125, 0.06, [0.10, 0.48, 0.72], { ry: Math.PI*0.5 });
+      break;
+    }
+    case "ev_wallbox_and_cable": {
+      box(-0.55, 0, 1.15, 0.24, 0.34, 0.48, [0.92, 0.95, 0.98], { rough: 0.25 });
+      box(-0.42, 0, 1.22, 0.03, 0.22, 0.08, [0.10, 0.92, 0.52], { emissive: 0.9 });
+      cyl(-0.55, 0, 0.48, 0.12, 0.96, [0.22, 0.25, 0.30], { metal: 0.6 });
+      // Snaking orange floor charging cable!
+      cyl(0.15, 0.06, 0.035, 0.06, 1.45, [0.98, 0.44, 0.08], { ry: Math.PI*0.5, rz: 0.18 });
+      break;
+    }
+    case "housekeeping_mop_cart": {
+      box(0, 0, 0.42, 0.95, 0.50, 0.52, [0.16, 0.48, 0.84], { rough: 0.45 });
+      box(0.24, 0, 0.78, 0.38, 0.38, 0.36, [0.96, 0.78, 0.10]);
+      cyl(-0.32, 0.14, 0.72, 0.035, 1.15, [0.85, 0.86, 0.88], { ry: -0.18 });
+      for (const wx of [-0.36, 0.36]) for (const wy of [-0.22, 0.22]) cyl(wx, wy, 0.08, 0.16, 0.06, [0.14,0.15,0.17], { rx: Math.PI*0.5 });
+      break;
+    }
+    case "wheeled_waste_bin": {
+      box(0, 0, 0.52, 0.62, 0.56, 0.86, [0.12, 0.56, 0.32], { rough: 0.55 });
+      box(0, 0, 1.00, 0.66, 0.60, 0.12, [0.09, 0.44, 0.24]);
+      cyl(-0.28, -0.30, 0.11, 0.22, 0.07, [0.12,0.13,0.15], { rx: Math.PI*0.5 });
+      cyl(-0.28,  0.30, 0.11, 0.22, 0.07, [0.12,0.13,0.15], { rx: Math.PI*0.5 });
+      break;
+    }
+    case "smart_locker_bank": {
+      box(0, 0, H*0.5, L, W, H, [0.16, 0.34, 0.64], { rough: 0.35, metal: 0.35 });
+      // Individual parcel locker doors + glowing touchscreen kiosk
+      for (let c = -2; c <= 2; c++) for (let r = 0; r < 4; r++) {
+        if (c === 0 && r === 2) {
+          box(L*0.51, 0, 1.24, 0.03, 0.38, 0.34, [0.22, 0.82, 0.98], { emissive: 0.9 });
+        } else {
+          box(L*0.505, c*0.44, 0.32 + r*0.44, 0.02, 0.40, 0.40, [0.22, 0.42, 0.74], { rough: 0.32 });
+        }
+      }
+      break;
+    }
+    case "hydbot_4w": {
+      // Sleek white/sky-blue waist-high 4WS delivery robot
+      box(0, 0, 0.19, 0.62, 0.44, 0.16, [0.18, 0.22, 0.28], { metal: 0.5, rough: 0.35 });
+      box(0, 0, 0.58, 0.60, 0.46, 0.64, [0.94, 0.96, 0.98], { rough: 0.22 });
+      // 3 stacked delivery bay seams & accent strip
+      box(0, 0, 0.38, 0.62, 0.47, 0.03, [0.06, 0.68, 0.94], { emissive: 0.5 });
+      box(0, 0, 0.62, 0.62, 0.47, 0.02, [0.76, 0.80, 0.86]);
+      box(0, 0, 0.78, 0.62, 0.47, 0.02, [0.76, 0.80, 0.86]);
+      // Black 6-camera global-shutter sensor crown at z = 0.88m
+      box(0, 0, 0.89, 0.64, 0.47, 0.11, [0.08, 0.10, 0.14], { rough: 0.15 });
+      box(0.325,  0.07, 0.89, 0.02, 0.05, 0.05, [0.20, 0.85, 1.0], { emissive: 0.95 });
+      box(0.325, -0.07, 0.89, 0.02, 0.05, 0.05, [0.20, 0.85, 1.0], { emissive: 0.95 });
+      // Dual LED headlights
+      box(0.325, 0, 0.78, 0.02, 0.28, 0.04, [1.0, 0.98, 0.92], { emissive: 1.2 });
+      // 4 Non-marking grey wheels
+      for (const wx of [0.23, -0.23]) for (const wy of [-0.21, 0.21]) {
+        cyl(wx, wy, 0.12, 0.24, 0.065, [0.34, 0.38, 0.42], { rx: Math.PI*0.5, rough: 0.75 });
+      }
+      break;
+    }
+    default: {
+      box(0, 0, H*0.5, L, W, H, [0.65, 0.70, 0.76]);
+    }
+  }
+}
+
+/* ============================================================================
+ * 7. INTERACTIVE APPLICATION STATE, CAMERA & WASD ROBOT PHYSICS
+ * ============================================================================ */
+const state = {
+  tab: "studio",                 // "studio" | "arenas"
+  shaderMode: 0,                 // 0 PBR, 1 Semantic, 2 Depth
+  showBBox: false,
+  animate: true,
+  manualArticulation: 0.65,
+  selectedCat: "all",
+  searchText: "",
+  selectedAsset: "indian_suv_creta",
+  selectedArena: "arena_1_lift_f12",
+  arenaCamMode: "orbit",         // "orbit" | "pov" | "chase"
+  lighting: "hyderabad_noon",
+  cutawayCeiling: true,
+
+  // Orbit camera spherical state
+  orbitYaw: -2.35,
+  orbitPitch: 0.42,
+  orbitDist: 5.5,
+  orbitTarget: [0, 0, 0.8],
+
+  // HydBot-4W dynamic state in Tab 2
+  bot: { x: -2.85, y: 0.0, z: 0.0, yaw: 0.0, speed: 0.0 },
+  keys: {},
+  simTime: 0,
+  frameCount: 0,
+  fpsAcc: 0,
+  fpsDisplay: 60,
+};
+
+function focusCameraOnAsset(assetId) {
+  const a = ASSET_MAP[assetId] || ASSET_MAP.indian_suv_creta;
+  const maxDim = Math.max(a.dims[0], a.dims[1], a.dims[2], 0.8);
+  state.orbitTarget = [0, 0, Math.max(0.25, a.dims[2] * 0.46)];
+  state.orbitDist = Math.max(1.8, maxDim * 1.95);
+  state.orbitYaw = -2.35;
+  state.orbitPitch = 0.38;
+}
+
+function loadArena(arenaId) {
+  state.selectedArena = arenaId;
+  const ar = ARENAS[arenaId];
+  state.lighting = ar.defaultLighting;
+  document.getElementById("selLighting").value = state.lighting;
+  state.bot = { x: ar.spawn.x, y: ar.spawn.y, z: ar.spawn.z, yaw: ar.spawn.yaw, speed: 0 };
+  state.orbitTarget = [...ar.orbitTarget];
+  state.orbitDist = ar.orbitDist;
+  state.orbitYaw = -2.15;
+  state.orbitPitch = 0.56;
+  renderArenaSidebar();
+}
+
+/* ============================================================================
+ * 8. UI WIRING (TAB 1 STUDIO INSPECTOR + TAB 2 3-ARENA WALKTHROUGH)
+ * ============================================================================ */
+function renderCatPills() {
+  const cats = [
+    ["all", `All (${MODULAR_ASSETS.length})`],
+    ["architecture", "Arch (7)"],
+    ["vehicles", "Vehicles (6)"],
+    ["actors", "Actors (10)"],
+    ["props_corridor", "Corridor (7)"],
+    ["props_society", "Society (9)"],
+    ["robot", "Robot (1)"],
+  ];
+  const el = document.getElementById("catPills");
+  el.innerHTML = cats.map(([k, lbl]) =>
+    `<button class="btn btn-sm" data-cat="${k}" data-active="${state.selectedCat === k}">${lbl}</button>`
+  ).join("");
+  el.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => { state.selectedCat = btn.dataset.cat; renderCatPills(); renderAssetGrid(); };
+  });
+}
+
+function renderAssetGrid() {
+  const q = state.searchText.trim().toLowerCase();
+  const filtered = MODULAR_ASSETS.filter(a => {
+    if (state.selectedCat !== "all" && a.cat !== state.selectedCat) return false;
+    if (!q) return true;
+    const semName = SEM_MAP[a.sem]?.name || "";
+    return a.id.includes(q) || a.cat.includes(q) || semName.includes(q) || a.traps.some(t => t.includes(q));
+  });
+  const grid = document.getElementById("assetGrid");
+  grid.innerHTML = filtered.map(a => {
+    const sem = SEM_MAP[a.sem];
+    const col = sem ? `rgb(${sem.rgb.join(",")})` : "#64748b";
+    return `
+      <button class="asset-card" data-id="${a.id}" data-selected="${state.selectedAsset === a.id}">
+        <div class="asset-card-name" title="${a.id}">${a.id}</div>
+        <div class="asset-card-meta">
+          <span>${a.dims[0].toFixed(1)}×${a.dims[1].toFixed(1)}×${a.dims[2].toFixed(1)}m</span>
+          <span style="display:flex;align-items:center;gap:4px">
+            ${a.parts.length ? '<span style="color:#38bdf8">⚙</span>' : ''}
+            <span class="swatch" style="background:${col}"></span>
+          </span>
+        </div>
+      </button>`;
+  }).join("");
+  grid.querySelectorAll(".asset-card").forEach(btn => {
+    btn.onclick = () => {
+      state.selectedAsset = btn.dataset.id;
+      focusCameraOnAsset(state.selectedAsset);
+      renderAssetGrid();
+      renderAssetSpec();
+    };
+  });
+}
+
+function renderAssetSpec() {
+  const a = ASSET_MAP[state.selectedAsset];
+  const sem = SEM_MAP[a.sem];
+  document.getElementById("specName").textContent = a.id;
+  document.getElementById("specCat").textContent = `Category: ${a.cat} · Origin: bottom-center (Z=0, +X forward)`;
+  const badge = document.getElementById("specSemBadge");
+  if (sem) {
+    badge.textContent = `Class ${sem.id} · ${sem.name}`;
+    badge.style.background = `rgba(${sem.rgb.join(",")}, 0.22)`;
+    badge.style.borderColor = `rgba(${sem.rgb.join(",")}, 0.55)`;
+    badge.style.color = "#fff";
+  } else {
+    badge.textContent = "Background / Ego";
+    badge.style.background = "rgba(100,116,139,0.22)";
+    badge.style.borderColor = "rgba(100,116,139,0.45)";
+    badge.style.color = "#cbd5e1";
+  }
+  document.getElementById("specDims").textContent = `${a.dims[0].toFixed(2)} × ${a.dims[1].toFixed(2)} × ${a.dims[2].toFixed(2)} m`;
+  const trav = sem ? (sem.traversable ? "YES" : "NO") : "N/A";
+  document.getElementById("specMass").textContent = `${a.mass} kg · Trav: ${trav}`;
+
+  const partsEl = document.getElementById("specParts");
+  partsEl.innerHTML = a.parts.length
+    ? a.parts.map(p => `<span class="badge badge-sky">⚙ ${p}</span>`).join("")
+    : `<span style="font-size:11px;color:var(--muted)">Rigid modular prop (no movable subparts)</span>`;
+
+  document.getElementById("specTraps").innerHTML = a.traps.map(tr => `<span class="badge badge-amber">⚠ ${tr}</span>`).join("");
+
+  const pfx = a.cat === "robot" ? "exports/robot/hydbot_4w.urdf" : `assets_library/${a.cat}/${a.id}/`;
+  document.getElementById("specPaths").innerHTML = a.cat === "robot"
+    ? `URDF: ${pfx}<br>Mesh: exports/assets/meshes/hydbot_4w_body.obj`
+    : `Visual:    ${pfx}visual.obj<br>Collision: ${pfx}collision.obj<br>Gazebo:    ${pfx}model.sdf`;
+}
+
+function renderArenaSidebar() {
+  const listEl = document.getElementById("arenaList");
+  listEl.innerHTML = Object.values(ARENAS).map(ar => `
+    <div class="arena-card" data-arena="${ar.id}" data-selected="${state.selectedArena === ar.id}">
+      <div style="font-weight:700;font-size:12.5px">${ar.short}</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px">${ar.instances.length} modular instances · ${ar.footprint}</div>
+    </div>
+  `).join("");
+  listEl.querySelectorAll(".arena-card").forEach(el => {
+    el.onclick = () => loadArena(el.dataset.arena);
+  });
+
+  const ar = ARENAS[state.selectedArena];
+  document.getElementById("arenaDesc").textContent = ar.desc;
+  document.getElementById("arenaFootprint").textContent = ar.footprint;
+  document.getElementById("arenaCount").textContent = `${ar.instances.length} objects`;
+  document.getElementById("arenaSkills").innerHTML = ar.skills.map(s => `<span class="badge badge-emerald">${s}</span>`).join("");
+  document.getElementById("arenaFloors").innerHTML = ar.floorings.map(fid => {
+    const f = FLOORING_MATERIALS[fid];
+    return `<span class="badge badge-sky">${f.label} (μ=${f.dry})</span>`;
+  }).join("");
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  const isStudio = tab === "studio";
+  document.getElementById("tabBtnStudio").dataset.active = isStudio;
+  document.getElementById("tabBtnArenas").dataset.active = !isStudio;
+  document.getElementById("sideStudio").classList.toggle("hidden", !isStudio);
+  document.getElementById("sideArenas").classList.toggle("hidden", isStudio);
+  document.getElementById("hudStudioCams").classList.toggle("hidden", !isStudio);
+  document.getElementById("hudArenaCams").classList.toggle("hidden", isStudio);
+  document.getElementById("selLighting").classList.toggle("hidden", isStudio);
+  document.getElementById("btnCutaway").classList.toggle("hidden", isStudio);
+  document.getElementById("drivePad").classList.toggle("active", !isStudio);
+  document.getElementById("povOverlay").classList.toggle("active", !isStudio && state.arenaCamMode === "pov");
+
+  if (isStudio) {
+    focusCameraOnAsset(state.selectedAsset);
+  } else {
+    loadArena(state.selectedArena);
+  }
+}
+
+document.getElementById("tabBtnStudio").onclick = () => switchTab("studio");
+document.getElementById("tabBtnArenas").onclick = () => switchTab("arenas");
+document.getElementById("selShader").onchange = e => { state.shaderMode = Number(e.target.value); };
+document.getElementById("btnToggleBBox").onclick = e => {
+  state.showBBox = !state.showBBox;
+  e.target.dataset.active = state.showBBox;
+};
+document.getElementById("btnToggleAnim").onclick = e => {
+  state.animate = !state.animate;
+  e.target.dataset.active = state.animate;
+  e.target.textContent = state.animate ? "Animate Parts: ON" : "Animate Parts: PAUSED";
+};
+document.getElementById("rngArticulate").oninput = e => {
+  state.manualArticulation = Number(e.target.value) / 100;
+  document.getElementById("lblArticulate").textContent = `${e.target.value}%`;
+  state.animate = false;
+  const b = document.getElementById("btnToggleAnim");
+  b.dataset.active = "false"; b.textContent = "Animate Parts: MANUAL";
+};
+document.getElementById("inpSearchAsset").oninput = e => { state.searchText = e.target.value; renderAssetGrid(); };
+document.getElementById("selLighting").onchange = e => { state.lighting = e.target.value; };
+document.getElementById("btnCutaway").onclick = e => {
+  state.cutawayCeiling = !state.cutawayCeiling;
+  e.target.dataset.active = state.cutawayCeiling;
+  e.target.textContent = state.cutawayCeiling ? "Cutaway Ceiling: ON" : "Cutaway Ceiling: OFF";
+};
+
+document.querySelectorAll("[data-cam-preset]").forEach(btn => {
+  btn.onclick = () => {
+    const p = btn.dataset.camPreset;
+    if (p === "iso") { state.orbitYaw = -2.35; state.orbitPitch = 0.42; }
+    else if (p === "front") { state.orbitYaw = 0.0; state.orbitPitch = 0.14; }
+    else if (p === "side") { state.orbitYaw = Math.PI * 0.5; state.orbitPitch = 0.14; }
+    else if (p === "top") { state.orbitYaw = -Math.PI * 0.5; state.orbitPitch = 1.48; }
+  };
+});
+
+function setArenaCam(mode) {
+  state.arenaCamMode = mode;
+  document.getElementById("btnArenaCamOrbit").dataset.active = mode === "orbit";
+  document.getElementById("btnArenaCamPOV").dataset.active = mode === "pov";
+  document.getElementById("btnArenaCamChase").dataset.active = mode === "chase";
+  document.getElementById("povOverlay").classList.toggle("active", state.tab === "arenas" && mode === "pov");
+}
+document.getElementById("btnArenaCamOrbit").onclick = () => setArenaCam("orbit");
+document.getElementById("btnArenaCamPOV").onclick = () => setArenaCam("pov");
+document.getElementById("btnArenaCamChase").onclick = () => setArenaCam("chase");
+document.getElementById("btnRespawnBot").onclick = () => {
+  const sp = ARENAS[state.selectedArena].spawn;
+  state.bot = { x: sp.x, y: sp.y, z: sp.z, yaw: sp.yaw, speed: 0 };
+};
+
+// Mouse & Touch Orbit / Pan / Zoom
+let dragging = false, dragBtn = 0, lastX = 0, lastY = 0;
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+canvas.addEventListener("pointerdown", e => {
+  dragging = true; dragBtn = e.button; lastX = e.clientX; lastY = e.clientY;
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY;
+  lastX = e.clientX; lastY = e.clientY;
+  if (dragBtn === 2 || e.shiftKey) {
+    const panScale = state.orbitDist * 0.0018;
+    const rx = -Math.sin(state.orbitYaw), ry = Math.cos(state.orbitYaw);
+    state.orbitTarget[0] -= rx * dx * panScale;
+    state.orbitTarget[1] -= ry * dx * panScale;
+    state.orbitTarget[2] = Math.max(0, state.orbitTarget[2] + dy * panScale);
+  } else {
+    state.orbitYaw -= dx * 0.007;
+    state.orbitPitch = Math.max(-0.15, Math.min(1.52, state.orbitPitch + dy * 0.006));
+  }
+});
+canvas.addEventListener("pointerup", () => { dragging = false; });
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  state.orbitDist = Math.max(1.1, Math.min(90, state.orbitDist * (1 + e.deltaY * 0.0011)));
+}, { passive: false });
+
+// Keyboard + On-Screen WASD Controls
+window.addEventListener("keydown", e => {
+  if (document.activeElement?.tagName === "INPUT") return;
+  state.keys[e.code] = true;
+  if (e.code === "KeyR" && state.tab === "arenas") document.getElementById("btnRespawnBot").click();
+});
+window.addEventListener("keyup", e => { state.keys[e.code] = false; });
+document.querySelectorAll(".dpad-btn").forEach(btn => {
+  const k = btn.dataset.key;
+  btn.addEventListener("pointerdown", () => { state.keys[k] = true; btn.classList.add("pressed"); });
+  const up = () => { state.keys[k] = false; btn.classList.remove("pressed"); };
+  btn.addEventListener("pointerup", up); btn.addEventListener("pointerleave", up);
+});
+
+/* ============================================================================
+ * 9. LIVE RENDER LOOP (WEBGL2 + ACTOR PATROLS + ROBOT KINEMATICS + HUD)
+ * ============================================================================ */
+const batch = new DrawBatch();
+let prevTs = performance.now();
+
+function getInstanceDynamicPose(inst, t) {
+  let x = inst.pos[0], y = inst.pos[1], z = inst.pos[2], yaw = inst.yaw || 0;
+  if (inst.patrol && inst.patrol.length >= 2) {
+    const [a, b] = inst.patrol;
+    const dist = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const period = (dist / (inst.speed || 0.8)) * 2;
+    const phase = (t % period) / period;
+    const u = phase < 0.5 ? phase * 2 : (1 - phase) * 2;
+    x = a[0] + (b[0] - a[0]) * u;
+    y = a[1] + (b[1] - a[1]) * u;
+    yaw = phase < 0.5 ? Math.atan2(b[1] - a[1], b[0] - a[0]) : Math.atan2(a[1] - b[1], a[0] - b[0]);
+  }
+  return { x, y, z, yaw };
+}
+
+function updateRobotPhysics(dt) {
+  if (state.tab !== "arenas") return;
+  const k = state.keys;
+  const fwd = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0);
+  const turn = (k.KeyA || k.ArrowLeft ? 1 : 0) - (k.KeyD || k.ArrowRight ? 1 : 0);
+  const maxV = state.selectedArena === "arena_1_lift_f12" ? 1.45 : 2.8;
+  state.bot.speed += (fwd * maxV - state.bot.speed) * Math.min(1, dt * 7);
+  if (k.Space) state.bot.speed *= 0.8;
+  state.bot.yaw += turn * 1.85 * dt;
+  state.bot.x += Math.cos(state.bot.yaw) * state.bot.speed * dt;
+  state.bot.y += Math.sin(state.bot.yaw) * state.bot.speed * dt;
+
+  // Elevation on Arena 2 1:10 Ramp Tunnel (x in [32, 50])
+  if (state.selectedArena === "arena_2_basement_ramp" && state.bot.x > 32.0) {
+    state.bot.z = Math.max(0, Math.min(1.8, (state.bot.x - 32.0) * 0.1));
+  } else {
+    state.bot.z = 0.0;
+  }
+
+  // Soft bounds clamp
+  const ar = ARENAS[state.selectedArena];
+  if (ar.id === "arena_1_lift_f12") {
+    state.bot.x = Math.max(-4.1, Math.min(23.5, state.bot.x));
+    state.bot.y = state.bot.x < 0 ? Math.max(-2.1, Math.min(2.1, state.bot.y)) : Math.max(-0.62, Math.min(0.62, state.bot.y));
+  } else if (ar.id === "arena_2_basement_ramp") {
+    state.bot.x = Math.max(0.6, Math.min(49.2, state.bot.x));
+    state.bot.y = state.bot.x > 32.0 ? Math.max(-2.6, Math.min(2.6, state.bot.y)) : Math.max(-11.4, Math.min(11.4, state.bot.y));
+  } else {
+    state.bot.x = Math.max(-25.8, Math.min(24.8, state.bot.x));
+    state.bot.y = Math.max(-18.5, Math.min(18.5, state.bot.y));
+  }
+}
+
+function updateHazardHud(ar, t) {
+  const hazards = [];
+  let minClear = 99.0;
+  for (const inst of ar.instances) {
+    if (inst.id === "corridor_segment_f12" || inst.id === "basement_bay_8x8" || inst.id === "ramp_tunnel_1_to_10") continue;
+    const p = getInstanceDynamicPose(inst, t);
+    const d = Math.hypot(p.x - state.bot.x, p.y - state.bot.y);
+    if (d < minClear) minClear = d;
+    if (d < 4.5) {
+      const sp = ASSET_MAP[inst.id];
+      hazards.push({ d, label: `${inst.id} (${d.toFixed(1)}m)`, trap: sp?.traps?.[0] || "" });
+    }
+  }
+  for (const fl of ar.floors) {
+    if (!fl.puddle) continue;
+    const d = Math.hypot(fl.c[0] - state.bot.x, fl.c[1] - state.bot.y);
+    if (d < 4.5) hazards.push({ d, label: `monsoon_puddle (${d.toFixed(1)}m)`, trap: "slip_override" });
+  }
+  hazards.sort((a, b) => a.d - b.d);
+
+  document.getElementById("botPosBox").textContent = `${state.bot.x.toFixed(2)}, ${state.bot.y.toFixed(2)}`;
+  const deg = Math.round(((state.bot.yaw * 180 / Math.PI) % 360 + 360) % 360);
+  document.getElementById("botVelBox").textContent = `${deg}° · ${Math.abs(state.bot.speed).toFixed(2)} m/s`;
+  document.getElementById("povSpeed").textContent = `${Math.abs(state.bot.speed).toFixed(2)} m/s`;
+  document.getElementById("povPose").textContent = `(${state.bot.x.toFixed(1)}, ${state.bot.y.toFixed(1)}, z=${state.bot.z.toFixed(1)})`;
+
+  const clEl = document.getElementById("povClearance");
+  clEl.textContent = minClear < 50 ? `${minClear.toFixed(2)} m` : "> 10 m";
+  clEl.style.color = minClear < 1.2 ? "#f43f5e" : (minClear < 2.4 ? "#fbbf24" : "#34d399");
+
+  const top3 = hazards.slice(0, 4);
+  document.getElementById("arenaHazardFeed").innerHTML = top3.length
+    ? top3.map(h => `<span class="badge ${h.d < 1.8 ? 'badge-rose' : 'badge-amber'}">⚠ ${h.label}</span>`).join("")
+    : `<span class="badge badge-emerald">Path Clear (&gt; 4.5 m)</span>`;
+
+  document.getElementById("povAlerts").innerHTML = top3.filter(h => h.d < 3.6)
+    .map(h => `<span class="badge ${h.d < 1.6 ? 'badge-rose' : 'badge-amber'}">SENSOR: ${h.trap || h.label} (${h.d.toFixed(1)}m)</span>`).join("");
+}
+
+function renderFrame(now) {
+  const dt = Math.min(0.05, (now - prevTs) / 1000);
+  prevTs = now;
+  if (state.animate) state.simTime += dt;
+  updateRobotPhysics(dt);
+
+  // Resize canvas to crisp HiDPI
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cw = Math.floor(canvas.clientWidth * dpr);
+  const ch = Math.floor(canvas.clientHeight * dpr);
+  if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+  gl.viewport(0, 0, cw, ch);
+
+  const lPreset = state.tab === "studio" ? LIGHTING_PRESETS.hyderabad_noon : (LIGHTING_PRESETS[state.lighting] || LIGHTING_PRESETS.hyderabad_noon);
+  if (state.shaderMode === 1) gl.clearColor(0.08, 0.09, 0.13, 1);
+  else if (state.shaderMode === 2) gl.clearColor(0.02, 0.04, 0.16, 1);
+  else if (state.tab === "studio") gl.clearColor(0.07, 0.10, 0.15, 1);
+  else gl.clearColor(lPreset.bg[0], lPreset.bg[1], lPreset.bg[2], 1);
+
+  gl.enable(gl.DEPTH_TEST);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+  // Compute Camera View & Projection
+  let camPos, camTarget, fovRad = 52 * Math.PI / 180;
+  if (state.tab === "arenas" && state.arenaCamMode === "pov") {
+    // Exact HydBot-4W stereo camera: z = 0.88m, 110deg HFOV!
+    const aspect = cw / Math.max(1, ch);
+    const hfov = 110 * Math.PI / 180;
+    fovRad = 2 * Math.atan(Math.tan(hfov * 0.5) / aspect);
+    const fx = Math.cos(state.bot.yaw), fy = Math.sin(state.bot.yaw);
+    camPos = [state.bot.x + fx * 0.32, state.bot.y + fy * 0.32, state.bot.z + 0.88];
+    camTarget = [camPos[0] + fx * 4.0, camPos[1] + fy * 4.0, camPos[2] - 0.35];
+  } else if (state.tab === "arenas" && state.arenaCamMode === "chase") {
+    const fx = Math.cos(state.bot.yaw), fy = Math.sin(state.bot.yaw);
+    camPos = [state.bot.x - fx * 3.4, state.bot.y - fy * 3.4, state.bot.z + 2.1];
+    camTarget = [state.bot.x + fx * 2.2, state.bot.y + fy * 2.2, state.bot.z + 0.7];
+  } else {
+    camTarget = state.orbitTarget;
+    camPos = [
+      camTarget[0] + state.orbitDist * Math.cos(state.orbitPitch) * Math.cos(state.orbitYaw),
+      camTarget[1] + state.orbitDist * Math.cos(state.orbitPitch) * Math.sin(state.orbitYaw),
+      camTarget[2] + state.orbitDist * Math.sin(state.orbitPitch),
+    ];
+  }
+  const proj = mat4Perspective(fovRad, cw / Math.max(1, ch), 0.08, 180.0);
+  const view = mat4LookAt(camPos, camTarget, [0, 0, 1]);
+
+  // Build Scene Draw Batch
+  batch.clear();
+  const animVal = state.animate ? (0.5 + 0.5 * Math.sin(state.simTime * 1.9)) : state.manualArticulation;
+  let ptLights = [[4, 4, 6], [-4, -4, 5]];
+  let botLedPos = [0, 0, -100], botLedDir = [1, 0, 0], botLedStr = 0;
+
+  if (state.tab === "studio") {
+    // Turntable floor plinth
+    batch.add(MESH_BOX, mat4TRS(0, 0, -0.05, 0, 0, 0, 24, 24, 0.1), [0.11, 0.14, 0.20, 1], { rough: 0.72, sem: [0.08, 0.09, 0.13] });
+    emitAsset3D(batch, state.selectedAsset, mat4Identity(), {
+      t: state.simTime,
+      animPhase: animVal,
+      showBBox: state.showBBox,
+      headlights: true,
+      cutaway: false,
+    });
+  } else {
+    const ar = ARENAS[state.selectedArena];
+    const hideCeil = state.cutawayCeiling && state.arenaCamMode === "orbit";
+    ptLights = ar.pointLights || [];
+    botLedPos = [state.bot.x + Math.cos(state.bot.yaw)*0.34, state.bot.y + Math.sin(state.bot.yaw)*0.34, state.bot.z + 0.78];
+    botLedDir = [Math.cos(state.bot.yaw), Math.sin(state.bot.yaw), -0.15];
+    botLedStr = lPreset.botLed;
+
+    // Floors & Puddles
+    for (const fl of ar.floors) {
+      const fm = FLOORING_MATERIALS[fl.mat] || FLOORING_MATERIALS.interlocking_pavers;
+      const rgb = fl.rgbOverride || fm.rgb;
+      const a = fl.puddle ? 0.78 : 1.0;
+      batch.add(
+        MESH_BOX,
+        mat4TRS(fl.c[0], fl.c[1], fl.c[2] - fl.s[2]*0.5, 0, 0, 0, fl.s[0], fl.s[1], fl.s[2]),
+        [rgb[0], rgb[1], rgb[2], a],
+        { rough: fm.rough, metal: fl.mat === "lift_chequered_steel" ? 0.75 : 0.0, sem: semRgbNorm(fl.sem ?? -1) }
+      );
+    }
+    // Enclosure Walls & Ceilings
+    for (const enc of ar.enclosures) {
+      if (enc.ceiling && hideCeil) continue;
+      batch.add(MESH_BOX, mat4TRS(enc.c[0], enc.c[1], enc.c[2], 0, 0, 0, enc.s[0], enc.s[1], enc.s[2]), enc.rgb, { rough: 0.78 });
+    }
+    // All Instanced Modular Assets
+    for (const inst of ar.instances) {
+      const p = getInstanceDynamicPose(inst, state.simTime);
+      const sc = inst.scale || 1.0;
+      const m = mat4TRS(p.x, p.y, p.z, 0, 0, p.yaw, sc, sc, 1.0);
+      emitAsset3D(batch, inst.id, m, {
+        t: state.simTime,
+        animPhase: animVal,
+        showBBox: state.showBBox,
+        paint: inst.paint,
+        headlights: inst.headlights,
+        bootOpen: inst.bootOpen,
+        grillOpen: inst.grillOpen,
+        cutaway: hideCeil,
+      });
+    }
+    // HydBot-4W Ego Robot (hide body when inside 1st-Person POV so lens never clips shell)
+    if (state.arenaCamMode !== "pov") {
+      emitAsset3D(batch, "hydbot_4w", mat4TRS(state.bot.x, state.bot.y, state.bot.z, 0, 0, state.bot.yaw, 1, 1, 1), {
+        t: state.simTime,
+        animPhase: animVal,
+        showBBox: state.showBBox,
+      });
+    }
+    updateHazardHud(ar, state.simTime);
+  }
+
+  // Draw Opaque + Transparent Geometry
+  gl.useProgram(progMain);
+  gl.uniformMatrix4fv(U_MAIN.proj, false, proj);
+  gl.uniformMatrix4fv(U_MAIN.view, false, view);
+  gl.uniform1i(U_MAIN.shaderMode, state.shaderMode);
+  gl.uniform3fv(U_MAIN.camPos, camPos);
+  gl.uniform3fv(U_MAIN.sunDir, lPreset.sunDir);
+  gl.uniform3fv(U_MAIN.sunCol, state.tab === "studio" ? [0.95, 0.96, 1.0] : lPreset.sunCol);
+  gl.uniform3fv(U_MAIN.ambient, state.tab === "studio" ? [0.42, 0.46, 0.54] : lPreset.amb);
+  gl.uniform1f(U_MAIN.ptStr, state.tab === "studio" ? 0.55 : lPreset.ptStr);
+  gl.uniform1f(U_MAIN.wetness, state.tab === "studio" ? 0.0 : lPreset.wet);
+  gl.uniform3fv(U_MAIN.botLedPos, botLedPos);
+  gl.uniform3fv(U_MAIN.botLedDir, botLedDir);
+  gl.uniform1f(U_MAIN.botLedStr, botLedStr);
+
+  const flatPts = new Float32Array(18);
+  const nPts = Math.min(6, ptLights.length);
+  for (let i = 0; i < nPts; i++) {
+    flatPts[i*3] = ptLights[i][0]; flatPts[i*3+1] = ptLights[i][1]; flatPts[i*3+2] = ptLights[i][2];
+  }
+  gl.uniform3fv(U_MAIN.ptLights, flatPts);
+  gl.uniform1i(U_MAIN.numPt, nPts);
+
+  let lastVao = null;
+  const drawList = list => {
+    for (const it of list) {
+      if (it.mesh.vao !== lastVao) { gl.bindVertexArray(it.mesh.vao); lastVao = it.mesh.vao; }
+      gl.uniformMatrix4fv(U_MAIN.model, false, it.model);
+      gl.uniform4fv(U_MAIN.color, it.color);
+      gl.uniform3fv(U_MAIN.semColor, it.sem);
+      gl.uniform1f(U_MAIN.roughness, it.rough);
+      gl.uniform1f(U_MAIN.metallic, it.metal);
+      gl.uniform1f(U_MAIN.emissive, it.emissive);
+      gl.drawArrays(gl.TRIANGLES, 0, it.mesh.count);
+    }
+  };
+
+  gl.disable(gl.BLEND);
+  gl.depthMask(true);
+  drawList(batch.opaque);
+
+  if (batch.trans.length > 0) {
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    drawList(batch.trans);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+  }
+
+  // Draw Studio Grid + Collision Wireframes
+  gl.useProgram(progLine);
+  gl.uniformMatrix4fv(U_LINE.proj, false, proj);
+  gl.uniformMatrix4fv(U_LINE.view, false, view);
+
+  if (state.tab === "studio") {
+    gl.bindVertexArray(MESH_GRID.vao);
+    gl.uniformMatrix4fv(U_LINE.model, false, mat4Identity());
+    gl.uniform4f(U_LINE.color, 0.24, 0.34, 0.48, 0.55);
+    gl.drawArrays(gl.LINES, 0, MESH_GRID.count);
+  }
+  if (batch.wires.length > 0) {
+    gl.bindVertexArray(MESH_WIRE.vao);
+    for (const w of batch.wires) {
+      gl.uniformMatrix4fv(U_LINE.model, false, w.model);
+      gl.uniform4fv(U_LINE.color, w.color);
+      gl.drawArrays(gl.LINES, 0, MESH_WIRE.count);
+    }
+  }
+  gl.bindVertexArray(null);
+
+  // FPS HUD
+  state.frameCount++;
+  state.fpsAcc += dt;
+  if (state.fpsAcc >= 0.45) {
+    state.fpsDisplay = Math.round(state.frameCount / state.fpsAcc);
+    state.frameCount = 0; state.fpsAcc = 0;
+    document.getElementById("hudFps").textContent =
+      `WebGL2 GPU · ${state.fpsDisplay} FPS · ${Math.round(batch.triCount).toLocaleString()} tris`;
+  }
+
+  requestAnimationFrame(renderFrame);
+}
+
+/* ============================================================================
+ * 10. BOOTSTRAP
+ * ============================================================================ */
+renderCatPills();
+renderAssetGrid();
+renderAssetSpec();
+renderArenaSidebar();
+focusCameraOnAsset(state.selectedAsset);
+requestAnimationFrame(renderFrame);
+</script>
+</body>
+</html>

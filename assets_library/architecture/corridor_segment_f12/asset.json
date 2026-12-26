@@ -1,0 +1,27 @@
+{
+  "id": "corridor_segment_f12",
+  "category": "architecture",
+  "dims_m": [
+    3.0,
+    1.8,
+    2.9
+  ],
+  "actual_bbox_m": [
+    3.0,
+    1.8,
+    2.9
+  ],
+  "semantic_id": -1,
+  "semantic_name": "structural_background",
+  "triangle_count": 560,
+  "collision_triangle_count": 48,
+  "vertex_count": 814,
+  "movable_parts": [],
+  "traps": [
+    "vitrified_glare",
+    "narrow_width"
+  ],
+  "friction": 0.72,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

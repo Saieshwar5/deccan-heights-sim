@@ -1,0 +1,26 @@
+{
+  "id": "wheeled_waste_bin",
+  "category": "props_society",
+  "dims_m": [
+    0.72,
+    0.62,
+    1.08
+  ],
+  "actual_bbox_m": [
+    0.708,
+    0.62,
+    1.079
+  ],
+  "semantic_id": 27,
+  "semantic_name": "service_cart_or_bin",
+  "triangle_count": 1236,
+  "collision_triangle_count": 12,
+  "vertex_count": 1374,
+  "movable_parts": [],
+  "traps": [
+    "b1_alcove_obstacle"
+  ],
+  "friction": 0.78,
+  "mass_kg": 24.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

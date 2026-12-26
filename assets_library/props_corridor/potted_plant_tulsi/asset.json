@@ -1,0 +1,26 @@
+{
+  "id": "potted_plant_tulsi",
+  "category": "props_corridor",
+  "dims_m": [
+    0.42,
+    0.42,
+    0.82
+  ],
+  "actual_bbox_m": [
+    0.42,
+    0.42,
+    0.82
+  ],
+  "semantic_id": 18,
+  "semantic_name": "potted_plant",
+  "triangle_count": 1252,
+  "collision_triangle_count": 80,
+  "vertex_count": 1533,
+  "movable_parts": [],
+  "traps": [
+    "overhanging_foliage"
+  ],
+  "friction": 0.68,
+  "mass_kg": 9.5,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

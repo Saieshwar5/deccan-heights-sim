@@ -1,0 +1,38 @@
+{
+  "target_hardware": "NVIDIA Jetson Orin Nano 8 GB (JetPack 6.x / TensorRT 10.x)",
+  "out_dir": "C:\\my_folder\\deccan-heights-sim\\exports\\jetson_models",
+  "nav_policy": {
+    "exported": true,
+    "source_checkpoint": "C:\\my_folder\\deccan-heights-sim\\training\\checkpoints\\ppo_nav_policy.pt",
+    "onnx_path": "C:\\my_folder\\deccan-heights-sim\\exports\\jetson_models\\nav_policy.onnx",
+    "size_kb": 98.95,
+    "sha256": "0d67a123ac6468bee7d8f20c400cf2f316e5cb2b7b379d5b3d9f711548e2cd68",
+    "opset": 17,
+    "input_shape": [
+      "batch",
+      64
+    ],
+    "output_shape": [
+      "batch",
+      2
+    ],
+    "dummy_action_out": [
+      -0.00515,
+      0.00216
+    ],
+    "onnx_checker_passed": true,
+    "onnxruntime_parity_passed": false,
+    "max_abs_diff_vs_pytorch": null
+  },
+  "vision_model": {
+    "exported": true,
+    "source_checkpoint": "C:\\my_folder\\deccan-heights-sim\\training\\checkpoints\\hydbot_vision_best.pt",
+    "onnx_path": "C:\\my_folder\\deccan-heights-sim\\exports\\jetson_models\\hydbot_vision_28cls.onnx",
+    "size_mb": 10.16,
+    "sha256": "f81ef61a726e411510bad08a773a2d2722c9cc155278cb8b1ad725b0f051e34e",
+    "imgsz": 640,
+    "opset": 17,
+    "num_classes": 28
+  },
+  "tensorrt_script": "C:\\my_folder\\deccan-heights-sim\\exports\\jetson_models\\tensorrt_build_commands.sh"
+}

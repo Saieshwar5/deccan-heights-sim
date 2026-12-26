@@ -1,0 +1,29 @@
+{
+  "id": "human_delivery_rider",
+  "category": "actors",
+  "dims_m": [
+    0.58,
+    0.46,
+    1.74
+  ],
+  "actual_bbox_m": [
+    0.58,
+    0.46746,
+    1.76801
+  ],
+  "semantic_id": 9,
+  "semantic_name": "human_adult",
+  "triangle_count": 2048,
+  "collision_triangle_count": 40,
+  "vertex_count": 1456,
+  "movable_parts": [
+    "leg_l",
+    "leg_r"
+  ],
+  "traps": [
+    "bulky_insulated_backpack"
+  ],
+  "friction": 0.65,
+  "mass_kg": 74.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

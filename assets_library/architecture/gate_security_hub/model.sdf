@@ -1,0 +1,80 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="gate_security_hub">
+    <static>false</static>
+    <link name="base_link">
+      <kinematic>true</kinematic>
+      <inertial>
+        <pose>0 0 1.5000 0 0 0</pose>
+        <mass>50.000</mass>
+        <inertia>
+          <ixx>116.70667</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>213.54167</iyy><iyz>0</iyz>
+          <izz>255.24833</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.720</mu>
+              <mu2>0.720</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="boom_arm_link">
+      <inertial>
+        <pose>0.4548 0.4800 0.9600 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.43765</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.80078</iyy><iyz>0</iyz>
+          <izz>0.95718</izz>
+        </inertia>
+      </inertial>
+      <visual name="boom_arm_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>boom_arm</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="boom_arm_joint" type="revolute">
+      <pose relative_to="base_link">0.4548 0.4800 0.9600 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>boom_arm_link</child>
+      <axis>
+        <xyz>1.0000 0.0000 0.0000</xyz>
+        <limit>
+          <lower>-1.4800</lower>
+          <upper>0.0000</upper>
+          <effort>120.0</effort>
+          <velocity>1.20</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

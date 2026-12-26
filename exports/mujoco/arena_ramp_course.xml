@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="arena_ramp_course">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" solver="Newton" iterations="50" cone="elliptic" impratio="5"/>
+  <visual>
+    <headlight ambient="0.35 0.37 0.40" diffuse="0.65 0.65 0.65" specular="0.25 0.25 0.25"/>
+    <rgba haze="0.18 0.24 0.32 1"/>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+  <default>
+    <joint limited="false" damping="0.05"/>
+    <geom condim="4" solref="0.012 1.0" solimp="0.9 0.95 0.001" friction="0.80 0.01 0.002"/>
+  </default>
+  <asset>
+    <texture name="tex_skybox" type="skybox" builtin="gradient" rgb1="0.72 0.83 0.95" rgb2="0.20 0.26 0.34" width="512" height="512"/>
+    <texture name="tex_grid_floor" type="2d" builtin="checker" rgb1="0.45 0.48 0.52" rgb2="0.40 0.43 0.47" width="256" height="256" mark="edge" markrgb="0.32 0.35 0.38"/>
+    <texture name="tex_pavers" type="2d" builtin="checker" rgb1="0.56 0.52 0.48" rgb2="0.49 0.46 0.42" width="256" height="256" mark="edge" markrgb="0.36 0.34 0.31"/>
+    <texture name="tex_granite" type="2d" builtin="checker" rgb1="0.86 0.83 0.79" rgb2="0.81 0.78 0.74" width="256" height="256" mark="edge" markrgb="0.68 0.65 0.60"/>
+    <material name="mat_shell_pearl" rgba="0.94 0.96 0.98 1" specular="0.45" shininess="0.55"/>
+    <material name="mat_chassis_dark" rgba="0.14 0.17 0.22 1" specular="0.25" shininess="0.35"/>
+    <material name="mat_accent_teal" rgba="0.05 0.58 0.53 1" specular="0.40" shininess="0.50"/>
+    <material name="mat_tire_tpr" rgba="0.48 0.52 0.56 1" specular="0.10" shininess="0.15"/>
+    <material name="mat_wheel_hub" rgba="0.22 0.26 0.31 1" specular="0.55" shininess="0.60"/>
+    <material name="mat_spoke_orange" rgba="0.95 0.50 0.12 1" specular="0.30" shininess="0.30"/>
+    <material name="mat_camera_lens" rgba="0.06 0.09 0.14 1" specular="0.80" shininess="0.85"/>
+    <material name="mat_led_strip" rgba="0.85 0.96 1.0 1" emission="0.55"/>
+    <material name="mat_bay_heavy" rgba="0.25 0.36 0.52 0.85"/>
+    <material name="mat_bay_hotfood" rgba="0.85 0.42 0.16 0.85"/>
+    <material name="mat_vdf_concrete" texture="tex_grid_floor" texrepeat="16 10" texuniform="true" rgba="0.4235 0.451 0.4863 1" specular="0.15" shininess="0.20"/>
+    <material name="mat_grooved_ramp" rgba="0.3412 0.3725 0.4118 1" specular="0.08" shininess="0.10"/>
+    <material name="mat_wet_zone" rgba="0.24 0.34 0.44 1" specular="0.85" shininess="0.90" reflectance="0.35"/>
+    <material name="mat_podium_granite" rgba="0.6588 0.6353 0.6196 1" specular="0.18" shininess="0.22"/>
+    <material name="mat_pavers" texture="tex_pavers" texrepeat="28 8" texuniform="true" specular="0.10" shininess="0.12"/>
+    <material name="mat_wet_granite" texture="tex_granite" texrepeat="12 10" texuniform="true" specular="0.90" shininess="0.95" reflectance="0.42"/>
+    <material name="mat_coir_mat" rgba="0.55 0.37 0.20 1" specular="0.04" shininess="0.05"/>
+    <material name="mat_iron_grate" rgba="0.22 0.24 0.27 1" specular="0.45" shininess="0.45"/>
+    <material name="mat_speed_black" rgba="0.11 0.12 0.14 1" specular="0.12" shininess="0.15"/>
+    <material name="mat_speed_yellow" rgba="0.94 0.74 0.08 1" specular="0.18" shininess="0.22"/>
+    <material name="mat_water_hose" rgba="0.08 0.45 0.68 1" specular="0.28" shininess="0.35"/>
+    <material name="mat_steel_sill" rgba="0.74 0.77 0.80 1" specular="0.75" shininess="0.80"/>
+    <material name="mat_lift_floor" rgba="0.6039 0.6392 0.6784 1" specular="0.55" shininess="0.60"/>
+    <material name="mat_lift_wall" rgba="0.78 0.80 0.83 1" specular="0.55" shininess="0.65"/>
+    <material name="mat_curb_yellow" rgba="0.88 0.70 0.14 1" specular="0.15" shininess="0.18"/>
+    <material name="mat_wall_concrete" rgba="0.66 0.68 0.70 1" specular="0.10" shininess="0.12"/>
+  </asset>
+  <worldbody>
+    <light pos="2 -4 7" dir="0.1 0.2 -1" diffuse="0.75 0.75 0.78"/>
+    <light pos="15 2 8" dir="-0.1 0 -1" diffuse="0.90 0.88 0.82"/>
+    <geom name="subfloor_plane" type="plane" pos="0 0 -1.5" size="40 20 0.1" contype="1" conaffinity="1" priority="1" friction="0.72 0.01 0.002" material="mat_vdf_concrete"/>
+    <geom name="lane_1_10_vdf_approach" type="box" pos="0.4 0 -0.05" size="2.4 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.72 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_vdf_concrete"/>
+    <geom name="lane_1_10_trench_trough" type="box" pos="2.98 0 -0.058" size="0.18 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.55 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_10_grate_bar_0" type="box" pos="2.83 0 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_10_grate_bar_1" type="box" pos="2.89 0 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_10_grate_bar_2" type="box" pos="2.95 0 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_10_grate_bar_3" type="box" pos="3.01 0 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_10_grate_bar_4" type="box" pos="3.07 0 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_10_grate_bar_5" type="box" pos="3.13 0 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_10_grate_exit" type="box" pos="3.38 0 -0.05" size="0.22 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.72 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_vdf_concrete"/>
+    <geom name="lane_1_10_apron_bottom" type="box" pos="4.35333 0 0.00011" size="0.75166 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99945 0 -0.03328 0"/>
+    <geom name="lane_1_10_ramp_lower" type="box" pos="6.60498 0 0.20025" size="1.50748 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_wet_zone" type="box" pos="9.60498 0 0.50025" size="1.50748 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_ramp_upper" type="box" pos="12.10498 0 0.75025" size="1.00499 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_groove_0" type="box" pos="5.44985 0 0.13649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_groove_1" type="box" pos="5.94985 0 0.18649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_groove_2" type="box" pos="6.44985 0 0.23649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_groove_3" type="box" pos="6.94985 0 0.28649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_groove_4" type="box" pos="7.44985 0 0.33649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_groove_5" type="box" pos="7.94985 0 0.38649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_wet_groove_6" type="box" pos="8.44985 0 0.43649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_wet_groove_7" type="box" pos="8.94985 0 0.48649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_wet_groove_8" type="box" pos="9.44985 0 0.53649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_wet_groove_9" type="box" pos="9.94985 0 0.58649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_wet_groove_10" type="box" pos="10.44985 0 0.63649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_wet_groove_11" type="box" pos="10.94985 0 0.68649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_groove_12" type="box" pos="11.44985 0 0.73649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_groove_13" type="box" pos="11.94985 0 0.78649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_groove_14" type="box" pos="12.44985 0 0.83649" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99876 0 -0.04981 0"/>
+    <geom name="lane_1_10_apron_top" type="box" pos="13.85333 0 0.90011" size="0.75166 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99945 0 -0.03328 0"/>
+    <geom name="lane_1_10_podium_landing" type="box" pos="17.3 0 0.95" size="2.7 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.82 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_podium_granite"/>
+    <geom name="lane_1_8_vdf_approach" type="box" pos="0.4 4 -0.05" size="2.4 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.72 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_vdf_concrete"/>
+    <geom name="lane_1_8_trench_trough" type="box" pos="2.98 4 -0.058" size="0.18 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.55 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_8_grate_bar_0" type="box" pos="2.83 4 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_8_grate_bar_1" type="box" pos="2.89 4 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_8_grate_bar_2" type="box" pos="2.95 4 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_8_grate_bar_3" type="box" pos="3.01 4 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_8_grate_bar_4" type="box" pos="3.07 4 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_8_grate_bar_5" type="box" pos="3.13 4 -0.004" size="0.016 1.6 0.004" contype="1" conaffinity="1" priority="1" condim="4" friction="0.58 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_iron_grate"/>
+    <geom name="lane_1_8_grate_exit" type="box" pos="3.38 4 -0.05" size="0.22 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.72 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_vdf_concrete"/>
+    <geom name="lane_1_8_apron_bottom" type="box" pos="4.35333 4 0.00011" size="0.75166 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99945 0 -0.03328 0"/>
+    <geom name="lane_1_8_ramp_lower" type="box" pos="6.6062 4 0.23789" size="1.51167 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_wet_zone" type="box" pos="9.6062 4 0.61289" size="1.51167 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_ramp_upper" type="box" pos="12.1062 4 0.92539" size="1.00778 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_groove_0" type="box" pos="5.44981 4 0.14524" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_groove_1" type="box" pos="5.94981 4 0.20774" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_groove_2" type="box" pos="6.44981 4 0.27024" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_groove_3" type="box" pos="6.94981 4 0.33274" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_groove_4" type="box" pos="7.44981 4 0.39524" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_groove_5" type="box" pos="7.94981 4 0.45774" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_wet_groove_6" type="box" pos="8.44981 4 0.52024" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_wet_groove_7" type="box" pos="8.94981 4 0.58274" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_wet_groove_8" type="box" pos="9.44981 4 0.64524" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_wet_groove_9" type="box" pos="9.94981 4 0.70774" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_wet_groove_10" type="box" pos="10.44981 4 0.77024" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_wet_groove_11" type="box" pos="10.94981 4 0.83274" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wet_zone" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_groove_12" type="box" pos="11.44981 4 0.89524" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_groove_13" type="box" pos="11.94981 4 0.95774" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_groove_14" type="box" pos="12.44981 4 1.02024" size="0.018 1.55 0.0015" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99807 0 -0.06214 0"/>
+    <geom name="lane_1_8_apron_top" type="box" pos="13.85333 4 1.10011" size="0.75166 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.88 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_grooved_ramp" quat="0.99945 0 -0.03328 0"/>
+    <geom name="lane_1_8_podium_landing" type="box" pos="17.3 4 1.15" size="2.7 1.6 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.82 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_podium_granite"/>
+    <geom name="curb_south" type="box" pos="9 -1.72 0.7" size="11 0.12 0.75" contype="1" conaffinity="1" priority="1" condim="4" friction="0.6 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wall_concrete"/>
+    <geom name="curb_divider" type="box" pos="9 2 0.7" size="11 0.12 0.75" contype="1" conaffinity="1" priority="1" condim="4" friction="0.6 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wall_concrete"/>
+    <geom name="curb_north" type="box" pos="9 5.72 0.7" size="11 0.12 0.75" contype="1" conaffinity="1" priority="1" condim="4" friction="0.6 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_wall_concrete"/>
+    <body name="hydbot_chassis" pos="0 0 0.02" quat="1 0 0 0">
+      <freejoint name="hydbot_root_joint"/>
+      <inertial pos="0 0 0.35626" mass="23.5" diaginertia="1.43 1.77 1.17"/>
+      <camera name="track_side_cam" mode="trackcom" pos="0 -2.6 1.15" xyaxes="1 0 0 0 0.38 0.925"/>
+      <camera name="cam_front_ego" pos="0.33 0 0.88" xyaxes="0 -1 0 0.14 0 0.99" fovy="72"/>
+      <geom name="chassis_belly_scrape" type="box" pos="0 0 0.1725" size="0.14 0.145 0.0975" contype="4" conaffinity="1" priority="0" condim="3" friction="0.35 0.005 0.001" material="mat_chassis_dark"/>
+      <geom name="chassis_skid_front" type="box" pos="0.20495 0 0.11413" size="0.07433 0.145 0.015" quat="0.98533 0 -0.17067 0" contype="4" conaffinity="1" priority="0" condim="3" friction="0.35 0.005 0.001" material="mat_chassis_dark"/>
+      <geom name="chassis_skid_rear" type="box" pos="-0.20495 0 0.11413" size="0.07433 0.145 0.015" quat="0.98533 0 0.17067 0" contype="4" conaffinity="1" priority="0" condim="3" friction="0.35 0.005 0.001" material="mat_chassis_dark"/>
+      <geom name="chassis_upper_col" type="box" pos="0 0 0.61" size="0.33 0.25 0.34" contype="4" conaffinity="1" priority="0" condim="3" friction="0.35 0.005 0.001" material="mat_shell_pearl"/>
+      <geom name="chassis_accent_band" type="box" pos="0 0 0.29" size="0.333 0.253 0.025" contype="0" conaffinity="0" material="mat_accent_teal"/>
+      <geom name="led_front_vis" type="box" pos="0.332 0 0.78" size="0.006 0.14 0.015" contype="0" conaffinity="0" material="mat_led_strip"/>
+      <geom name="led_rear_vis" type="box" pos="-0.332 0 0.78" size="0.006 0.14 0.015" contype="0" conaffinity="0" material="mat_led_strip"/>
+      <geom name="cam_front_left_vis" type="box" pos="0.32 0.07 0.88" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <geom name="cam_front_right_vis" type="box" pos="0.32 -0.07 0.88" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <geom name="cam_rear_left_vis" type="box" pos="-0.32 -0.07 0.88" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <geom name="cam_rear_right_vis" type="box" pos="-0.32 0.07 0.88" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <geom name="cam_left_wide_vis" type="box" pos="0 0.245 0.86" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <geom name="cam_right_wide_vis" type="box" pos="0 -0.245 0.86" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <site name="imu_site" pos="0 0 0.28" size="0.018" rgba="0.1 0.9 0.2 0.8"/>
+      <site name="chassis_gt_site" pos="0 0 0" size="0.015" rgba="0.2 0.6 1.0 0.6"/>
+      <body name="bay_bottom_heavy" pos="0 0 0.34">
+        <inertial pos="0 0 0" mass="1" diaginertia="0.01571 0.02287 0.03123"/>
+        <geom name="bay_bottom_heavy_vis" type="box" size="0.24 0.19 0.105" contype="0" conaffinity="0" material="mat_bay_heavy"/>
+      </body>
+      <body name="bay_mid_hot_food" pos="0 0 0.59">
+        <inertial pos="0 0 0" mass="0.75" diaginertia="0.01025 0.01562 0.02343"/>
+        <geom name="bay_mid_hot_food_vis" type="box" size="0.24 0.19 0.07" contype="0" conaffinity="0" material="mat_bay_hotfood"/>
+      </body>
+      <body name="bay_top_hot_food" pos="0 0 0.77">
+        <inertial pos="0 0 0" mass="0.75" diaginertia="0.01008 0.01546 0.02343"/>
+        <geom name="bay_top_hot_food_vis" type="box" size="0.24 0.19 0.065" contype="0" conaffinity="0" material="mat_bay_hotfood"/>
+        <site name="bay3_accel_site" pos="0 0 0.04" size="0.02" rgba="1.0 0.25 0.1 0.9"/>
+      </body>
+      <body name="susp_fl" pos="0.23 0.21 0.104">
+        <joint name="susp_fl_joint" type="slide" axis="0 0 1" limited="true" range="-0.02 0.025" stiffness="5600.0" damping="340.0" springref="-0.016" solreflimit="0.020 1.0" solimplimit="0.9 0.95 0.001"/>
+        <inertial pos="0 0 0.02" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+        <geom name="susp_fl_strut_vis" type="cylinder" pos="0 0 0.09" size="0.016 0.065" contype="0" conaffinity="0" material="mat_chassis_dark"/>
+        <body name="steer_fl" pos="0 0 0">
+          <joint name="steer_fl_joint" type="hinge" axis="0 0 1" limited="true" range="-1.5708 1.5708" damping="0.3" armature="0.01"/>
+          <inertial pos="0 0 0" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+          <geom name="steer_fl_yoke_vis" type="box" pos="0 0 0.025" size="0.022 0.042 0.018" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+          <body name="wheel_fl" pos="0 0 0">
+            <joint name="wheel_fl_joint" type="hinge" axis="0 1 0" limited="false" damping="0.05" armature="0.008"/>
+            <inertial pos="0 0 0" mass="2" diaginertia="0.0079 0.0144 0.0079"/>
+            <geom name="wheel_fl_tire" type="cylinder" size="0.12 0.0325" zaxis="0 1 0" contype="2" conaffinity="1" priority="0" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_tire_tpr"/>
+            <geom name="wheel_fl_hub_vis" type="cylinder" size="0.068 0.0345" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+            <geom name="wheel_fl_spoke_vis" type="box" size="0.095 0.0355 0.01" contype="0" conaffinity="0" material="mat_spoke_orange"/>
+          </body>
+        </body>
+      </body>
+      <body name="susp_fr" pos="0.23 -0.21 0.104">
+        <joint name="susp_fr_joint" type="slide" axis="0 0 1" limited="true" range="-0.02 0.025" stiffness="5600.0" damping="340.0" springref="-0.016" solreflimit="0.020 1.0" solimplimit="0.9 0.95 0.001"/>
+        <inertial pos="0 0 0.02" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+        <geom name="susp_fr_strut_vis" type="cylinder" pos="0 0 0.09" size="0.016 0.065" contype="0" conaffinity="0" material="mat_chassis_dark"/>
+        <body name="steer_fr" pos="0 0 0">
+          <joint name="steer_fr_joint" type="hinge" axis="0 0 1" limited="true" range="-1.5708 1.5708" damping="0.3" armature="0.01"/>
+          <inertial pos="0 0 0" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+          <geom name="steer_fr_yoke_vis" type="box" pos="0 0 0.025" size="0.022 0.042 0.018" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+          <body name="wheel_fr" pos="0 0 0">
+            <joint name="wheel_fr_joint" type="hinge" axis="0 1 0" limited="false" damping="0.05" armature="0.008"/>
+            <inertial pos="0 0 0" mass="2" diaginertia="0.0079 0.0144 0.0079"/>
+            <geom name="wheel_fr_tire" type="cylinder" size="0.12 0.0325" zaxis="0 1 0" contype="2" conaffinity="1" priority="0" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_tire_tpr"/>
+            <geom name="wheel_fr_hub_vis" type="cylinder" size="0.068 0.0345" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+            <geom name="wheel_fr_spoke_vis" type="box" size="0.095 0.0355 0.01" contype="0" conaffinity="0" material="mat_spoke_orange"/>
+          </body>
+        </body>
+      </body>
+      <body name="susp_rl" pos="-0.23 0.21 0.104">
+        <joint name="susp_rl_joint" type="slide" axis="0 0 1" limited="true" range="-0.02 0.025" stiffness="5600.0" damping="340.0" springref="-0.016" solreflimit="0.020 1.0" solimplimit="0.9 0.95 0.001"/>
+        <inertial pos="0 0 0.02" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+        <geom name="susp_rl_strut_vis" type="cylinder" pos="0 0 0.09" size="0.016 0.065" contype="0" conaffinity="0" material="mat_chassis_dark"/>
+        <body name="steer_rl" pos="0 0 0">
+          <joint name="steer_rl_joint" type="hinge" axis="0 0 1" limited="true" range="-1.5708 1.5708" damping="0.3" armature="0.01"/>
+          <inertial pos="0 0 0" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+          <geom name="steer_rl_yoke_vis" type="box" pos="0 0 0.025" size="0.022 0.042 0.018" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+          <body name="wheel_rl" pos="0 0 0">
+            <joint name="wheel_rl_joint" type="hinge" axis="0 1 0" limited="false" damping="0.05" armature="0.008"/>
+            <inertial pos="0 0 0" mass="2" diaginertia="0.0079 0.0144 0.0079"/>
+            <geom name="wheel_rl_tire" type="cylinder" size="0.12 0.0325" zaxis="0 1 0" contype="2" conaffinity="1" priority="0" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_tire_tpr"/>
+            <geom name="wheel_rl_hub_vis" type="cylinder" size="0.068 0.0345" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+            <geom name="wheel_rl_spoke_vis" type="box" size="0.095 0.0355 0.01" contype="0" conaffinity="0" material="mat_spoke_orange"/>
+          </body>
+        </body>
+      </body>
+      <body name="susp_rr" pos="-0.23 -0.21 0.104">
+        <joint name="susp_rr_joint" type="slide" axis="0 0 1" limited="true" range="-0.02 0.025" stiffness="5600.0" damping="340.0" springref="-0.016" solreflimit="0.020 1.0" solimplimit="0.9 0.95 0.001"/>
+        <inertial pos="0 0 0.02" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+        <geom name="susp_rr_strut_vis" type="cylinder" pos="0 0 0.09" size="0.016 0.065" contype="0" conaffinity="0" material="mat_chassis_dark"/>
+        <body name="steer_rr" pos="0 0 0">
+          <joint name="steer_rr_joint" type="hinge" axis="0 0 1" limited="true" range="-1.5708 1.5708" damping="0.3" armature="0.01"/>
+          <inertial pos="0 0 0" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+          <geom name="steer_rr_yoke_vis" type="box" pos="0 0 0.025" size="0.022 0.042 0.018" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+          <body name="wheel_rr" pos="0 0 0">
+            <joint name="wheel_rr_joint" type="hinge" axis="0 1 0" limited="false" damping="0.05" armature="0.008"/>
+            <inertial pos="0 0 0" mass="2" diaginertia="0.0079 0.0144 0.0079"/>
+            <geom name="wheel_rr_tire" type="cylinder" size="0.12 0.0325" zaxis="0 1 0" contype="2" conaffinity="1" priority="0" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_tire_tpr"/>
+            <geom name="wheel_rr_hub_vis" type="cylinder" size="0.068 0.0345" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+            <geom name="wheel_rr_spoke_vis" type="box" size="0.095 0.0355 0.01" contype="0" conaffinity="0" material="mat_spoke_orange"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="act_steer_fl" joint="steer_fl_joint" kp="50.0" kv="2.5" ctrllimited="true" ctrlrange="-1.5708 1.5708" forcelimited="true" forcerange="-25.0 25.0"/>
+    <position name="act_steer_fr" joint="steer_fr_joint" kp="50.0" kv="2.5" ctrllimited="true" ctrlrange="-1.5708 1.5708" forcelimited="true" forcerange="-25.0 25.0"/>
+    <position name="act_steer_rl" joint="steer_rl_joint" kp="50.0" kv="2.5" ctrllimited="true" ctrlrange="-1.5708 1.5708" forcelimited="true" forcerange="-25.0 25.0"/>
+    <position name="act_steer_rr" joint="steer_rr_joint" kp="50.0" kv="2.5" ctrllimited="true" ctrlrange="-1.5708 1.5708" forcelimited="true" forcerange="-25.0 25.0"/>
+    <velocity name="act_drive_fl" joint="wheel_fl_joint" kv="18.0" ctrllimited="true" ctrlrange="-15.0 15.0" forcelimited="true" forcerange="-22.0 22.0"/>
+    <velocity name="act_drive_fr" joint="wheel_fr_joint" kv="18.0" ctrllimited="true" ctrlrange="-15.0 15.0" forcelimited="true" forcerange="-22.0 22.0"/>
+    <velocity name="act_drive_rl" joint="wheel_rl_joint" kv="18.0" ctrllimited="true" ctrlrange="-15.0 15.0" forcelimited="true" forcerange="-22.0 22.0"/>
+    <velocity name="act_drive_rr" joint="wheel_rr_joint" kv="18.0" ctrllimited="true" ctrlrange="-15.0 15.0" forcelimited="true" forcerange="-22.0 22.0"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="chassis_accel" site="imu_site"/>
+    <gyro name="chassis_gyro" site="imu_site"/>
+    <accelerometer name="bay3_curry_accel" site="bay3_accel_site"/>
+    <jointvel name="wheel_vel_fl" joint="wheel_fl_joint"/>
+    <jointvel name="wheel_vel_fr" joint="wheel_fr_joint"/>
+    <jointvel name="wheel_vel_rl" joint="wheel_rl_joint"/>
+    <jointvel name="wheel_vel_rr" joint="wheel_rr_joint"/>
+    <jointpos name="steer_pos_fl" joint="steer_fl_joint"/>
+    <jointpos name="steer_pos_fr" joint="steer_fr_joint"/>
+    <jointpos name="steer_pos_rl" joint="steer_rl_joint"/>
+    <jointpos name="steer_pos_rr" joint="steer_rr_joint"/>
+    <jointpos name="susp_pos_fl" joint="susp_fl_joint"/>
+    <jointpos name="susp_pos_fr" joint="susp_fr_joint"/>
+    <jointpos name="susp_pos_rl" joint="susp_rl_joint"/>
+    <jointpos name="susp_pos_rr" joint="susp_rr_joint"/>
+    <actuatorfrc name="drive_trq_fl" actuator="act_drive_fl"/>
+    <actuatorfrc name="drive_trq_fr" actuator="act_drive_fr"/>
+    <actuatorfrc name="drive_trq_rl" actuator="act_drive_rl"/>
+    <actuatorfrc name="drive_trq_rr" actuator="act_drive_rr"/>
+    <framepos name="chassis_pos" objtype="site" objname="chassis_gt_site"/>
+    <framequat name="chassis_quat" objtype="site" objname="chassis_gt_site"/>
+    <framelinvel name="chassis_linvel" objtype="site" objname="chassis_gt_site"/>
+    <frameangvel name="chassis_angvel" objtype="site" objname="chassis_gt_site"/>
+  </sensor>
+</mujoco>

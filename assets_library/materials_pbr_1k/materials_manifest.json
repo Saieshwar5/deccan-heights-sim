@@ -1,0 +1,206 @@
+{
+  "schema_version": "2.0.0",
+  "generated_utc": "2026-12-26T16:19:31.190624+00:00",
+  "license": "CC0-1.0",
+  "polyhaven_api": "https://api.polyhaven.com/files/<asset_id>",
+  "materials": {
+    "vdf_basement_concrete": {
+      "label": "VDF Vacuum Dewatered Concrete (Cellar B1)",
+      "source": "procedural_cc0_fallback",
+      "polyhaven_asset_id": null,
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.72,
+      "wet_friction": 0.28,
+      "roughness": 0.48,
+      "note": "Procedural 1K PBR generator (CC0)",
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/vdf_basement_concrete/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/vdf_basement_concrete/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/vdf_basement_concrete/normal.png"
+      }
+    },
+    "grooved_ramp_concrete": {
+      "label": "Chevron-Grooved Anti-Skid Concrete Ramp (1:10)",
+      "source": "procedural_cc0_fallback",
+      "polyhaven_asset_id": null,
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.88,
+      "wet_friction": 0.48,
+      "roughness": 0.86,
+      "note": "Procedural 1K PBR generator (CC0)",
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/grooved_ramp_concrete/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/grooved_ramp_concrete/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/grooved_ramp_concrete/normal.png"
+      }
+    },
+    "interlocking_pavers": {
+      "label": "Interlocking Concrete Paver Blocks (Driveway)",
+      "source": "procedural_cc0_fallback",
+      "polyhaven_asset_id": null,
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.85,
+      "wet_friction": 0.54,
+      "roughness": 0.84,
+      "note": "Procedural 1K PBR generator (CC0)",
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/interlocking_pavers/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/interlocking_pavers/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/interlocking_pavers/normal.png"
+      }
+    },
+    "flamed_podium_granite": {
+      "label": "Flamed Rough Granite Walkway (Central Podium)",
+      "source": "procedural_cc0_fallback",
+      "polyhaven_asset_id": null,
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.82,
+      "wet_friction": 0.42,
+      "roughness": 0.65,
+      "note": "Procedural 1K PBR generator (CC0)",
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/flamed_podium_granite/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/flamed_podium_granite/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/flamed_podium_granite/normal.png"
+      }
+    },
+    "epdm_kids_rubber": {
+      "label": "EPDM Soft Poured Rubber (Kids Play Zone)",
+      "source": "procedural_cc0_fallback",
+      "polyhaven_asset_id": null,
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.9,
+      "wet_friction": 0.6,
+      "roughness": 0.9,
+      "note": "Procedural 1K PBR generator (CC0)",
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/epdm_kids_rubber/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/epdm_kids_rubber/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/epdm_kids_rubber/normal.png"
+      }
+    },
+    "polished_lobby_marble": {
+      "label": "Mirror-Polished Italian Marble / Granite (Tower Lobby)",
+      "source": "procedural_cc0_fallback",
+      "polyhaven_asset_id": null,
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.62,
+      "wet_friction": 0.2,
+      "roughness": 0.06,
+      "note": "Procedural 1K PBR generator (CC0)",
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/polished_lobby_marble/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/polished_lobby_marble/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/polished_lobby_marble/normal.png"
+      }
+    },
+    "kota_service_stone": {
+      "label": "Kota Stone (Service Lobby & Fire Staircase)",
+      "source": "procedural_cc0_fallback",
+      "polyhaven_asset_id": null,
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.68,
+      "wet_friction": 0.28,
+      "roughness": 0.42,
+      "note": "Procedural 1K PBR generator (CC0)",
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/kota_service_stone/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/kota_service_stone/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/kota_service_stone/normal.png"
+      }
+    },
+    "vitrified_corridor_tile": {
+      "label": "Glazed 600x600 Double-Charge Vitrified Tile (Floor 12)",
+      "source": "procedural_cc0_fallback",
+      "polyhaven_asset_id": null,
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.68,
+      "wet_friction": 0.24,
+      "roughness": 0.16,
+      "note": "Procedural 1K PBR generator (CC0)",
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/vitrified_corridor_tile/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/vitrified_corridor_tile/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/vitrified_corridor_tile/normal.png"
+      }
+    },
+    "lift_chequered_steel": {
+      "label": "Chequered Stainless Steel / Plywood Lift Floor",
+      "source": "procedural_cc0_fallback",
+      "polyhaven_asset_id": null,
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.76,
+      "wet_friction": 0.35,
+      "roughness": 0.28,
+      "note": "Procedural 1K PBR generator (CC0)",
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/lift_chequered_steel/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/lift_chequered_steel/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/lift_chequered_steel/normal.png"
+      }
+    },
+    "monsoon_puddle_water": {
+      "label": "Reflective Monsoon Water Puddle (IOR 1.33)",
+      "source": "procedural_cc0_fallback",
+      "polyhaven_asset_id": null,
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.22,
+      "wet_friction": 0.18,
+      "roughness": 0.02,
+      "note": "Procedural 1K PBR generator (CC0)",
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/monsoon_puddle_water/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/monsoon_puddle_water/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/monsoon_puddle_water/normal.png"
+      }
+    }
+  },
+  "hdris": {
+    "hyderabad_noon": {
+      "polyhaven_id": "kloofendal_48d_partly_cloudy_puresky",
+      "source": "polyhaven_cc0",
+      "license": "CC0-1.0",
+      "sun_lux": 100000,
+      "elevation_deg": 75,
+      "note": "Downloaded from Poly Haven CC0 (kloofendal_48d_partly_cloudy_puresky @ 1k)",
+      "file": "assets_library/materials_pbr_1k/hdris/hyderabad_noon.hdr"
+    },
+    "sunset_glare": {
+      "polyhaven_id": "kiara_1_dawn",
+      "source": "polyhaven_cc0",
+      "license": "CC0-1.0",
+      "sun_lux": 24000,
+      "elevation_deg": 11,
+      "note": "Downloaded from Poly Haven CC0 (kiara_1_dawn @ 1k)",
+      "file": "assets_library/materials_pbr_1k/hdris/sunset_glare.hdr"
+    },
+    "monsoon_overcast": {
+      "polyhaven_id": "overcast_soil_puresky",
+      "source": "polyhaven_cc0",
+      "license": "CC0-1.0",
+      "sun_lux": 12000,
+      "elevation_deg": 50,
+      "note": "Downloaded from Poly Haven CC0 (overcast_soil_puresky @ 1k)",
+      "file": "assets_library/materials_pbr_1k/hdris/monsoon_overcast.hdr"
+    },
+    "night_patrol": {
+      "polyhaven_id": "moonless_golf",
+      "source": "polyhaven_cc0",
+      "license": "CC0-1.0",
+      "sun_lux": 25,
+      "elevation_deg": -20,
+      "note": "Downloaded from Poly Haven CC0 (moonless_golf @ 1k)",
+      "file": "assets_library/materials_pbr_1k/hdris/night_patrol.hdr"
+    }
+  }
+}

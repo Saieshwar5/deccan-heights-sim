@@ -1,0 +1,27 @@
+{
+  "id": "delivery_scooter_swiggy",
+  "category": "vehicles",
+  "dims_m": [
+    1.92,
+    0.74,
+    1.38
+  ],
+  "actual_bbox_m": [
+    1.88,
+    0.71,
+    1.39694
+  ],
+  "semantic_id": 2,
+  "semantic_name": "scooter",
+  "triangle_count": 1836,
+  "collision_triangle_count": 12,
+  "vertex_count": 2044,
+  "movable_parts": [],
+  "traps": [
+    "gate_cluster_jam",
+    "fast_darting"
+  ],
+  "friction": 0.85,
+  "mass_kg": 122.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

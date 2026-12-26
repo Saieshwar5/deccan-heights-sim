@@ -1,0 +1,32 @@
+{
+  "id": "human_child_7yr",
+  "category": "actors",
+  "dims_m": [
+    0.42,
+    0.34,
+    1.2
+  ],
+  "actual_bbox_m": [
+    0.43261,
+    0.34503,
+    1.21413
+  ],
+  "semantic_id": 10,
+  "semantic_name": "human_child",
+  "triangle_count": 1900,
+  "collision_triangle_count": 40,
+  "vertex_count": 1290,
+  "movable_parts": [
+    "leg_l",
+    "leg_r",
+    "arm_l",
+    "arm_r"
+  ],
+  "traps": [
+    "darts_from_cover",
+    "curious_surround"
+  ],
+  "friction": 0.65,
+  "mass_kg": 25.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "wet_floor_aframe",
+  "category": "props_society",
+  "dims_m": [
+    0.32,
+    0.34,
+    0.64
+  ],
+  "actual_bbox_m": [
+    0.31905,
+    0.34,
+    0.63737
+  ],
+  "semantic_id": 24,
+  "semantic_name": "caution_cone",
+  "triangle_count": 52,
+  "collision_triangle_count": 12,
+  "vertex_count": 104,
+  "movable_parts": [],
+  "traps": [
+    "slick_granite_warning"
+  ],
+  "friction": 0.78,
+  "mass_kg": 1.2,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

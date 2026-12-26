@@ -1,0 +1,49 @@
+{
+  "backend": "stable_baselines3",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+  "total_timesteps": 32000,
+  "arenas": "all",
+  "curriculum": true,
+  "warmstarted_from_bc": true,
+  "n_envs": 4,
+  "episodes_completed": 104,
+  "final_50ep_pass_rate_pct": 12.0,
+  "final_50ep_mean_return": -28.41,
+  "final_50ep_p95_spill": 100.0,
+  "stage_summaries": [
+    {
+      "stage": 1,
+      "timesteps": 5952,
+      "episodes": 17,
+      "pass_rate_pct": 58.82,
+      "mean_return": 67.53,
+      "p95_spill_risk": 64.56,
+      "val_pass_rate_pct": 0.0,
+      "val_mean_return": -25.51
+    },
+    {
+      "stage": 2,
+      "timesteps": 11200,
+      "episodes": 40,
+      "pass_rate_pct": 17.5,
+      "mean_return": -25.12,
+      "p95_spill_risk": 100.0,
+      "val_pass_rate_pct": 16.67,
+      "val_mean_return": -0.13
+    },
+    {
+      "stage": 3,
+      "timesteps": 12800,
+      "episodes": 44,
+      "pass_rate_pct": 9.09,
+      "mean_return": -34.54,
+      "p95_spill_risk": 100.0,
+      "val_pass_rate_pct": 16.67,
+      "val_mean_return": 2.0
+    }
+  ],
+  "wall_time_s": 80.93,
+  "zip_checkpoint": "C:\\my_folder\\deccan-heights-sim\\training\\checkpoints\\ppo_nav_policy.zip",
+  "pt_checkpoint": "C:\\my_folder\\deccan-heights-sim\\training\\checkpoints\\ppo_nav_policy.pt"
+}

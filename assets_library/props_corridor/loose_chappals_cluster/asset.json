@@ -1,0 +1,26 @@
+{
+  "id": "loose_chappals_cluster",
+  "category": "props_corridor",
+  "dims_m": [
+    0.6,
+    0.45,
+    0.08
+  ],
+  "actual_bbox_m": [
+    0.60878,
+    0.45,
+    0.08
+  ],
+  "semantic_id": 17,
+  "semantic_name": "loose_footwear",
+  "triangle_count": 504,
+  "collision_triangle_count": 12,
+  "vertex_count": 568,
+  "movable_parts": [],
+  "traps": [
+    "low_wheel_jam"
+  ],
+  "friction": 0.68,
+  "mass_kg": 0.8,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

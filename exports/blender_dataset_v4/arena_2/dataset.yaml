@@ -1,0 +1,34 @@
+# DeccanHeights_Sim v4 Synthetic 3D Dataset (arena_2_basement_ramp)
+path: C:/my_folder/deccan-heights-sim/exports/blender_dataset_v4/arena_2
+train: images
+val: images
+nc: 28
+names:
+  0: pillar
+  1: car
+  2: scooter
+  3: auto_rickshaw
+  4: water_tanker
+  5: speed_breaker
+  6: glass_door
+  7: puddle
+  8: smart_locker
+  9: human_adult
+  10: human_child
+  11: human_toddler
+  12: human_elderly
+  13: dog
+  14: cat
+  15: pet_leash_pair
+  16: shoe_rack
+  17: loose_footwear
+  18: potted_plant
+  19: rangoli_nogo
+  20: safety_grill_door
+  21: fire_door
+  22: lift_door
+  23: barricade
+  24: caution_cone
+  25: water_hose_or_cable
+  26: bicycle_or_stroller
+  27: service_cart_or_bin

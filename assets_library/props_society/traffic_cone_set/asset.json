@@ -1,0 +1,26 @@
+{
+  "id": "traffic_cone_set",
+  "category": "props_society",
+  "dims_m": [
+    0.36,
+    0.36,
+    0.72
+  ],
+  "actual_bbox_m": [
+    0.36,
+    0.36,
+    0.72
+  ],
+  "semantic_id": 24,
+  "semantic_name": "caution_cone",
+  "triangle_count": 344,
+  "collision_triangle_count": 40,
+  "vertex_count": 378,
+  "movable_parts": [],
+  "traps": [
+    "maintenance_cordon"
+  ],
+  "friction": 0.78,
+  "mass_kg": 2.5,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

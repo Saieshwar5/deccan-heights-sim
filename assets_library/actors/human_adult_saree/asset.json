@@ -1,0 +1,31 @@
+{
+  "id": "human_adult_saree",
+  "category": "actors",
+  "dims_m": [
+    0.48,
+    0.44,
+    1.6
+  ],
+  "actual_bbox_m": [
+    0.46815,
+    0.45633,
+    1.61472
+  ],
+  "semantic_id": 9,
+  "semantic_name": "human_adult",
+  "triangle_count": 2332,
+  "collision_triangle_count": 40,
+  "vertex_count": 1603,
+  "movable_parts": [
+    "leg_l",
+    "leg_r",
+    "arm_l",
+    "arm_r"
+  ],
+  "traps": [
+    "flowing_drape_silhouette"
+  ],
+  "friction": 0.65,
+  "mass_kg": 58.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

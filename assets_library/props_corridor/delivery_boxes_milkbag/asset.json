@@ -1,0 +1,26 @@
+{
+  "id": "delivery_boxes_milkbag",
+  "category": "props_corridor",
+  "dims_m": [
+    0.55,
+    0.42,
+    0.46
+  ],
+  "actual_bbox_m": [
+    0.54386,
+    0.42,
+    0.4625
+  ],
+  "semantic_id": 16,
+  "semantic_name": "shoe_rack",
+  "triangle_count": 216,
+  "collision_triangle_count": 12,
+  "vertex_count": 256,
+  "movable_parts": [],
+  "traps": [
+    "doorstep_occlusion"
+  ],
+  "friction": 0.68,
+  "mass_kg": 4.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

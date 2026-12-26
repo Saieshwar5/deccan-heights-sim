@@ -1,0 +1,26 @@
+{
+  "id": "pet_dog_leash_pair",
+  "category": "actors",
+  "dims_m": [
+    2.4,
+    0.5,
+    1.7
+  ],
+  "actual_bbox_m": [
+    2.37185,
+    0.51198,
+    1.71564
+  ],
+  "semantic_id": 15,
+  "semantic_name": "pet_leash_pair",
+  "triangle_count": 3200,
+  "collision_triangle_count": 64,
+  "vertex_count": 2194,
+  "movable_parts": [],
+  "traps": [
+    "invisible_retractable_leash_barrier"
+  ],
+  "friction": 0.65,
+  "mass_kg": 78.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

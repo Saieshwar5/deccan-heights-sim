@@ -1,0 +1,607 @@
+{
+  "runtime": {
+    "python": "3.13.5",
+    "has_mujoco": true,
+    "has_gymnasium": true,
+    "mujoco_version": "4.2.0"
+  },
+  "preflight": {
+    "xml_models": {
+      "ramp": {
+        "exists": true,
+        "path": "exports\\mujoco\\arena_ramp_course.xml",
+        "integrator": "implicitfast",
+        "actuator_count": 8,
+        "sensor_count": 23,
+        "empty_mass_kg": 38.0,
+        "empty_cg_z_m": 0.29,
+        "passed": true
+      },
+      "speed_breaker": {
+        "exists": true,
+        "path": "exports\\mujoco\\arena_speed_breaker_course.xml",
+        "integrator": "implicitfast",
+        "actuator_count": 8,
+        "sensor_count": 23,
+        "empty_mass_kg": 38.0,
+        "empty_cg_z_m": 0.29,
+        "passed": true
+      },
+      "lift_sill": {
+        "exists": true,
+        "path": "exports\\mujoco\\arena_lift_sill_course.xml",
+        "integrator": "implicitfast",
+        "actuator_count": 8,
+        "sensor_count": 23,
+        "empty_mass_kg": 38.0,
+        "empty_cg_z_m": 0.29,
+        "passed": true
+      },
+      "standalone": {
+        "exists": true,
+        "path": "exports\\mujoco\\hydbot_4w.xml",
+        "integrator": "implicitfast",
+        "actuator_count": 8,
+        "sensor_count": 23,
+        "empty_mass_kg": 38.0,
+        "empty_cg_z_m": 0.29,
+        "passed": true
+      }
+    },
+    "all_xml_passed": true,
+    "four_ws_kinematics_passed": true,
+    "sample_4ws_turn_icr_m": 1.0,
+    "sample_4ws_pivot_angle_deg": 47.6
+  },
+  "physics_tests": [
+    {
+      "test_id": "ramp_1_10_dry_empty_38kg",
+      "course": "ramp",
+      "config": {
+        "lane": "1_10",
+        "total_mass_kg": 38.0,
+        "wet_surface": false,
+        "target_speed_mps": 0.85
+      },
+      "reached_podium": true,
+      "passed": true,
+      "kpis": {
+        "course": "ramp",
+        "sim_time_s": 20.35,
+        "final_pos_xyz": [
+          16.111,
+          0.0,
+          1.021
+        ],
+        "final_yaw_deg": 0.01,
+        "final_pitch_deg": -0.43,
+        "final_roll_deg": -0.0,
+        "max_pitch_deg": 6.51,
+        "max_roll_deg": 0.01,
+        "max_abs_yaw_deg": 0.03,
+        "tip_over_detected": false,
+        "curry_spill_risk": 7.41,
+        "curry_spill_risk_p95": 6.31,
+        "peak_bay3_planar_g": 0.233,
+        "peak_bay3_vert_g": 0.131,
+        "peak_bay3_jerk_mps3": 29.94,
+        "belly_scrape_contacts": 0,
+        "belly_scrape_events": 0,
+        "belly_scrape_geoms": [],
+        "wall_collision_contacts": 0,
+        "wall_collision_geoms": [],
+        "wheel_slip_ratio": 0.002,
+        "peak_wheel_slip_ratio": 0.022,
+        "energy_wh": 0.4219,
+        "mech_energy_wh": 0.1705,
+        "distance_traveled_m": 16.111,
+        "max_z_m": 1.021,
+        "max_susp_compression_mm": 0.0
+      }
+    },
+    {
+      "test_id": "ramp_1_10_dry_loaded_63kg",
+      "course": "ramp",
+      "config": {
+        "lane": "1_10",
+        "total_mass_kg": 63.0,
+        "wet_surface": false,
+        "target_speed_mps": 0.8
+      },
+      "reached_podium": true,
+      "passed": true,
+      "kpis": {
+        "course": "ramp",
+        "sim_time_s": 21.55,
+        "final_pos_xyz": [
+          16.077,
+          0.0,
+          1.01
+        ],
+        "final_yaw_deg": -0.01,
+        "final_pitch_deg": -0.96,
+        "final_roll_deg": -0.0,
+        "max_pitch_deg": 7.28,
+        "max_roll_deg": 0.03,
+        "max_abs_yaw_deg": 0.07,
+        "tip_over_detected": false,
+        "curry_spill_risk": 6.7,
+        "curry_spill_risk_p95": 4.89,
+        "peak_bay3_planar_g": 0.183,
+        "peak_bay3_vert_g": 0.08,
+        "peak_bay3_jerk_mps3": 22.4,
+        "belly_scrape_contacts": 0,
+        "belly_scrape_events": 0,
+        "belly_scrape_geoms": [],
+        "wall_collision_contacts": 0,
+        "wall_collision_geoms": [],
+        "wheel_slip_ratio": 0.002,
+        "peak_wheel_slip_ratio": 0.0224,
+        "energy_wh": 0.5237,
+        "mech_energy_wh": 0.2406,
+        "distance_traveled_m": 16.077,
+        "max_z_m": 1.01,
+        "max_susp_compression_mm": 13.38
+      }
+    },
+    {
+      "test_id": "ramp_1_8_dry_loaded_63kg",
+      "course": "ramp",
+      "config": {
+        "lane": "1_8",
+        "total_mass_kg": 63.0,
+        "wet_surface": false,
+        "target_speed_mps": 0.7
+      },
+      "reached_podium": true,
+      "passed": true,
+      "kpis": {
+        "course": "ramp",
+        "sim_time_s": 24.25,
+        "final_pos_xyz": [
+          15.945,
+          4.0,
+          1.21
+        ],
+        "final_yaw_deg": 0.03,
+        "final_pitch_deg": -0.91,
+        "final_roll_deg": 0.0,
+        "max_pitch_deg": 9.0,
+        "max_roll_deg": 0.04,
+        "max_abs_yaw_deg": 0.09,
+        "tip_over_detected": false,
+        "curry_spill_risk": 6.38,
+        "curry_spill_risk_p95": 5.27,
+        "peak_bay3_planar_g": 0.22,
+        "peak_bay3_vert_g": 0.083,
+        "peak_bay3_jerk_mps3": 21.09,
+        "belly_scrape_contacts": 0,
+        "belly_scrape_events": 0,
+        "belly_scrape_geoms": [],
+        "wall_collision_contacts": 0,
+        "wall_collision_geoms": [],
+        "wheel_slip_ratio": 0.0024,
+        "peak_wheel_slip_ratio": 0.0277,
+        "energy_wh": 0.5813,
+        "mech_energy_wh": 0.2644,
+        "distance_traveled_m": 15.945,
+        "max_z_m": 1.21,
+        "max_susp_compression_mm": 14.48
+      }
+    },
+    {
+      "test_id": "ramp_1_10_wet_loaded_63kg",
+      "course": "ramp",
+      "config": {
+        "lane": "1_10",
+        "total_mass_kg": 63.0,
+        "wet_surface": true,
+        "target_speed_mps": 0.65
+      },
+      "reached_podium": true,
+      "passed": true,
+      "kpis": {
+        "course": "ramp",
+        "sim_time_s": 26.55,
+        "final_pos_xyz": [
+          16.061,
+          -0.0,
+          1.01
+        ],
+        "final_yaw_deg": 0.02,
+        "final_pitch_deg": -0.6,
+        "final_roll_deg": 0.0,
+        "max_pitch_deg": 7.17,
+        "max_roll_deg": 0.05,
+        "max_abs_yaw_deg": 0.05,
+        "tip_over_detected": false,
+        "curry_spill_risk": 5.58,
+        "curry_spill_risk_p95": 4.57,
+        "peak_bay3_planar_g": 0.186,
+        "peak_bay3_vert_g": 0.082,
+        "peak_bay3_jerk_mps3": 20.82,
+        "belly_scrape_contacts": 0,
+        "belly_scrape_events": 0,
+        "belly_scrape_geoms": [],
+        "wall_collision_contacts": 0,
+        "wall_collision_geoms": [],
+        "wheel_slip_ratio": 0.002,
+        "peak_wheel_slip_ratio": 0.0257,
+        "energy_wh": 0.5538,
+        "mech_energy_wh": 0.225,
+        "distance_traveled_m": 16.061,
+        "max_z_m": 1.01,
+        "max_susp_compression_mm": 13.24
+      }
+    },
+    {
+      "test_id": "speed_breaker_slow_055mps_48kg",
+      "course": "speed_breaker",
+      "config": {
+        "speed_mps": 0.55,
+        "total_mass_kg": 48.0,
+        "obstacles": [
+          "7.5cm_speed_breaker",
+          "3x_3.5cm_rumble_strips",
+          "8cm_water_hose"
+        ]
+      },
+      "cleared_all_obstacles": true,
+      "passed": true,
+      "kpis": {
+        "course": "speed_breaker",
+        "sim_time_s": 27.8,
+        "final_pos_xyz": [
+          14.685,
+          0.0,
+          0.016
+        ],
+        "final_yaw_deg": -0.12,
+        "final_pitch_deg": -0.66,
+        "final_roll_deg": 0.0,
+        "max_pitch_deg": 13.26,
+        "max_roll_deg": 0.21,
+        "max_abs_yaw_deg": 0.58,
+        "tip_over_detected": false,
+        "curry_spill_risk": 27.93,
+        "curry_spill_risk_p95": 16.03,
+        "peak_bay3_planar_g": 0.832,
+        "peak_bay3_vert_g": 0.419,
+        "peak_bay3_jerk_mps3": 162.6,
+        "belly_scrape_contacts": 0,
+        "belly_scrape_events": 0,
+        "belly_scrape_geoms": [],
+        "wall_collision_contacts": 0,
+        "wall_collision_geoms": [],
+        "wheel_slip_ratio": 0.0145,
+        "peak_wheel_slip_ratio": 0.669,
+        "energy_wh": 0.4541,
+        "mech_energy_wh": 0.1376,
+        "distance_traveled_m": 14.685,
+        "max_z_m": 0.059,
+        "max_susp_compression_mm": 14.05
+      }
+    },
+    {
+      "test_id": "speed_breaker_fast_120mps_63kg",
+      "course": "speed_breaker",
+      "config": {
+        "speed_mps": 1.2,
+        "total_mass_kg": 63.0,
+        "obstacles": [
+          "7.5cm_speed_breaker",
+          "3x_3.5cm_rumble_strips",
+          "8cm_water_hose"
+        ]
+      },
+      "cleared_all_obstacles": true,
+      "passed": true,
+      "kpis": {
+        "course": "speed_breaker",
+        "sim_time_s": 14.75,
+        "final_pos_xyz": [
+          15.399,
+          -0.025,
+          0.01
+        ],
+        "final_yaw_deg": -0.5,
+        "final_pitch_deg": -1.18,
+        "final_roll_deg": -0.01,
+        "max_pitch_deg": 21.26,
+        "max_roll_deg": 0.91,
+        "max_abs_yaw_deg": 2.75,
+        "tip_over_detected": false,
+        "curry_spill_risk": 62.32,
+        "curry_spill_risk_p95": 30.29,
+        "peak_bay3_planar_g": 1.354,
+        "peak_bay3_vert_g": 0.916,
+        "peak_bay3_jerk_mps3": 290.67,
+        "belly_scrape_contacts": 0,
+        "belly_scrape_events": 0,
+        "belly_scrape_geoms": [],
+        "wall_collision_contacts": 0,
+        "wall_collision_geoms": [],
+        "wheel_slip_ratio": 0.0302,
+        "peak_wheel_slip_ratio": 1.0,
+        "energy_wh": 0.5349,
+        "mech_energy_wh": 0.3006,
+        "distance_traveled_m": 15.423,
+        "max_z_m": 0.084,
+        "max_susp_compression_mm": 29.84
+      }
+    },
+    {
+      "test_id": "lift_sill_bidirectional_wet_48kg",
+      "course": "lift_sill",
+      "config": {
+        "total_mass_kg": 48.0,
+        "wet_granite_mu": 0.22,
+        "spawn_lateral_offset_m": 0.16,
+        "spin_in_lift_allowed": false
+      },
+      "reached_cabin": true,
+      "cabin_max_x_m": 5.123,
+      "exited_cleanly_in_reverse": true,
+      "no_spin_verified": true,
+      "passed": true,
+      "kpis": {
+        "course": "lift_sill",
+        "sim_time_s": 27.25,
+        "final_pos_xyz": [
+          0.368,
+          -0.0,
+          0.016
+        ],
+        "final_yaw_deg": 0.0,
+        "final_pitch_deg": 0.4,
+        "final_roll_deg": 0.0,
+        "max_pitch_deg": 3.05,
+        "max_roll_deg": 0.44,
+        "max_abs_yaw_deg": 9.31,
+        "tip_over_detected": false,
+        "curry_spill_risk": 10.32,
+        "curry_spill_risk_p95": 5.98,
+        "peak_bay3_planar_g": 0.284,
+        "peak_bay3_vert_g": 0.107,
+        "peak_bay3_jerk_mps3": 56.84,
+        "belly_scrape_contacts": 0,
+        "belly_scrape_events": 0,
+        "belly_scrape_geoms": [],
+        "wall_collision_contacts": 0,
+        "wall_collision_geoms": [],
+        "wheel_slip_ratio": 0.0065,
+        "peak_wheel_slip_ratio": 0.8269,
+        "energy_wh": 0.3585,
+        "mech_energy_wh": 0.0427,
+        "distance_traveled_m": 9.887,
+        "max_z_m": 0.032,
+        "max_susp_compression_mm": 5.82
+      }
+    },
+    {
+      "test_id": "granite_emergency_brake_wet_mu022",
+      "course": "lift_sill",
+      "config": {
+        "wet_surface": true,
+        "granite_mu": 0.22,
+        "total_mass_kg": 48.0
+      },
+      "brake_entry_speed_mps": 0.71,
+      "stopping_distance_m": 0.203,
+      "yaw_skid_drift_deg": 0.0,
+      "passed": true,
+      "kpis": {
+        "course": "lift_sill",
+        "sim_time_s": 1.8,
+        "final_pos_xyz": [
+          -1.72,
+          0.0,
+          0.016
+        ],
+        "final_yaw_deg": 0.0,
+        "final_pitch_deg": -1.7,
+        "final_roll_deg": 0.0,
+        "max_pitch_deg": 1.93,
+        "max_roll_deg": 0.0,
+        "max_abs_yaw_deg": 0.0,
+        "tip_over_detected": false,
+        "curry_spill_risk": 5.63,
+        "curry_spill_risk_p95": 5.61,
+        "peak_bay3_planar_g": 0.28,
+        "peak_bay3_vert_g": 0.019,
+        "peak_bay3_jerk_mps3": 18.84,
+        "belly_scrape_contacts": 0,
+        "belly_scrape_events": 0,
+        "belly_scrape_geoms": [],
+        "wall_collision_contacts": 0,
+        "wall_collision_geoms": [],
+        "wheel_slip_ratio": 0.002,
+        "peak_wheel_slip_ratio": 0.0247,
+        "energy_wh": 0.0309,
+        "mech_energy_wh": 0.0101,
+        "distance_traveled_m": 0.68,
+        "max_z_m": 0.016,
+        "max_susp_compression_mm": 7.58
+      }
+    },
+    {
+      "test_id": "granite_emergency_brake_dry_mu062",
+      "course": "lift_sill",
+      "config": {
+        "wet_surface": false,
+        "granite_mu": 0.62,
+        "total_mass_kg": 48.0
+      },
+      "brake_entry_speed_mps": 0.716,
+      "stopping_distance_m": 0.145,
+      "yaw_skid_drift_deg": 0.0,
+      "passed": true,
+      "kpis": {
+        "course": "lift_sill",
+        "sim_time_s": 1.25,
+        "final_pos_xyz": [
+          -1.934,
+          -0.0,
+          0.016
+        ],
+        "final_yaw_deg": -0.0,
+        "final_pitch_deg": -2.44,
+        "final_roll_deg": 0.0,
+        "max_pitch_deg": 2.9,
+        "max_roll_deg": 0.0,
+        "max_abs_yaw_deg": 0.0,
+        "tip_over_detected": false,
+        "curry_spill_risk": 10.18,
+        "curry_spill_risk_p95": 9.94,
+        "peak_bay3_planar_g": 0.452,
+        "peak_bay3_vert_g": 0.019,
+        "peak_bay3_jerk_mps3": 30.09,
+        "belly_scrape_contacts": 0,
+        "belly_scrape_events": 0,
+        "belly_scrape_geoms": [],
+        "wall_collision_contacts": 0,
+        "wall_collision_geoms": [],
+        "wheel_slip_ratio": 0.0026,
+        "peak_wheel_slip_ratio": 0.0101,
+        "energy_wh": 0.0256,
+        "mech_energy_wh": 0.0103,
+        "distance_traveled_m": 0.466,
+        "max_z_m": 0.016,
+        "max_susp_compression_mm": 11.16
+      }
+    },
+    {
+      "test_id": "domain_randomization_5_seeds",
+      "course": "speed_breaker",
+      "passed": true,
+      "samples": [
+        {
+          "seed": 500,
+          "domain_params": {
+            "total_mass_kg": 57.6,
+            "payload_kg": 19.6,
+            "bay_payloads_kg": [
+              11.96,
+              4.75,
+              2.89
+            ],
+            "floor_friction": 0.379,
+            "susp_stiffness_scale": 1.077,
+            "motor_latency_ticks": 4,
+            "spawn_xy_yaw": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "stable": true
+        },
+        {
+          "seed": 501,
+          "domain_params": {
+            "total_mass_kg": 51.94,
+            "payload_kg": 13.94,
+            "bay_payloads_kg": [
+              9.59,
+              3.14,
+              1.2
+            ],
+            "floor_friction": 0.765,
+            "susp_stiffness_scale": 0.951,
+            "motor_latency_ticks": 3,
+            "spawn_xy_yaw": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "stable": true
+        },
+        {
+          "seed": 502,
+          "domain_params": {
+            "total_mass_kg": 48.18,
+            "payload_kg": 10.18,
+            "bay_payloads_kg": [
+              7.58,
+              0.84,
+              1.76
+            ],
+            "floor_friction": 0.765,
+            "susp_stiffness_scale": 1.059,
+            "motor_latency_ticks": 2,
+            "spawn_xy_yaw": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "stable": true
+        },
+        {
+          "seed": 503,
+          "domain_params": {
+            "total_mass_kg": 43.29,
+            "payload_kg": 5.29,
+            "bay_payloads_kg": [
+              2.56,
+              1.77,
+              0.96
+            ],
+            "floor_friction": 0.418,
+            "susp_stiffness_scale": 1.118,
+            "motor_latency_ticks": 1,
+            "spawn_xy_yaw": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "stable": true
+        },
+        {
+          "seed": 504,
+          "domain_params": {
+            "total_mass_kg": 51.83,
+            "payload_kg": 13.83,
+            "bay_payloads_kg": [
+              6.94,
+              2.85,
+              4.03
+            ],
+            "floor_friction": 0.727,
+            "susp_stiffness_scale": 0.907,
+            "motor_latency_ticks": 2,
+            "spawn_xy_yaw": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "stable": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "mode": "full_3d_mujoco",
+    "all_xml_passed": true,
+    "four_ws_kinematics_passed": true,
+    "physics_tests_run": 10,
+    "physics_tests_passed": 10,
+    "all_physics_passed": true,
+    "elapsed_s": 5.81
+  },
+  "physics_contrasts": {
+    "fast_vs_slow_speed_breaker_spill_risk": {
+      "slow_055_spill": 27.93,
+      "fast_120_spill": 62.32,
+      "fast_higher_than_slow": true
+    },
+    "wet_vs_dry_granite_stopping_distance": {
+      "wet_mu022_stop_m": 0.203,
+      "dry_mu062_stop_m": 0.145,
+      "wet_longer_than_dry": true
+    }
+  }
+}

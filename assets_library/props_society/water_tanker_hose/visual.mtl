@@ -1,0 +1,25 @@
+# Material library for water_tanker_hose
+
+newmtl brass
+Ka 0.2050 0.1650 0.0650
+Kd 0.8200 0.6600 0.2600
+Ks 0.8500 0.7500 0.4200
+Ns 180.00
+d 1.0000
+illum 2
+
+newmtl hose_blue
+Ka 0.0450 0.1100 0.1650
+Kd 0.1800 0.4400 0.6600
+Ks 0.2000 0.2200 0.2600
+Ns 34.00
+d 1.0000
+illum 2
+
+newmtl metal_dark
+Ka 0.0450 0.0475 0.0525
+Kd 0.1800 0.1900 0.2100
+Ks 0.4500 0.4500 0.4800
+Ns 80.00
+d 1.0000
+illum 2

@@ -1,0 +1,26 @@
+{
+  "id": "kids_tricycle_stroller",
+  "category": "props_corridor",
+  "dims_m": [
+    0.82,
+    0.52,
+    0.72
+  ],
+  "actual_bbox_m": [
+    0.816,
+    0.5,
+    0.721
+  ],
+  "semantic_id": 26,
+  "semantic_name": "bicycle_or_stroller",
+  "triangle_count": 2088,
+  "collision_triangle_count": 12,
+  "vertex_count": 2168,
+  "movable_parts": [],
+  "traps": [
+    "thin_spokes_depth_hole"
+  ],
+  "friction": 0.68,
+  "mass_kg": 7.5,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

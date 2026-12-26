@@ -1,0 +1,26 @@
+{
+  "id": "fire_hose_cabinet",
+  "category": "props_corridor",
+  "dims_m": [
+    0.28,
+    0.75,
+    0.9
+  ],
+  "actual_bbox_m": [
+    0.287,
+    0.75,
+    0.9
+  ],
+  "semantic_id": 21,
+  "semantic_name": "fire_door",
+  "triangle_count": 488,
+  "collision_triangle_count": 12,
+  "vertex_count": 486,
+  "movable_parts": [],
+  "traps": [
+    "vslam_landmark"
+  ],
+  "friction": 0.68,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

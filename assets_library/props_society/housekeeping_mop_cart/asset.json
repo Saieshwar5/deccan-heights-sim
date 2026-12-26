@@ -1,0 +1,26 @@
+{
+  "id": "housekeeping_mop_cart",
+  "category": "props_society",
+  "dims_m": [
+    1.1,
+    0.56,
+    0.98
+  ],
+  "actual_bbox_m": [
+    1.07135,
+    0.54,
+    0.97882
+  ],
+  "semantic_id": 27,
+  "semantic_name": "service_cart_or_bin",
+  "triangle_count": 2568,
+  "collision_triangle_count": 12,
+  "vertex_count": 2506,
+  "movable_parts": [],
+  "traps": [
+    "lobby_and_corridor_blocker"
+  ],
+  "friction": 0.78,
+  "mass_kg": 32.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

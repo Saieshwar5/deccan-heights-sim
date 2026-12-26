@@ -1,0 +1,28 @@
+{
+  "id": "flat_door_with_grill",
+  "category": "architecture",
+  "dims_m": [
+    0.18,
+    1.05,
+    2.15
+  ],
+  "actual_bbox_m": [
+    0.188,
+    1.05,
+    2.15
+  ],
+  "semantic_id": 20,
+  "semantic_name": "safety_grill_door",
+  "triangle_count": 544,
+  "collision_triangle_count": 12,
+  "vertex_count": 960,
+  "movable_parts": [
+    "grill_door_leaf"
+  ],
+  "traps": [
+    "outward_swing_mesh_grill"
+  ],
+  "friction": 0.72,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

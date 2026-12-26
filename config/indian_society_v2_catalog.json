@@ -1,0 +1,213 @@
+{
+  "schema_version": "2.0.0",
+  "project": "DeccanHeights_Sim_v4_Modular",
+  "description": "Single source of truth for the 28-class Indian high-rise gated society taxonomy, 10 real Indian flooring materials, 32+ independent modular Smart Assets (4GB RTX 3050 VRAM budgeted), and 3 focused Training Arenas.",
+  "gpu_budget": {
+    "target_gpu": "NVIDIA GeForce RTX 3050 Laptop 4GB",
+    "max_tris_hero_asset": 15000,
+    "max_tris_prop_asset": 3500,
+    "max_texture_px_prop": 1024,
+    "max_texture_px_floor": 2048,
+    "origin_convention": "bottom_center_z0_facing_plus_x",
+    "units": "meters"
+  },
+  "semantic_classes": [
+    { "id": 0,  "name": "pillar",              "rgb": [168, 85, 247],  "category": "structure",          "traversable": false },
+    { "id": 1,  "name": "car",                 "rgb": [239, 68, 68],   "category": "vehicle",            "traversable": false },
+    { "id": 2,  "name": "scooter",             "rgb": [244, 63, 94],   "category": "vehicle",            "traversable": false },
+    { "id": 3,  "name": "auto_rickshaw",       "rgb": [250, 204, 21],  "category": "vehicle",            "traversable": false },
+    { "id": 4,  "name": "water_tanker",        "rgb": [6, 182, 212],   "category": "vehicle",            "traversable": false },
+    { "id": 5,  "name": "speed_breaker",       "rgb": [234, 179, 8],   "category": "road_feature",       "traversable": true  },
+    { "id": 6,  "name": "glass_door",          "rgb": [56, 189, 248],  "category": "building_interface", "traversable": false },
+    { "id": 7,  "name": "puddle",              "rgb": [14, 165, 233],  "category": "weather_hazard",     "traversable": false },
+    { "id": 8,  "name": "smart_locker",        "rgb": [37, 99, 235],   "category": "delivery_infra",     "traversable": false },
+    { "id": 9,  "name": "human_adult",         "rgb": [249, 115, 22],  "category": "living_actor",       "traversable": false },
+    { "id": 10, "name": "human_child",         "rgb": [251, 146, 60],  "category": "living_actor",       "traversable": false },
+    { "id": 11, "name": "human_toddler",       "rgb": [253, 186, 116], "category": "living_actor",       "traversable": false },
+    { "id": 12, "name": "human_elderly",       "rgb": [194, 65, 12],   "category": "living_actor",       "traversable": false },
+    { "id": 13, "name": "dog",                 "rgb": [180, 83, 9],    "category": "living_actor",       "traversable": false },
+    { "id": 14, "name": "cat",                 "rgb": [217, 119, 6],   "category": "living_actor",       "traversable": false },
+    { "id": 15, "name": "pet_leash_pair",      "rgb": [245, 158, 11],  "category": "living_actor",       "traversable": false },
+    { "id": 16, "name": "shoe_rack",           "rgb": [147, 51, 234],  "category": "corridor_clutter",   "traversable": false },
+    { "id": 17, "name": "loose_footwear",      "rgb": [192, 132, 252], "category": "corridor_clutter",   "traversable": false },
+    { "id": 18, "name": "potted_plant",        "rgb": [34, 197, 94],   "category": "corridor_clutter",   "traversable": false },
+    { "id": 19, "name": "rangoli_nogo",        "rgb": [236, 72, 153],  "category": "cultural_nogo",      "traversable": false },
+    { "id": 20, "name": "safety_grill_door",   "rgb": [124, 58, 237],  "category": "building_interface", "traversable": false },
+    { "id": 21, "name": "fire_door",           "rgb": [220, 38, 38],   "category": "building_interface", "traversable": false },
+    { "id": 22, "name": "lift_door",           "rgb": [99, 102, 241],  "category": "building_interface", "traversable": false },
+    { "id": 23, "name": "barricade",           "rgb": [248, 113, 113], "category": "dynamic_hazard",     "traversable": false },
+    { "id": 24, "name": "caution_cone",        "rgb": [254, 240, 138], "category": "dynamic_hazard",     "traversable": false },
+    { "id": 25, "name": "water_hose_or_cable", "rgb": [2, 132, 199],   "category": "ground_hazard",      "traversable": false },
+    { "id": 26, "name": "bicycle_or_stroller", "rgb": [20, 184, 166],  "category": "corridor_clutter",   "traversable": false },
+    { "id": 27, "name": "service_cart_or_bin", "rgb": [16, 185, 129],  "category": "service_prop",       "traversable": false }
+  ],
+  "flooring_materials": {
+    "vdf_basement_concrete": {
+      "label": "VDF Vacuum Dewatered Concrete (Cellar B1)",
+      "dry_friction": 0.72,
+      "wet_friction": 0.28,
+      "roughness": 0.48,
+      "bump_mm": 1.0,
+      "albedo_hex": "#6c737c",
+      "polyhaven_candidates": ["concrete_floor_02", "concrete_floor_worn_001", "concrete_pavers_02"]
+    },
+    "grooved_ramp_concrete": {
+      "label": "Chevron-Grooved Anti-Skid Concrete Ramp (1:10)",
+      "dry_friction": 0.88,
+      "wet_friction": 0.48,
+      "roughness": 0.86,
+      "bump_mm": 5.0,
+      "albedo_hex": "#575f69",
+      "polyhaven_candidates": ["asphalt_02", "concrete_layers_02", "rough_plasterbrick_05"]
+    },
+    "interlocking_pavers": {
+      "label": "Interlocking Concrete Paver Blocks (Driveway)",
+      "dry_friction": 0.85,
+      "wet_friction": 0.54,
+      "roughness": 0.84,
+      "bump_mm": 4.0,
+      "albedo_hex": "#8c837a",
+      "polyhaven_candidates": ["cobblestone_pavement", "paving_stones_07", "brick_pavement"]
+    },
+    "flamed_podium_granite": {
+      "label": "Flamed Rough Granite Walkway (Central Podium)",
+      "dry_friction": 0.82,
+      "wet_friction": 0.42,
+      "roughness": 0.65,
+      "bump_mm": 1.5,
+      "albedo_hex": "#a8a29e",
+      "polyhaven_candidates": ["granite_tile_02", "stone_tiles_02", "concrete_tiles"]
+    },
+    "epdm_kids_rubber": {
+      "label": "EPDM Soft Poured Rubber (Kids Play Zone)",
+      "dry_friction": 0.90,
+      "wet_friction": 0.60,
+      "roughness": 0.90,
+      "bump_mm": 2.0,
+      "albedo_hex": "#c2593f",
+      "polyhaven_candidates": ["rubber_tiles", "red_laterite_soil_stones"]
+    },
+    "polished_lobby_marble": {
+      "label": "Mirror-Polished Italian Marble / Granite (Tower Lobby)",
+      "dry_friction": 0.62,
+      "wet_friction": 0.20,
+      "roughness": 0.06,
+      "bump_mm": 0.1,
+      "albedo_hex": "#dfd8ce",
+      "polyhaven_candidates": ["marble_01", "granite_tile", "floor_tiles_06"]
+    },
+    "kota_service_stone": {
+      "label": "Kota Stone (Service Lobby & Fire Staircase)",
+      "dry_friction": 0.68,
+      "wet_friction": 0.28,
+      "roughness": 0.42,
+      "bump_mm": 0.6,
+      "albedo_hex": "#5f6e6b",
+      "polyhaven_candidates": ["slate_floor", "stone_tiles_02"]
+    },
+    "vitrified_corridor_tile": {
+      "label": "Glazed 600x600 Double-Charge Vitrified Tile (Floor 12)",
+      "dry_friction": 0.68,
+      "wet_friction": 0.24,
+      "roughness": 0.16,
+      "bump_mm": 0.2,
+      "albedo_hex": "#ebe6dd",
+      "polyhaven_candidates": ["floor_tiles_06", "marble_01", "ceramic_tile_01"]
+    },
+    "lift_chequered_steel": {
+      "label": "Chequered Stainless Steel / Plywood Lift Floor",
+      "dry_friction": 0.76,
+      "wet_friction": 0.35,
+      "roughness": 0.28,
+      "bump_mm": 2.0,
+      "albedo_hex": "#9aa3ad",
+      "polyhaven_candidates": ["metal_plate", "corrugated_iron", "plywood"]
+    },
+    "monsoon_puddle_water": {
+      "label": "Reflective Monsoon Water Puddle (IOR 1.33)",
+      "dry_friction": 0.22,
+      "wet_friction": 0.18,
+      "roughness": 0.02,
+      "bump_mm": 0.0,
+      "albedo_hex": "#3b6e8c",
+      "polyhaven_candidates": []
+    }
+  },
+  "hdri_presets": {
+    "hyderabad_noon":    { "polyhaven_id": "kloofendal_48d_partly_cloudy_puresky", "sun_lux": 100000, "elevation_deg": 75 },
+    "sunset_glare":      { "polyhaven_id": "kiara_1_dawn",                         "sun_lux": 24000,  "elevation_deg": 11 },
+    "monsoon_overcast":  { "polyhaven_id": "overcast_soil_puresky",                "sun_lux": 12000,  "elevation_deg": 50 },
+    "night_patrol":      { "polyhaven_id": "moonless_golf",                        "sun_lux": 25,     "elevation_deg": -20 }
+  },
+  "modular_assets": {
+    "architecture": [
+      { "id": "corridor_segment_f12",    "dims_m": [3.0, 1.80, 2.90], "semantic_id": -1, "mass_kg": 0.0, "movable_parts": [], "traps": ["vitrified_glare", "narrow_width"] },
+      { "id": "flat_door_with_grill",    "dims_m": [0.18, 1.05, 2.15], "semantic_id": 20, "mass_kg": 0.0, "movable_parts": ["grill_door_leaf"], "traps": ["outward_swing_mesh_grill"] },
+      { "id": "service_lift_module",     "dims_m": [2.20, 1.80, 2.55], "semantic_id": 22, "mass_kg": 0.0, "movable_parts": ["cabin", "cabin_door_l", "cabin_door_r", "landing_door_l", "landing_door_r"], "traps": ["mirror_reflection", "metal_sill_gap_2cm", "plywood_variant"] },
+      { "id": "basement_bay_8x8",        "dims_m": [8.0, 8.0, 3.40],  "semantic_id": 0,  "mass_kg": 0.0, "movable_parts": [], "traps": ["overhead_pipes", "repeating_pillars", "dim_150lux"] },
+      { "id": "ramp_tunnel_1_to_10",     "dims_m": [18.0, 6.0, 3.80], "semantic_id": -1, "mass_kg": 0.0, "movable_parts": [], "traps": ["hdr_100k_to_150_lux", "rainwater_grate", "blind_curve"] },
+      { "id": "lobby_glass_entrance",    "dims_m": [4.5, 4.0, 3.60],  "semantic_id": 6,  "mass_kg": 0.0, "movable_parts": ["glass_leaf_l", "glass_leaf_r"], "traps": ["transparent_glass", "mirror_granite", "coir_mat_lip"] },
+      { "id": "gate_security_hub",       "dims_m": [6.5, 4.2, 3.00],  "semantic_id": 8,  "mass_kg": 0.0, "movable_parts": ["boom_arm"], "traps": ["boom_gate", "tyre_killer", "mygate_congestion"] }
+    ],
+    "vehicles": [
+      { "id": "indian_suv_creta",        "dims_m": [4.35, 1.82, 1.66], "semantic_id": 1, "mass_kg": 1420.0, "movable_parts": ["rear_boot_hatch", "wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"], "traps": ["open_boot_overhang", "led_headlight_glare", "reversing_blindspot"] },
+      { "id": "indian_hatchback_swift",  "dims_m": [3.86, 1.74, 1.52], "semantic_id": 1, "mass_kg": 960.0,  "movable_parts": ["rear_boot_hatch"], "traps": ["compact_reversing", "flapping_car_cover"] },
+      { "id": "indian_scooter_activa",   "dims_m": [1.84, 0.71, 1.15], "semantic_id": 2, "mass_kg": 108.0,  "movable_parts": [], "traps": ["crooked_driveway_parking"] },
+      { "id": "delivery_scooter_swiggy", "dims_m": [1.92, 0.74, 1.38], "semantic_id": 2, "mass_kg": 122.0,  "movable_parts": [], "traps": ["gate_cluster_jam", "fast_darting"] },
+      { "id": "indian_auto_rickshaw",    "dims_m": [2.65, 1.32, 1.72], "semantic_id": 3, "mass_kg": 380.0,  "movable_parts": [], "traps": ["sudden_u_turn_at_gate"] },
+      { "id": "indian_water_tanker",     "dims_m": [7.20, 2.38, 2.95], "semantic_id": 4, "mass_kg": 12000.0,"movable_parts": [], "traps": ["blocks_fire_lane", "attached_rubber_hose"] }
+    ],
+    "actors": [
+      { "id": "human_toddler_2yr",       "dims_m": [0.34, 0.30, 0.85], "semantic_id": 11, "mass_kg": 13.0, "movable_parts": ["leg_l", "leg_r"], "traps": ["below_waist_height", "erratic_waddle"] },
+      { "id": "human_child_7yr",         "dims_m": [0.42, 0.34, 1.20], "semantic_id": 10, "mass_kg": 25.0, "movable_parts": ["leg_l", "leg_r", "arm_l", "arm_r"], "traps": ["darts_from_cover", "curious_surround"] },
+      { "id": "human_adult_saree",       "dims_m": [0.48, 0.44, 1.60], "semantic_id": 9,  "mass_kg": 58.0, "movable_parts": ["leg_l", "leg_r", "arm_l", "arm_r"], "traps": ["flowing_drape_silhouette"] },
+      { "id": "human_adult_casual",      "dims_m": [0.52, 0.40, 1.76], "semantic_id": 9,  "mass_kg": 72.0, "movable_parts": ["leg_l", "leg_r", "arm_l", "arm_r"], "traps": ["phone_distracted_walk"] },
+      { "id": "human_elderly_walker",    "dims_m": [0.54, 0.48, 1.64], "semantic_id": 12, "mass_kg": 62.0, "movable_parts": ["leg_l", "leg_r"], "traps": ["slow_speed_needs_early_yield"] },
+      { "id": "human_delivery_rider",    "dims_m": [0.58, 0.46, 1.74], "semantic_id": 9,  "mass_kg": 74.0, "movable_parts": ["leg_l", "leg_r"], "traps": ["bulky_insulated_backpack"] },
+      { "id": "human_security_guard",    "dims_m": [0.52, 0.42, 1.75], "semantic_id": 9,  "mass_kg": 75.0, "movable_parts": ["arm_r"], "traps": ["hand_stop_gesture"] },
+      { "id": "stray_dog_indian",        "dims_m": [0.88, 0.30, 0.54], "semantic_id": 13, "mass_kg": 18.0, "movable_parts": ["leg_fl", "leg_fr", "leg_rl", "leg_rr"], "traps": ["sleeping_mid_road", "fast_dart"] },
+      { "id": "society_cat",             "dims_m": [0.52, 0.18, 0.28], "semantic_id": 14, "mass_kg": 4.2,  "movable_parts": ["tail"], "traps": ["under_parked_car_dart", "tiny_profile"] },
+      { "id": "pet_dog_leash_pair",      "dims_m": [2.40, 0.50, 1.70], "semantic_id": 15, "mass_kg": 78.0, "movable_parts": [], "traps": ["invisible_retractable_leash_barrier"] }
+    ],
+    "props_corridor": [
+      { "id": "wooden_shoe_rack",        "dims_m": [0.85, 0.36, 0.92], "semantic_id": 16, "mass_kg": 18.0, "movable_parts": [], "traps": ["narrows_corridor"] },
+      { "id": "loose_chappals_cluster",  "dims_m": [0.60, 0.45, 0.08], "semantic_id": 17, "mass_kg": 0.8,  "movable_parts": [], "traps": ["low_wheel_jam"] },
+      { "id": "potted_plant_tulsi",      "dims_m": [0.42, 0.42, 0.82], "semantic_id": 18, "mass_kg": 9.5,  "movable_parts": [], "traps": ["overhanging_foliage"] },
+      { "id": "rangoli_kolam_decal",     "dims_m": [1.10, 1.10, 0.004],"semantic_id": 19, "mass_kg": 0.0,  "movable_parts": [], "traps": ["cultural_no_drive_zone"] },
+      { "id": "delivery_boxes_milkbag",  "dims_m": [0.55, 0.42, 0.46], "semantic_id": 16, "mass_kg": 4.0,  "movable_parts": [], "traps": ["doorstep_occlusion"] },
+      { "id": "kids_tricycle_stroller",  "dims_m": [0.82, 0.52, 0.72], "semantic_id": 26, "mass_kg": 7.5,  "movable_parts": [], "traps": ["thin_spokes_depth_hole"] },
+      { "id": "fire_hose_cabinet",       "dims_m": [0.28, 0.75, 0.90], "semantic_id": 21, "mass_kg": 0.0,  "movable_parts": [], "traps": ["vslam_landmark"] }
+    ],
+    "props_society": [
+      { "id": "society_barricade_steel", "dims_m": [1.80, 0.65, 1.15], "semantic_id": 23, "mass_kg": 28.0, "movable_parts": [], "traps": ["path_blockage_reroute"] },
+      { "id": "traffic_cone_set",        "dims_m": [0.36, 0.36, 0.72], "semantic_id": 24, "mass_kg": 2.5,  "movable_parts": [], "traps": ["maintenance_cordon"] },
+      { "id": "wet_floor_aframe",        "dims_m": [0.32, 0.34, 0.64], "semantic_id": 24, "mass_kg": 1.2,  "movable_parts": [], "traps": ["slick_granite_warning"] },
+      { "id": "speed_breaker_rubber",    "dims_m": [0.38, 6.00, 0.075],"semantic_id": 5,  "mass_kg": 0.0,  "movable_parts": [], "traps": ["curry_spill_bump"] },
+      { "id": "water_tanker_hose",       "dims_m": [4.20, 0.14, 0.10], "semantic_id": 25, "mass_kg": 12.0, "movable_parts": [], "traps": ["cross_driveway_bump_pipe"] },
+      { "id": "ev_wallbox_and_cable",    "dims_m": [1.60, 0.50, 1.40], "semantic_id": 25, "mass_kg": 14.0, "movable_parts": [], "traps": ["floor_cable_hazard"] },
+      { "id": "housekeeping_mop_cart",   "dims_m": [1.10, 0.56, 0.98], "semantic_id": 27, "mass_kg": 32.0, "movable_parts": [], "traps": ["lobby_and_corridor_blocker"] },
+      { "id": "wheeled_waste_bin",       "dims_m": [0.72, 0.62, 1.08], "semantic_id": 27, "mass_kg": 24.0, "movable_parts": [], "traps": ["b1_alcove_obstacle"] },
+      { "id": "smart_locker_bank",       "dims_m": [0.68, 2.40, 1.98], "semantic_id": 8,  "mass_kg": 0.0,  "movable_parts": [], "traps": ["visual_docking_target"] }
+    ]
+  },
+  "training_arenas": {
+    "arena_1_lift_f12": {
+      "title": "Arena 1 — Working Service Lift & Enclosed Floor 12 Apartment Interior",
+      "footprint_m": [28.0, 10.0, 3.2],
+      "flooring": ["vitrified_corridor_tile", "lift_chequered_steel", "kota_service_stone"],
+      "primary_skills_trained": ["lift_door_detection", "bidirectional_0deg_lift_exit", "corridor_clutter_weaving", "rangoli_avoidance", "outward_grill_door_safety"]
+    },
+    "arena_2_basement_ramp": {
+      "title": "Arena 2 — Enclosed Cellar B1 (Pipes/Pillars) & Carved 1:10 Ramp Tunnel",
+      "footprint_m": [48.0, 32.0, 4.2],
+      "flooring": ["vdf_basement_concrete", "grooved_ramp_concrete"],
+      "primary_skills_trained": ["hdr_100k_to_150_lux_bridge", "open_suv_boot_detection", "reversing_suv_avoidance", "under_car_cat_dog_dart", "ev_cable_and_wet_ramp_4ws"]
+    },
+    "arena_3_gate_podium_lobby": {
+      "title": "Arena 3 — Main/Service Gate, Barricades, Podium & Frameless Glass Lobby",
+      "footprint_m": [54.0, 40.0, 6.0],
+      "flooring": ["interlocking_pavers", "flamed_podium_granite", "epdm_kids_rubber", "polished_lobby_marble", "monsoon_puddle_water"],
+      "primary_skills_trained": ["frameless_glass_ultrasonic_stop", "barricade_rerouting", "pet_leash_invisible_barrier", "water_tanker_hose_crossing", "monsoon_puddle_override", "toddler_kid_elderly_etiquette"]
+    }
+  }
+}

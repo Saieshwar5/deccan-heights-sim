@@ -1,0 +1,30 @@
+{
+  "id": "human_toddler_2yr",
+  "category": "actors",
+  "dims_m": [
+    0.34,
+    0.3,
+    0.85
+  ],
+  "actual_bbox_m": [
+    0.34683,
+    0.31164,
+    0.86314
+  ],
+  "semantic_id": 11,
+  "semantic_name": "human_toddler",
+  "triangle_count": 1888,
+  "collision_triangle_count": 40,
+  "vertex_count": 1266,
+  "movable_parts": [
+    "leg_l",
+    "leg_r"
+  ],
+  "traps": [
+    "below_waist_height",
+    "erratic_waddle"
+  ],
+  "friction": 0.65,
+  "mass_kg": 13.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

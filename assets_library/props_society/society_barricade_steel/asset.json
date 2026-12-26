@@ -1,0 +1,26 @@
+{
+  "id": "society_barricade_steel",
+  "category": "props_society",
+  "dims_m": [
+    1.8,
+    0.65,
+    1.15
+  ],
+  "actual_bbox_m": [
+    1.764,
+    0.664,
+    1.14043
+  ],
+  "semantic_id": 23,
+  "semantic_name": "barricade",
+  "triangle_count": 576,
+  "collision_triangle_count": 12,
+  "vertex_count": 660,
+  "movable_parts": [],
+  "traps": [
+    "path_blockage_reroute"
+  ],
+  "friction": 0.78,
+  "mass_kg": 28.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

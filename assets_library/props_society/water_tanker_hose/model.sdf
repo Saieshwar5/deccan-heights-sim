@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="water_tanker_hose">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.0500 0 0 0</pose>
+        <mass>12.000</mass>
+        <inertia>
+          <ixx>0.03028</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>17.55940</iyy><iyz>0</iyz>
+          <izz>17.56968</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.780</mu>
+              <mu2>0.780</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

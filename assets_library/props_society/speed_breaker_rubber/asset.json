@@ -1,0 +1,26 @@
+{
+  "id": "speed_breaker_rubber",
+  "category": "props_society",
+  "dims_m": [
+    0.38,
+    6.0,
+    0.075
+  ],
+  "actual_bbox_m": [
+    0.38,
+    6.0,
+    0.075
+  ],
+  "semantic_id": 5,
+  "semantic_name": "speed_breaker",
+  "triangle_count": 520,
+  "collision_triangle_count": 28,
+  "vertex_count": 936,
+  "movable_parts": [],
+  "traps": [
+    "curry_spill_bump"
+  ],
+  "friction": 0.88,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

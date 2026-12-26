@@ -1,0 +1,30 @@
+{
+  "id": "gate_security_hub",
+  "category": "architecture",
+  "dims_m": [
+    6.5,
+    4.2,
+    3.0
+  ],
+  "actual_bbox_m": [
+    6.5,
+    4.36,
+    3.0
+  ],
+  "semantic_id": 8,
+  "semantic_name": "smart_locker",
+  "triangle_count": 958,
+  "collision_triangle_count": 92,
+  "vertex_count": 1702,
+  "movable_parts": [
+    "boom_arm"
+  ],
+  "traps": [
+    "boom_gate",
+    "tyre_killer",
+    "mygate_congestion"
+  ],
+  "friction": 0.72,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

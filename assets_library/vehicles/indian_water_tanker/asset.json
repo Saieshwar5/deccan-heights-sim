@@ -1,0 +1,27 @@
+{
+  "id": "indian_water_tanker",
+  "category": "vehicles",
+  "dims_m": [
+    7.2,
+    2.38,
+    2.95
+  ],
+  "actual_bbox_m": [
+    7.2,
+    2.4,
+    2.945
+  ],
+  "semantic_id": 4,
+  "semantic_name": "water_tanker",
+  "triangle_count": 4924,
+  "collision_triangle_count": 24,
+  "vertex_count": 5286,
+  "movable_parts": [],
+  "traps": [
+    "blocks_fire_lane",
+    "attached_rubber_hose"
+  ],
+  "friction": 0.85,
+  "mass_kg": 12000.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

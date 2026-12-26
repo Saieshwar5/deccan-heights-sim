@@ -1,0 +1,26 @@
+# Material library for wet_floor_aframe
+
+newmtl hazard_yellow
+Ka 0.2375 0.1900 0.0200
+Kd 0.9500 0.7600 0.0800
+Ks 0.3500 0.3500 0.3000
+Ns 64.00
+d 1.0000
+illum 2
+
+newmtl plastic_dark
+Ka 0.0400 0.0425 0.0475
+Kd 0.1600 0.1700 0.1900
+Ks 0.2200 0.2200 0.2400
+Ns 36.00
+d 1.0000
+illum 2
+
+newmtl wet_floor_mat
+Ka 0.2450 0.2450 0.2450
+Kd 0.9800 0.9800 0.9800
+Ks 0.3500 0.3500 0.3500
+Ns 72.00
+d 1.0000
+illum 2
+map_Kd caution_sign.png

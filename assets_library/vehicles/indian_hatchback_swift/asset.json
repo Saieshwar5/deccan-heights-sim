@@ -1,0 +1,29 @@
+{
+  "id": "indian_hatchback_swift",
+  "category": "vehicles",
+  "dims_m": [
+    3.86,
+    1.74,
+    1.52
+  ],
+  "actual_bbox_m": [
+    3.87641,
+    1.74,
+    1.52
+  ],
+  "semantic_id": 1,
+  "semantic_name": "car",
+  "triangle_count": 2632,
+  "collision_triangle_count": 24,
+  "vertex_count": 2852,
+  "movable_parts": [
+    "rear_boot_hatch"
+  ],
+  "traps": [
+    "compact_reversing",
+    "flapping_car_cover"
+  ],
+  "friction": 0.85,
+  "mass_kg": 960.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

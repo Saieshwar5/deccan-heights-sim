@@ -1,0 +1,26 @@
+{
+  "id": "indian_scooter_activa",
+  "category": "vehicles",
+  "dims_m": [
+    1.84,
+    0.71,
+    1.15
+  ],
+  "actual_bbox_m": [
+    1.82,
+    0.71,
+    1.16444
+  ],
+  "semantic_id": 2,
+  "semantic_name": "scooter",
+  "triangle_count": 1716,
+  "collision_triangle_count": 12,
+  "vertex_count": 1848,
+  "movable_parts": [],
+  "traps": [
+    "crooked_driveway_parking"
+  ],
+  "friction": 0.85,
+  "mass_kg": 108.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

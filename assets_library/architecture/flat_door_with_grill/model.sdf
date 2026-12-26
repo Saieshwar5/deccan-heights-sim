@@ -1,0 +1,80 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="flat_door_with_grill">
+    <static>false</static>
+    <link name="base_link">
+      <kinematic>true</kinematic>
+      <inertial>
+        <pose>0 0 1.0750 0 0 0</pose>
+        <mass>50.000</mass>
+        <inertia>
+          <ixx>23.85417</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>19.40768</iyy><iyz>0</iyz>
+          <izz>4.74102</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.720</mu>
+              <mu2>0.720</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="grill_door_leaf_link">
+      <inertial>
+        <pose>0.0740 0.4550 1.0750 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.08945</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.07785</iyy><iyz>0</iyz>
+          <izz>0.02285</izz>
+        </inertia>
+      </inertial>
+      <visual name="grill_door_leaf_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>grill_door_leaf</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="grill_door_leaf_joint" type="revolute">
+      <pose relative_to="base_link">0.0740 0.4550 1.0750 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>grill_door_leaf_link</child>
+      <axis>
+        <xyz>0.0000 0.0000 1.0000</xyz>
+        <limit>
+          <lower>0.0000</lower>
+          <upper>1.9200</upper>
+          <effort>80.0</effort>
+          <velocity>2.00</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

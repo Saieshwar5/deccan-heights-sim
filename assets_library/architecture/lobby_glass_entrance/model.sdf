@@ -1,0 +1,116 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="lobby_glass_entrance">
+    <static>false</static>
+    <link name="base_link">
+      <kinematic>true</kinematic>
+      <inertial>
+        <pose>0 0 1.8000 0 0 0</pose>
+        <mass>50.000</mass>
+        <inertia>
+          <ixx>120.66667</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>138.37500</iyy><iyz>0</iyz>
+          <izz>151.04167</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.580</mu>
+              <mu2>0.580</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="glass_leaf_l_link">
+      <inertial>
+        <pose>0.0000 0.9900 1.2200 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.45250</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.51891</iyy><iyz>0</iyz>
+          <izz>0.56641</izz>
+        </inertia>
+      </inertial>
+      <visual name="glass_leaf_l_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>glass_leaf_l</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="glass_leaf_l_joint" type="revolute">
+      <pose relative_to="base_link">0.0000 0.9900 1.2200 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>glass_leaf_l_link</child>
+      <axis>
+        <xyz>0.0000 0.0000 1.0000</xyz>
+        <limit>
+          <lower>-1.5700</lower>
+          <upper>1.5700</upper>
+          <effort>80.0</effort>
+          <velocity>2.00</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="glass_leaf_r_link">
+      <inertial>
+        <pose>0.0000 -0.9900 1.2200 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.45250</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.51891</iyy><iyz>0</iyz>
+          <izz>0.56641</izz>
+        </inertia>
+      </inertial>
+      <visual name="glass_leaf_r_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>glass_leaf_r</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="glass_leaf_r_joint" type="revolute">
+      <pose relative_to="base_link">0.0000 -0.9900 1.2200 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>glass_leaf_r_link</child>
+      <axis>
+        <xyz>0.0000 0.0000 1.0000</xyz>
+        <limit>
+          <lower>-1.5700</lower>
+          <upper>1.5700</upper>
+          <effort>80.0</effort>
+          <velocity>2.00</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="indian_hatchback_swift">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.7600 0 0 0</pose>
+        <mass>960.000</mass>
+        <inertia>
+          <ixx>427.04000</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>1386.95636</iyy><iyz>0</iyz>
+          <izz>1444.33236</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.850</mu>
+              <mu2>0.850</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="rear_boot_hatch_link">
+      <inertial>
+        <pose>-1.4468 0.0000 1.4400 0 0 0</pose>
+        <mass>57.600</mass>
+        <inertia>
+          <ixx>1.60140</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>5.20109</iyy><iyz>0</iyz>
+          <izz>5.41625</izz>
+        </inertia>
+      </inertial>
+      <visual name="rear_boot_hatch_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>rear_boot_hatch</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rear_boot_hatch_joint" type="revolute">
+      <pose relative_to="base_link">-1.4468 0.0000 1.4400 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>rear_boot_hatch_link</child>
+      <axis>
+        <xyz>0.0000 1.0000 0.0000</xyz>
+        <limit>
+          <lower>-1.5500</lower>
+          <upper>0.0000</upper>
+          <effort>80.0</effort>
+          <velocity>1.20</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

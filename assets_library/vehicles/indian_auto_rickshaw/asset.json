@@ -1,0 +1,26 @@
+{
+  "id": "indian_auto_rickshaw",
+  "category": "vehicles",
+  "dims_m": [
+    2.65,
+    1.32,
+    1.72
+  ],
+  "actual_bbox_m": [
+    2.7,
+    1.35,
+    1.72
+  ],
+  "semantic_id": 3,
+  "semantic_name": "auto_rickshaw",
+  "triangle_count": 2356,
+  "collision_triangle_count": 12,
+  "vertex_count": 2436,
+  "movable_parts": [],
+  "traps": [
+    "sudden_u_turn_at_gate"
+  ],
+  "friction": 0.85,
+  "mass_kg": 380.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

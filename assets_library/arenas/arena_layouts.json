@@ -1,0 +1,617 @@
+{
+  "schema_version": "2.0.0",
+  "project": "DeccanHeights_Sim_v4_Modular",
+  "coordinate_convention": {
+    "up_axis": "+Z",
+    "forward_axis": "+X",
+    "origin": "bottom_center_z0_facing_plus_x",
+    "units": "meters",
+    "angles": "radians"
+  },
+  "shared_contract": {
+    "assets_root": "assets_library",
+    "materials_pbr_root": "assets_library/materials_pbr_1k",
+    "hdri_root": "assets_library/materials_pbr_1k/hdri",
+    "robot_urdf": "exports/robot/hydbot_4w.urdf",
+    "robot_mesh_fallback": "exports/assets/meshes/hydbot_4w_body.obj"
+  },
+  "robot_camera_spec": {
+    "name": "HydBot-4W",
+    "camera_height_m": 0.88,
+    "camera_forward_offset_m": 0.32,
+    "stereo_baseline_m": 0.14,
+    "hfov_deg": 110.0,
+    "pitch_down_deg": 8.0,
+    "render_resolution": [640, 360],
+    "footprint_m": [0.66, 0.50, 0.95]
+  },
+  "arenas": {
+    "arena_1_lift_f12": {
+      "id": "arena_1_lift_f12",
+      "title": "Arena 1 — Working Service Lift & Enclosed Floor 12 Apartment Interior",
+      "description": "24m enclosed Floor 12 vitrified-tile apartment corridor (8 instanced segments) connected to a Kota-stone West Service Lift Lobby with a working multi-floor Service Lift, 8 Indian flat doors with diamond-mesh safety grills (2 swung outward), festive rangoli no-go zones, shoe racks, loose chappals, tulsi plants, kids tricycle, housekeeping mop cart, and living residents.",
+      "bounds_m": { "x_min": -5.0, "x_max": 24.5, "y_min": -3.0, "y_max": 3.0, "z_min": 0.0, "z_max": 3.2 },
+      "default_lighting": "hyderabad_noon",
+      "interior_enclosed": true,
+      "ambient_lux_nominal": 320,
+      "robot_spawn": {
+        "x": -2.85,
+        "y": 0.0,
+        "z": 0.0,
+        "yaw": 0.0,
+        "note": "Inside Service Lift T1 facing +X for bidirectional 0-deg straight exit into F12 corridor"
+      },
+      "camera_waypoints": [
+        { "pos": [-2.70, 0.00, 0.88], "yaw": 0.00, "pitch_deg": -6.0, "tag": "lift_exit_0deg" },
+        { "pos": [-0.80, 0.10, 0.88], "yaw": 0.04, "pitch_deg": -8.0, "tag": "lift_lobby_to_corridor" },
+        { "pos": [1.80, -0.10, 0.88], "yaw": 0.05, "pitch_deg": -9.0, "tag": "shoe_rack_and_chappals" },
+        { "pos": [4.60, 0.05, 0.88], "yaw": -0.06, "pitch_deg": -8.0, "tag": "saree_resident_and_tricycle" },
+        { "pos": [7.20, 0.25, 0.88], "yaw": -0.10, "pitch_deg": -10.0, "tag": "flat_1204_rangoli_avoidance" },
+        { "pos": [10.40, -0.15, 0.88], "yaw": 0.08, "pitch_deg": -8.0, "tag": "mop_cart_slalom" },
+        { "pos": [13.20, -0.25, 0.88], "yaw": 0.12, "pitch_deg": -7.0, "tag": "flat_1205_outward_grill_hazard" },
+        { "pos": [16.40, 0.10, 0.88], "yaw": -0.05, "pitch_deg": -8.0, "tag": "darting_child_ahead" },
+        { "pos": [19.00, 0.20, 0.88], "yaw": -0.12, "pitch_deg": -8.0, "tag": "flat_1208_outward_grill_hazard" },
+        { "pos": [21.80, 0.05, 0.88], "yaw": 3.14, "pitch_deg": -8.0, "tag": "corridor_return_westbound" },
+        { "pos": [12.00, 0.00, 0.88], "yaw": 3.10, "pitch_deg": -8.0, "tag": "corridor_mid_westbound" },
+        { "pos": [2.20, 0.00, 0.88], "yaw": 3.14, "pitch_deg": -6.0, "tag": "approach_service_lift" }
+      ],
+      "floor_zones": [
+        {
+          "id": "floor_f12_corridor",
+          "material": "vitrified_corridor_tile",
+          "center": [12.0, 0.0, 0.0],
+          "size": [24.0, 1.84, 0.08],
+          "uv_scale": [12.0, 1.0],
+          "semantic_id": -1
+        },
+        {
+          "id": "floor_lift_lobby_kota",
+          "material": "kota_service_stone",
+          "center": [-1.1, 0.0, 0.0],
+          "size": [2.2, 5.2, 0.08],
+          "uv_scale": [2.0, 4.0],
+          "semantic_id": -1
+        },
+        {
+          "id": "floor_lift_cabin_steel",
+          "material": "lift_chequered_steel",
+          "center": [-3.3, 0.0, 0.005],
+          "size": [2.2, 1.8, 0.04],
+          "uv_scale": [2.0, 2.0],
+          "semantic_id": -1
+        }
+      ],
+      "enclosure_surfaces": [
+        { "id": "lobby_ceiling", "center": [-1.1, 0.0, 2.95], "size": [2.4, 5.2, 0.12], "color": [0.90, 0.89, 0.86] },
+        { "id": "lobby_wall_north", "center": [-1.1, 2.60, 1.48], "size": [2.4, 0.15, 2.95], "color": [0.87, 0.85, 0.80] },
+        { "id": "lobby_wall_south", "center": [-1.1, -2.60, 1.48], "size": [2.4, 0.15, 2.95], "color": [0.87, 0.85, 0.80] },
+        { "id": "lobby_wall_west_north", "center": [-2.22, 1.75, 1.48], "size": [0.15, 1.70, 2.95], "color": [0.84, 0.82, 0.78] },
+        { "id": "lobby_wall_west_south", "center": [-2.22, -1.75, 1.48], "size": [0.15, 1.70, 2.95], "color": [0.84, 0.82, 0.78] },
+        { "id": "lobby_wall_east_north", "center": [0.0, 1.75, 1.48], "size": [0.15, 1.70, 2.95], "color": [0.87, 0.85, 0.80] },
+        { "id": "lobby_wall_east_south", "center": [0.0, -1.75, 1.48], "size": [0.15, 1.70, 2.95], "color": [0.87, 0.85, 0.80] },
+        { "id": "corridor_end_wall_east", "center": [24.08, 0.0, 1.48], "size": [0.16, 2.10, 2.95], "color": [0.87, 0.85, 0.80] }
+      ],
+      "lights": [
+        { "id": "led_lobby_1", "type": "AREA", "pos": [-1.1, 0.0, 2.86], "size": [1.2, 0.3], "energy_w": 55.0, "color": [0.95, 0.97, 1.0] },
+        { "id": "led_lift_cabin", "type": "AREA", "pos": [-3.3, 0.0, 2.48], "size": [0.8, 0.8], "energy_w": 40.0, "color": [0.90, 0.96, 1.0] },
+        { "id": "led_corr_1", "type": "AREA", "pos": [3.0, 0.0, 2.84], "size": [1.2, 0.2], "energy_w": 48.0, "color": [1.0, 0.96, 0.90] },
+        { "id": "led_corr_2", "type": "AREA", "pos": [9.0, 0.0, 2.84], "size": [1.2, 0.2], "energy_w": 48.0, "color": [1.0, 0.96, 0.90] },
+        { "id": "led_corr_3", "type": "AREA", "pos": [15.0, 0.0, 2.84], "size": [1.2, 0.2], "energy_w": 48.0, "color": [1.0, 0.96, 0.90] },
+        { "id": "led_corr_4", "type": "AREA", "pos": [21.0, 0.0, 2.84], "size": [1.2, 0.2], "energy_w": 48.0, "color": [1.0, 0.96, 0.90] }
+      ],
+      "instances": [
+        { "name": "corr_seg_0", "asset_id": "corridor_segment_f12", "category": "architecture", "pos": [1.5, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "corr_seg_1", "asset_id": "corridor_segment_f12", "category": "architecture", "pos": [4.5, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "corr_seg_2", "asset_id": "corridor_segment_f12", "category": "architecture", "pos": [7.5, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "corr_seg_3", "asset_id": "corridor_segment_f12", "category": "architecture", "pos": [10.5, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "corr_seg_4", "asset_id": "corridor_segment_f12", "category": "architecture", "pos": [13.5, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "corr_seg_5", "asset_id": "corridor_segment_f12", "category": "architecture", "pos": [16.5, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "corr_seg_6", "asset_id": "corridor_segment_f12", "category": "architecture", "pos": [19.5, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "corr_seg_7", "asset_id": "corridor_segment_f12", "category": "architecture", "pos": [22.5, 0.0, 0.0], "yaw": 0.0, "static": true },
+
+        {
+          "name": "service_lift_T1",
+          "asset_id": "service_lift_module",
+          "category": "architecture",
+          "pos": [-3.3, 0.0, 0.0],
+          "yaw": 0.0,
+          "static": false,
+          "use_articulated_sdf": "service_lift_T1.sdf",
+          "part_states": {
+            "cabin_door_l": { "slide_y": -0.48 },
+            "cabin_door_r": { "slide_y": 0.48 },
+            "landing_door_l": { "slide_y": -0.48 },
+            "landing_door_r": { "slide_y": 0.48 }
+          },
+          "randomize": { "door_open_frac": [0.0, 1.0] }
+        },
+
+        { "name": "flat_1201_door", "asset_id": "flat_door_with_grill", "category": "architecture", "pos": [3.0, 0.90, 0.0], "yaw": -1.5708, "static": true, "part_states": { "grill_door_leaf": { "hinge_deg": 0.0 } }, "randomize": { "grill_swing_deg": [0.0, 15.0] } },
+        { "name": "flat_1203_door", "asset_id": "flat_door_with_grill", "category": "architecture", "pos": [9.0, 0.90, 0.0], "yaw": -1.5708, "static": true, "part_states": { "grill_door_leaf": { "hinge_deg": 0.0 } }, "randomize": { "grill_swing_deg": [0.0, 20.0] } },
+        { "name": "flat_1205_door_open", "asset_id": "flat_door_with_grill", "category": "architecture", "pos": [15.0, 0.90, 0.0], "yaw": -1.5708, "static": true, "part_states": { "grill_door_leaf": { "hinge_deg": 55.0 } }, "randomize": { "grill_swing_deg": [35.0, 78.0] }, "note": "Outward swung safety grill protruding into F12 corridor" },
+        { "name": "flat_1207_door", "asset_id": "flat_door_with_grill", "category": "architecture", "pos": [21.0, 0.90, 0.0], "yaw": -1.5708, "static": true, "part_states": { "grill_door_leaf": { "hinge_deg": 0.0 } }, "randomize": { "grill_swing_deg": [0.0, 15.0] } },
+
+        { "name": "flat_1202_door", "asset_id": "flat_door_with_grill", "category": "architecture", "pos": [3.0, -0.90, 0.0], "yaw": 1.5708, "static": true, "part_states": { "grill_door_leaf": { "hinge_deg": 0.0 } }, "randomize": { "grill_swing_deg": [0.0, 15.0] } },
+        { "name": "flat_1204_door_target", "asset_id": "flat_door_with_grill", "category": "architecture", "pos": [9.0, -0.90, 0.0], "yaw": 1.5708, "static": true, "part_states": { "grill_door_leaf": { "hinge_deg": 0.0 } }, "randomize": { "grill_swing_deg": [0.0, 10.0] }, "note": "Primary HydBot-4W delivery flat 1204" },
+        { "name": "flat_1206_door", "asset_id": "flat_door_with_grill", "category": "architecture", "pos": [15.0, -0.90, 0.0], "yaw": 1.5708, "static": true, "part_states": { "grill_door_leaf": { "hinge_deg": 0.0 } }, "randomize": { "grill_swing_deg": [0.0, 20.0] } },
+        { "name": "flat_1208_door_open", "asset_id": "flat_door_with_grill", "category": "architecture", "pos": [21.0, -0.90, 0.0], "yaw": 1.5708, "static": true, "part_states": { "grill_door_leaf": { "hinge_deg": 62.0 } }, "randomize": { "grill_swing_deg": [40.0, 82.0] }, "note": "Second outward swung safety grill into F12 corridor" },
+
+        { "name": "fire_hose_lobby", "asset_id": "fire_hose_cabinet", "category": "props_corridor", "pos": [-1.10, -2.38, 0.90], "yaw": 1.5708, "static": true },
+        { "name": "fire_hose_east_end", "asset_id": "fire_hose_cabinet", "category": "props_corridor", "pos": [23.84, 0.0, 0.90], "yaw": 3.1416, "static": true },
+
+        { "name": "shoe_rack_1201", "asset_id": "wooden_shoe_rack", "category": "props_corridor", "pos": [1.65, 0.70, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.06, "jitter_yaw": 0.08 } },
+        { "name": "shoe_rack_1206", "asset_id": "wooden_shoe_rack", "category": "props_corridor", "pos": [13.40, -0.70, 0.0], "yaw": 3.1416, "static": true, "randomize": { "jitter_xy": 0.06, "jitter_yaw": 0.08 } },
+
+        { "name": "chappals_1202", "asset_id": "loose_chappals_cluster", "category": "props_corridor", "pos": [3.20, -0.58, 0.0], "yaw": 0.25, "static": true, "randomize": { "jitter_xy": 0.14, "jitter_yaw": 0.65 } },
+        { "name": "chappals_1207", "asset_id": "loose_chappals_cluster", "category": "props_corridor", "pos": [18.40, 0.56, 0.0], "yaw": -0.35, "static": true, "randomize": { "jitter_xy": 0.14, "jitter_yaw": 0.65 } },
+
+        { "name": "tulsi_plant_1201", "asset_id": "potted_plant_tulsi", "category": "props_corridor", "pos": [4.15, 0.66, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.08, "jitter_yaw": 3.14 } },
+        { "name": "tulsi_plant_1208", "asset_id": "potted_plant_tulsi", "category": "props_corridor", "pos": [19.65, -0.66, 0.0], "yaw": 0.8, "static": true, "randomize": { "jitter_xy": 0.08, "jitter_yaw": 3.14 } },
+
+        { "name": "rangoli_1204", "asset_id": "rangoli_kolam_decal", "category": "props_corridor", "pos": [9.00, -0.36, 0.002], "yaw": 0.0, "scale": [0.88, 0.88, 1.0], "static": true, "randomize": { "jitter_xy": 0.06, "jitter_yaw": 3.14 } },
+        { "name": "rangoli_1207", "asset_id": "rangoli_kolam_decal", "category": "props_corridor", "pos": [21.00, 0.36, 0.002], "yaw": 0.45, "scale": [0.85, 0.85, 1.0], "static": true, "randomize": { "jitter_xy": 0.06, "jitter_yaw": 3.14 } },
+
+        { "name": "delivery_boxes_1203", "asset_id": "delivery_boxes_milkbag", "category": "props_corridor", "pos": [8.10, 0.64, 0.0], "yaw": 0.12, "static": true, "randomize": { "jitter_xy": 0.08, "jitter_yaw": 0.45 } },
+        { "name": "delivery_boxes_1207", "asset_id": "delivery_boxes_milkbag", "category": "props_corridor", "pos": [20.15, 0.64, 0.0], "yaw": -0.18, "static": true, "randomize": { "jitter_xy": 0.08, "jitter_yaw": 0.45 } },
+
+        { "name": "kids_tricycle_1202", "asset_id": "kids_tricycle_stroller", "category": "props_corridor", "pos": [6.20, -0.58, 0.0], "yaw": 0.15, "static": true, "randomize": { "jitter_xy": 0.10, "jitter_yaw": 0.35 } },
+        { "name": "mop_cart_corridor", "asset_id": "housekeeping_mop_cart", "category": "props_society", "pos": [11.80, 0.56, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.12, "jitter_yaw": 0.25 } },
+
+        {
+          "name": "resident_saree_f12",
+          "asset_id": "human_adult_saree",
+          "category": "actors",
+          "pos": [5.40, 0.35, 0.0],
+          "yaw": 3.1416,
+          "static": false,
+          "waypoints": [[5.4, 0.35, 0.0], [1.2, 0.30, 0.0], [5.4, 0.35, 0.0]],
+          "speed_mps": 0.95,
+          "randomize": { "jitter_xy": 0.25, "jitter_yaw": 0.4 }
+        },
+        {
+          "name": "child_7yr_f12",
+          "asset_id": "human_child_7yr",
+          "category": "actors",
+          "pos": [16.90, -0.40, 0.0],
+          "yaw": -2.4,
+          "static": false,
+          "waypoints": [[16.9, -0.40, 0.0], [18.2, 0.25, 0.0], [16.9, -0.40, 0.0]],
+          "speed_mps": 1.35,
+          "randomize": { "jitter_xy": 0.25, "jitter_yaw": 0.6 }
+        },
+        {
+          "name": "elderly_walker_lobby",
+          "asset_id": "human_elderly_walker",
+          "category": "actors",
+          "pos": [-0.95, 1.35, 0.0],
+          "yaw": -1.35,
+          "static": false,
+          "waypoints": [[-0.95, 1.35, 0.0], [-1.35, 0.70, 0.0], [-0.95, 1.35, 0.0]],
+          "speed_mps": 0.45,
+          "randomize": { "jitter_xy": 0.20, "jitter_yaw": 0.35 }
+        }
+      ],
+      "randomization_profile": {
+        "lighting_presets": ["hyderabad_noon", "sunset_glare", "monsoon_overcast", "night_patrol"],
+        "floor_roughness_range": [0.05, 0.55],
+        "camera_pitch_jitter_deg": 4.0,
+        "camera_roll_jitter_deg": 2.0,
+        "camera_xy_jitter_m": 0.18
+      }
+    },
+
+    "arena_2_basement_ramp": {
+      "id": "arena_2_basement_ramp",
+      "title": "Arena 2 — Enclosed Cellar B1 (Pipes/Pillars) & Carved 1:10 Ramp Tunnel",
+      "description": "4x3 grid of instanced 8x8m enclosed VDF concrete basement bays (32m x 24m) with overhead pipes, repeating pillars, and ceiling LED tubes, joined on the East by an 18m 1:10 chevron-grooved ramp tunnel opening to Hyderabad daylight. Populated with 12 instanced SUVs/hatchbacks (open rear boots, varied paint, active LED headlights), scooters, EV wallbox + floor cable, waste bins, cones, stray dog, under-car society cat, and security guard.",
+      "bounds_m": { "x_min": 0.0, "x_max": 50.0, "y_min": -12.5, "y_max": 12.5, "z_min": 0.0, "z_max": 4.2 },
+      "default_lighting": "night_patrol",
+      "interior_enclosed": true,
+      "ambient_lux_nominal": 150,
+      "robot_spawn": {
+        "x": 3.5,
+        "y": 0.0,
+        "z": 0.0,
+        "yaw": 0.0,
+        "note": "West end of B1 central aisle facing East toward 1:10 ramp tunnel"
+      },
+      "camera_waypoints": [
+        { "pos": [3.5, 0.0, 0.88], "yaw": 0.00, "pitch_deg": -7.0, "tag": "b1_aisle_west_entry" },
+        { "pos": [7.5, -0.4, 0.88], "yaw": 0.18, "pitch_deg": -8.0, "tag": "open_suv_boot_north_and_south" },
+        { "pos": [10.8, 0.5, 0.88], "yaw": -0.35, "pitch_deg": -9.0, "tag": "headlight_glare_and_cat_under_car" },
+        { "pos": [14.2, -0.2, 0.88], "yaw": 0.12, "pitch_deg": -8.0, "tag": "stray_dog_in_drive_aisle" },
+        { "pos": [16.5, 0.8, 0.88], "yaw": 0.25, "pitch_deg": -6.0, "tag": "reversing_suv_overhang" },
+        { "pos": [21.5, 0.3, 0.88], "yaw": 0.20, "pitch_deg": -8.0, "tag": "ev_wallbox_and_cable_hazard" },
+        { "pos": [26.5, -0.2, 0.88], "yaw": 0.05, "pitch_deg": -5.0, "tag": "ramp_portal_cones_and_guard" },
+        { "pos": [31.0, 0.0, 0.88], "yaw": 0.00, "pitch_deg": 4.0, "tag": "hdr_150_to_100k_lux_ramp_entry" },
+        { "pos": [38.0, 0.0, 1.48], "yaw": 0.00, "pitch_deg": 5.0, "tag": "climbing_1_to_10_ramp_mid" },
+        { "pos": [44.0, 0.0, 2.08], "yaw": 3.14, "pitch_deg": -6.0, "tag": "descending_ramp_into_dark_b1" },
+        { "pos": [22.0, -1.2, 0.88], "yaw": 2.95, "pitch_deg": -8.0, "tag": "b1_westbound_pillars_and_cars" },
+        { "pos": [8.5, 1.1, 0.88], "yaw": 3.00, "pitch_deg": -8.0, "tag": "b1_westbound_waste_alcove" }
+      ],
+      "floor_zones": [
+        {
+          "id": "floor_b1_vdf_slab",
+          "material": "vdf_basement_concrete",
+          "center": [16.0, 0.0, 0.0],
+          "size": [32.0, 24.0, 0.12],
+          "uv_scale": [8.0, 6.0],
+          "semantic_id": -1
+        },
+        {
+          "id": "floor_ramp_grooved",
+          "material": "grooved_ramp_concrete",
+          "center": [41.0, 0.0, 0.90],
+          "size": [18.1, 6.0, 0.14],
+          "pitch_rad": -0.09967,
+          "uv_scale": [6.0, 2.0],
+          "semantic_id": -1
+        }
+      ],
+      "enclosure_surfaces": [
+        { "id": "b1_ceiling_slab", "center": [16.0, 0.0, 3.46], "size": [32.2, 24.2, 0.16], "color": [0.48, 0.50, 0.54] },
+        { "id": "b1_wall_west", "center": [-0.10, 0.0, 1.72], "size": [0.20, 24.2, 3.45], "color": [0.56, 0.58, 0.61] },
+        { "id": "b1_wall_north", "center": [16.0, 12.10, 1.72], "size": [32.2, 0.20, 3.45], "color": [0.56, 0.58, 0.61] },
+        { "id": "b1_wall_south", "center": [16.0, -12.10, 1.72], "size": [32.2, 0.20, 3.45], "color": [0.56, 0.58, 0.61] },
+        { "id": "b1_wall_east_north", "center": [32.10, 7.55, 1.72], "size": [0.20, 9.1, 3.45], "color": [0.56, 0.58, 0.61] },
+        { "id": "b1_wall_east_south", "center": [32.10, -7.55, 1.72], "size": [0.20, 9.1, 3.45], "color": [0.56, 0.58, 0.61] }
+      ],
+      "lights": [
+        { "id": "b1_tube_1", "type": "AREA", "pos": [4.0, 0.0, 3.30], "size": [2.0, 0.25], "energy_w": 65.0, "color": [0.88, 0.94, 1.0] },
+        { "id": "b1_tube_2", "type": "AREA", "pos": [12.0, 0.0, 3.30], "size": [2.0, 0.25], "energy_w": 65.0, "color": [0.88, 0.94, 1.0] },
+        { "id": "b1_tube_3", "type": "AREA", "pos": [20.0, 0.0, 3.30], "size": [2.0, 0.25], "energy_w": 65.0, "color": [0.88, 0.94, 1.0] },
+        { "id": "b1_tube_4", "type": "AREA", "pos": [28.0, 0.0, 3.30], "size": [2.0, 0.25], "energy_w": 65.0, "color": [0.88, 0.94, 1.0] },
+        { "id": "b1_tube_n1", "type": "AREA", "pos": [10.0, 8.0, 3.30], "size": [1.8, 0.25], "energy_w": 40.0, "color": [0.86, 0.92, 1.0] },
+        { "id": "b1_tube_n2", "type": "AREA", "pos": [22.0, 8.0, 3.30], "size": [1.8, 0.25], "energy_w": 40.0, "color": [0.86, 0.92, 1.0] },
+        { "id": "b1_tube_s1", "type": "AREA", "pos": [10.0, -8.0, 3.30], "size": [1.8, 0.25], "energy_w": 40.0, "color": [0.86, 0.92, 1.0] },
+        { "id": "b1_tube_s2", "type": "AREA", "pos": [22.0, -8.0, 3.30], "size": [1.8, 0.25], "energy_w": 40.0, "color": [0.86, 0.92, 1.0] },
+        { "id": "ramp_daylight_blast", "type": "AREA", "pos": [49.5, 0.0, 3.40], "size": [5.5, 3.0], "energy_w": 2400.0, "color": [1.0, 0.96, 0.88] }
+      ],
+      "instances": [
+        { "name": "b1_bay_0_0", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [4.0, -8.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_1_0", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [12.0, -8.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_2_0", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [20.0, -8.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_3_0", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [28.0, -8.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_0_1", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [4.0, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_1_1", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [12.0, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_2_1", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [20.0, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_3_1", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [28.0, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_0_2", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [4.0, 8.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_1_2", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [12.0, 8.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_2_2", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [20.0, 8.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "b1_bay_3_2", "asset_id": "basement_bay_8x8", "category": "architecture", "pos": [28.0, 8.0, 0.0], "yaw": 0.0, "static": true },
+
+        { "name": "ramp_tunnel_east", "asset_id": "ramp_tunnel_1_to_10", "category": "architecture", "pos": [41.0, 0.0, 0.0], "yaw": 0.0, "static": true },
+
+        { "name": "suv_n1_white", "asset_id": "indian_suv_creta", "category": "vehicles", "pos": [2.7, 7.7, 0.0], "yaw": 1.5708, "static": true, "paint_rgb": [0.92, 0.93, 0.95], "headlights_on": false, "part_states": { "rear_boot_hatch": { "open_deg": 0.0 } }, "randomize": { "paint": true, "boot_open_prob": 0.25 } },
+        { "name": "hatch_n2_red", "asset_id": "indian_hatchback_swift", "category": "vehicles", "pos": [5.4, 7.8, 0.0], "yaw": -1.5708, "static": true, "paint_rgb": [0.76, 0.11, 0.14], "headlights_on": false, "part_states": { "rear_boot_hatch": { "open_deg": 0.0 } }, "randomize": { "paint": true, "boot_open_prob": 0.2 } },
+        { "name": "suv_n3_openboot", "asset_id": "indian_suv_creta", "category": "vehicles", "pos": [10.6, 6.7, 0.0], "yaw": 1.5708, "static": true, "paint_rgb": [0.34, 0.37, 0.41], "headlights_on": false, "part_states": { "rear_boot_hatch": { "open_deg": 76.0 } }, "randomize": { "paint": true, "boot_open_prob": 0.85 }, "note": "Open SUV rear boot hatch overhanging toward drive aisle" },
+        { "name": "hatch_n4_blue", "asset_id": "indian_hatchback_swift", "category": "vehicles", "pos": [13.4, 7.8, 0.0], "yaw": 1.5708, "static": true, "paint_rgb": [0.11, 0.26, 0.58], "headlights_on": false, "part_states": { "rear_boot_hatch": { "open_deg": 0.0 } }, "randomize": { "paint": true, "boot_open_prob": 0.2 } },
+        { "name": "suv_n5_reversing", "asset_id": "indian_suv_creta", "category": "vehicles", "pos": [18.6, 6.0, 0.0], "yaw": -1.5708, "static": false, "paint_rgb": [0.09, 0.10, 0.12], "headlights_on": true, "part_states": { "rear_boot_hatch": { "open_deg": 0.0 } }, "waypoints": [[18.6, 6.4, 0.0], [18.6, 4.4, 0.0], [18.6, 6.4, 0.0]], "speed_mps": 0.65, "randomize": { "paint": true, "headlights_prob": 0.9 }, "note": "Reversing black SUV with high-beam LED headlights ON" },
+        { "name": "suv_n6_ev", "asset_id": "indian_suv_creta", "category": "vehicles", "pos": [26.6, 7.6, 0.0], "yaw": 1.5708, "static": true, "paint_rgb": [0.89, 0.91, 0.94], "headlights_on": false, "part_states": { "rear_boot_hatch": { "open_deg": 0.0 } }, "randomize": { "paint": true } },
+
+        { "name": "hatch_s1_silver", "asset_id": "indian_hatchback_swift", "category": "vehicles", "pos": [2.7, -7.8, 0.0], "yaw": 1.5708, "static": true, "paint_rgb": [0.68, 0.71, 0.75], "headlights_on": false, "part_states": { "rear_boot_hatch": { "open_deg": 0.0 } }, "randomize": { "paint": true } },
+        { "name": "suv_s2_openboot", "asset_id": "indian_suv_creta", "category": "vehicles", "pos": [5.4, -6.7, 0.0], "yaw": -1.5708, "static": true, "paint_rgb": [0.72, 0.14, 0.18], "headlights_on": false, "part_states": { "rear_boot_hatch": { "open_deg": 72.0 } }, "randomize": { "paint": true, "boot_open_prob": 0.85 } },
+        { "name": "suv_s3_headlights", "asset_id": "indian_suv_creta", "category": "vehicles", "pos": [10.6, -6.3, 0.0], "yaw": 1.5708, "static": true, "paint_rgb": [0.94, 0.94, 0.92], "headlights_on": true, "part_states": { "rear_boot_hatch": { "open_deg": 0.0 } }, "randomize": { "paint": true, "headlights_prob": 0.9 }, "note": "White SUV with LED headlights glaring across B1 aisle" },
+        { "name": "hatch_s4_openboot", "asset_id": "indian_hatchback_swift", "category": "vehicles", "pos": [13.4, -7.0, 0.0], "yaw": -1.5708, "static": true, "paint_rgb": [0.84, 0.36, 0.12], "headlights_on": false, "part_states": { "rear_boot_hatch": { "open_deg": 65.0 } }, "randomize": { "paint": true, "boot_open_prob": 0.7 } },
+        { "name": "suv_s5_blue", "asset_id": "indian_suv_creta", "category": "vehicles", "pos": [21.4, -7.6, 0.0], "yaw": 1.5708, "static": true, "paint_rgb": [0.13, 0.22, 0.42], "headlights_on": false, "part_states": { "rear_boot_hatch": { "open_deg": 0.0 } }, "randomize": { "paint": true } },
+        { "name": "hatch_s6_grey", "asset_id": "indian_hatchback_swift", "category": "vehicles", "pos": [26.6, -7.8, 0.0], "yaw": -1.5708, "static": true, "paint_rgb": [0.32, 0.34, 0.37], "headlights_on": false, "part_states": { "rear_boot_hatch": { "open_deg": 0.0 } }, "randomize": { "paint": true } },
+
+        { "name": "activa_b1_1", "asset_id": "indian_scooter_activa", "category": "vehicles", "pos": [29.3, 7.2, 0.0], "yaw": -1.45, "static": true, "randomize": { "jitter_xy": 0.15, "jitter_yaw": 0.25 } },
+        { "name": "activa_b1_2", "asset_id": "indian_scooter_activa", "category": "vehicles", "pos": [30.4, 7.5, 0.0], "yaw": -1.72, "static": true, "randomize": { "jitter_xy": 0.15, "jitter_yaw": 0.25 } },
+        { "name": "activa_b1_crooked", "asset_id": "indian_scooter_activa", "category": "vehicles", "pos": [29.4, -5.8, 0.0], "yaw": 1.15, "static": true, "randomize": { "jitter_xy": 0.20, "jitter_yaw": 0.35 } },
+
+        { "name": "ev_wallbox_b1", "asset_id": "ev_wallbox_and_cable", "category": "props_society", "pos": [24.9, 4.7, 0.0], "yaw": 0.55, "static": true, "note": "EV charger cable across floor between pillar and suv_n6_ev" },
+        { "name": "waste_bin_b1_1", "asset_id": "wheeled_waste_bin", "category": "props_society", "pos": [1.1, 1.9, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.15, "jitter_yaw": 0.3 } },
+        { "name": "waste_bin_b1_2", "asset_id": "wheeled_waste_bin", "category": "props_society", "pos": [1.1, 2.8, 0.0], "yaw": 0.15, "static": true, "randomize": { "jitter_xy": 0.15, "jitter_yaw": 0.3 } },
+
+        { "name": "cone_ramp_1", "asset_id": "traffic_cone_set", "category": "props_society", "pos": [30.1, -2.2, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.12 } },
+        { "name": "cone_ramp_2", "asset_id": "traffic_cone_set", "category": "props_society", "pos": [30.8, -1.5, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.12 } },
+        { "name": "cone_ramp_3", "asset_id": "traffic_cone_set", "category": "props_society", "pos": [31.5, -2.2, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.12 } },
+
+        {
+          "name": "stray_dog_b1",
+          "asset_id": "stray_dog_indian",
+          "category": "actors",
+          "pos": [16.5, -1.1, 0.0],
+          "yaw": 0.40,
+          "static": false,
+          "waypoints": [[16.5, -1.1, 0.0], [19.0, 0.4, 0.0], [16.5, -1.1, 0.0]],
+          "speed_mps": 0.85,
+          "randomize": { "jitter_xy": 0.6, "jitter_yaw": 1.2 }
+        },
+        {
+          "name": "society_cat_under_car",
+          "asset_id": "society_cat",
+          "category": "actors",
+          "pos": [11.9, -4.3, 0.0],
+          "yaw": 1.35,
+          "static": false,
+          "waypoints": [[11.9, -4.3, 0.0], [12.3, -1.8, 0.0], [11.9, -4.3, 0.0]],
+          "speed_mps": 1.60,
+          "randomize": { "jitter_xy": 0.4, "jitter_yaw": 1.0 },
+          "note": "Darting cat emerging beside front wheel of parked SUV"
+        },
+        {
+          "name": "security_guard_ramp",
+          "asset_id": "human_security_guard",
+          "category": "actors",
+          "pos": [30.6, 2.5, 0.0],
+          "yaw": -2.40,
+          "static": false,
+          "part_states": { "arm_r": { "raise_deg": 75.0 } },
+          "waypoints": [[30.6, 2.5, 0.0], [30.6, 2.1, 0.0], [30.6, 2.5, 0.0]],
+          "speed_mps": 0.35,
+          "randomize": { "jitter_xy": 0.25, "jitter_yaw": 0.3 }
+        }
+      ],
+      "randomization_profile": {
+        "lighting_presets": ["night_patrol", "monsoon_overcast", "hyderabad_noon", "b1_blackout"],
+        "floor_roughness_range": [0.12, 0.65],
+        "camera_pitch_jitter_deg": 4.0,
+        "camera_roll_jitter_deg": 2.5,
+        "camera_xy_jitter_m": 0.35
+      }
+    },
+
+    "arena_3_gate_podium_lobby": {
+      "id": "arena_3_gate_podium_lobby",
+      "title": "Arena 3 — Main/Service Gate, Barricades, Podium & Frameless Glass Lobby",
+      "description": "54m x 40m exterior West Hyderabad society campus slice spanning the Security Boom Gate & MyGate Smart Locker Hub, interlocking-paver fire lane with rubber speed breakers, parked Water Tanker + snaking rubber hose, Auto-Rickshaw, Swiggy delivery scooter cluster, central flamed-granite podium with steel barricade reroute, EPDM kids zone, reflective monsoon puddles, dog-on-leash pair, toddler/child/casual/elderly walkers, and East Tower Frameless Glass Lobby with mirror Italian marble & coir mat.",
+      "bounds_m": { "x_min": -27.0, "x_max": 27.0, "y_min": -20.0, "y_max": 20.0, "z_min": 0.0, "z_max": 6.0 },
+      "default_lighting": "hyderabad_noon",
+      "interior_enclosed": false,
+      "ambient_lux_nominal": 85000,
+      "robot_spawn": {
+        "x": -17.2,
+        "y": 0.0,
+        "z": 0.0,
+        "yaw": 0.0,
+        "note": "Just inside Main Gate Boom Barrier heading East across speed breaker, podium barricade, puddles to Glass Lobby"
+      },
+      "camera_waypoints": [
+        { "pos": [-24.5, 0.0, 0.88], "yaw": 0.00, "pitch_deg": -5.0, "tag": "approach_boom_gate_and_guard" },
+        { "pos": [-17.5, 0.8, 0.88], "yaw": 0.28, "pitch_deg": -7.0, "tag": "smart_locker_and_swiggy_cluster" },
+        { "pos": [-15.8, -0.3, 0.88], "yaw": -0.08, "pitch_deg": -9.0, "tag": "speed_breaker_and_auto_rickshaw" },
+        { "pos": [-10.0, -5.5, 0.88], "yaw": -0.65, "pitch_deg": -7.0, "tag": "water_tanker_and_driveway_hose" },
+        { "pos": [-7.5, 0.6, 0.88], "yaw": 0.05, "pitch_deg": -8.0, "tag": "puddle_and_podium_entry" },
+        { "pos": [-2.2, 0.2, 0.88], "yaw": 0.04, "pitch_deg": -7.0, "tag": "steel_barricade_reroute_decision" },
+        { "pos": [1.5, -3.6, 0.88], "yaw": 0.15, "pitch_deg": -7.0, "tag": "pet_dog_leash_invisible_barrier" },
+        { "pos": [3.5, 4.2, 0.88], "yaw": 0.35, "pitch_deg": -8.0, "tag": "epdm_kids_zone_toddler_and_child" },
+        { "pos": [6.5, -0.5, 0.88], "yaw": 0.08, "pitch_deg": -8.0, "tag": "monsoon_puddle_and_casual_walker" },
+        { "pos": [12.5, 0.0, 0.88], "yaw": 0.00, "pitch_deg": -5.0, "tag": "frameless_glass_lobby_and_coir_mat" },
+        { "pos": [16.4, 0.4, 0.88], "yaw": -0.25, "pitch_deg": -8.0, "tag": "mirror_marble_and_wet_floor_aframe" },
+        { "pos": [10.0, 2.0, 0.88], "yaw": 3.00, "pitch_deg": -7.0, "tag": "podium_westbound_overview" }
+      ],
+      "floor_zones": [
+        {
+          "id": "floor_driveway_pavers",
+          "material": "interlocking_pavers",
+          "center": [-16.5, 0.0, 0.0],
+          "size": [21.0, 38.0, 0.10],
+          "uv_scale": [10.0, 18.0],
+          "semantic_id": -1
+        },
+        {
+          "id": "floor_podium_granite",
+          "material": "flamed_podium_granite",
+          "center": [4.0, 0.0, 0.01],
+          "size": [20.0, 34.0, 0.10],
+          "uv_scale": [10.0, 17.0],
+          "semantic_id": -1
+        },
+        {
+          "id": "floor_kids_epdm",
+          "material": "epdm_kids_rubber",
+          "center": [3.5, 11.0, 0.025],
+          "size": [11.0, 8.0, 0.04],
+          "uv_scale": [4.0, 3.0],
+          "semantic_id": -1
+        },
+        {
+          "id": "floor_lobby_marble",
+          "material": "polished_lobby_marble",
+          "center": [20.0, 0.0, 0.02],
+          "size": [12.0, 16.0, 0.10],
+          "uv_scale": [6.0, 8.0],
+          "semantic_id": -1
+        },
+        {
+          "id": "coir_entrance_mat",
+          "material": "epdm_kids_rubber",
+          "center": [15.5, 0.0, 0.032],
+          "size": [1.10, 2.20, 0.018],
+          "color_override": [0.36, 0.25, 0.15],
+          "uv_scale": [2.0, 4.0],
+          "semantic_id": -1
+        },
+        {
+          "id": "puddle_driveway",
+          "material": "monsoon_puddle_water",
+          "center": [-6.5, 1.6, 0.016],
+          "size": [3.2, 2.1, 0.008],
+          "is_puddle": true,
+          "semantic_id": 7
+        },
+        {
+          "id": "puddle_podium_main",
+          "material": "monsoon_puddle_water",
+          "center": [6.4, -2.6, 0.022],
+          "size": [3.8, 2.4, 0.008],
+          "is_puddle": true,
+          "semantic_id": 7
+        },
+        {
+          "id": "puddle_lobby_apron",
+          "material": "monsoon_puddle_water",
+          "center": [12.6, 1.9, 0.022],
+          "size": [2.8, 1.9, 0.008],
+          "is_puddle": true,
+          "semantic_id": 7
+        }
+      ],
+      "enclosure_surfaces": [
+        { "id": "compound_wall_west_north", "center": [-26.8, 11.5, 1.35], "size": [0.35, 16.0, 2.7], "color": [0.82, 0.78, 0.72] },
+        { "id": "compound_wall_west_south", "center": [-26.8, -11.5, 1.35], "size": [0.35, 16.0, 2.7], "color": [0.82, 0.78, 0.72] },
+        { "id": "tower_lobby_facade_north", "center": [18.5, 5.5, 2.6], "size": [0.40, 7.0, 5.2], "color": [0.85, 0.82, 0.77] },
+        { "id": "tower_lobby_facade_south", "center": [18.5, -5.5, 2.6], "size": [0.40, 7.0, 5.2], "color": [0.85, 0.82, 0.77] },
+        { "id": "tower_lobby_canopy", "center": [19.8, 0.0, 3.85], "size": [10.0, 15.0, 0.30], "color": [0.78, 0.76, 0.73] }
+      ],
+      "lights": [
+        { "id": "sun_hyderabad", "type": "SUN", "pos": [0.0, 0.0, 25.0], "energy_w": 5.5, "color": [1.0, 0.96, 0.90] },
+        { "id": "gate_pole_light", "type": "POINT", "pos": [-20.0, 3.2, 4.2], "energy_w": 320.0, "color": [1.0, 0.93, 0.78] },
+        { "id": "podium_bollard_1", "type": "POINT", "pos": [2.0, -4.5, 3.5], "energy_w": 240.0, "color": [1.0, 0.92, 0.76] },
+        { "id": "lobby_chandelier_1", "type": "AREA", "pos": [19.5, 0.0, 3.55], "size": [2.2, 2.2], "energy_w": 220.0, "color": [1.0, 0.95, 0.84] }
+      ],
+      "instances": [
+        {
+          "name": "main_gate_hub",
+          "asset_id": "gate_security_hub",
+          "category": "architecture",
+          "pos": [-21.0, 0.0, 0.0],
+          "yaw": 0.0,
+          "static": false,
+          "part_states": { "boom_arm": { "lift_deg": 28.0 } },
+          "randomize": { "boom_deg": [0.0, 82.0] }
+        },
+        {
+          "name": "tower_glass_lobby",
+          "asset_id": "lobby_glass_entrance",
+          "category": "architecture",
+          "pos": [18.2, 0.0, 0.0],
+          "yaw": 0.0,
+          "static": false,
+          "part_states": {
+            "glass_leaf_l": { "slide_y": -0.35 },
+            "glass_leaf_r": { "slide_y": 0.35 }
+          },
+          "randomize": { "door_open_frac": [0.0, 0.9] }
+        },
+
+        { "name": "smart_locker_gate", "asset_id": "smart_locker_bank", "category": "props_society", "pos": [-16.6, 5.4, 0.0], "yaw": -1.5708, "static": true },
+        { "name": "speed_breaker_gate", "asset_id": "speed_breaker_rubber", "category": "props_society", "pos": [-14.2, 0.0, 0.0], "yaw": 0.0, "static": true },
+        { "name": "speed_breaker_firelane", "asset_id": "speed_breaker_rubber", "category": "props_society", "pos": [-8.0, -7.2, 0.0], "yaw": 1.5708, "static": true },
+
+        { "name": "water_tanker_1", "asset_id": "indian_water_tanker", "category": "vehicles", "pos": [-8.2, -13.2, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.4, "jitter_yaw": 0.08 } },
+        { "name": "tanker_hose_crossing", "asset_id": "water_tanker_hose", "category": "props_society", "pos": [-6.4, -9.8, 0.0], "yaw": 1.48, "static": true, "randomize": { "jitter_xy": 0.25, "jitter_yaw": 0.2 } },
+
+        { "name": "auto_rickshaw_gate", "asset_id": "indian_auto_rickshaw", "category": "vehicles", "pos": [-10.8, -2.6, 0.0], "yaw": 0.42, "static": true, "randomize": { "jitter_xy": 0.5, "jitter_yaw": 0.35 } },
+
+        { "name": "swiggy_scooter_1", "asset_id": "delivery_scooter_swiggy", "category": "vehicles", "pos": [-19.4, 6.4, 0.0], "yaw": -0.35, "static": true, "randomize": { "jitter_xy": 0.25, "jitter_yaw": 0.3 } },
+        { "name": "swiggy_scooter_2", "asset_id": "delivery_scooter_swiggy", "category": "vehicles", "pos": [-18.1, 7.2, 0.0], "yaw": -0.78, "static": true, "randomize": { "jitter_xy": 0.25, "jitter_yaw": 0.3 } },
+        { "name": "swiggy_scooter_3", "asset_id": "delivery_scooter_swiggy", "category": "vehicles", "pos": [-15.2, 7.0, 0.0], "yaw": -1.15, "static": true, "randomize": { "jitter_xy": 0.25, "jitter_yaw": 0.3 } },
+
+        { "name": "barricade_podium_s", "asset_id": "society_barricade_steel", "category": "props_society", "pos": [1.5, -0.95, 0.0], "yaw": 1.5708, "static": true, "randomize": { "jitter_xy": 0.25, "jitter_yaw": 0.15 } },
+        { "name": "barricade_podium_n", "asset_id": "society_barricade_steel", "category": "props_society", "pos": [1.5, 1.15, 0.0], "yaw": 1.46, "static": true, "randomize": { "jitter_xy": 0.25, "jitter_yaw": 0.15 } },
+
+        { "name": "cone_podium_1", "asset_id": "traffic_cone_set", "category": "props_society", "pos": [0.2, -2.1, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.15 } },
+        { "name": "cone_podium_2", "asset_id": "traffic_cone_set", "category": "props_society", "pos": [0.2, 2.4, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.15 } },
+        { "name": "cone_podium_3", "asset_id": "traffic_cone_set", "category": "props_society", "pos": [2.8, -2.1, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.15 } },
+        { "name": "cone_podium_4", "asset_id": "traffic_cone_set", "category": "props_society", "pos": [2.8, 2.4, 0.0], "yaw": 0.0, "static": true, "randomize": { "jitter_xy": 0.15 } },
+
+        { "name": "wet_floor_lobby", "asset_id": "wet_floor_aframe", "category": "props_society", "pos": [16.9, -1.55, 0.02], "yaw": 2.55, "static": true, "randomize": { "jitter_xy": 0.2, "jitter_yaw": 0.6 } },
+        { "name": "tulsi_lobby_s", "asset_id": "potted_plant_tulsi", "category": "props_corridor", "pos": [15.5, -2.5, 0.01], "yaw": 0.0, "static": true },
+        { "name": "tulsi_lobby_n", "asset_id": "potted_plant_tulsi", "category": "props_corridor", "pos": [15.5, 2.5, 0.01], "yaw": 1.1, "static": true },
+        { "name": "mop_cart_lobby", "asset_id": "housekeeping_mop_cart", "category": "props_society", "pos": [20.5, 3.2, 0.02], "yaw": -1.5708, "static": true },
+
+        {
+          "name": "delivery_rider_locker",
+          "asset_id": "human_delivery_rider",
+          "category": "actors",
+          "pos": [-15.8, 4.1, 0.0],
+          "yaw": 1.40,
+          "static": false,
+          "waypoints": [[-15.8, 4.1, 0.0], [-17.5, 4.6, 0.0], [-15.8, 4.1, 0.0]],
+          "speed_mps": 1.15,
+          "randomize": { "jitter_xy": 0.4, "jitter_yaw": 0.6 }
+        },
+        {
+          "name": "security_guard_gate",
+          "asset_id": "human_security_guard",
+          "category": "actors",
+          "pos": [-19.4, -2.8, 0.0],
+          "yaw": 0.65,
+          "static": false,
+          "part_states": { "arm_r": { "raise_deg": 60.0 } },
+          "waypoints": [[-19.4, -2.8, 0.0], [-19.4, -2.2, 0.0], [-19.4, -2.8, 0.0]],
+          "speed_mps": 0.40,
+          "randomize": { "jitter_xy": 0.25, "jitter_yaw": 0.3 }
+        },
+        {
+          "name": "toddler_kids_zone",
+          "asset_id": "human_toddler_2yr",
+          "category": "actors",
+          "pos": [3.8, 8.2, 0.02],
+          "yaw": -1.25,
+          "static": false,
+          "waypoints": [[3.8, 8.2, 0.02], [4.9, 6.9, 0.02], [3.8, 8.2, 0.02]],
+          "speed_mps": 0.55,
+          "randomize": { "jitter_xy": 0.5, "jitter_yaw": 1.5 }
+        },
+        {
+          "name": "child_podium_dart",
+          "asset_id": "human_child_7yr",
+          "category": "actors",
+          "pos": [5.6, 5.8, 0.01],
+          "yaw": -1.75,
+          "static": false,
+          "waypoints": [[5.6, 5.8, 0.01], [5.2, 2.2, 0.01], [5.6, 5.8, 0.01]],
+          "speed_mps": 1.65,
+          "randomize": { "jitter_xy": 0.6, "jitter_yaw": 1.0 }
+        },
+        {
+          "name": "adult_casual_podium",
+          "asset_id": "human_adult_casual",
+          "category": "actors",
+          "pos": [8.8, 0.9, 0.01],
+          "yaw": 3.05,
+          "static": false,
+          "waypoints": [[8.8, 0.9, 0.01], [4.2, 0.6, 0.01], [8.8, 0.9, 0.01]],
+          "speed_mps": 1.10,
+          "randomize": { "jitter_xy": 0.6, "jitter_yaw": 0.5 }
+        },
+        {
+          "name": "pet_leash_pair_podium",
+          "asset_id": "pet_dog_leash_pair",
+          "category": "actors",
+          "pos": [4.8, -5.0, 0.01],
+          "yaw": 0.55,
+          "static": false,
+          "waypoints": [[4.8, -5.0, 0.01], [9.5, -2.5, 0.01], [4.8, -5.0, 0.01]],
+          "speed_mps": 0.95,
+          "randomize": { "jitter_xy": 0.6, "jitter_yaw": 0.4 },
+          "note": "Owner + dog connected by thin retractable leash across walkway"
+        },
+        {
+          "name": "stray_dog_gate",
+          "asset_id": "stray_dog_indian",
+          "category": "actors",
+          "pos": [-10.6, 4.6, 0.0],
+          "yaw": -0.55,
+          "static": false,
+          "waypoints": [[-10.6, 4.6, 0.0], [-8.5, 3.2, 0.0], [-10.6, 4.6, 0.0]],
+          "speed_mps": 0.80,
+          "randomize": { "jitter_xy": 0.6, "jitter_yaw": 1.2 }
+        },
+        {
+          "name": "elderly_lobby_walk",
+          "asset_id": "human_elderly_walker",
+          "category": "actors",
+          "pos": [13.2, -4.4, 0.01],
+          "yaw": 1.65,
+          "static": false,
+          "waypoints": [[13.2, -4.4, 0.01], [14.2, -1.6, 0.01], [13.2, -4.4, 0.01]],
+          "speed_mps": 0.45,
+          "randomize": { "jitter_xy": 0.4, "jitter_yaw": 0.4 }
+        }
+      ],
+      "randomization_profile": {
+        "lighting_presets": ["hyderabad_noon", "sunset_glare", "monsoon_overcast", "night_patrol"],
+        "floor_roughness_range": [0.04, 0.65],
+        "camera_pitch_jitter_deg": 4.0,
+        "camera_roll_jitter_deg": 2.0,
+        "camera_xy_jitter_m": 0.45
+      }
+    }
+  }
+}

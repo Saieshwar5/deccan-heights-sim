@@ -1,0 +1,42 @@
+# Material library for society_barricade_steel
+
+newmtl barricade_sign_mat
+Ka 0.2400 0.2400 0.2400
+Kd 0.9600 0.9600 0.9600
+Ks 0.4000 0.4000 0.4000
+Ns 80.00
+d 1.0000
+illum 2
+map_Kd barricade_sign.png
+
+newmtl locker_navy
+Ka 0.0350 0.0600 0.1050
+Kd 0.1400 0.2400 0.4200
+Ks 0.4200 0.4400 0.4800
+Ns 84.00
+d 1.0000
+illum 2
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl safety_red
+Ka 0.2100 0.0300 0.0300
+Kd 0.8400 0.1200 0.1200
+Ks 0.4000 0.4000 0.4000
+Ns 72.00
+d 1.0000
+illum 2
+
+newmtl white_paint
+Ka 0.2350 0.2375 0.2400
+Kd 0.9400 0.9500 0.9600
+Ks 0.3500 0.3500 0.3500
+Ns 76.00
+d 1.0000
+illum 2

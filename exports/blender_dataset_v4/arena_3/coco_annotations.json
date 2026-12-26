@@ -1,0 +1,1399 @@
+{
+  "info": {
+    "description": "DeccanHeights_Sim v4 Blender 4.x Synthetic Dataset (arena_3_gate_podium_lobby)",
+    "version": "4.0",
+    "engine": "CYCLES",
+    "arena": "arena_3_gate_podium_lobby"
+  },
+  "licenses": [
+    {
+      "id": 1,
+      "name": "DeccanHeights_Sim Research"
+    }
+  ],
+  "categories": [
+    {
+      "id": 0,
+      "name": "pillar",
+      "supercategory": "structure"
+    },
+    {
+      "id": 1,
+      "name": "car",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 2,
+      "name": "scooter",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 3,
+      "name": "auto_rickshaw",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 4,
+      "name": "water_tanker",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 5,
+      "name": "speed_breaker",
+      "supercategory": "road_feature"
+    },
+    {
+      "id": 6,
+      "name": "glass_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 7,
+      "name": "puddle",
+      "supercategory": "weather_hazard"
+    },
+    {
+      "id": 8,
+      "name": "smart_locker",
+      "supercategory": "delivery_infra"
+    },
+    {
+      "id": 9,
+      "name": "human_adult",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 10,
+      "name": "human_child",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 11,
+      "name": "human_toddler",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 12,
+      "name": "human_elderly",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 13,
+      "name": "dog",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 14,
+      "name": "cat",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 15,
+      "name": "pet_leash_pair",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 16,
+      "name": "shoe_rack",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 17,
+      "name": "loose_footwear",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 18,
+      "name": "potted_plant",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 19,
+      "name": "rangoli_nogo",
+      "supercategory": "cultural_nogo"
+    },
+    {
+      "id": 20,
+      "name": "safety_grill_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 21,
+      "name": "fire_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 22,
+      "name": "lift_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 23,
+      "name": "barricade",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 24,
+      "name": "caution_cone",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 25,
+      "name": "water_hose_or_cable",
+      "supercategory": "ground_hazard"
+    },
+    {
+      "id": 26,
+      "name": "bicycle_or_stroller",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 27,
+      "name": "service_cart_or_bin",
+      "supercategory": "service_prop"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "images/frame_0000.png",
+      "depth_file": "depth/frame_0000_depth.png",
+      "semantic_file": "semantic/frame_0000_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "hyderabad_noon",
+        "floor_roughness": 0.283,
+        "waypoint_tag": "approach_boom_gate_and_guard",
+        "cam_pos": [
+          -24.683,
+          -0.055,
+          0.863
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "file_name": "images/frame_0001.png",
+      "depth_file": "depth/frame_0001_depth.png",
+      "semantic_file": "semantic/frame_0001_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "sunset_glare",
+        "floor_roughness": 0.601,
+        "waypoint_tag": "smart_locker_and_swiggy_cluster",
+        "cam_pos": [
+          -17.643,
+          0.57,
+          0.889
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "file_name": "images/frame_0002.png",
+      "depth_file": "depth/frame_0002_depth.png",
+      "semantic_file": "semantic/frame_0002_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "monsoon_overcast",
+        "floor_roughness": 0.052,
+        "waypoint_tag": "speed_breaker_and_auto_rickshaw",
+        "cam_pos": [
+          -16.223,
+          -0.338,
+          0.878
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "file_name": "images/frame_0003.png",
+      "depth_file": "depth/frame_0003_depth.png",
+      "semantic_file": "semantic/frame_0003_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "night_patrol",
+        "floor_roughness": 0.255,
+        "waypoint_tag": "water_tanker_and_driveway_hose",
+        "cam_pos": [
+          -9.866,
+          -5.695,
+          0.873
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "file_name": "images/frame_0004.png",
+      "depth_file": "depth/frame_0004_depth.png",
+      "semantic_file": "semantic/frame_0004_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "hyderabad_noon",
+        "floor_roughness": 0.55,
+        "waypoint_tag": "puddle_and_podium_entry",
+        "cam_pos": [
+          -7.154,
+          0.58,
+          0.884
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "file_name": "images/frame_0005.png",
+      "depth_file": "depth/frame_0005_depth.png",
+      "semantic_file": "semantic/frame_0005_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "sunset_glare",
+        "floor_roughness": 0.462,
+        "waypoint_tag": "steel_barricade_reroute_decision",
+        "cam_pos": [
+          -2.594,
+          0.343,
+          0.862
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "file_name": "images/frame_0006.png",
+      "depth_file": "depth/frame_0006_depth.png",
+      "semantic_file": "semantic/frame_0006_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "hyderabad_noon",
+        "floor_roughness": 0.427,
+        "waypoint_tag": "pet_dog_leash_invisible_barrier",
+        "cam_pos": [
+          1.308,
+          -3.442,
+          0.874
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "file_name": "images/frame_0007.png",
+      "depth_file": "depth/frame_0007_depth.png",
+      "semantic_file": "semantic/frame_0007_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "hyderabad_noon",
+        "floor_roughness": 0.364,
+        "waypoint_tag": "epdm_kids_zone_toddler_and_child",
+        "cam_pos": [
+          3.834,
+          4.28,
+          0.88
+        ]
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 3,
+      "bbox": [
+        337.0,
+        147.0,
+        41.0,
+        25.0
+      ],
+      "area": 1025.0,
+      "iscrowd": 0,
+      "instance_name": "auto_rickshaw_gate",
+      "min_depth_m": 12.33
+    },
+    {
+      "id": 2,
+      "image_id": 1,
+      "category_id": 23,
+      "bbox": [
+        299.0,
+        158.0,
+        15.0,
+        9.0
+      ],
+      "area": 135.0,
+      "iscrowd": 0,
+      "instance_name": "barricade_podium_n",
+      "min_depth_m": 25.63
+    },
+    {
+      "id": 3,
+      "image_id": 1,
+      "category_id": 23,
+      "bbox": [
+        318.0,
+        158.0,
+        15.0,
+        10.0
+      ],
+      "area": 150.0,
+      "iscrowd": 0,
+      "instance_name": "barricade_podium_s",
+      "min_depth_m": 25.7
+    },
+    {
+      "id": 4,
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        0.0,
+        0.0,
+        483.0,
+        360.0
+      ],
+      "area": 173880.0,
+      "iscrowd": 0,
+      "instance_name": "main_gate_hub",
+      "min_depth_m": 0.22
+    },
+    {
+      "id": 5,
+      "image_id": 1,
+      "category_id": 15,
+      "bbox": [
+        348.88,
+        154.62,
+        12.0,
+        13.53
+      ],
+      "area": 162.44,
+      "iscrowd": 0,
+      "instance_name": "pet_leash_pair_podium",
+      "min_depth_m": 28.52
+    },
+    {
+      "id": 6,
+      "image_id": 1,
+      "category_id": 9,
+      "bbox": [
+        414.0,
+        122.0,
+        27.0,
+        80.0
+      ],
+      "area": 2160.0,
+      "iscrowd": 0,
+      "instance_name": "security_guard_gate",
+      "min_depth_m": 4.67
+    },
+    {
+      "id": 7,
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        123.0,
+        118.0,
+        70.0,
+        66.0
+      ],
+      "area": 4620.0,
+      "iscrowd": 0,
+      "instance_name": "smart_locker_gate",
+      "min_depth_m": 6.68
+    },
+    {
+      "id": 8,
+      "image_id": 1,
+      "category_id": 5,
+      "bbox": [
+        395.9,
+        171.31,
+        40.23,
+        6.05
+      ],
+      "area": 243.52,
+      "iscrowd": 0,
+      "instance_name": "speed_breaker_firelane",
+      "min_depth_m": 13.79
+    },
+    {
+      "id": 9,
+      "image_id": 1,
+      "category_id": 4,
+      "bbox": [
+        453.0,
+        132.0,
+        110.0,
+        47.0
+      ],
+      "area": 5170.0,
+      "iscrowd": 0,
+      "instance_name": "water_tanker_1",
+      "min_depth_m": 12.8
+    },
+    {
+      "id": 10,
+      "image_id": 2,
+      "category_id": 3,
+      "bbox": [
+        401.0,
+        132.0,
+        116.0,
+        68.0
+      ],
+      "area": 7888.0,
+      "iscrowd": 0,
+      "instance_name": "auto_rickshaw_gate",
+      "min_depth_m": 4.94
+    },
+    {
+      "id": 11,
+      "image_id": 2,
+      "category_id": 23,
+      "bbox": [
+        341.0,
+        160.0,
+        21.0,
+        13.0
+      ],
+      "area": 273.0,
+      "iscrowd": 0,
+      "instance_name": "barricade_podium_n",
+      "min_depth_m": 18.55
+    },
+    {
+      "id": 12,
+      "image_id": 2,
+      "category_id": 23,
+      "bbox": [
+        362.0,
+        160.0,
+        23.0,
+        14.0
+      ],
+      "area": 322.0,
+      "iscrowd": 0,
+      "instance_name": "barricade_podium_s",
+      "min_depth_m": 18.06
+    },
+    {
+      "id": 13,
+      "image_id": 2,
+      "category_id": 9,
+      "bbox": [
+        0.0,
+        80.0,
+        60.0,
+        157.0
+      ],
+      "area": 9420.0,
+      "iscrowd": 0,
+      "instance_name": "delivery_rider_locker",
+      "min_depth_m": 2.16
+    },
+    {
+      "id": 14,
+      "image_id": 2,
+      "category_id": 7,
+      "bbox": [
+        307.0,
+        178.0,
+        49.0,
+        5.0
+      ],
+      "area": 245.0,
+      "iscrowd": 0,
+      "instance_name": "puddle_driveway",
+      "min_depth_m": 9.46
+    },
+    {
+      "id": 15,
+      "image_id": 2,
+      "category_id": 8,
+      "bbox": [
+        0.0,
+        167.0,
+        9.0,
+        60.0
+      ],
+      "area": 540.0,
+      "iscrowd": 0,
+      "instance_name": "smart_locker_gate",
+      "min_depth_m": 0.46
+    },
+    {
+      "id": 16,
+      "image_id": 2,
+      "category_id": 5,
+      "bbox": [
+        514.0,
+        181.0,
+        126.0,
+        18.0
+      ],
+      "area": 2268.0,
+      "iscrowd": 0,
+      "instance_name": "speed_breaker_firelane",
+      "min_depth_m": 5.35
+    },
+    {
+      "id": 17,
+      "image_id": 2,
+      "category_id": 5,
+      "bbox": [
+        205.0,
+        209.0,
+        435.0,
+        31.0
+      ],
+      "area": 13485.0,
+      "iscrowd": 0,
+      "instance_name": "speed_breaker_gate",
+      "min_depth_m": 2.7
+    },
+    {
+      "id": 18,
+      "image_id": 2,
+      "category_id": 13,
+      "bbox": [
+        232.0,
+        172.0,
+        12.0,
+        16.0
+      ],
+      "area": 192.0,
+      "iscrowd": 0,
+      "instance_name": "stray_dog_gate",
+      "min_depth_m": 7.19
+    },
+    {
+      "id": 19,
+      "image_id": 2,
+      "category_id": 25,
+      "bbox": [
+        542.0,
+        182.0,
+        98.0,
+        6.0
+      ],
+      "area": 588.0,
+      "iscrowd": 0,
+      "instance_name": "tanker_hose_crossing",
+      "min_depth_m": 8.76
+    },
+    {
+      "id": 20,
+      "image_id": 2,
+      "category_id": 6,
+      "bbox": [
+        346.0,
+        145.0,
+        28.0,
+        24.0
+      ],
+      "area": 672.0,
+      "iscrowd": 0,
+      "instance_name": "tower_glass_lobby",
+      "min_depth_m": 32.46
+    },
+    {
+      "id": 21,
+      "image_id": 2,
+      "category_id": 4,
+      "bbox": [
+        626.64,
+        19.21,
+        13.36,
+        220.31
+      ],
+      "area": 2943.97,
+      "iscrowd": 0,
+      "instance_name": "water_tanker_1",
+      "min_depth_m": 2.92
+    },
+    {
+      "id": 22,
+      "image_id": 3,
+      "category_id": 3,
+      "bbox": [
+        362.0,
+        101.0,
+        121.0,
+        80.0
+      ],
+      "area": 9680.0,
+      "iscrowd": 0,
+      "instance_name": "auto_rickshaw_gate",
+      "min_depth_m": 4.12
+    },
+    {
+      "id": 23,
+      "image_id": 3,
+      "category_id": 23,
+      "bbox": [
+        297.0,
+        137.0,
+        23.0,
+        15.0
+      ],
+      "area": 345.0,
+      "iscrowd": 0,
+      "instance_name": "barricade_podium_n",
+      "min_depth_m": 17.21
+    },
+    {
+      "id": 24,
+      "image_id": 3,
+      "category_id": 23,
+      "bbox": [
+        325.0,
+        137.0,
+        23.0,
+        15.0
+      ],
+      "area": 345.0,
+      "iscrowd": 0,
+      "instance_name": "barricade_podium_s",
+      "min_depth_m": 16.88
+    },
+    {
+      "id": 25,
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        248.0,
+        158.0,
+        61.0,
+        7.0
+      ],
+      "area": 427.0,
+      "iscrowd": 0,
+      "instance_name": "puddle_driveway",
+      "min_depth_m": 8.17
+    },
+    {
+      "id": 26,
+      "image_id": 3,
+      "category_id": 5,
+      "bbox": [
+        478.0,
+        158.0,
+        159.0,
+        20.0
+      ],
+      "area": 3180.0,
+      "iscrowd": 0,
+      "instance_name": "speed_breaker_firelane",
+      "min_depth_m": 5.05
+    },
+    {
+      "id": 27,
+      "image_id": 3,
+      "category_id": 5,
+      "bbox": [
+        0.0,
+        221.0,
+        640.0,
+        25.0
+      ],
+      "area": 16000.0,
+      "iscrowd": 0,
+      "instance_name": "speed_breaker_gate",
+      "min_depth_m": 1.85
+    },
+    {
+      "id": 28,
+      "image_id": 3,
+      "category_id": 13,
+      "bbox": [
+        93.0,
+        155.0,
+        48.0,
+        23.0
+      ],
+      "area": 1104.0,
+      "iscrowd": 0,
+      "instance_name": "stray_dog_gate",
+      "min_depth_m": 5.2
+    },
+    {
+      "id": 29,
+      "image_id": 3,
+      "category_id": 6,
+      "bbox": [
+        312.0,
+        122.0,
+        27.0,
+        25.0
+      ],
+      "area": 675.0,
+      "iscrowd": 0,
+      "instance_name": "tower_glass_lobby",
+      "min_depth_m": 31.15
+    },
+    {
+      "id": 30,
+      "image_id": 3,
+      "category_id": 4,
+      "bbox": [
+        585.0,
+        91.0,
+        55.0,
+        70.0
+      ],
+      "area": 3850.0,
+      "iscrowd": 0,
+      "instance_name": "water_tanker_1",
+      "min_depth_m": 3.08
+    },
+    {
+      "id": 31,
+      "image_id": 4,
+      "category_id": 24,
+      "bbox": [
+        15.0,
+        160.0,
+        20.0,
+        20.0
+      ],
+      "area": 400.0,
+      "iscrowd": 0,
+      "instance_name": "cone_podium_3",
+      "min_depth_m": 7.71
+    },
+    {
+      "id": 32,
+      "image_id": 4,
+      "category_id": 12,
+      "bbox": [
+        132.0,
+        149.0,
+        9.0,
+        20.0
+      ],
+      "area": 180.0,
+      "iscrowd": 0,
+      "instance_name": "elderly_lobby_walk",
+      "min_depth_m": 17.49
+    },
+    {
+      "id": 33,
+      "image_id": 4,
+      "category_id": 15,
+      "bbox": [
+        117.0,
+        142.0,
+        51.0,
+        35.0
+      ],
+      "area": 1785.0,
+      "iscrowd": 0,
+      "instance_name": "pet_leash_pair_podium",
+      "min_depth_m": 10.73
+    },
+    {
+      "id": 34,
+      "image_id": 4,
+      "category_id": 5,
+      "bbox": [
+        233.0,
+        199.0,
+        388.0,
+        161.0
+      ],
+      "area": 62468.0,
+      "iscrowd": 0,
+      "instance_name": "speed_breaker_firelane",
+      "min_depth_m": 0.09
+    },
+    {
+      "id": 35,
+      "image_id": 4,
+      "category_id": 25,
+      "bbox": [
+        272.0,
+        195.0,
+        153.0,
+        14.0
+      ],
+      "area": 2142.0,
+      "iscrowd": 0,
+      "instance_name": "tanker_hose_crossing",
+      "min_depth_m": 4.16
+    },
+    {
+      "id": 36,
+      "image_id": 4,
+      "category_id": 6,
+      "bbox": [
+        25.0,
+        120.0,
+        76.0,
+        48.0
+      ],
+      "area": 3648.0,
+      "iscrowd": 0,
+      "instance_name": "tower_glass_lobby",
+      "min_depth_m": 15.76
+    },
+    {
+      "id": 37,
+      "image_id": 4,
+      "category_id": 18,
+      "bbox": [
+        0.0,
+        155.35,
+        9.74,
+        12.36
+      ],
+      "area": 120.33,
+      "iscrowd": 0,
+      "instance_name": "tulsi_lobby_n",
+      "min_depth_m": 15.06
+    },
+    {
+      "id": 38,
+      "image_id": 4,
+      "category_id": 4,
+      "bbox": [
+        365.0,
+        57.0,
+        275.0,
+        163.0
+      ],
+      "area": 44825.0,
+      "iscrowd": 0,
+      "instance_name": "water_tanker_1",
+      "min_depth_m": 2.25
+    },
+    {
+      "id": 39,
+      "image_id": 5,
+      "category_id": 23,
+      "bbox": [
+        262.0,
+        152.0,
+        49.0,
+        31.0
+      ],
+      "area": 1519.0,
+      "iscrowd": 0,
+      "instance_name": "barricade_podium_n",
+      "min_depth_m": 8.12
+    },
+    {
+      "id": 40,
+      "image_id": 5,
+      "category_id": 23,
+      "bbox": [
+        319.0,
+        153.0,
+        48.0,
+        32.0
+      ],
+      "area": 1536.0,
+      "iscrowd": 0,
+      "instance_name": "barricade_podium_s",
+      "min_depth_m": 8.09
+    },
+    {
+      "id": 41,
+      "image_id": 5,
+      "category_id": 10,
+      "bbox": [
+        206.0,
+        152.0,
+        9.0,
+        21.0
+      ],
+      "area": 189.0,
+      "iscrowd": 0,
+      "instance_name": "child_podium_dart",
+      "min_depth_m": 12.49
+    },
+    {
+      "id": 42,
+      "image_id": 5,
+      "category_id": 24,
+      "bbox": [
+        376.0,
+        166.0,
+        15.0,
+        22.0
+      ],
+      "area": 330.0,
+      "iscrowd": 0,
+      "instance_name": "cone_podium_1",
+      "min_depth_m": 7.28
+    },
+    {
+      "id": 43,
+      "image_id": 5,
+      "category_id": 24,
+      "bbox": [
+        239.0,
+        164.0,
+        14.0,
+        23.0
+      ],
+      "area": 322.0,
+      "iscrowd": 0,
+      "instance_name": "cone_podium_2",
+      "min_depth_m": 6.87
+    },
+    {
+      "id": 44,
+      "image_id": 5,
+      "category_id": 24,
+      "bbox": [
+        361.58,
+        164.59,
+        10.53,
+        16.35
+      ],
+      "area": 172.19,
+      "iscrowd": 0,
+      "instance_name": "cone_podium_3",
+      "min_depth_m": 10.01
+    },
+    {
+      "id": 45,
+      "image_id": 5,
+      "category_id": 24,
+      "bbox": [
+        260.59,
+        162.58,
+        9.95,
+        17.21
+      ],
+      "area": 171.35,
+      "iscrowd": 0,
+      "instance_name": "cone_podium_4",
+      "min_depth_m": 9.47
+    },
+    {
+      "id": 46,
+      "image_id": 5,
+      "category_id": 15,
+      "bbox": [
+        386.0,
+        146.0,
+        44.0,
+        33.0
+      ],
+      "area": 1452.0,
+      "iscrowd": 0,
+      "instance_name": "pet_leash_pair_podium",
+      "min_depth_m": 11.26
+    },
+    {
+      "id": 47,
+      "image_id": 5,
+      "category_id": 11,
+      "bbox": [
+        131.0,
+        156.0,
+        8.0,
+        18.0
+      ],
+      "area": 144.0,
+      "iscrowd": 0,
+      "instance_name": "toddler_kids_zone",
+      "min_depth_m": 10.22
+    },
+    {
+      "id": 48,
+      "image_id": 5,
+      "category_id": 6,
+      "bbox": [
+        293.0,
+        134.0,
+        37.0,
+        34.0
+      ],
+      "area": 1258.0,
+      "iscrowd": 0,
+      "instance_name": "tower_glass_lobby",
+      "min_depth_m": 22.63
+    },
+    {
+      "id": 49,
+      "image_id": 6,
+      "category_id": 9,
+      "bbox": [
+        290.0,
+        134.0,
+        9.0,
+        11.0
+      ],
+      "area": 99.0,
+      "iscrowd": 0,
+      "instance_name": "adult_casual_podium",
+      "min_depth_m": 10.69
+    },
+    {
+      "id": 50,
+      "image_id": 6,
+      "category_id": 23,
+      "bbox": [
+        208.0,
+        136.0,
+        107.0,
+        71.0
+      ],
+      "area": 7597.0,
+      "iscrowd": 0,
+      "instance_name": "barricade_podium_n",
+      "min_depth_m": 3.48
+    },
+    {
+      "id": 51,
+      "image_id": 6,
+      "category_id": 23,
+      "bbox": [
+        316.0,
+        135.0,
+        96.0,
+        64.0
+      ],
+      "area": 6144.0,
+      "iscrowd": 0,
+      "instance_name": "barricade_podium_s",
+      "min_depth_m": 4.01
+    },
+    {
+      "id": 52,
+      "image_id": 6,
+      "category_id": 10,
+      "bbox": [
+        147.0,
+        148.0,
+        19.0,
+        34.0
+      ],
+      "area": 646.0,
+      "iscrowd": 0,
+      "instance_name": "child_podium_dart",
+      "min_depth_m": 7.63
+    },
+    {
+      "id": 53,
+      "image_id": 6,
+      "category_id": 24,
+      "bbox": [
+        449.0,
+        158.0,
+        43.0,
+        53.0
+      ],
+      "area": 2279.0,
+      "iscrowd": 0,
+      "instance_name": "cone_podium_1",
+      "min_depth_m": 2.93
+    },
+    {
+      "id": 54,
+      "image_id": 6,
+      "category_id": 24,
+      "bbox": [
+        107.0,
+        171.0,
+        52.0,
+        63.0
+      ],
+      "area": 3276.0,
+      "iscrowd": 0,
+      "instance_name": "cone_podium_2",
+      "min_depth_m": 2.5
+    },
+    {
+      "id": 55,
+      "image_id": 6,
+      "category_id": 24,
+      "bbox": [
+        382.0,
+        172.0,
+        17.0,
+        13.0
+      ],
+      "area": 221.0,
+      "iscrowd": 0,
+      "instance_name": "cone_podium_3",
+      "min_depth_m": 5.5
+    },
+    {
+      "id": 56,
+      "image_id": 6,
+      "category_id": 24,
+      "bbox": [
+        197.0,
+        162.0,
+        22.0,
+        33.0
+      ],
+      "area": 726.0,
+      "iscrowd": 0,
+      "instance_name": "cone_podium_4",
+      "min_depth_m": 4.94
+    },
+    {
+      "id": 57,
+      "image_id": 6,
+      "category_id": 15,
+      "bbox": [
+        429.0,
+        120.0,
+        58.0,
+        54.0
+      ],
+      "area": 3132.0,
+      "iscrowd": 0,
+      "instance_name": "pet_leash_pair_podium",
+      "min_depth_m": 6.86
+    },
+    {
+      "id": 58,
+      "image_id": 6,
+      "category_id": 7,
+      "bbox": [
+        346.0,
+        171.0,
+        79.0,
+        6.0
+      ],
+      "area": 474.0,
+      "iscrowd": 0,
+      "instance_name": "puddle_podium_main",
+      "min_depth_m": 7.26
+    },
+    {
+      "id": 59,
+      "image_id": 6,
+      "category_id": 6,
+      "bbox": [
+        280.0,
+        121.0,
+        45.0,
+        42.0
+      ],
+      "area": 1890.0,
+      "iscrowd": 0,
+      "instance_name": "tower_glass_lobby",
+      "min_depth_m": 17.87
+    },
+    {
+      "id": 60,
+      "image_id": 7,
+      "category_id": 9,
+      "bbox": [
+        264.0,
+        137.0,
+        14.0,
+        46.0
+      ],
+      "area": 644.0,
+      "iscrowd": 0,
+      "instance_name": "adult_casual_podium",
+      "min_depth_m": 8.44
+    },
+    {
+      "id": 61,
+      "image_id": 7,
+      "category_id": 10,
+      "bbox": [
+        47.0,
+        153.0,
+        25.0,
+        41.0
+      ],
+      "area": 1025.0,
+      "iscrowd": 0,
+      "instance_name": "child_podium_dart",
+      "min_depth_m": 6.37
+    },
+    {
+      "id": 62,
+      "image_id": 7,
+      "category_id": 24,
+      "bbox": [
+        163.0,
+        181.0,
+        71.0,
+        102.0
+      ],
+      "area": 7242.0,
+      "iscrowd": 0,
+      "instance_name": "cone_podium_3",
+      "min_depth_m": 1.54
+    },
+    {
+      "id": 63,
+      "image_id": 7,
+      "category_id": 12,
+      "bbox": [
+        389.0,
+        143.0,
+        11.0,
+        32.0
+      ],
+      "area": 352.0,
+      "iscrowd": 0,
+      "instance_name": "elderly_lobby_walk",
+      "min_depth_m": 11.12
+    },
+    {
+      "id": 64,
+      "image_id": 7,
+      "category_id": 15,
+      "bbox": [
+        469.0,
+        68.0,
+        171.0,
+        174.0
+      ],
+      "area": 29754.0,
+      "iscrowd": 0,
+      "instance_name": "pet_leash_pair_podium",
+      "min_depth_m": 2.02
+    },
+    {
+      "id": 65,
+      "image_id": 7,
+      "category_id": 7,
+      "bbox": [
+        250.0,
+        186.0,
+        155.0,
+        35.0
+      ],
+      "area": 5425.0,
+      "iscrowd": 0,
+      "instance_name": "puddle_podium_main",
+      "min_depth_m": 3.06
+    },
+    {
+      "id": 66,
+      "image_id": 7,
+      "category_id": 6,
+      "bbox": [
+        298.0,
+        121.0,
+        61.0,
+        52.0
+      ],
+      "area": 3172.0,
+      "iscrowd": 0,
+      "instance_name": "tower_glass_lobby",
+      "min_depth_m": 14.23
+    },
+    {
+      "id": 67,
+      "image_id": 8,
+      "category_id": 9,
+      "bbox": [
+        629.69,
+        71.1,
+        10.31,
+        154.18
+      ],
+      "area": 1590.11,
+      "iscrowd": 0,
+      "instance_name": "adult_casual_podium",
+      "min_depth_m": 2.49
+    },
+    {
+      "id": 68,
+      "image_id": 8,
+      "category_id": 10,
+      "bbox": [
+        253.0,
+        120.0,
+        35.0,
+        121.0
+      ],
+      "area": 4235.0,
+      "iscrowd": 0,
+      "instance_name": "child_podium_dart",
+      "min_depth_m": 2.14
+    },
+    {
+      "id": 69,
+      "image_id": 8,
+      "category_id": 7,
+      "bbox": [
+        461.0,
+        174.0,
+        108.0,
+        13.0
+      ],
+      "area": 1404.0,
+      "iscrowd": 0,
+      "instance_name": "puddle_lobby_apron",
+      "min_depth_m": 5.41
+    },
+    {
+      "id": 70,
+      "image_id": 8,
+      "category_id": 6,
+      "bbox": [
+        467.0,
+        87.0,
+        135.0,
+        87.0
+      ],
+      "area": 11745.0,
+      "iscrowd": 0,
+      "instance_name": "tower_glass_lobby",
+      "min_depth_m": 8.08
+    },
+    {
+      "id": 71,
+      "image_id": 8,
+      "category_id": 18,
+      "bbox": [
+        460.0,
+        153.0,
+        11.0,
+        19.0
+      ],
+      "area": 209.0,
+      "iscrowd": 0,
+      "instance_name": "tulsi_lobby_n",
+      "min_depth_m": 9.55
+    },
+    {
+      "id": 72,
+      "image_id": 8,
+      "category_id": 18,
+      "bbox": [
+        626.0,
+        152.0,
+        14.0,
+        24.0
+      ],
+      "area": 336.0,
+      "iscrowd": 0,
+      "instance_name": "tulsi_lobby_s",
+      "min_depth_m": 7.53
+    },
+    {
+      "id": 73,
+      "image_id": 8,
+      "category_id": 24,
+      "bbox": [
+        565.0,
+        156.0,
+        15.0,
+        15.0
+      ],
+      "area": 225.0,
+      "iscrowd": 0,
+      "instance_name": "wet_floor_lobby",
+      "min_depth_m": 9.3
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="service_lift_T1">
+    <static>false</static>
+    <link name="shaft_base">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>5000.000</mass>
+        <inertia>
+          <ixx>808333.33333</ixx>
+          <iyy>809066.66667</iyy>
+          <izz>4066.66667</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="shaft_rear_col">
+        <pose>-1.18 0 1.35 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.14 2.05 2.70</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="shaft_rear_vis">
+        <pose>-1.18 0 1.35 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.14 2.05 2.70</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.62 0.65 0.69 1.0</ambient>
+          <diffuse>0.62 0.65 0.69 1.0</diffuse>
+          <pbr>
+            <metal>
+              <roughness>0.550</roughness>
+              <metalness>0.150</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="shaft_left_col">
+        <pose>0 0.98 1.35 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.40 0.14 2.70</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="shaft_left_vis">
+        <pose>0 0.98 1.35 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.40 0.14 2.70</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.62 0.65 0.69 1.0</ambient>
+          <diffuse>0.62 0.65 0.69 1.0</diffuse>
+          <pbr>
+            <metal>
+              <roughness>0.550</roughness>
+              <metalness>0.150</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="shaft_right_col">
+        <pose>0 -0.98 1.35 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.40 0.14 2.70</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="shaft_right_vis">
+        <pose>0 -0.98 1.35 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.40 0.14 2.70</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.62 0.65 0.69 1.0</ambient>
+          <diffuse>0.62 0.65 0.69 1.0</diffuse>
+          <pbr>
+            <metal>
+              <roughness>0.550</roughness>
+              <metalness>0.150</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="shaft_header_col">
+        <pose>1.08 0 2.42 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.18 2.05 0.56</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="shaft_header_vis">
+        <pose>1.08 0 2.42 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.18 2.05 0.56</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.62 0.65 0.69 1.0</ambient>
+          <diffuse>0.62 0.65 0.69 1.0</diffuse>
+          <pbr>
+            <metal>
+              <roughness>0.550</roughness>
+              <metalness>0.150</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="shaft_world_fix" type="fixed">
+      <parent>world</parent>
+      <child>shaft_base</child>
+    </joint>
+    <link name="cabin">
+      <pose>0 0 0 0 0 0</pose>
+      <inertial>
+        <mass>850.000</mass>
+        <inertia>
+          <ixx>690.09375</ixx>
+          <iyy>803.42708</iyy>
+          <izz>572.33333</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="cabin_floor_col">
+        <pose>0 0 -0.04 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.20 1.76 0.08</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.760</mu>
+              <mu2>0.760</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+      <collision name="cabin_back_wall_col">
+        <pose>-1.08 0 1.28 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.06 1.76 2.55</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="cabin_left_wall_col">
+        <pose>0 0.87 1.28 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.18 0.06 2.55</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="cabin_right_wall_col">
+        <pose>0 -0.87 1.28 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.18 0.06 2.55</size>
+          </box>
+        </geometry>
+      </collision>
+      <collision name="cabin_ceiling_col">
+        <pose>0 0 2.52 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>2.20 1.76 0.06</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cabin_modular_mesh">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>../../assets_library/architecture/service_lift_module/visual.obj</uri>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.60 0.64 0.68 1.0</ambient>
+          <diffuse>0.60 0.64 0.68 1.0</diffuse>
+          <pbr>
+            <metal>
+              <roughness>0.280</roughness>
+              <metalness>0.800</metalness>
+              <albedo_map>../../assets_library/materials_pbr_1k/lift_chequered_steel/albedo.png</albedo_map>
+              <roughness_map>../../assets_library/materials_pbr_1k/lift_chequered_steel/roughness.png</roughness_map>
+              <normal_map>../../assets_library/materials_pbr_1k/lift_chequered_steel/normal.png</normal_map>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+      <collision name="cabin_sill_mesh_ref">
+        <pose>1.09 0 -0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.04 1.15 0.04</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.760</mu>
+              <mu2>0.760</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <joint name="cabin_joint" type="prismatic">
+      <parent>shaft_base</parent>
+      <child>cabin</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-3.6</lower>
+          <upper>38.0</upper>
+          <effort>25000.0</effort>
+          <velocity>1.75</velocity>
+        </limit>
+        <dynamics>
+          <damping>120.0</damping>
+          <friction>15.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="cabin_door_l">
+      <pose>1.02 -0.28 1.08 0 0 0</pose>
+      <inertial>
+        <mass>32.000</mass>
+        <inertia>
+          <ixx>12.76267</ixx>
+          <iyy>11.98933</iyy>
+          <izz>0.78187</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="cabin_door_l_col">
+        <geometry>
+          <box>
+            <size>0.04 0.54 2.12</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cabin_door_l_vis">
+        <geometry>
+          <box>
+            <size>0.04 0.54 2.12</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.52 0.56 0.62 1.0</ambient>
+          <diffuse>0.52 0.56 0.62 1.0</diffuse>
+          <pbr>
+            <metal>
+              <roughness>0.260</roughness>
+              <metalness>0.820</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="cabin_door_l_joint" type="prismatic">
+      <parent>cabin</parent>
+      <child>cabin_door_l</child>
+      <axis>
+        <xyz>0 -1 0</xyz>
+        <limit>
+          <lower>0.0</lower>
+          <upper>0.55</upper>
+          <effort>400.0</effort>
+          <velocity>0.50</velocity>
+        </limit>
+        <dynamics>
+          <damping>12.0</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="cabin_door_r">
+      <pose>1.02 0.28 1.08 0 0 0</pose>
+      <inertial>
+        <mass>32.000</mass>
+        <inertia>
+          <ixx>12.76267</ixx>
+          <iyy>11.98933</iyy>
+          <izz>0.78187</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="cabin_door_r_col">
+        <geometry>
+          <box>
+            <size>0.04 0.54 2.12</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="cabin_door_r_vis">
+        <geometry>
+          <box>
+            <size>0.04 0.54 2.12</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.52 0.56 0.62 1.0</ambient>
+          <diffuse>0.52 0.56 0.62 1.0</diffuse>
+          <pbr>
+            <metal>
+              <roughness>0.260</roughness>
+              <metalness>0.820</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="cabin_door_r_joint" type="prismatic">
+      <parent>cabin</parent>
+      <child>cabin_door_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0.0</lower>
+          <upper>0.55</upper>
+          <effort>400.0</effort>
+          <velocity>0.50</velocity>
+        </limit>
+        <dynamics>
+          <damping>12.0</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="landing_door_l">
+      <pose>1.10 -0.28 1.08 0 0 0</pose>
+      <inertial>
+        <mass>32.000</mass>
+        <inertia>
+          <ixx>12.76267</ixx>
+          <iyy>11.98933</iyy>
+          <izz>0.78187</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="landing_door_l_col">
+        <geometry>
+          <box>
+            <size>0.04 0.54 2.12</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="landing_door_l_vis">
+        <geometry>
+          <box>
+            <size>0.04 0.54 2.12</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.58 0.62 0.68 1.0</ambient>
+          <diffuse>0.58 0.62 0.68 1.0</diffuse>
+          <pbr>
+            <metal>
+              <roughness>0.260</roughness>
+              <metalness>0.820</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="landing_door_l_joint" type="prismatic">
+      <parent>shaft_base</parent>
+      <child>landing_door_l</child>
+      <axis>
+        <xyz>0 -1 0</xyz>
+        <limit>
+          <lower>0.0</lower>
+          <upper>0.55</upper>
+          <effort>400.0</effort>
+          <velocity>0.50</velocity>
+        </limit>
+        <dynamics>
+          <damping>12.0</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="landing_door_r">
+      <pose>1.10 0.28 1.08 0 0 0</pose>
+      <inertial>
+        <mass>32.000</mass>
+        <inertia>
+          <ixx>12.76267</ixx>
+          <iyy>11.98933</iyy>
+          <izz>0.78187</izz>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyz>0</iyz>
+        </inertia>
+      </inertial>
+      <collision name="landing_door_r_col">
+        <geometry>
+          <box>
+            <size>0.04 0.54 2.12</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="landing_door_r_vis">
+        <geometry>
+          <box>
+            <size>0.04 0.54 2.12</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.58 0.62 0.68 1.0</ambient>
+          <diffuse>0.58 0.62 0.68 1.0</diffuse>
+          <pbr>
+            <metal>
+              <roughness>0.260</roughness>
+              <metalness>0.820</metalness>
+            </metal>
+          </pbr>
+        </material>
+      </visual>
+    </link>
+    <joint name="landing_door_r_joint" type="prismatic">
+      <parent>shaft_base</parent>
+      <child>landing_door_r</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>0.0</lower>
+          <upper>0.55</upper>
+          <effort>400.0</effort>
+          <velocity>0.50</velocity>
+        </limit>
+        <dynamics>
+          <damping>12.0</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <plugin filename="liblift.so" name="rmf_building_sim::LiftPlugin">
+      <lift_name>T1_service_lift</lift_name>
+      <floor name="B1" elevation="-3.6">
+        <door_pair cabin_door="T1_cabin_door" shaft_door="T1_b1_door" />
+      </floor>
+      <floor name="G" elevation="0.0">
+        <door_pair cabin_door="T1_cabin_door" shaft_door="T1_g_door" />
+      </floor>
+      <floor name="F12" elevation="38.0">
+        <door_pair cabin_door="T1_cabin_door" shaft_door="T1_f12_door" />
+      </floor>
+      <initial_floor>F12</initial_floor>
+      <v_max_cabin>1.75</v_max_cabin>
+      <a_max_cabin>0.80</a_max_cabin>
+      <a_nom_cabin>0.60</a_nom_cabin>
+      <dx_min_cabin>0.005</dx_min_cabin>
+      <f_max_cabin>25000.0</f_max_cabin>
+      <cabin_joint_name>cabin_joint</cabin_joint_name>
+      <collision_mesh_uri>../../assets_library/architecture/service_lift_module/collision.obj</collision_mesh_uri>
+    </plugin>
+    <plugin filename="libdoor.so" name="rmf_building_sim::DoorPlugin">
+      <v_max_door>0.45</v_max_door>
+      <a_max_door>0.60</a_max_door>
+      <a_nom_door>0.40</a_nom_door>
+      <dx_min_door>0.005</dx_min_door>
+      <f_max_door>400.0</f_max_door>
+      <door name="T1_cabin_door" type="DoubleSlidingDoor" left_joint_name="cabin_door_l_joint" right_joint_name="cabin_door_r_joint" />
+    </plugin>
+    <plugin filename="libdoor.so" name="rmf_building_sim::DoorPlugin">
+      <v_max_door>0.45</v_max_door>
+      <a_max_door>0.60</a_max_door>
+      <a_nom_door>0.40</a_nom_door>
+      <dx_min_door>0.005</dx_min_door>
+      <f_max_door>400.0</f_max_door>
+      <door name="T1_f12_door" type="DoubleSlidingDoor" left_joint_name="landing_door_l_joint" right_joint_name="landing_door_r_joint" />
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cabin_joint</joint_name>
+      <topic>/service_lift_T1/cabin_cmd_z</topic>
+      <p_gain>15000.0</p_gain>
+      <i_gain>10.0</i_gain>
+      <d_gain>2500.0</d_gain>
+      <initial_position>0.0</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cabin_door_l_joint</joint_name>
+      <topic>/service_lift_T1/cabin_door_l_cmd</topic>
+      <p_gain>250.0</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>40.0</d_gain>
+      <initial_position>0.48</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>cabin_door_r_joint</joint_name>
+      <topic>/service_lift_T1/cabin_door_r_cmd</topic>
+      <p_gain>250.0</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>40.0</d_gain>
+      <initial_position>0.48</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>landing_door_l_joint</joint_name>
+      <topic>/service_lift_T1/landing_door_l_cmd</topic>
+      <p_gain>250.0</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>40.0</d_gain>
+      <initial_position>0.48</initial_position>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>landing_door_r_joint</joint_name>
+      <topic>/service_lift_T1/landing_door_r_cmd</topic>
+      <p_gain>250.0</p_gain>
+      <i_gain>0.5</i_gain>
+      <d_gain>40.0</d_gain>
+      <initial_position>0.48</initial_position>
+    </plugin>
+  </model>
+</sdf>

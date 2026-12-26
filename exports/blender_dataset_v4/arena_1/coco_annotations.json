@@ -1,0 +1,1294 @@
+{
+  "info": {
+    "description": "DeccanHeights_Sim v4 Blender 4.x Synthetic Dataset (arena_1_lift_f12)",
+    "version": "4.0",
+    "engine": "CYCLES",
+    "arena": "arena_1_lift_f12"
+  },
+  "licenses": [
+    {
+      "id": 1,
+      "name": "DeccanHeights_Sim Research"
+    }
+  ],
+  "categories": [
+    {
+      "id": 0,
+      "name": "pillar",
+      "supercategory": "structure"
+    },
+    {
+      "id": 1,
+      "name": "car",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 2,
+      "name": "scooter",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 3,
+      "name": "auto_rickshaw",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 4,
+      "name": "water_tanker",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 5,
+      "name": "speed_breaker",
+      "supercategory": "road_feature"
+    },
+    {
+      "id": 6,
+      "name": "glass_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 7,
+      "name": "puddle",
+      "supercategory": "weather_hazard"
+    },
+    {
+      "id": 8,
+      "name": "smart_locker",
+      "supercategory": "delivery_infra"
+    },
+    {
+      "id": 9,
+      "name": "human_adult",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 10,
+      "name": "human_child",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 11,
+      "name": "human_toddler",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 12,
+      "name": "human_elderly",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 13,
+      "name": "dog",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 14,
+      "name": "cat",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 15,
+      "name": "pet_leash_pair",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 16,
+      "name": "shoe_rack",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 17,
+      "name": "loose_footwear",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 18,
+      "name": "potted_plant",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 19,
+      "name": "rangoli_nogo",
+      "supercategory": "cultural_nogo"
+    },
+    {
+      "id": 20,
+      "name": "safety_grill_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 21,
+      "name": "fire_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 22,
+      "name": "lift_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 23,
+      "name": "barricade",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 24,
+      "name": "caution_cone",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 25,
+      "name": "water_hose_or_cable",
+      "supercategory": "ground_hazard"
+    },
+    {
+      "id": 26,
+      "name": "bicycle_or_stroller",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 27,
+      "name": "service_cart_or_bin",
+      "supercategory": "service_prop"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "images/frame_0000.png",
+      "depth_file": "depth/frame_0000_depth.png",
+      "semantic_file": "semantic/frame_0000_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "hyderabad_noon",
+        "floor_roughness": 0.161,
+        "waypoint_tag": "lift_exit_0deg",
+        "cam_pos": [
+          -2.78,
+          0.07,
+          0.864
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "file_name": "images/frame_0001.png",
+      "depth_file": "depth/frame_0001_depth.png",
+      "semantic_file": "semantic/frame_0001_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "sunset_glare",
+        "floor_roughness": 0.056,
+        "waypoint_tag": "lift_lobby_to_corridor",
+        "cam_pos": [
+          -0.911,
+          0.026,
+          0.889
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "file_name": "images/frame_0002.png",
+      "depth_file": "depth/frame_0002_depth.png",
+      "semantic_file": "semantic/frame_0002_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "monsoon_overcast",
+        "floor_roughness": 0.067,
+        "waypoint_tag": "shoe_rack_and_chappals",
+        "cam_pos": [
+          1.906,
+          -0.051,
+          0.871
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "file_name": "images/frame_0003.png",
+      "depth_file": "depth/frame_0003_depth.png",
+      "semantic_file": "semantic/frame_0003_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "night_patrol",
+        "floor_roughness": 0.479,
+        "waypoint_tag": "saree_resident_and_tricycle",
+        "cam_pos": [
+          4.739,
+          0.092,
+          0.873
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "file_name": "images/frame_0004.png",
+      "depth_file": "depth/frame_0004_depth.png",
+      "semantic_file": "semantic/frame_0004_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "night_patrol",
+        "floor_roughness": 0.494,
+        "waypoint_tag": "flat_1204_rangoli_avoidance",
+        "cam_pos": [
+          7.101,
+          0.358,
+          0.861
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "file_name": "images/frame_0005.png",
+      "depth_file": "depth/frame_0005_depth.png",
+      "semantic_file": "semantic/frame_0005_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "monsoon_overcast",
+        "floor_roughness": 0.128,
+        "waypoint_tag": "mop_cart_slalom",
+        "cam_pos": [
+          10.301,
+          -0.145,
+          0.892
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "file_name": "images/frame_0006.png",
+      "depth_file": "depth/frame_0006_depth.png",
+      "semantic_file": "semantic/frame_0006_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "sunset_glare",
+        "floor_roughness": 0.329,
+        "waypoint_tag": "flat_1205_outward_grill_hazard",
+        "cam_pos": [
+          13.353,
+          -0.266,
+          0.888
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "file_name": "images/frame_0007.png",
+      "depth_file": "depth/frame_0007_depth.png",
+      "semantic_file": "semantic/frame_0007_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "hyderabad_noon",
+        "floor_roughness": 0.318,
+        "waypoint_tag": "darting_child_ahead",
+        "cam_pos": [
+          16.569,
+          0.083,
+          0.875
+        ]
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 22,
+      "bbox": [
+        0.0,
+        0.0,
+        640.0,
+        360.0
+      ],
+      "area": 230400.0,
+      "iscrowd": 0,
+      "instance_name": "service_lift_T1",
+      "min_depth_m": 0.09
+    },
+    {
+      "id": 2,
+      "image_id": 2,
+      "category_id": 17,
+      "bbox": [
+        350.0,
+        194.0,
+        19.0,
+        7.0
+      ],
+      "area": 133.0,
+      "iscrowd": 0,
+      "instance_name": "chappals_1202",
+      "min_depth_m": 3.84
+    },
+    {
+      "id": 3,
+      "image_id": 2,
+      "category_id": 16,
+      "bbox": [
+        314.0,
+        164.0,
+        8.0,
+        12.0
+      ],
+      "area": 96.0,
+      "iscrowd": 0,
+      "instance_name": "delivery_boxes_1203",
+      "min_depth_m": 8.66
+    },
+    {
+      "id": 4,
+      "image_id": 2,
+      "category_id": 20,
+      "bbox": [
+        276.0,
+        68.0,
+        20.0,
+        120.0
+      ],
+      "area": 2400.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1201_door",
+      "min_depth_m": 3.26
+    },
+    {
+      "id": 5,
+      "image_id": 2,
+      "category_id": 20,
+      "bbox": [
+        377.0,
+        61.0,
+        18.0,
+        147.0
+      ],
+      "area": 2646.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1202_door",
+      "min_depth_m": 3.14
+    },
+    {
+      "id": 6,
+      "image_id": 2,
+      "category_id": 20,
+      "bbox": [
+        316.0,
+        134.0,
+        11.0,
+        31.0
+      ],
+      "area": 341.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1205_door_open",
+      "min_depth_m": 15.15
+    },
+    {
+      "id": 7,
+      "image_id": 2,
+      "category_id": 26,
+      "bbox": [
+        341.0,
+        158.0,
+        22.0,
+        24.0
+      ],
+      "area": 528.0,
+      "iscrowd": 0,
+      "instance_name": "kids_tricycle_1202",
+      "min_depth_m": 6.49
+    },
+    {
+      "id": 8,
+      "image_id": 2,
+      "category_id": 9,
+      "bbox": [
+        321.0,
+        128.0,
+        16.0,
+        56.0
+      ],
+      "area": 896.0,
+      "iscrowd": 0,
+      "instance_name": "resident_saree_f12",
+      "min_depth_m": 6.08
+    },
+    {
+      "id": 9,
+      "image_id": 2,
+      "category_id": 16,
+      "bbox": [
+        248.0,
+        151.0,
+        49.0,
+        90.0
+      ],
+      "area": 4410.0,
+      "iscrowd": 0,
+      "instance_name": "shoe_rack_1201",
+      "min_depth_m": 2.12
+    },
+    {
+      "id": 10,
+      "image_id": 2,
+      "category_id": 18,
+      "bbox": [
+        298.0,
+        157.0,
+        18.0,
+        35.0
+      ],
+      "area": 630.0,
+      "iscrowd": 0,
+      "instance_name": "tulsi_plant_1201",
+      "min_depth_m": 4.88
+    },
+    {
+      "id": 11,
+      "image_id": 3,
+      "category_id": 17,
+      "bbox": [
+        384.07,
+        259.57,
+        124.88,
+        88.39
+      ],
+      "area": 11038.78,
+      "iscrowd": 0,
+      "instance_name": "chappals_1202",
+      "min_depth_m": 0.98
+    },
+    {
+      "id": 12,
+      "image_id": 3,
+      "category_id": 16,
+      "bbox": [
+        336.0,
+        166.0,
+        11.0,
+        17.0
+      ],
+      "area": 187.0,
+      "iscrowd": 0,
+      "instance_name": "delivery_boxes_1203",
+      "min_depth_m": 5.97
+    },
+    {
+      "id": 13,
+      "image_id": 3,
+      "category_id": 20,
+      "bbox": [
+        52.0,
+        0.0,
+        201.0,
+        360.0
+      ],
+      "area": 72360.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1201_door",
+      "min_depth_m": 0.55
+    },
+    {
+      "id": 14,
+      "image_id": 3,
+      "category_id": 20,
+      "bbox": [
+        465.0,
+        0.0,
+        140.0,
+        344.0
+      ],
+      "area": 48160.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1202_door",
+      "min_depth_m": 0.22
+    },
+    {
+      "id": 15,
+      "image_id": 3,
+      "category_id": 20,
+      "bbox": [
+        325.0,
+        106.54,
+        11.23,
+        74.57
+      ],
+      "area": 837.12,
+      "iscrowd": 0,
+      "instance_name": "flat_1203_door",
+      "min_depth_m": 6.4
+    },
+    {
+      "id": 16,
+      "image_id": 3,
+      "category_id": 20,
+      "bbox": [
+        383.92,
+        103.26,
+        13.45,
+        78.56
+      ],
+      "area": 1056.78,
+      "iscrowd": 0,
+      "instance_name": "flat_1204_door_target",
+      "min_depth_m": 6.08
+    },
+    {
+      "id": 17,
+      "image_id": 3,
+      "category_id": 20,
+      "bbox": [
+        339.89,
+        127.9,
+        11.84,
+        39.27
+      ],
+      "area": 465.15,
+      "iscrowd": 0,
+      "instance_name": "flat_1205_door_open",
+      "min_depth_m": 12.26
+    },
+    {
+      "id": 18,
+      "image_id": 3,
+      "category_id": 20,
+      "bbox": [
+        367.0,
+        134.0,
+        10.0,
+        16.0
+      ],
+      "area": 160.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1208_door_open",
+      "min_depth_m": 17.78
+    },
+    {
+      "id": 19,
+      "image_id": 3,
+      "category_id": 26,
+      "bbox": [
+        369.0,
+        160.0,
+        38.0,
+        39.0
+      ],
+      "area": 1482.0,
+      "iscrowd": 0,
+      "instance_name": "kids_tricycle_1202",
+      "min_depth_m": 3.77
+    },
+    {
+      "id": 20,
+      "image_id": 3,
+      "category_id": 27,
+      "bbox": [
+        339.0,
+        151.0,
+        14.0,
+        21.0
+      ],
+      "area": 294.0,
+      "iscrowd": 0,
+      "instance_name": "mop_cart_corridor",
+      "min_depth_m": 9.1
+    },
+    {
+      "id": 21,
+      "image_id": 3,
+      "category_id": 9,
+      "bbox": [
+        309.0,
+        106.0,
+        28.0,
+        99.0
+      ],
+      "area": 2772.0,
+      "iscrowd": 0,
+      "instance_name": "resident_saree_f12",
+      "min_depth_m": 3.41
+    },
+    {
+      "id": 22,
+      "image_id": 3,
+      "category_id": 16,
+      "bbox": [
+        371.0,
+        150.0,
+        8.0,
+        18.0
+      ],
+      "area": 144.0,
+      "iscrowd": 0,
+      "instance_name": "shoe_rack_1206",
+      "min_depth_m": 10.68
+    },
+    {
+      "id": 23,
+      "image_id": 3,
+      "category_id": 18,
+      "bbox": [
+        276.0,
+        158.0,
+        40.0,
+        78.0
+      ],
+      "area": 3120.0,
+      "iscrowd": 0,
+      "instance_name": "tulsi_plant_1201",
+      "min_depth_m": 1.95
+    },
+    {
+      "id": 24,
+      "image_id": 4,
+      "category_id": 20,
+      "bbox": [
+        351.0,
+        60.0,
+        21.0,
+        132.0
+      ],
+      "area": 2772.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1204_door_target",
+      "min_depth_m": 3.5
+    },
+    {
+      "id": 25,
+      "image_id": 4,
+      "category_id": 20,
+      "bbox": [
+        288.26,
+        110.37,
+        12.31,
+        51.6
+      ],
+      "area": 634.94,
+      "iscrowd": 0,
+      "instance_name": "flat_1205_door_open",
+      "min_depth_m": 9.34
+    },
+    {
+      "id": 26,
+      "image_id": 4,
+      "category_id": 20,
+      "bbox": [
+        319.0,
+        123.0,
+        12.0,
+        31.0
+      ],
+      "area": 372.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1208_door_open",
+      "min_depth_m": 15.32
+    },
+    {
+      "id": 27,
+      "image_id": 4,
+      "category_id": 26,
+      "bbox": [
+        368.0,
+        174.0,
+        121.0,
+        122.0
+      ],
+      "area": 14762.0,
+      "iscrowd": 0,
+      "instance_name": "kids_tricycle_1202",
+      "min_depth_m": 1.06
+    },
+    {
+      "id": 28,
+      "image_id": 4,
+      "category_id": 27,
+      "bbox": [
+        296.0,
+        141.0,
+        9.0,
+        29.0
+      ],
+      "area": 261.0,
+      "iscrowd": 0,
+      "instance_name": "mop_cart_corridor",
+      "min_depth_m": 6.47
+    },
+    {
+      "id": 29,
+      "image_id": 4,
+      "category_id": 9,
+      "bbox": [
+        45.0,
+        0.0,
+        260.0,
+        360.0
+      ],
+      "area": 93600.0,
+      "iscrowd": 0,
+      "instance_name": "resident_saree_f12",
+      "min_depth_m": 0.17
+    },
+    {
+      "id": 30,
+      "image_id": 4,
+      "category_id": 16,
+      "bbox": [
+        326.0,
+        141.0,
+        11.0,
+        24.0
+      ],
+      "area": 264.0,
+      "iscrowd": 0,
+      "instance_name": "shoe_rack_1206",
+      "min_depth_m": 8.08
+    },
+    {
+      "id": 31,
+      "image_id": 5,
+      "category_id": 16,
+      "bbox": [
+        133.0,
+        239.0,
+        138.0,
+        121.0
+      ],
+      "area": 16698.0,
+      "iscrowd": 0,
+      "instance_name": "delivery_boxes_1203",
+      "min_depth_m": 0.63
+    },
+    {
+      "id": 32,
+      "image_id": 5,
+      "category_id": 21,
+      "bbox": [
+        289.0,
+        137.0,
+        10.0,
+        12.0
+      ],
+      "area": 120.0,
+      "iscrowd": 0,
+      "instance_name": "fire_hose_east_end",
+      "min_depth_m": 16.18
+    },
+    {
+      "id": 33,
+      "image_id": 5,
+      "category_id": 20,
+      "bbox": [
+        194.0,
+        0.0,
+        52.0,
+        244.0
+      ],
+      "area": 12688.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1203_door",
+      "min_depth_m": 1.1
+    },
+    {
+      "id": 34,
+      "image_id": 5,
+      "category_id": 20,
+      "bbox": [
+        389.0,
+        0.0,
+        97.0,
+        268.0
+      ],
+      "area": 25996.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1204_door_target",
+      "min_depth_m": 1.34
+    },
+    {
+      "id": 35,
+      "image_id": 5,
+      "category_id": 20,
+      "bbox": [
+        273.0,
+        108.0,
+        10.0,
+        66.0
+      ],
+      "area": 660.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1205_door_open",
+      "min_depth_m": 6.99
+    },
+    {
+      "id": 36,
+      "image_id": 5,
+      "category_id": 20,
+      "bbox": [
+        319.41,
+        110.76,
+        11.77,
+        66.14
+      ],
+      "area": 778.15,
+      "iscrowd": 0,
+      "instance_name": "flat_1206_door",
+      "min_depth_m": 7.24
+    },
+    {
+      "id": 37,
+      "image_id": 5,
+      "category_id": 20,
+      "bbox": [
+        302.66,
+        128.52,
+        13.15,
+        36.72
+      ],
+      "area": 483.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1208_door_open",
+      "min_depth_m": 13.13
+    },
+    {
+      "id": 38,
+      "image_id": 5,
+      "category_id": 27,
+      "bbox": [
+        271.0,
+        145.0,
+        29.0,
+        49.0
+      ],
+      "area": 1421.0,
+      "iscrowd": 0,
+      "instance_name": "mop_cart_corridor",
+      "min_depth_m": 4.06
+    },
+    {
+      "id": 39,
+      "image_id": 5,
+      "category_id": 16,
+      "bbox": [
+        319.0,
+        149.0,
+        15.0,
+        33.0
+      ],
+      "area": 495.0,
+      "iscrowd": 0,
+      "instance_name": "shoe_rack_1206",
+      "min_depth_m": 5.85
+    },
+    {
+      "id": 40,
+      "image_id": 5,
+      "category_id": 18,
+      "bbox": [
+        302.27,
+        151.32,
+        10.66,
+        15.15
+      ],
+      "area": 161.44,
+      "iscrowd": 0,
+      "instance_name": "tulsi_plant_1208",
+      "min_depth_m": 12.22
+    },
+    {
+      "id": 41,
+      "image_id": 6,
+      "category_id": 10,
+      "bbox": [
+        349.0,
+        145.0,
+        15.0,
+        40.0
+      ],
+      "area": 600.0,
+      "iscrowd": 0,
+      "instance_name": "child_7yr_f12",
+      "min_depth_m": 6.46
+    },
+    {
+      "id": 42,
+      "image_id": 6,
+      "category_id": 16,
+      "bbox": [
+        323.0,
+        165.0,
+        12.0,
+        11.0
+      ],
+      "area": 132.0,
+      "iscrowd": 0,
+      "instance_name": "delivery_boxes_1207",
+      "min_depth_m": 9.55
+    },
+    {
+      "id": 43,
+      "image_id": 6,
+      "category_id": 21,
+      "bbox": [
+        338.0,
+        140.0,
+        13.0,
+        16.0
+      ],
+      "area": 208.0,
+      "iscrowd": 0,
+      "instance_name": "fire_hose_east_end",
+      "min_depth_m": 13.1
+    },
+    {
+      "id": 44,
+      "image_id": 6,
+      "category_id": 20,
+      "bbox": [
+        293.0,
+        85.0,
+        26.0,
+        114.0
+      ],
+      "area": 2964.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1205_door_open",
+      "min_depth_m": 4.09
+    },
+    {
+      "id": 45,
+      "image_id": 6,
+      "category_id": 20,
+      "bbox": [
+        377.0,
+        84.0,
+        14.0,
+        72.0
+      ],
+      "area": 1008.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1206_door",
+      "min_depth_m": 3.89
+    },
+    {
+      "id": 46,
+      "image_id": 6,
+      "category_id": 20,
+      "bbox": [
+        353.0,
+        128.0,
+        11.0,
+        48.0
+      ],
+      "area": 528.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1208_door_open",
+      "min_depth_m": 9.81
+    },
+    {
+      "id": 47,
+      "image_id": 6,
+      "category_id": 27,
+      "bbox": [
+        143.0,
+        143.0,
+        154.0,
+        171.0
+      ],
+      "area": 26334.0,
+      "iscrowd": 0,
+      "instance_name": "mop_cart_corridor",
+      "min_depth_m": 1.01
+    },
+    {
+      "id": 48,
+      "image_id": 6,
+      "category_id": 16,
+      "bbox": [
+        367.0,
+        154.0,
+        42.0,
+        75.0
+      ],
+      "area": 3150.0,
+      "iscrowd": 0,
+      "instance_name": "shoe_rack_1206",
+      "min_depth_m": 2.58
+    },
+    {
+      "id": 49,
+      "image_id": 6,
+      "category_id": 18,
+      "bbox": [
+        355.0,
+        158.0,
+        9.0,
+        19.0
+      ],
+      "area": 171.0,
+      "iscrowd": 0,
+      "instance_name": "tulsi_plant_1208",
+      "min_depth_m": 8.88
+    },
+    {
+      "id": 50,
+      "image_id": 7,
+      "category_id": 17,
+      "bbox": [
+        281.25,
+        198.05,
+        32.41,
+        8.7
+      ],
+      "area": 282.04,
+      "iscrowd": 0,
+      "instance_name": "chappals_1207",
+      "min_depth_m": 4.82
+    },
+    {
+      "id": 51,
+      "image_id": 7,
+      "category_id": 10,
+      "bbox": [
+        314.0,
+        146.0,
+        27.0,
+        73.0
+      ],
+      "area": 1971.0,
+      "iscrowd": 0,
+      "instance_name": "child_7yr_f12",
+      "min_depth_m": 3.47
+    },
+    {
+      "id": 52,
+      "image_id": 7,
+      "category_id": 16,
+      "bbox": [
+        293.0,
+        179.0,
+        13.0,
+        15.0
+      ],
+      "area": 195.0,
+      "iscrowd": 0,
+      "instance_name": "delivery_boxes_1207",
+      "min_depth_m": 6.63
+    },
+    {
+      "id": 53,
+      "image_id": 7,
+      "category_id": 21,
+      "bbox": [
+        318.0,
+        146.0,
+        16.0,
+        19.0
+      ],
+      "area": 304.0,
+      "iscrowd": 0,
+      "instance_name": "fire_hose_east_end",
+      "min_depth_m": 10.25
+    },
+    {
+      "id": 54,
+      "image_id": 7,
+      "category_id": 20,
+      "bbox": [
+        112.0,
+        0.0,
+        110.0,
+        317.0
+      ],
+      "area": 34870.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1205_door_open",
+      "min_depth_m": 1.09
+    },
+    {
+      "id": 55,
+      "image_id": 7,
+      "category_id": 20,
+      "bbox": [
+        382.0,
+        0.0,
+        80.0,
+        335.0
+      ],
+      "area": 26800.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1206_door",
+      "min_depth_m": 1.0
+    },
+    {
+      "id": 56,
+      "image_id": 7,
+      "category_id": 20,
+      "bbox": [
+        291.38,
+        125.29,
+        10.93,
+        67.79
+      ],
+      "area": 740.69,
+      "iscrowd": 0,
+      "instance_name": "flat_1207_door",
+      "min_depth_m": 7.07
+    },
+    {
+      "id": 57,
+      "image_id": 7,
+      "category_id": 20,
+      "bbox": [
+        337.0,
+        126.0,
+        14.0,
+        65.0
+      ],
+      "area": 910.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1208_door_open",
+      "min_depth_m": 6.98
+    },
+    {
+      "id": 58,
+      "image_id": 7,
+      "category_id": 16,
+      "bbox": [
+        435.0,
+        152.0,
+        205.0,
+        208.0
+      ],
+      "area": 42640.0,
+      "iscrowd": 0,
+      "instance_name": "shoe_rack_1206",
+      "min_depth_m": 0.11
+    },
+    {
+      "id": 59,
+      "image_id": 7,
+      "category_id": 18,
+      "bbox": [
+        340.0,
+        169.0,
+        12.0,
+        28.0
+      ],
+      "area": 336.0,
+      "iscrowd": 0,
+      "instance_name": "tulsi_plant_1208",
+      "min_depth_m": 6.02
+    },
+    {
+      "id": 60,
+      "image_id": 8,
+      "category_id": 17,
+      "bbox": [
+        254.0,
+        233.0,
+        39.0,
+        23.0
+      ],
+      "area": 897.0,
+      "iscrowd": 0,
+      "instance_name": "chappals_1207",
+      "min_depth_m": 1.7
+    },
+    {
+      "id": 61,
+      "image_id": 8,
+      "category_id": 10,
+      "bbox": [
+        428.0,
+        13.0,
+        177.0,
+        347.0
+      ],
+      "area": 61419.0,
+      "iscrowd": 0,
+      "instance_name": "child_7yr_f12",
+      "min_depth_m": 0.37
+    },
+    {
+      "id": 62,
+      "image_id": 8,
+      "category_id": 16,
+      "bbox": [
+        264.0,
+        178.0,
+        34.0,
+        31.0
+      ],
+      "area": 1054.0,
+      "iscrowd": 0,
+      "instance_name": "delivery_boxes_1207",
+      "min_depth_m": 3.33
+    },
+    {
+      "id": 63,
+      "image_id": 8,
+      "category_id": 21,
+      "bbox": [
+        304.0,
+        123.0,
+        24.0,
+        29.0
+      ],
+      "area": 696.0,
+      "iscrowd": 0,
+      "instance_name": "fire_hose_east_end",
+      "min_depth_m": 6.96
+    },
+    {
+      "id": 64,
+      "image_id": 8,
+      "category_id": 20,
+      "bbox": [
+        267.0,
+        75.0,
+        14.0,
+        105.0
+      ],
+      "area": 1470.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1207_door",
+      "min_depth_m": 3.7
+    },
+    {
+      "id": 65,
+      "image_id": 8,
+      "category_id": 20,
+      "bbox": [
+        340.0,
+        76.0,
+        30.0,
+        119.0
+      ],
+      "area": 3570.0,
+      "iscrowd": 0,
+      "instance_name": "flat_1208_door_open",
+      "min_depth_m": 3.75
+    },
+    {
+      "id": 66,
+      "image_id": 8,
+      "category_id": 18,
+      "bbox": [
+        351.0,
+        157.0,
+        31.0,
+        56.0
+      ],
+      "area": 1736.0,
+      "iscrowd": 0,
+      "instance_name": "tulsi_plant_1208",
+      "min_depth_m": 2.85
+    }
+  ]
+}

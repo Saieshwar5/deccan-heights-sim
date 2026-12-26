@@ -1,0 +1,31 @@
+{
+  "id": "lobby_glass_entrance",
+  "category": "architecture",
+  "dims_m": [
+    4.5,
+    4.0,
+    3.6
+  ],
+  "actual_bbox_m": [
+    4.5,
+    4.0,
+    3.6
+  ],
+  "semantic_id": 6,
+  "semantic_name": "glass_door",
+  "triangle_count": 800,
+  "collision_triangle_count": 72,
+  "vertex_count": 1094,
+  "movable_parts": [
+    "glass_leaf_l",
+    "glass_leaf_r"
+  ],
+  "traps": [
+    "transparent_glass",
+    "mirror_granite",
+    "coir_mat_lip"
+  ],
+  "friction": 0.58,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

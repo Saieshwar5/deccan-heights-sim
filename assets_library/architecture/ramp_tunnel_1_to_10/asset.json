@@ -1,0 +1,28 @@
+{
+  "id": "ramp_tunnel_1_to_10",
+  "category": "architecture",
+  "dims_m": [
+    18.0,
+    6.0,
+    3.8
+  ],
+  "actual_bbox_m": [
+    18.0,
+    6.0,
+    3.8
+  ],
+  "semantic_id": -1,
+  "semantic_name": "structural_background",
+  "triangle_count": 1776,
+  "collision_triangle_count": 56,
+  "vertex_count": 3006,
+  "movable_parts": [],
+  "traps": [
+    "hdr_100k_to_150_lux",
+    "rainwater_grate",
+    "blind_curve"
+  ],
+  "friction": 0.86,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

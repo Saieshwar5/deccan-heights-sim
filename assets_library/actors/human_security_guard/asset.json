@@ -1,0 +1,28 @@
+{
+  "id": "human_security_guard",
+  "category": "actors",
+  "dims_m": [
+    0.52,
+    0.42,
+    1.75
+  ],
+  "actual_bbox_m": [
+    0.50147,
+    0.42,
+    1.75403
+  ],
+  "semantic_id": 9,
+  "semantic_name": "human_adult",
+  "triangle_count": 1920,
+  "collision_triangle_count": 40,
+  "vertex_count": 1418,
+  "movable_parts": [
+    "arm_r"
+  ],
+  "traps": [
+    "hand_stop_gesture"
+  ],
+  "friction": 0.65,
+  "mass_kg": 75.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

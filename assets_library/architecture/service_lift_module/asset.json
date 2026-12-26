@@ -1,0 +1,34 @@
+{
+  "id": "service_lift_module",
+  "category": "architecture",
+  "dims_m": [
+    2.2,
+    1.8,
+    2.55
+  ],
+  "actual_bbox_m": [
+    2.22,
+    1.8,
+    2.55
+  ],
+  "semantic_id": 22,
+  "semantic_name": "lift_door",
+  "triangle_count": 1044,
+  "collision_triangle_count": 60,
+  "vertex_count": 1898,
+  "movable_parts": [
+    "cabin",
+    "cabin_door_l",
+    "cabin_door_r",
+    "landing_door_l",
+    "landing_door_r"
+  ],
+  "traps": [
+    "mirror_reflection",
+    "metal_sill_gap_2cm",
+    "plywood_variant"
+  ],
+  "friction": 0.72,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

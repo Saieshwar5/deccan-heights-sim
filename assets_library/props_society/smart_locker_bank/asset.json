@@ -1,0 +1,26 @@
+{
+  "id": "smart_locker_bank",
+  "category": "props_society",
+  "dims_m": [
+    0.68,
+    2.4,
+    1.98
+  ],
+  "actual_bbox_m": [
+    0.692,
+    2.4,
+    1.98
+  ],
+  "semantic_id": 8,
+  "semantic_name": "smart_locker",
+  "triangle_count": 482,
+  "collision_triangle_count": 12,
+  "vertex_count": 964,
+  "movable_parts": [],
+  "traps": [
+    "visual_docking_target"
+  ],
+  "friction": 0.78,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

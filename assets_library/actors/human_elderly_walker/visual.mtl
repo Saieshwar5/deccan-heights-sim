@@ -1,0 +1,57 @@
+# Material library for human_elderly_walker
+
+newmtl aluminum
+Ka 0.1900 0.1950 0.2025
+Kd 0.7600 0.7800 0.8100
+Ks 0.7500 0.7500 0.7800
+Ns 130.00
+d 1.0000
+illum 2
+
+newmtl cloth_kurta
+Ka 0.2150 0.2025 0.1750
+Kd 0.8600 0.8100 0.7000
+Ks 0.0800 0.0800 0.0800
+Ns 12.00
+d 1.0000
+illum 2
+
+newmtl hair_grey
+Ka 0.1850 0.1875 0.1925
+Kd 0.7400 0.7500 0.7700
+Ks 0.1600 0.1600 0.1600
+Ns 24.00
+d 1.0000
+illum 2
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl skin_indian_1
+Ka 0.1700 0.1175 0.0850
+Kd 0.6800 0.4700 0.3400
+Ks 0.1400 0.1200 0.1000
+Ns 22.00
+d 1.0000
+illum 2
+
+newmtl trouser_khaki
+Ka 0.1400 0.1250 0.1000
+Kd 0.5600 0.5000 0.4000
+Ks 0.0600 0.0600 0.0600
+Ns 12.00
+d 1.0000
+illum 2
+
+newmtl wood_dark
+Ka 0.0700 0.0400 0.0225
+Kd 0.2800 0.1600 0.0900
+Ks 0.2200 0.1800 0.1400
+Ns 38.00
+d 1.0000
+illum 2

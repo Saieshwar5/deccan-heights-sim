@@ -1,0 +1,26 @@
+{
+  "id": "ev_wallbox_and_cable",
+  "category": "props_society",
+  "dims_m": [
+    1.6,
+    0.5,
+    1.4
+  ],
+  "actual_bbox_m": [
+    1.62,
+    0.48409,
+    1.4
+  ],
+  "semantic_id": 25,
+  "semantic_name": "water_hose_or_cable",
+  "triangle_count": 320,
+  "collision_triangle_count": 24,
+  "vertex_count": 366,
+  "movable_parts": [],
+  "traps": [
+    "floor_cable_hazard"
+  ],
+  "friction": 0.78,
+  "mass_kg": 14.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

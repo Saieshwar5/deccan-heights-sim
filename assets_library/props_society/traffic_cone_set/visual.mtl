@@ -1,0 +1,25 @@
+# Material library for traffic_cone_set
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl safety_orange
+Ka 0.2450 0.0900 0.0150
+Kd 0.9800 0.3600 0.0600
+Ks 0.4000 0.3500 0.3000
+Ns 70.00
+d 1.0000
+illum 2
+
+newmtl white_paint
+Ka 0.2350 0.2375 0.2400
+Kd 0.9400 0.9500 0.9600
+Ks 0.3500 0.3500 0.3500
+Ns 76.00
+d 1.0000
+illum 2

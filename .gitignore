@@ -3,8 +3,16 @@ __pycache__/
 *.py[cod]
 *$py.class
 .venv/
+.venv_gpu/
 venv/
+tools/blender/
 *.egg-info/
+runs/
+training/runs_vision/
+training/checkpoints/yolo11n_base.pt
+training/checkpoints/hydbot_vision_best.onnx
+exports/yolo_dataset_28cls/
+*.blend1
 
 # ROS 2 build artifacts (user builds locally with colcon)
 exports/ros2_ws/build/

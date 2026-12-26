@@ -1,0 +1,49 @@
+# Material library for wheeled_waste_bin
+
+newmtl bin_green
+Ka 0.0250 0.1200 0.0600
+Kd 0.1000 0.4800 0.2400
+Ks 0.3200 0.3400 0.3200
+Ns 56.00
+d 1.0000
+illum 2
+
+newmtl metal_dark
+Ka 0.0450 0.0475 0.0525
+Kd 0.1800 0.1900 0.2100
+Ks 0.4500 0.4500 0.4800
+Ns 80.00
+d 1.0000
+illum 2
+
+newmtl plastic_grey
+Ka 0.1150 0.1225 0.1325
+Kd 0.4600 0.4900 0.5300
+Ks 0.2400 0.2400 0.2600
+Ns 40.00
+d 1.0000
+illum 2
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl steel_brushed
+Ka 0.1700 0.1775 0.1875
+Kd 0.6800 0.7100 0.7500
+Ks 0.7800 0.7800 0.8200
+Ns 140.00
+d 1.0000
+illum 2
+
+newmtl white_paint
+Ka 0.2350 0.2375 0.2400
+Kd 0.9400 0.9500 0.9600
+Ks 0.3500 0.3500 0.3500
+Ns 76.00
+d 1.0000
+illum 2

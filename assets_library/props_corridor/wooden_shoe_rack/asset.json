@@ -1,0 +1,26 @@
+{
+  "id": "wooden_shoe_rack",
+  "category": "props_corridor",
+  "dims_m": [
+    0.85,
+    0.36,
+    0.92
+  ],
+  "actual_bbox_m": [
+    0.85,
+    0.36,
+    0.921
+  ],
+  "semantic_id": 16,
+  "semantic_name": "shoe_rack",
+  "triangle_count": 1188,
+  "collision_triangle_count": 12,
+  "vertex_count": 1452,
+  "movable_parts": [],
+  "traps": [
+    "narrows_corridor"
+  ],
+  "friction": 0.68,
+  "mass_kg": 18.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

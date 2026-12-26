@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="potted_plant_tulsi">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.4100 0 0 0</pose>
+        <mass>9.500</mass>
+        <inertia>
+          <ixx>0.67197</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.67197</iyy><iyz>0</iyz>
+          <izz>0.27930</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.680</mu>
+              <mu2>0.680</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

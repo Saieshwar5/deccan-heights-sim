@@ -1,0 +1,26 @@
+{
+  "id": "rangoli_kolam_decal",
+  "category": "props_corridor",
+  "dims_m": [
+    1.1,
+    1.1,
+    0.004
+  ],
+  "actual_bbox_m": [
+    1.1,
+    1.1,
+    0.004
+  ],
+  "semantic_id": 19,
+  "semantic_name": "rangoli_nogo",
+  "triangle_count": 302,
+  "collision_triangle_count": 12,
+  "vertex_count": 332,
+  "movable_parts": [],
+  "traps": [
+    "cultural_no_drive_zone"
+  ],
+  "friction": 0.68,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

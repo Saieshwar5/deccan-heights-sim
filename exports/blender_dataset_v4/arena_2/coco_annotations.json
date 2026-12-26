@@ -1,0 +1,1699 @@
+{
+  "info": {
+    "description": "DeccanHeights_Sim v4 Blender 4.x Synthetic Dataset (arena_2_basement_ramp)",
+    "version": "4.0",
+    "engine": "CYCLES",
+    "arena": "arena_2_basement_ramp"
+  },
+  "licenses": [
+    {
+      "id": 1,
+      "name": "DeccanHeights_Sim Research"
+    }
+  ],
+  "categories": [
+    {
+      "id": 0,
+      "name": "pillar",
+      "supercategory": "structure"
+    },
+    {
+      "id": 1,
+      "name": "car",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 2,
+      "name": "scooter",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 3,
+      "name": "auto_rickshaw",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 4,
+      "name": "water_tanker",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 5,
+      "name": "speed_breaker",
+      "supercategory": "road_feature"
+    },
+    {
+      "id": 6,
+      "name": "glass_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 7,
+      "name": "puddle",
+      "supercategory": "weather_hazard"
+    },
+    {
+      "id": 8,
+      "name": "smart_locker",
+      "supercategory": "delivery_infra"
+    },
+    {
+      "id": 9,
+      "name": "human_adult",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 10,
+      "name": "human_child",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 11,
+      "name": "human_toddler",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 12,
+      "name": "human_elderly",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 13,
+      "name": "dog",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 14,
+      "name": "cat",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 15,
+      "name": "pet_leash_pair",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 16,
+      "name": "shoe_rack",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 17,
+      "name": "loose_footwear",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 18,
+      "name": "potted_plant",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 19,
+      "name": "rangoli_nogo",
+      "supercategory": "cultural_nogo"
+    },
+    {
+      "id": 20,
+      "name": "safety_grill_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 21,
+      "name": "fire_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 22,
+      "name": "lift_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 23,
+      "name": "barricade",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 24,
+      "name": "caution_cone",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 25,
+      "name": "water_hose_or_cable",
+      "supercategory": "ground_hazard"
+    },
+    {
+      "id": 26,
+      "name": "bicycle_or_stroller",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 27,
+      "name": "service_cart_or_bin",
+      "supercategory": "service_prop"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "images/frame_0000.png",
+      "depth_file": "depth/frame_0000_depth.png",
+      "semantic_file": "semantic/frame_0000_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "night_patrol",
+        "floor_roughness": 0.4,
+        "waypoint_tag": "b1_aisle_west_entry",
+        "cam_pos": [
+          3.161,
+          -0.064,
+          0.886
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "file_name": "images/frame_0001.png",
+      "depth_file": "depth/frame_0001_depth.png",
+      "semantic_file": "semantic/frame_0001_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "monsoon_overcast",
+        "floor_roughness": 0.063,
+        "waypoint_tag": "open_suv_boot_north_and_south",
+        "cam_pos": [
+          7.802,
+          -0.304,
+          0.894
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "file_name": "images/frame_0002.png",
+      "depth_file": "depth/frame_0002_depth.png",
+      "semantic_file": "semantic/frame_0002_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "hyderabad_noon",
+        "floor_roughness": 0.26,
+        "waypoint_tag": "headlight_glare_and_cat_under_car",
+        "cam_pos": [
+          10.462,
+          0.354,
+          0.865
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "file_name": "images/frame_0003.png",
+      "depth_file": "depth/frame_0003_depth.png",
+      "semantic_file": "semantic/frame_0003_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "b1_blackout",
+        "floor_roughness": 0.627,
+        "waypoint_tag": "stray_dog_in_drive_aisle",
+        "cam_pos": [
+          14.51,
+          -0.1,
+          0.891
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "file_name": "images/frame_0004.png",
+      "depth_file": "depth/frame_0004_depth.png",
+      "semantic_file": "semantic/frame_0004_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "b1_blackout",
+        "floor_roughness": 0.194,
+        "waypoint_tag": "reversing_suv_overhang",
+        "cam_pos": [
+          16.359,
+          0.841,
+          0.886
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "file_name": "images/frame_0005.png",
+      "depth_file": "depth/frame_0005_depth.png",
+      "semantic_file": "semantic/frame_0005_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "monsoon_overcast",
+        "floor_roughness": 0.156,
+        "waypoint_tag": "ev_wallbox_and_cable_hazard",
+        "cam_pos": [
+          21.742,
+          0.25,
+          0.891
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "file_name": "images/frame_0006.png",
+      "depth_file": "depth/frame_0006_depth.png",
+      "semantic_file": "semantic/frame_0006_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "hyderabad_noon",
+        "floor_roughness": 0.152,
+        "waypoint_tag": "ramp_portal_cones_and_guard",
+        "cam_pos": [
+          26.526,
+          -0.126,
+          0.89
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "file_name": "images/frame_0007.png",
+      "depth_file": "depth/frame_0007_depth.png",
+      "semantic_file": "semantic/frame_0007_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_preset": "hyderabad_noon",
+        "floor_roughness": 0.197,
+        "waypoint_tag": "hdr_150_to_100k_lux_ramp_entry",
+        "cam_pos": [
+          31.272,
+          0.146,
+          0.891
+        ]
+      }
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 2,
+      "bbox": [
+        358.0,
+        155.0,
+        9.0,
+        10.0
+      ],
+      "area": 90.0,
+      "iscrowd": 0,
+      "instance_name": "activa_b1_crooked",
+      "min_depth_m": 25.55
+    },
+    {
+      "id": 2,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        433.0,
+        65.0,
+        81.0,
+        134.0
+      ],
+      "area": 10854.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_1_1_pillar_mm",
+      "min_depth_m": 4.59
+    },
+    {
+      "id": 3,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        120.33,
+        27.94,
+        35.04,
+        25.72
+      ],
+      "area": 901.28,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_1_1_pillar_mp",
+      "min_depth_m": 4.5
+    },
+    {
+      "id": 4,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        90.0,
+        47.0,
+        60.0,
+        138.0
+      ],
+      "area": 8280.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_1_2_pillar_mm",
+      "min_depth_m": 4.48
+    },
+    {
+      "id": 5,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        94.0,
+        101.0,
+        14.0,
+        8.0
+      ],
+      "area": 112.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_1_2_pillar_pp",
+      "min_depth_m": 11.94
+    },
+    {
+      "id": 6,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        500.0,
+        128.0,
+        22.0,
+        31.0
+      ],
+      "area": 682.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_0_pillar_mm",
+      "min_depth_m": 12.66
+    },
+    {
+      "id": 7,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        367.0,
+        121.0,
+        17.0,
+        52.0
+      ],
+      "area": 884.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_1_pillar_mm",
+      "min_depth_m": 12.54
+    },
+    {
+      "id": 8,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        232.0,
+        115.0,
+        16.0,
+        52.0
+      ],
+      "area": 832.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_2_pillar_mm",
+      "min_depth_m": 12.43
+    },
+    {
+      "id": 9,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        100.0,
+        103.0,
+        14.0,
+        7.0
+      ],
+      "area": 98.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_2_pillar_mp",
+      "min_depth_m": 12.34
+    },
+    {
+      "id": 10,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        433.0,
+        134.0,
+        15.0,
+        36.0
+      ],
+      "area": 540.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_0_pillar_mm",
+      "min_depth_m": 20.61
+    },
+    {
+      "id": 11,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        349.0,
+        135.0,
+        10.0,
+        31.0
+      ],
+      "area": 310.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_1_pillar_mm",
+      "min_depth_m": 20.5
+    },
+    {
+      "id": 12,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        264.0,
+        131.0,
+        10.0,
+        32.0
+      ],
+      "area": 320.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_2_pillar_mm",
+      "min_depth_m": 20.39
+    },
+    {
+      "id": 13,
+      "image_id": 1,
+      "category_id": 25,
+      "bbox": [
+        263.07,
+        148.06,
+        10.79,
+        15.28
+      ],
+      "area": 164.87,
+      "iscrowd": 0,
+      "instance_name": "ev_wallbox_b1",
+      "min_depth_m": 20.68
+    },
+    {
+      "id": 14,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        77.0,
+        130.0,
+        118.0,
+        41.0
+      ],
+      "area": 4838.0,
+      "iscrowd": 0,
+      "instance_name": "hatch_n4_blue",
+      "min_depth_m": 9.11
+    },
+    {
+      "id": 15,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        413.0,
+        145.0,
+        117.0,
+        46.0
+      ],
+      "area": 5382.0,
+      "iscrowd": 0,
+      "instance_name": "hatch_s4_openboot",
+      "min_depth_m": 9.32
+    },
+    {
+      "id": 16,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        382.0,
+        151.0,
+        32.0,
+        17.0
+      ],
+      "area": 544.0,
+      "iscrowd": 0,
+      "instance_name": "hatch_s6_grey",
+      "min_depth_m": 22.45
+    },
+    {
+      "id": 17,
+      "image_id": 1,
+      "category_id": 14,
+      "bbox": [
+        415.0,
+        175.0,
+        10.0,
+        6.0
+      ],
+      "area": 60.0,
+      "iscrowd": 0,
+      "instance_name": "society_cat_under_car",
+      "min_depth_m": 8.85
+    },
+    {
+      "id": 18,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        10.0,
+        119.0,
+        183.0,
+        54.0
+      ],
+      "area": 9882.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n3_openboot",
+      "min_depth_m": 6.28
+    },
+    {
+      "id": 19,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        188.0,
+        139.0,
+        76.0,
+        27.0
+      ],
+      "area": 2052.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n5_reversing",
+      "min_depth_m": 14.24
+    },
+    {
+      "id": 20,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        218.0,
+        143.0,
+        47.0,
+        19.0
+      ],
+      "area": 893.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n6_ev",
+      "min_depth_m": 22.18
+    },
+    {
+      "id": 21,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        424.0,
+        138.0,
+        173.0,
+        56.0
+      ],
+      "area": 9688.0,
+      "iscrowd": 0,
+      "instance_name": "suv_s3_headlights",
+      "min_depth_m": 6.46
+    },
+    {
+      "id": 22,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        382.0,
+        148.0,
+        55.0,
+        23.0
+      ],
+      "area": 1265.0,
+      "iscrowd": 0,
+      "instance_name": "suv_s5_blue",
+      "min_depth_m": 17.22
+    },
+    {
+      "id": 23,
+      "image_id": 2,
+      "category_id": 2,
+      "bbox": [
+        380.0,
+        130.0,
+        19.0,
+        11.0
+      ],
+      "area": 209.0,
+      "iscrowd": 0,
+      "instance_name": "activa_b1_crooked",
+      "min_depth_m": 20.27
+    },
+    {
+      "id": 24,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        624.0,
+        64.0,
+        16.0,
+        54.0
+      ],
+      "area": 864.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_0_pillar_mm",
+      "min_depth_m": 6.95
+    },
+    {
+      "id": 25,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        401.0,
+        68.0,
+        29.0,
+        86.0
+      ],
+      "area": 2494.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_1_pillar_mm",
+      "min_depth_m": 7.34
+    },
+    {
+      "id": 26,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        186.0,
+        78.0,
+        36.0,
+        82.0
+      ],
+      "area": 2952.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_2_pillar_mm",
+      "min_depth_m": 7.74
+    },
+    {
+      "id": 27,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        480.0,
+        96.0,
+        20.0,
+        29.0
+      ],
+      "area": 580.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_0_pillar_mm",
+      "min_depth_m": 14.77
+    },
+    {
+      "id": 28,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        368.0,
+        101.0,
+        12.0,
+        43.0
+      ],
+      "area": 516.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_1_pillar_mm",
+      "min_depth_m": 15.17
+    },
+    {
+      "id": 29,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        257.0,
+        106.0,
+        14.0,
+        41.0
+      ],
+      "area": 574.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_2_pillar_mm",
+      "min_depth_m": 15.56
+    },
+    {
+      "id": 30,
+      "image_id": 2,
+      "category_id": 25,
+      "bbox": [
+        257.54,
+        128.15,
+        13.61,
+        19.8
+      ],
+      "area": 269.53,
+      "iscrowd": 0,
+      "instance_name": "ev_wallbox_b1",
+      "min_depth_m": 16.06
+    },
+    {
+      "id": 31,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        112.0,
+        117.0,
+        73.0
+      ],
+      "area": 8541.0,
+      "iscrowd": 0,
+      "instance_name": "hatch_n4_blue",
+      "min_depth_m": 4.81
+    },
+    {
+      "id": 32,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        488.0,
+        91.0,
+        152.0,
+        90.0
+      ],
+      "area": 13680.0,
+      "iscrowd": 0,
+      "instance_name": "hatch_s4_openboot",
+      "min_depth_m": 4.07
+    },
+    {
+      "id": 33,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        397.0,
+        120.0,
+        57.0,
+        22.0
+      ],
+      "area": 1254.0,
+      "iscrowd": 0,
+      "instance_name": "hatch_s6_grey",
+      "min_depth_m": 16.94
+    },
+    {
+      "id": 34,
+      "image_id": 2,
+      "category_id": 14,
+      "bbox": [
+        517.0,
+        160.0,
+        33.0,
+        13.0
+      ],
+      "area": 429.0,
+      "iscrowd": 0,
+      "instance_name": "society_cat_under_car",
+      "min_depth_m": 4.16
+    },
+    {
+      "id": 35,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        102.0,
+        77.0,
+        90.0
+      ],
+      "area": 6930.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n3_openboot",
+      "min_depth_m": 1.93
+    },
+    {
+      "id": 36,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        144.0,
+        120.0,
+        108.0,
+        38.0
+      ],
+      "area": 4104.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n5_reversing",
+      "min_depth_m": 9.72
+    },
+    {
+      "id": 37,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        217.0,
+        125.0,
+        42.0,
+        23.0
+      ],
+      "area": 966.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n6_ev",
+      "min_depth_m": 17.62
+    },
+    {
+      "id": 38,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        569.0,
+        91.0,
+        71.0,
+        90.0
+      ],
+      "area": 6390.0,
+      "iscrowd": 0,
+      "instance_name": "suv_s3_headlights",
+      "min_depth_m": 1.28
+    },
+    {
+      "id": 39,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        426.0,
+        114.0,
+        80.0,
+        32.0
+      ],
+      "area": 2560.0,
+      "iscrowd": 0,
+      "instance_name": "suv_s5_blue",
+      "min_depth_m": 11.78
+    },
+    {
+      "id": 40,
+      "image_id": 3,
+      "category_id": 2,
+      "bbox": [
+        315.0,
+        154.0,
+        14.0,
+        11.0
+      ],
+      "area": 154.0,
+      "iscrowd": 0,
+      "instance_name": "activa_b1_crooked",
+      "min_depth_m": 19.14
+    },
+    {
+      "id": 41,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        527.0,
+        94.0,
+        34.0,
+        50.0
+      ],
+      "area": 1700.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_0_pillar_mm",
+      "min_depth_m": 8.49
+    },
+    {
+      "id": 42,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        359.0,
+        79.0,
+        33.0,
+        103.0
+      ],
+      "area": 3399.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_1_pillar_mm",
+      "min_depth_m": 6.03
+    },
+    {
+      "id": 43,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        14.26,
+        25.75,
+        50.6,
+        30.73
+      ],
+      "area": 1554.65,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_1_pillar_mp",
+      "min_depth_m": 3.86
+    },
+    {
+      "id": 44,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        48.0,
+        67.0,
+        163.0
+      ],
+      "area": 10921.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_2_pillar_mm",
+      "min_depth_m": 3.58
+    },
+    {
+      "id": 45,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        404.0,
+        124.0,
+        13.0,
+        26.0
+      ],
+      "area": 338.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_0_pillar_mm",
+      "min_depth_m": 16.06
+    },
+    {
+      "id": 46,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        301.0,
+        122.0,
+        14.0,
+        47.0
+      ],
+      "area": 658.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_1_pillar_mm",
+      "min_depth_m": 13.6
+    },
+    {
+      "id": 47,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        150.0,
+        120.0,
+        25.0,
+        57.0
+      ],
+      "area": 1425.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_2_pillar_mm",
+      "min_depth_m": 11.14
+    },
+    {
+      "id": 48,
+      "image_id": 3,
+      "category_id": 25,
+      "bbox": [
+        162.0,
+        151.0,
+        9.0,
+        26.0
+      ],
+      "area": 234.0,
+      "iscrowd": 0,
+      "instance_name": "ev_wallbox_b1",
+      "min_depth_m": 11.56
+    },
+    {
+      "id": 49,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        495.0,
+        109.0,
+        145.0,
+        84.0
+      ],
+      "area": 12180.0,
+      "iscrowd": 0,
+      "instance_name": "hatch_s4_openboot",
+      "min_depth_m": 3.57
+    },
+    {
+      "id": 50,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        329.0,
+        146.0,
+        31.0,
+        20.0
+      ],
+      "area": 620.0,
+      "iscrowd": 0,
+      "instance_name": "hatch_s6_grey",
+      "min_depth_m": 16.3
+    },
+    {
+      "id": 51,
+      "image_id": 3,
+      "category_id": 9,
+      "bbox": [
+        215.22,
+        148.07,
+        10.15,
+        22.0
+      ],
+      "area": 223.26,
+      "iscrowd": 0,
+      "instance_name": "security_guard_ramp",
+      "min_depth_m": 17.89
+    },
+    {
+      "id": 52,
+      "image_id": 3,
+      "category_id": 14,
+      "bbox": [
+        573.0,
+        190.0,
+        21.0,
+        21.0
+      ],
+      "area": 441.0,
+      "iscrowd": 0,
+      "instance_name": "society_cat_under_car",
+      "min_depth_m": 2.76
+    },
+    {
+      "id": 53,
+      "image_id": 3,
+      "category_id": 13,
+      "bbox": [
+        283.0,
+        168.0,
+        15.0,
+        19.0
+      ],
+      "area": 285.0,
+      "iscrowd": 0,
+      "instance_name": "stray_dog_b1",
+      "min_depth_m": 5.88
+    },
+    {
+      "id": 54,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        53.0,
+        137.0,
+        86.0,
+        60.0
+      ],
+      "area": 5160.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n5_reversing",
+      "min_depth_m": 4.35
+    },
+    {
+      "id": 55,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        56.0,
+        147.0,
+        99.0,
+        33.0
+      ],
+      "area": 3267.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n6_ev",
+      "min_depth_m": 11.42
+    },
+    {
+      "id": 56,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        350.0,
+        138.0,
+        83.0,
+        30.0
+      ],
+      "area": 2490.0,
+      "iscrowd": 0,
+      "instance_name": "suv_s5_blue",
+      "min_depth_m": 11.17
+    },
+    {
+      "id": 57,
+      "image_id": 4,
+      "category_id": 2,
+      "bbox": [
+        404.0,
+        159.0,
+        14.0,
+        12.0
+      ],
+      "area": 168.0,
+      "iscrowd": 0,
+      "instance_name": "activa_b1_crooked",
+      "min_depth_m": 14.33
+    },
+    {
+      "id": 58,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        597.03,
+        105.69,
+        23.77,
+        9.92
+      ],
+      "area": 235.73,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_0_pillar_pm",
+      "min_depth_m": 8.88
+    },
+    {
+      "id": 59,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        415.21,
+        97.23,
+        15.17,
+        10.4
+      ],
+      "area": 157.84,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_0_pillar_pp",
+      "min_depth_m": 8.8
+    },
+    {
+      "id": 60,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        582.0,
+        0.0,
+        58.0,
+        259.0
+      ],
+      "area": 15022.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_2_1_pillar_mm",
+      "min_depth_m": 1.23
+    },
+    {
+      "id": 61,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        555.0,
+        116.0,
+        53.0,
+        69.0
+      ],
+      "area": 3657.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_0_pillar_mm",
+      "min_depth_m": 9.27
+    },
+    {
+      "id": 62,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        382.0,
+        108.0,
+        25.0,
+        69.0
+      ],
+      "area": 1725.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_1_pillar_mm",
+      "min_depth_m": 9.18
+    },
+    {
+      "id": 63,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        201.0,
+        99.0,
+        24.0,
+        71.0
+      ],
+      "area": 1704.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_2_pillar_mm",
+      "min_depth_m": 9.09
+    },
+    {
+      "id": 64,
+      "image_id": 4,
+      "category_id": 25,
+      "bbox": [
+        212.0,
+        138.0,
+        8.0,
+        32.0
+      ],
+      "area": 256.0,
+      "iscrowd": 0,
+      "instance_name": "ev_wallbox_b1",
+      "min_depth_m": 9.4
+    },
+    {
+      "id": 65,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        420.0,
+        146.0,
+        92.0,
+        33.0
+      ],
+      "area": 3036.0,
+      "iscrowd": 0,
+      "instance_name": "hatch_s6_grey",
+      "min_depth_m": 11.14
+    },
+    {
+      "id": 66,
+      "image_id": 4,
+      "category_id": 13,
+      "bbox": [
+        439.0,
+        197.0,
+        130.0,
+        78.0
+      ],
+      "area": 10140.0,
+      "iscrowd": 0,
+      "instance_name": "stray_dog_b1",
+      "min_depth_m": 1.46
+    },
+    {
+      "id": 67,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        97.0,
+        142.0,
+        102.0
+      ],
+      "area": 14484.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n5_reversing",
+      "min_depth_m": 2.98
+    },
+    {
+      "id": 68,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        116.0,
+        132.0,
+        87.0,
+        34.0
+      ],
+      "area": 2958.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n6_ev",
+      "min_depth_m": 10.91
+    },
+    {
+      "id": 69,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        468.0,
+        137.0,
+        135.0,
+        57.0
+      ],
+      "area": 7695.0,
+      "iscrowd": 0,
+      "instance_name": "suv_s5_blue",
+      "min_depth_m": 5.91
+    },
+    {
+      "id": 70,
+      "image_id": 5,
+      "category_id": 2,
+      "bbox": [
+        513.0,
+        149.0,
+        14.0,
+        23.0
+      ],
+      "area": 322.0,
+      "iscrowd": 0,
+      "instance_name": "activa_b1_crooked",
+      "min_depth_m": 9.63
+    },
+    {
+      "id": 71,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        522.0,
+        75.0,
+        62.0,
+        112.0
+      ],
+      "area": 6944.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_1_pillar_mm",
+      "min_depth_m": 5.44
+    },
+    {
+      "id": 72,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        281.0,
+        91.0,
+        24.0,
+        80.0
+      ],
+      "area": 1920.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_2_pillar_mm",
+      "min_depth_m": 7.83
+    },
+    {
+      "id": 73,
+      "image_id": 5,
+      "category_id": 24,
+      "bbox": [
+        444.0,
+        155.0,
+        9.0,
+        14.0
+      ],
+      "area": 126.0,
+      "iscrowd": 0,
+      "instance_name": "cone_ramp_1",
+      "min_depth_m": 11.85
+    },
+    {
+      "id": 74,
+      "image_id": 5,
+      "category_id": 25,
+      "bbox": [
+        292.0,
+        135.0,
+        9.0,
+        36.0
+      ],
+      "area": 324.0,
+      "iscrowd": 0,
+      "instance_name": "ev_wallbox_b1",
+      "min_depth_m": 8.31
+    },
+    {
+      "id": 75,
+      "image_id": 5,
+      "category_id": 1,
+      "bbox": [
+        581.0,
+        137.0,
+        59.0,
+        48.0
+      ],
+      "area": 2832.0,
+      "iscrowd": 0,
+      "instance_name": "hatch_s6_grey",
+      "min_depth_m": 5.62
+    },
+    {
+      "id": 76,
+      "image_id": 5,
+      "category_id": 9,
+      "bbox": [
+        362.0,
+        136.0,
+        9.0,
+        28.0
+      ],
+      "area": 252.0,
+      "iscrowd": 0,
+      "instance_name": "security_guard_ramp",
+      "min_depth_m": 13.68
+    },
+    {
+      "id": 77,
+      "image_id": 5,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        78.0,
+        212.0,
+        138.0
+      ],
+      "area": 29256.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n5_reversing",
+      "min_depth_m": 2.04
+    },
+    {
+      "id": 78,
+      "image_id": 5,
+      "category_id": 1,
+      "bbox": [
+        211.0,
+        131.0,
+        72.0,
+        35.0
+      ],
+      "area": 2520.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n6_ev",
+      "min_depth_m": 10.07
+    },
+    {
+      "id": 79,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        153.0,
+        122.0,
+        35.0,
+        32.0
+      ],
+      "area": 1120.0,
+      "iscrowd": 0,
+      "instance_name": "activa_b1_1",
+      "min_depth_m": 7.52
+    },
+    {
+      "id": 80,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        153.0,
+        122.0,
+        38.0,
+        31.0
+      ],
+      "area": 1178.0,
+      "iscrowd": 0,
+      "instance_name": "activa_b1_2",
+      "min_depth_m": 8.73
+    },
+    {
+      "id": 81,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        513.0,
+        136.0,
+        76.0,
+        39.0
+      ],
+      "area": 2964.0,
+      "iscrowd": 0,
+      "instance_name": "activa_b1_crooked",
+      "min_depth_m": 6.29
+    },
+    {
+      "id": 82,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        610.0,
+        121.0,
+        30.0,
+        103.0
+      ],
+      "area": 3090.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_1_pillar_mm",
+      "min_depth_m": 1.25
+    },
+    {
+      "id": 83,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        0.0,
+        104.0,
+        189.0
+      ],
+      "area": 19656.0,
+      "iscrowd": 0,
+      "instance_name": "b1_bay_3_2_pillar_mm",
+      "min_depth_m": 2.16
+    },
+    {
+      "id": 84,
+      "image_id": 6,
+      "category_id": 24,
+      "bbox": [
+        407.0,
+        144.0,
+        13.0,
+        21.0
+      ],
+      "area": 273.0,
+      "iscrowd": 0,
+      "instance_name": "cone_ramp_1",
+      "min_depth_m": 7.74
+    },
+    {
+      "id": 85,
+      "image_id": 6,
+      "category_id": 24,
+      "bbox": [
+        384.0,
+        144.0,
+        11.0,
+        18.0
+      ],
+      "area": 198.0,
+      "iscrowd": 0,
+      "instance_name": "cone_ramp_2",
+      "min_depth_m": 8.54
+    },
+    {
+      "id": 86,
+      "image_id": 6,
+      "category_id": 24,
+      "bbox": [
+        404.0,
+        144.0,
+        12.0,
+        18.0
+      ],
+      "area": 216.0,
+      "iscrowd": 0,
+      "instance_name": "cone_ramp_3",
+      "min_depth_m": 9.02
+    },
+    {
+      "id": 87,
+      "image_id": 6,
+      "category_id": 25,
+      "bbox": [
+        11.0,
+        82.0,
+        60.0,
+        108.0
+      ],
+      "area": 6480.0,
+      "iscrowd": 0,
+      "instance_name": "ev_wallbox_b1",
+      "min_depth_m": 2.67
+    },
+    {
+      "id": 88,
+      "image_id": 6,
+      "category_id": 9,
+      "bbox": [
+        285.0,
+        112.0,
+        11.0,
+        46.0
+      ],
+      "area": 506.0,
+      "iscrowd": 0,
+      "instance_name": "security_guard_ramp",
+      "min_depth_m": 8.26
+    },
+    {
+      "id": 89,
+      "image_id": 6,
+      "category_id": 1,
+      "bbox": [
+        86.0,
+        91.0,
+        70.0,
+        69.0
+      ],
+      "area": 4830.0,
+      "iscrowd": 0,
+      "instance_name": "suv_n6_ev",
+      "min_depth_m": 4.29
+    },
+    {
+      "id": 90,
+      "image_id": 7,
+      "category_id": 24,
+      "bbox": [
+        453.0,
+        170.0,
+        37.0,
+        46.0
+      ],
+      "area": 1702.0,
+      "iscrowd": 0,
+      "instance_name": "cone_ramp_1",
+      "min_depth_m": 3.26
+    },
+    {
+      "id": 91,
+      "image_id": 7,
+      "category_id": 24,
+      "bbox": [
+        398.0,
+        169.0,
+        22.0,
+        37.0
+      ],
+      "area": 814.0,
+      "iscrowd": 0,
+      "instance_name": "cone_ramp_2",
+      "min_depth_m": 4.06
+    },
+    {
+      "id": 92,
+      "image_id": 7,
+      "category_id": 24,
+      "bbox": [
+        428.0,
+        167.0,
+        23.0,
+        34.0
+      ],
+      "area": 782.0,
+      "iscrowd": 0,
+      "instance_name": "cone_ramp_3",
+      "min_depth_m": 4.51
+    },
+    {
+      "id": 93,
+      "image_id": 7,
+      "category_id": 9,
+      "bbox": [
+        197.0,
+        121.0,
+        29.0,
+        87.0
+      ],
+      "area": 2523.0,
+      "iscrowd": 0,
+      "instance_name": "security_guard_ramp",
+      "min_depth_m": 4.15
+    }
+  ]
+}

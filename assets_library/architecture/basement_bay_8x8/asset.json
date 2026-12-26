@@ -1,0 +1,28 @@
+{
+  "id": "basement_bay_8x8",
+  "category": "architecture",
+  "dims_m": [
+    8.0,
+    8.0,
+    3.4
+  ],
+  "actual_bbox_m": [
+    8.0,
+    8.0,
+    3.4
+  ],
+  "semantic_id": 0,
+  "semantic_name": "pillar",
+  "triangle_count": 1444,
+  "collision_triangle_count": 60,
+  "vertex_count": 2124,
+  "movable_parts": [],
+  "traps": [
+    "overhead_pipes",
+    "repeating_pillars",
+    "dim_150lux"
+  ],
+  "friction": 0.72,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

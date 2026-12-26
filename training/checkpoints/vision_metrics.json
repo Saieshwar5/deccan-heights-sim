@@ -1,0 +1,29 @@
+{
+  "mode": "trained",
+  "model_backbone": "yolo11n.pt",
+  "device": "0",
+  "gpu_name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+  "vram_profile": "RTX_3050_4GB_SAFE",
+  "epochs": 15,
+  "imgsz": 640,
+  "batch": 4,
+  "amp": true,
+  "dataset": {
+    "source": "exports\\blender_dataset_v4\\merged_28cls\\dataset.yaml",
+    "auto_generated": false,
+    "num_classes": 28
+  },
+  "wall_time_s": 49.05,
+  "best_weights_path": "C:\\my_folder\\deccan-heights-sim\\training\\checkpoints\\hydbot_vision_best.pt",
+  "mAP50": 0.0907,
+  "mAP50_95": 0.07,
+  "precision": 0.3463,
+  "recall": 0.0694,
+  "raw_results": {
+    "metrics/precision(B)": 0.3463,
+    "metrics/recall(B)": 0.06944,
+    "metrics/mAP50(B)": 0.0907,
+    "metrics/mAP50-95(B)": 0.06997,
+    "fitness": 0.06997
+  }
+}

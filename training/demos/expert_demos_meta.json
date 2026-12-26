@@ -1,0 +1,19 @@
+{
+  "mode": "auto_expert",
+  "episodes_kept": 90,
+  "episodes_attempted": 194,
+  "clean_acceptance_rate_pct": 46.39,
+  "total_frames": 48753,
+  "obs_dim": 64,
+  "act_dim": 2,
+  "arena_counts": {
+    "arena_1_lift_f12": 26,
+    "arena_2_basement_ramp": 56,
+    "arena_3_gate_podium_lobby": 8
+  },
+  "curriculum_stage": 2,
+  "domain_randomization": true,
+  "mean_spill_risk_peak": 31.13,
+  "p95_spill_risk_peak": 44.2,
+  "wall_time_s": 48.89
+}

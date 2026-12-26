@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="speed_breaker_rubber">
+    <static>true</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.0375 0 0 0</pose>
+        <mass>50.000</mass>
+        <inertia>
+          <ixx>150.02344</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.62510</iyy><iyz>0</iyz>
+          <izz>150.60167</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.880</mu>
+              <mu2>0.880</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

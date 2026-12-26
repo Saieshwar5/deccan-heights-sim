@@ -1,0 +1,26 @@
+# Material library for speed_breaker_rubber
+
+newmtl hazard_yellow
+Ka 0.2375 0.1900 0.0200
+Kd 0.9500 0.7600 0.0800
+Ks 0.3500 0.3500 0.3000
+Ns 64.00
+d 1.0000
+illum 2
+
+newmtl headlight_led
+Ka 0.2450 0.2475 0.2500
+Kd 0.9800 0.9900 1.0000
+Ks 0.9000 0.9000 0.9000
+Ns 220.00
+d 1.0000
+Ke 0.9500 0.9500 0.9000
+illum 2
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2
