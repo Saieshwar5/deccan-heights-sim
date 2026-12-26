@@ -1,0 +1,30 @@
+{
+  "id": "society_golf_cart",
+  "category": "vehicles",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    2.88,
+    1.26,
+    1.84
+  ],
+  "actual_bbox_m": [
+    2.88,
+    1.26,
+    1.84
+  ],
+  "semantic_id": 32,
+  "semantic_name": "golf_cart",
+  "triangle_count": 2980,
+  "collision_triangle_count": 12,
+  "vertex_count": 3116,
+  "movable_parts": [
+    "wheel_fl",
+    "wheel_fr"
+  ],
+  "traps": [
+    "silent_ev_on_podium"
+  ],
+  "friction": 0.85,
+  "mass_kg": 460.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

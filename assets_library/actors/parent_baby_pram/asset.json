@@ -1,0 +1,27 @@
+{
+  "id": "parent_baby_pram",
+  "category": "actors",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    1.35,
+    0.58,
+    1.66
+  ],
+  "actual_bbox_m": [
+    1.295,
+    0.58,
+    1.674
+  ],
+  "semantic_id": 34,
+  "semantic_name": "wheelchair_or_pram",
+  "triangle_count": 3962,
+  "collision_triangle_count": 52,
+  "vertex_count": 3428,
+  "movable_parts": [],
+  "traps": [
+    "pram_front_wheels_ahead_of_parent"
+  ],
+  "friction": 0.65,
+  "mass_kg": 76.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

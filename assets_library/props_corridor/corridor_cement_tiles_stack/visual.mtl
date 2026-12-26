@@ -1,0 +1,57 @@
+# Material library for corridor_cement_tiles_stack
+
+newmtl cardboard
+Ka 0.1700 0.1300 0.0850
+Kd 0.6800 0.5200 0.3400
+Ks 0.0800 0.0800 0.0600
+Ns 12.00
+d 1.0000
+illum 2
+
+newmtl cement_sack
+Ka 0.1550 0.1500 0.1400
+Kd 0.6200 0.6000 0.5600
+Ks 0.0600 0.0600 0.0600
+Ns 10.00
+d 1.0000
+illum 2
+
+newmtl hazard_yellow
+Ka 0.2375 0.1900 0.0200
+Kd 0.9500 0.7600 0.0800
+Ks 0.3500 0.3500 0.3000
+Ns 64.00
+d 1.0000
+illum 2
+
+newmtl safety_red
+Ka 0.2100 0.0300 0.0300
+Kd 0.8400 0.1200 0.1200
+Ks 0.4000 0.4000 0.4000
+Ns 72.00
+d 1.0000
+illum 2
+
+newmtl tile_box_blue
+Ka 0.0500 0.1050 0.1700
+Kd 0.2000 0.4200 0.6800
+Ks 0.2400 0.2600 0.3000
+Ns 36.00
+d 1.0000
+illum 2
+
+newmtl vitrified_floor
+Ka 0.2275 0.2225 0.2100
+Kd 0.9100 0.8900 0.8400
+Ks 0.6500 0.6500 0.6500
+Ns 140.00
+d 1.0000
+illum 2
+
+newmtl white_paint
+Ka 0.2350 0.2375 0.2400
+Kd 0.9400 0.9500 0.9600
+Ks 0.3500 0.3500 0.3500
+Ns 76.00
+d 1.0000
+illum 2

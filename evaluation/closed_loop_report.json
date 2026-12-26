@@ -1,0 +1,882 @@
+{
+  "schema_version": "5.0.0",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+  "frames_processed": 24,
+  "models": {
+    "vision_yolo_pt": "C:\\my_folder\\deccan-heights-sim\\training\\checkpoints\\hydbot_vision_best.pt",
+    "vision_classes": 28,
+    "nav_policy_v5_pt": "C:\\my_folder\\deccan-heights-sim\\training\\checkpoints\\v5_ppo_nav_policy.pt",
+    "nav_policy_v5_onnx": "C:\\my_folder\\deccan-heights-sim\\exports\\jetson_models\\nav_policy_v5.onnx",
+    "nav_policy_v5_onnx_checker_passed": true,
+    "mujoco_course": "speed_breaker",
+    "mujoco_domain_params": {
+      "total_mass_kg": 50.0,
+      "payload_kg": 12.0,
+      "bay_payloads_kg": [
+        7.2,
+        2.4,
+        2.4
+      ],
+      "floor_friction": "nominal_xml",
+      "susp_stiffness_scale": 1.0,
+      "motor_latency_ticks": 0,
+      "spawn_xy_yaw": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "perception_summary": {
+    "total_2d_detections": 114,
+    "avg_detections_per_frame": 4.75,
+    "total_3d_unprojected_tracks": 114,
+    "shield_triggers": 1
+  },
+  "latency_breakdown": {
+    "yolo_inference": {
+      "mean_ms": 17.047,
+      "p50_ms": 16.955,
+      "p95_ms": 22.161,
+      "max_ms": 26.687
+    },
+    "depth_3d_fusion": {
+      "mean_ms": 2.397,
+      "p50_ms": 1.842,
+      "p95_ms": 3.269,
+      "max_ms": 16.215
+    },
+    "v5_policy_and_shield": {
+      "mean_ms": 1.205,
+      "p50_ms": 1.063,
+      "p95_ms": 2.142,
+      "max_ms": 2.379
+    },
+    "mujoco_3d_physics": {
+      "mean_ms": 2.661,
+      "p50_ms": 2.597,
+      "p95_ms": 3.461,
+      "max_ms": 4.294
+    },
+    "end_to_end_total": {
+      "mean_ms": 23.311,
+      "p50_ms": 21.535,
+      "p95_ms": 32.529,
+      "max_ms": 42.523
+    },
+    "effective_control_hz": 42.9,
+    "realtime_30hz_budget_ms": 33.33,
+    "realtime_30hz_passed": true
+  },
+  "mujoco_3d_physics_kpis": {
+    "course": "speed_breaker",
+    "sim_time_s": 1.2,
+    "final_pos_xyz": [
+      0.464,
+      0.002,
+      0.015
+    ],
+    "final_yaw_deg": 1.68,
+    "final_pitch_deg": 1.08,
+    "final_roll_deg": -0.06,
+    "max_pitch_deg": 4.7,
+    "max_roll_deg": 0.26,
+    "max_abs_yaw_deg": 1.68,
+    "tip_over_detected": false,
+    "curry_spill_risk": 28.08,
+    "curry_spill_risk_p95": 25.66,
+    "peak_bay3_planar_g": 0.867,
+    "peak_bay3_vert_g": 0.09,
+    "peak_bay3_jerk_mps3": 78.45,
+    "belly_scrape_contacts": 0,
+    "belly_scrape_events": 0,
+    "belly_scrape_geoms": [],
+    "wall_collision_contacts": 0,
+    "wall_collision_geoms": [],
+    "wheel_slip_ratio": 0.1794,
+    "peak_wheel_slip_ratio": 1.0,
+    "energy_wh": 0.0708,
+    "mech_energy_wh": 0.0234,
+    "distance_traveled_m": 0.465,
+    "max_z_m": 0.018,
+    "max_susp_compression_mm": 20.23
+  },
+  "sample_frames": [
+    {
+      "step": 0,
+      "arena": "arena_1",
+      "frame": "frame_0000.png",
+      "yolo_detections": 0,
+      "tracks_3d": [],
+      "cmd_v_mps": 0.209,
+      "cmd_omega_rads": 0.042,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.009,
+        0.0
+      ],
+      "latency_ms": {
+        "yolo": 11.78,
+        "depth_fusion": 1.09,
+        "policy": 1.0,
+        "mujoco": 3.24,
+        "total": 17.11
+      }
+    },
+    {
+      "step": 1,
+      "arena": "arena_1",
+      "frame": "frame_0001.png",
+      "yolo_detections": 1,
+      "tracks_3d": [
+        {
+          "id": 1,
+          "class": "fire_door",
+          "xyz_m": [
+            6.21,
+            -0.11,
+            1.25
+          ],
+          "conf": 0.31
+        }
+      ],
+      "cmd_v_mps": 0.418,
+      "cmd_omega_rads": 0.025,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.027,
+        0.0
+      ],
+      "latency_ms": {
+        "yolo": 22.56,
+        "depth_fusion": 16.21,
+        "policy": 1.57,
+        "mujoco": 2.18,
+        "total": 42.52
+      }
+    },
+    {
+      "step": 2,
+      "arena": "arena_1",
+      "frame": "frame_0002.png",
+      "yolo_detections": 9,
+      "tracks_3d": [
+        {
+          "id": 2,
+          "class": "fire_door",
+          "xyz_m": [
+            2.12,
+            0.12,
+            0.8
+          ],
+          "conf": 1.0
+        },
+        {
+          "id": 3,
+          "class": "fire_door",
+          "xyz_m": [
+            3.53,
+            -0.03,
+            1.09
+          ],
+          "conf": 0.96
+        },
+        {
+          "id": 4,
+          "class": "glass_door",
+          "xyz_m": [
+            2.12,
+            0.12,
+            0.8
+          ],
+          "conf": 0.89
+        },
+        {
+          "id": 5,
+          "class": "glass_door",
+          "xyz_m": [
+            3.53,
+            -0.02,
+            1.08
+          ],
+          "conf": 0.72
+        },
+        {
+          "id": 6,
+          "class": "water_tanker",
+          "xyz_m": [
+            2.12,
+            0.11,
+            0.77
+          ],
+          "conf": 0.48
+        }
+      ],
+      "cmd_v_mps": 0.146,
+      "cmd_omega_rads": 0.014,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.036,
+        0.0
+      ],
+      "latency_ms": {
+        "yolo": 18.83,
+        "depth_fusion": 2.06,
+        "policy": 0.98,
+        "mujoco": 2.1,
+        "total": 23.97
+      }
+    },
+    {
+      "step": 3,
+      "arena": "arena_1",
+      "frame": "frame_0003.png",
+      "yolo_detections": 6,
+      "tracks_3d": [
+        {
+          "id": 11,
+          "class": "water_tanker",
+          "xyz_m": [
+            0.28,
+            0.07,
+            0.85
+          ],
+          "conf": 0.72
+        },
+        {
+          "id": 2,
+          "class": "fire_door",
+          "xyz_m": [
+            1.27,
+            -0.28,
+            0.69
+          ],
+          "conf": 0.48
+        },
+        {
+          "id": 12,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            0.28,
+            0.09,
+            0.88
+          ],
+          "conf": 0.42
+        },
+        {
+          "id": 3,
+          "class": "fire_door",
+          "xyz_m": [
+            3.95,
+            -0.38,
+            1.37
+          ],
+          "conf": 0.4
+        },
+        {
+          "id": 10,
+          "class": "human_elderly",
+          "xyz_m": [
+            1.27,
+            -0.3,
+            0.71
+          ],
+          "conf": 0.35
+        }
+      ],
+      "cmd_v_mps": 0.418,
+      "cmd_omega_rads": -0.074,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.054,
+        0.0
+      ],
+      "latency_ms": {
+        "yolo": 14.75,
+        "depth_fusion": 1.69,
+        "policy": 0.85,
+        "mujoco": 2.39,
+        "total": 19.68
+      }
+    },
+    {
+      "step": 4,
+      "arena": "arena_1",
+      "frame": "frame_0004.png",
+      "yolo_detections": 2,
+      "tracks_3d": [
+        {
+          "id": 12,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            0.71,
+            0.19,
+            0.69
+          ],
+          "conf": 0.82
+        },
+        {
+          "id": 13,
+          "class": "glass_door",
+          "xyz_m": [
+            0.71,
+            0.16,
+            0.69
+          ],
+          "conf": 0.77
+        }
+      ],
+      "cmd_v_mps": 0.0,
+      "cmd_omega_rads": -0.022,
+      "shield_active": true,
+      "mujoco_xy_m": [
+        0.067,
+        -0.0
+      ],
+      "latency_ms": {
+        "yolo": 17.48,
+        "depth_fusion": 1.26,
+        "policy": 0.9,
+        "mujoco": 1.98,
+        "total": 21.62
+      }
+    },
+    {
+      "step": 5,
+      "arena": "arena_1",
+      "frame": "frame_0005.png",
+      "yolo_detections": 6,
+      "tracks_3d": [
+        {
+          "id": 12,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            0.99,
+            0.23,
+            0.77
+          ],
+          "conf": 0.82
+        },
+        {
+          "id": 13,
+          "class": "glass_door",
+          "xyz_m": [
+            0.99,
+            0.27,
+            0.77
+          ],
+          "conf": 0.82
+        },
+        {
+          "id": 14,
+          "class": "glass_door",
+          "xyz_m": [
+            2.54,
+            -0.4,
+            0.81
+          ],
+          "conf": 0.52
+        },
+        {
+          "id": 15,
+          "class": "fire_door",
+          "xyz_m": [
+            2.54,
+            -0.4,
+            0.81
+          ],
+          "conf": 0.39
+        },
+        {
+          "id": 16,
+          "class": "fire_door",
+          "xyz_m": [
+            0.99,
+            0.27,
+            0.77
+          ],
+          "conf": 0.36
+        }
+      ],
+      "cmd_v_mps": 0.0,
+      "cmd_omega_rads": -0.225,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.073,
+        0.0
+      ],
+      "latency_ms": {
+        "yolo": 13.68,
+        "depth_fusion": 1.86,
+        "policy": 0.9,
+        "mujoco": 1.98,
+        "total": 18.42
+      }
+    },
+    {
+      "step": 6,
+      "arena": "arena_1",
+      "frame": "frame_0006.png",
+      "yolo_detections": 1,
+      "tracks_3d": [
+        {
+          "id": 15,
+          "class": "fire_door",
+          "xyz_m": [
+            3.53,
+            -0.04,
+            0.87
+          ],
+          "conf": 0.43
+        }
+      ],
+      "cmd_v_mps": -0.209,
+      "cmd_omega_rads": 0.017,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.076,
+        0.0
+      ],
+      "latency_ms": {
+        "yolo": 13.18,
+        "depth_fusion": 0.75,
+        "policy": 1.0,
+        "mujoco": 2.1,
+        "total": 17.02
+      }
+    },
+    {
+      "step": 7,
+      "arena": "arena_1",
+      "frame": "frame_0007.png",
+      "yolo_detections": 9,
+      "tracks_3d": [
+        {
+          "id": 15,
+          "class": "fire_door",
+          "xyz_m": [
+            3.11,
+            -0.33,
+            0.85
+          ],
+          "conf": 0.99
+        },
+        {
+          "id": 18,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            0.42,
+            -0.2,
+            0.87
+          ],
+          "conf": 0.85
+        },
+        {
+          "id": 19,
+          "class": "service_cart_or_bin",
+          "xyz_m": [
+            2.96,
+            -0.32,
+            0.84
+          ],
+          "conf": 0.61
+        },
+        {
+          "id": 20,
+          "class": "water_tanker",
+          "xyz_m": [
+            2.96,
+            -0.34,
+            0.84
+          ],
+          "conf": 0.55
+        },
+        {
+          "id": 15,
+          "class": "fire_door",
+          "xyz_m": [
+            4.38,
+            0.41,
+            1.26
+          ],
+          "conf": 0.44
+        }
+      ],
+      "cmd_v_mps": 0.0,
+      "cmd_omega_rads": 0.272,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.076,
+        0.0
+      ],
+      "latency_ms": {
+        "yolo": 14.69,
+        "depth_fusion": 2.06,
+        "policy": 1.19,
+        "mujoco": 1.99,
+        "total": 19.93
+      }
+    },
+    {
+      "step": 8,
+      "arena": "arena_2",
+      "frame": "frame_0000.png",
+      "yolo_detections": 8,
+      "tracks_3d": [
+        {
+          "id": 24,
+          "class": "glass_door",
+          "xyz_m": [
+            6.64,
+            -3.33,
+            1.11
+          ],
+          "conf": 0.99
+        },
+        {
+          "id": 25,
+          "class": "car",
+          "xyz_m": [
+            6.64,
+            -3.28,
+            1.09
+          ],
+          "conf": 0.63
+        },
+        {
+          "id": 26,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            4.94,
+            2.44,
+            1.22
+          ],
+          "conf": 0.57
+        },
+        {
+          "id": 27,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            6.64,
+            -3.27,
+            1.06
+          ],
+          "conf": 0.56
+        },
+        {
+          "id": 28,
+          "class": "glass_door",
+          "xyz_m": [
+            6.35,
+            3.86,
+            1.38
+          ],
+          "conf": 0.47
+        }
+      ],
+      "cmd_v_mps": 0.209,
+      "cmd_omega_rads": 0.19,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.084,
+        0.0
+      ],
+      "latency_ms": {
+        "yolo": 18.29,
+        "depth_fusion": 1.83,
+        "policy": 1.08,
+        "mujoco": 2.23,
+        "total": 23.42
+      }
+    },
+    {
+      "step": 9,
+      "arena": "arena_2",
+      "frame": "frame_0001.png",
+      "yolo_detections": 6,
+      "tracks_3d": [
+        {
+          "id": 32,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            8.47,
+            2.24,
+            1.73
+          ],
+          "conf": 0.94
+        },
+        {
+          "id": 33,
+          "class": "glass_door",
+          "xyz_m": [
+            12.14,
+            -4.0,
+            2.44
+          ],
+          "conf": 0.81
+        },
+        {
+          "id": 34,
+          "class": "water_tanker",
+          "xyz_m": [
+            12.14,
+            -3.95,
+            2.09
+          ],
+          "conf": 0.7
+        },
+        {
+          "id": 35,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            3.25,
+            -1.87,
+            0.95
+          ],
+          "conf": 0.48
+        },
+        {
+          "id": 26,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            5.08,
+            3.01,
+            1.21
+          ],
+          "conf": 0.37
+        }
+      ],
+      "cmd_v_mps": 0.418,
+      "cmd_omega_rads": 0.077,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.101,
+        0.0
+      ],
+      "latency_ms": {
+        "yolo": 14.38,
+        "depth_fusion": 2.52,
+        "policy": 1.59,
+        "mujoco": 2.8,
+        "total": 21.3
+      }
+    },
+    {
+      "step": 10,
+      "arena": "arena_2",
+      "frame": "frame_0002.png",
+      "yolo_detections": 8,
+      "tracks_3d": [
+        {
+          "id": 37,
+          "class": "glass_door",
+          "xyz_m": [
+            3.95,
+            -2.23,
+            1.16
+          ],
+          "conf": 1.0
+        },
+        {
+          "id": 35,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            4.09,
+            -2.3,
+            1.3
+          ],
+          "conf": 0.99
+        },
+        {
+          "id": 38,
+          "class": "fire_door",
+          "xyz_m": [
+            3.81,
+            -2.15,
+            1.13
+          ],
+          "conf": 0.87
+        },
+        {
+          "id": 35,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            4.24,
+            -2.05,
+            1.07
+          ],
+          "conf": 0.55
+        },
+        {
+          "id": 39,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            6.64,
+            -0.88,
+            1.3
+          ],
+          "conf": 0.38
+        }
+      ],
+      "cmd_v_mps": 0.627,
+      "cmd_omega_rads": 0.012,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.124,
+        -0.0
+      ],
+      "latency_ms": {
+        "yolo": 15.42,
+        "depth_fusion": 1.7,
+        "policy": 0.91,
+        "mujoco": 2.28,
+        "total": 20.32
+      }
+    },
+    {
+      "step": 11,
+      "arena": "arena_2",
+      "frame": "frame_0003.png",
+      "yolo_detections": 11,
+      "tracks_3d": [
+        {
+          "id": 35,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            3.11,
+            -1.36,
+            0.69
+          ],
+          "conf": 0.99
+        },
+        {
+          "id": 41,
+          "class": "glass_door",
+          "xyz_m": [
+            6.07,
+            -2.95,
+            1.08
+          ],
+          "conf": 0.98
+        },
+        {
+          "id": 42,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            3.39,
+            1.95,
+            1.13
+          ],
+          "conf": 0.68
+        },
+        {
+          "id": 43,
+          "class": "water_tanker",
+          "xyz_m": [
+            11.29,
+            -3.44,
+            1.37
+          ],
+          "conf": 0.52
+        },
+        {
+          "id": 44,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            11.01,
+            4.44,
+            1.97
+          ],
+          "conf": 0.43
+        }
+      ],
+      "cmd_v_mps": 0.836,
+      "cmd_omega_rads": -0.008,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.157,
+        -0.0
+      ],
+      "latency_ms": {
+        "yolo": 13.96,
+        "depth_fusion": 2.14,
+        "policy": 1.61,
+        "mujoco": 3.48,
+        "total": 21.2
+      }
+    },
+    {
+      "step": 20,
+      "arena": "arena_3",
+      "frame": "frame_0004.png",
+      "yolo_detections": 5,
+      "tracks_3d": [
+        {
+          "id": 72,
+          "class": "safety_grill_door",
+          "xyz_m": [
+            1.27,
+            0.47,
+            0.54
+          ],
+          "conf": 0.63
+        },
+        {
+          "id": 80,
+          "class": "fire_door",
+          "xyz_m": [
+            8.33,
+            -0.44,
+            1.1
+          ],
+          "conf": 0.38
+        },
+        {
+          "id": 81,
+          "class": "fire_door",
+          "xyz_m": [
+            0.99,
+            -0.12,
+            0.52
+          ],
+          "conf": 0.37
+        },
+        {
+          "id": 82,
+          "class": "glass_door",
+          "xyz_m": [
+            0.99,
+            -0.12,
+            0.53
+          ],
+          "conf": 0.32
+        },
+        {
+          "id": 83,
+          "class": "fire_door",
+          "xyz_m": [
+            1.13,
+            -0.64,
+            0.48
+          ],
+          "conf": 0.26
+        }
+      ],
+      "cmd_v_mps": -0.129,
+      "cmd_omega_rads": 0.136,
+      "shield_active": false,
+      "mujoco_xy_m": [
+        0.422,
+        0.0
+      ],
+      "latency_ms": {
+        "yolo": 19.92,
+        "depth_fusion": 2.78,
+        "policy": 2.24,
+        "mujoco": 3.29,
+        "total": 28.23
+      }
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="society_golf_cart">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.9200 0 0 0</pose>
+        <mass>460.000</mass>
+        <inertia>
+          <ixx>190.63933</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>447.73333</iyy><iyz>0</iyz>
+          <izz>378.81000</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.850</mu>
+              <mu2>0.850</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="wheel_fl_link">
+      <inertial>
+        <pose>0.9200 0.5200 0.2300 0 0 0</pose>
+        <mass>27.600</mass>
+        <inertia>
+          <ixx>0.71490</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>1.67900</iyy><iyz>0</iyz>
+          <izz>1.42054</izz>
+        </inertia>
+      </inertial>
+      <visual name="wheel_fl_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>wheel_fl</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="wheel_fl_joint" type="continuous">
+      <pose relative_to="base_link">0.9200 0.5200 0.2300 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>wheel_fl_link</child>
+      <axis>
+        <xyz>0.0000 1.0000 0.0000</xyz>
+        <limit>
+          <lower>-1000000.0000</lower>
+          <upper>1000000.0000</upper>
+          <effort>200.0</effort>
+          <velocity>20.00</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="wheel_fr_link">
+      <inertial>
+        <pose>0.9200 -0.5200 0.2300 0 0 0</pose>
+        <mass>27.600</mass>
+        <inertia>
+          <ixx>0.71490</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>1.67900</iyy><iyz>0</iyz>
+          <izz>1.42054</izz>
+        </inertia>
+      </inertial>
+      <visual name="wheel_fr_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>wheel_fr</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="wheel_fr_joint" type="continuous">
+      <pose relative_to="base_link">0.9200 -0.5200 0.2300 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>wheel_fr_link</child>
+      <axis>
+        <xyz>0.0000 1.0000 0.0000</xyz>
+        <limit>
+          <lower>-1000000.0000</lower>
+          <upper>1000000.0000</upper>
+          <effort>200.0</effort>
+          <velocity>20.00</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

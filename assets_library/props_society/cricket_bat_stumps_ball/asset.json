@@ -1,0 +1,27 @@
+{
+  "id": "cricket_bat_stumps_ball",
+  "category": "props_society",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.75,
+    0.52,
+    0.74
+  ],
+  "actual_bbox_m": [
+    0.75,
+    0.52,
+    0.736
+  ],
+  "semantic_id": 31,
+  "semantic_name": "rolling_ball",
+  "triangle_count": 900,
+  "collision_triangle_count": 12,
+  "vertex_count": 684,
+  "movable_parts": [],
+  "traps": [
+    "evening_podium_cricket_pitch"
+  ],
+  "friction": 0.78,
+  "mass_kg": 2.2,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

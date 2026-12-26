@@ -1,0 +1,227 @@
+{
+  "schema_version": "5.0.0",
+  "project": "DeccanHeights_Sim_v5_FullWorld",
+  "description": "Master single source of truth for DeccanHeights_Sim v5: 45-class Indian gated-society taxonomy, 14 rough-to-smooth Indian flooring materials (verified Poly Haven CC0 photo PBR slugs), 8 extreme lighting regimes + rain/dust weather parameters, 75 independent modular Smart Assets (39 v4 + 36 v5 expansion), and 6 stitched continuous society zones.",
+  "gpu_budget": {
+    "target_gpu": "NVIDIA GeForce RTX 3050 Laptop 4GB",
+    "max_tris_hero_asset": 15000,
+    "max_tris_prop_asset": 4000,
+    "max_texture_px_prop": 1024,
+    "max_texture_px_floor": 2048,
+    "origin_convention": "bottom_center_z0_facing_plus_x",
+    "units": "meters"
+  },
+  "semantic_classes": [
+    { "id": 0,  "name": "pillar",              "rgb": [168, 85, 247],  "category": "structure",          "traversable": false },
+    { "id": 1,  "name": "car",                 "rgb": [239, 68, 68],   "category": "vehicle",            "traversable": false },
+    { "id": 2,  "name": "scooter",             "rgb": [244, 63, 94],   "category": "vehicle",            "traversable": false },
+    { "id": 3,  "name": "auto_rickshaw",       "rgb": [250, 204, 21],  "category": "vehicle",            "traversable": false },
+    { "id": 4,  "name": "water_tanker",        "rgb": [6, 182, 212],   "category": "vehicle",            "traversable": false },
+    { "id": 5,  "name": "speed_breaker",       "rgb": [234, 179, 8],   "category": "road_feature",       "traversable": true  },
+    { "id": 6,  "name": "glass_door",          "rgb": [56, 189, 248],  "category": "building_interface", "traversable": false },
+    { "id": 7,  "name": "puddle",              "rgb": [14, 165, 233],  "category": "weather_hazard",     "traversable": false },
+    { "id": 8,  "name": "smart_locker",        "rgb": [37, 99, 235],   "category": "delivery_infra",     "traversable": false },
+    { "id": 9,  "name": "human_adult",         "rgb": [249, 115, 22],  "category": "living_actor",       "traversable": false },
+    { "id": 10, "name": "human_child",         "rgb": [251, 146, 60],  "category": "living_actor",       "traversable": false },
+    { "id": 11, "name": "human_toddler",       "rgb": [253, 186, 116], "category": "living_actor",       "traversable": false },
+    { "id": 12, "name": "human_elderly",       "rgb": [194, 65, 12],   "category": "living_actor",       "traversable": false },
+    { "id": 13, "name": "dog",                 "rgb": [180, 83, 9],    "category": "living_actor",       "traversable": false },
+    { "id": 14, "name": "cat",                 "rgb": [217, 119, 6],   "category": "living_actor",       "traversable": false },
+    { "id": 15, "name": "pet_leash_pair",      "rgb": [245, 158, 11],  "category": "living_actor",       "traversable": false },
+    { "id": 16, "name": "shoe_rack",           "rgb": [147, 51, 234],  "category": "corridor_clutter",   "traversable": false },
+    { "id": 17, "name": "loose_footwear",      "rgb": [192, 132, 252], "category": "corridor_clutter",   "traversable": false },
+    { "id": 18, "name": "potted_plant",        "rgb": [34, 197, 94],   "category": "corridor_clutter",   "traversable": false },
+    { "id": 19, "name": "rangoli_nogo",        "rgb": [236, 72, 153],  "category": "cultural_nogo",      "traversable": false },
+    { "id": 20, "name": "safety_grill_door",   "rgb": [124, 58, 237],  "category": "building_interface", "traversable": false },
+    { "id": 21, "name": "fire_door",           "rgb": [220, 38, 38],   "category": "building_interface", "traversable": false },
+    { "id": 22, "name": "lift_door",           "rgb": [99, 102, 241],  "category": "building_interface", "traversable": false },
+    { "id": 23, "name": "barricade",           "rgb": [248, 113, 113], "category": "dynamic_hazard",     "traversable": false },
+    { "id": 24, "name": "caution_cone",        "rgb": [254, 240, 138], "category": "dynamic_hazard",     "traversable": false },
+    { "id": 25, "name": "water_hose_or_cable", "rgb": [2, 132, 199],   "category": "ground_hazard",      "traversable": false },
+    { "id": 26, "name": "bicycle_or_stroller", "rgb": [20, 184, 166],  "category": "corridor_clutter",   "traversable": false },
+    { "id": 27, "name": "service_cart_or_bin", "rgb": [16, 185, 129],  "category": "service_prop",       "traversable": false },
+    { "id": 28, "name": "motorcycle",          "rgb": [225, 29, 72],   "category": "vehicle",            "traversable": false },
+    { "id": 29, "name": "bicycle",             "rgb": [13, 148, 136],  "category": "vehicle",            "traversable": false },
+    { "id": 30, "name": "skateboard",          "rgb": [132, 204, 22],  "category": "floor_hazard",       "traversable": false },
+    { "id": 31, "name": "rolling_ball",        "rgb": [250, 204, 100], "category": "dynamic_hazard",     "traversable": false },
+    { "id": 32, "name": "golf_cart",           "rgb": [59, 130, 246],  "category": "vehicle",            "traversable": false },
+    { "id": 33, "name": "mini_truck",          "rgb": [29, 78, 216],   "category": "vehicle",            "traversable": false },
+    { "id": 34, "name": "wheelchair_or_pram",  "rgb": [96, 165, 250],  "category": "living_actor",       "traversable": false },
+    { "id": 35, "name": "water_can_20l",       "rgb": [14, 116, 144],  "category": "corridor_clutter",   "traversable": false },
+    { "id": 36, "name": "lpg_cylinder",        "rgb": [185, 28, 28],   "category": "service_prop",       "traversable": false },
+    { "id": 37, "name": "mud_tree_pot",        "rgb": [154, 52, 18],   "category": "podium_clutter",     "traversable": false },
+    { "id": 38, "name": "dustbin_small",       "rgb": [21, 128, 61],   "category": "corridor_clutter",   "traversable": false },
+    { "id": 39, "name": "renovation_clutter",  "rgb": [161, 98, 7],    "category": "dynamic_hazard",     "traversable": false },
+    { "id": 40, "name": "cloth_drying_stand",  "rgb": [129, 140, 248], "category": "corridor_clutter",   "traversable": false },
+    { "id": 41, "name": "sleeping_dog",        "rgb": [146, 64, 14],   "category": "living_actor",       "traversable": false },
+    { "id": 42, "name": "tiny_pet_dog",        "rgb": [234, 88, 12],   "category": "living_actor",       "traversable": false },
+    { "id": 43, "name": "pigeon_flock",        "rgb": [148, 163, 184], "category": "harmless_fauna",     "traversable": true  },
+    { "id": 44, "name": "stair_cliff_nogo",    "rgb": [255, 0, 110],   "category": "cliff_hazard",       "traversable": false }
+  ],
+  "flooring_materials": {
+    "vdf_basement_concrete": {
+      "label": "VDF Vacuum Dewatered Concrete (Cellar B1/B2)",
+      "roughness_tier": "medium",
+      "dry_friction": 0.72, "wet_friction": 0.28, "roughness": 0.48, "bump_mm": 1.0,
+      "albedo_hex": "#6c737c",
+      "polyhaven_candidates": ["concrete_floor_worn_001", "concrete_floor_02", "dirty_concrete"]
+    },
+    "grooved_ramp_concrete": {
+      "label": "Chevron-Grooved Anti-Skid Concrete Ramp (1:10 / 1:8)",
+      "roughness_tier": "rough",
+      "dry_friction": 0.88, "wet_friction": 0.48, "roughness": 0.86, "bump_mm": 6.0,
+      "albedo_hex": "#575f69",
+      "polyhaven_candidates": ["anti_slip_concrete", "brushed_concrete", "asphalt_02"]
+    },
+    "interlocking_pavers": {
+      "label": "Interlocking Concrete Paver Blocks (Driveway)",
+      "roughness_tier": "rough",
+      "dry_friction": 0.85, "wet_friction": 0.54, "roughness": 0.84, "bump_mm": 4.5,
+      "albedo_hex": "#8c837a",
+      "polyhaven_candidates": ["hexagonal_concrete_paving", "concrete_pavers_02", "patterned_paving"]
+    },
+    "flamed_podium_granite": {
+      "label": "Flamed Rough Granite Walkway (Central Podium)",
+      "roughness_tier": "rough",
+      "dry_friction": 0.82, "wet_friction": 0.42, "roughness": 0.65, "bump_mm": 2.5,
+      "albedo_hex": "#a8a29e",
+      "polyhaven_candidates": ["granite_tile_02", "granite_tile", "concrete_pavement_02"]
+    },
+    "epdm_kids_rubber": {
+      "label": "EPDM Soft Poured Rubber (Kids Play Park)",
+      "roughness_tier": "medium",
+      "dry_friction": 0.90, "wet_friction": 0.60, "roughness": 0.90, "bump_mm": 2.0,
+      "albedo_hex": "#c2593f",
+      "polyhaven_candidates": ["rubberized_track", "rubber_tiles"]
+    },
+    "polished_lobby_marble": {
+      "label": "Mirror-Polished Italian Marble / Granite (Tower Lobby)",
+      "roughness_tier": "ultra_smooth",
+      "dry_friction": 0.62, "wet_friction": 0.18, "roughness": 0.05, "bump_mm": 0.1,
+      "albedo_hex": "#dfd8ce",
+      "polyhaven_candidates": ["marble_01", "marble_tiles", "granite_tile_03"]
+    },
+    "kota_service_stone": {
+      "label": "Kota Stone (Service Lobby & Fire Staircase)",
+      "roughness_tier": "medium",
+      "dry_friction": 0.68, "wet_friction": 0.28, "roughness": 0.42, "bump_mm": 0.6,
+      "albedo_hex": "#5f6e6b",
+      "polyhaven_candidates": ["slate_floor_02", "slate_floor", "patterned_slate_tiles"]
+    },
+    "vitrified_corridor_tile": {
+      "label": "Glazed 600x600 Double-Charge Vitrified Tile (Floor 12)",
+      "roughness_tier": "ultra_smooth",
+      "dry_friction": 0.68, "wet_friction": 0.24, "roughness": 0.14, "bump_mm": 0.2,
+      "albedo_hex": "#ebe6dd",
+      "polyhaven_candidates": ["floor_tiles_06", "large_floor_tiles_02", "floor_tiles_04"]
+    },
+    "lift_chequered_steel": {
+      "label": "Chequered Stainless Steel / Plywood Lift Floor",
+      "roughness_tier": "medium",
+      "dry_friction": 0.76, "wet_friction": 0.35, "roughness": 0.28, "bump_mm": 2.0,
+      "albedo_hex": "#9aa3ad",
+      "polyhaven_candidates": ["metal_plate_02", "metal_plate", "blue_metal_plate"]
+    },
+    "monsoon_puddle_water": {
+      "label": "Reflective Monsoon Water Puddle (IOR 1.33)",
+      "roughness_tier": "ultra_smooth",
+      "dry_friction": 0.22, "wet_friction": 0.18, "roughness": 0.02, "bump_mm": 0.0,
+      "albedo_hex": "#3b6e8c",
+      "polyhaven_candidates": []
+    },
+    "soapy_carwash_epoxy": {
+      "label": "Soapy Car-Wash Epoxy / Wet Foam Patch (B1/B2)",
+      "roughness_tier": "ultra_smooth",
+      "dry_friction": 0.40, "wet_friction": 0.16, "roughness": 0.04, "bump_mm": 0.3,
+      "albedo_hex": "#5b7687",
+      "polyhaven_candidates": ["concrete_floor_painted", "dirty_tiles"]
+    },
+    "broken_paver_rough": {
+      "label": "Sunken & Broken Rough Interlocking Pavers (15mm relief)",
+      "roughness_tier": "very_rough",
+      "dry_friction": 0.80, "wet_friction": 0.44, "roughness": 0.92, "bump_mm": 15.0,
+      "albedo_hex": "#7c7267",
+      "polyhaven_candidates": ["concrete_floor_damaged_01", "cobblestone_05", "cobblestone_floor_08"]
+    },
+    "gravel_mud_soil": {
+      "label": "Loose Hyderabad Red Dust, Gravel & Spilled Pot Soil",
+      "roughness_tier": "very_rough",
+      "dry_friction": 0.55, "wet_friction": 0.30, "roughness": 0.96, "bump_mm": 20.0,
+      "albedo_hex": "#8b5a3c",
+      "polyhaven_candidates": ["red_dirt_mud_01", "brown_mud_leaves_01", "leaf_scattered_gravel"]
+    },
+    "unpainted_concrete_bump": {
+      "label": "Unpainted Faded Concrete Speed Breaker & Apron",
+      "roughness_tier": "rough",
+      "dry_friction": 0.84, "wet_friction": 0.45, "roughness": 0.88, "bump_mm": 8.0,
+      "albedo_hex": "#7f848a",
+      "polyhaven_candidates": ["chipped_concrete", "concrete_debris", "concrete_floor_03"]
+    }
+  },
+  "lighting_regimes": {
+    "summer_45c_high_noon":     { "lux": 120000, "sun_elev_deg": 78, "hdri": "hyderabad_noon",   "exposure": 0.35, "wetness": 0.0,  "rain": 0.0,  "dust": 0.45, "glare": 0.65, "robot_led": false, "highbeam": false, "ambient_c": 44.5 },
+    "sunset_blinding_glare":    { "lux": 28000,  "sun_elev_deg": 10, "hdri": "sunset_glare",     "exposure": 0.15, "wetness": 0.0,  "rain": 0.0,  "dust": 0.35, "glare": 0.98, "robot_led": false, "highbeam": false, "ambient_c": 36.0 },
+    "hdr_ramp_shock":           { "lux": 110000, "sun_elev_deg": 72, "hdri": "hyderabad_noon",   "exposure": 0.70, "wetness": 0.15, "rain": 0.0,  "dust": 0.30, "glare": 0.92, "robot_led": true,  "highbeam": false, "ambient_c": 41.0 },
+    "monsoon_storm_overcast":   { "lux": 6500,   "sun_elev_deg": 45, "hdri": "monsoon_overcast", "exposure": -0.2, "wetness": 0.95, "rain": 0.90, "dust": 0.10, "glare": 0.25, "robot_led": true,  "highbeam": false, "ambient_c": 24.0 },
+    "basement_low_light_flicker":{ "lux": 95,    "sun_elev_deg": -5, "hdri": "night_patrol",     "exposure": -0.3, "wetness": 0.25, "rain": 0.0,  "dust": 0.55, "glare": 0.20, "robot_led": true,  "highbeam": false, "ambient_c": 29.0 },
+    "night_patrol_streetlamps": { "lux": 25,     "sun_elev_deg": -22,"hdri": "night_patrol",     "exposure": -0.1, "wetness": 0.20, "rain": 0.0,  "dust": 0.20, "glare": 0.45, "robot_led": true,  "highbeam": false, "ambient_c": 26.0 },
+    "night_suv_highbeam_glare": { "lux": 20,     "sun_elev_deg": -25,"hdri": "night_patrol",     "exposure": 0.10, "wetness": 0.35, "rain": 0.25, "dust": 0.15, "glare": 1.00, "robot_led": true,  "highbeam": true,  "ambient_c": 25.0 },
+    "dg_blackout_robot_led":    { "lux": 2,      "sun_elev_deg": -35,"hdri": "night_patrol",     "exposure": -0.5, "wetness": 0.10, "rain": 0.0,  "dust": 0.40, "glare": 0.30, "robot_led": true,  "highbeam": false, "ambient_c": 31.0 }
+  },
+  "v5_expansion_assets": {
+    "architecture": [
+      { "id": "staircase_cliff_module",     "dims_m": [2.80, 2.40, 1.25], "semantic_id": 44, "mass_kg": 0.0, "movable_parts": [], "traps": ["open_step_cliff_dropoff", "shadow_hides_edge"] },
+      { "id": "kids_park_play_set",         "dims_m": [4.20, 3.60, 2.60], "semantic_id": 23, "mass_kg": 0.0, "movable_parts": ["swing_seat"], "traps": ["darting_toddlers", "rolling_balls"] },
+      { "id": "clubhouse_pool_deck",        "dims_m": [8.00, 6.00, 0.45], "semantic_id": 44, "mass_kg": 0.0, "movable_parts": [], "traps": ["pool_water_cliff", "wet_footprints_slip"] },
+      { "id": "supermarket_forecourt",      "dims_m": [7.50, 3.80, 3.40], "semantic_id": 8,  "mass_kg": 0.0, "movable_parts": [], "traps": ["crowded_checkout", "water_can_stacks"] },
+      { "id": "b2_blind_spiral_ramp",       "dims_m": [14.0, 7.20, 3.60], "semantic_id": 0,  "mass_kg": 0.0, "movable_parts": [], "traps": ["blind_90deg_turn", "convex_mirror", "steep_1_to_8"] },
+      { "id": "carwash_bay_module",         "dims_m": [6.00, 4.20, 2.80], "semantic_id": 7,  "mass_kg": 0.0, "movable_parts": [], "traps": ["soapy_foam_mu_016", "water_jet_hose"] }
+    ],
+    "vehicles": [
+      { "id": "indian_motorcycle_pulsar",   "dims_m": [2.06, 0.78, 1.12], "semantic_id": 28, "mass_kg": 148.0, "movable_parts": ["front_fork"], "traps": ["leaning_kickstand_15deg", "spoked_wheels"] },
+      { "id": "adult_bicycle_mtb",          "dims_m": [1.76, 0.62, 1.04], "semantic_id": 29, "mass_kg": 14.5,  "movable_parts": ["front_wheel"], "traps": ["thin_spokes_depth_hole"] },
+      { "id": "kids_bicycle_basket",        "dims_m": [1.16, 0.50, 0.74], "semantic_id": 29, "mass_kg": 8.5,   "movable_parts": [], "traps": ["parked_crooked_corridor", "training_wheels"] },
+      { "id": "skateboard_waveboard",       "dims_m": [0.80, 0.23, 0.11], "semantic_id": 30, "mass_kg": 2.8,   "movable_parts": [], "traps": ["ultra_low_11cm_floor_trap", "rolls_when_bumped"] },
+      { "id": "society_golf_cart",          "dims_m": [2.88, 1.26, 1.84], "semantic_id": 32, "mass_kg": 460.0, "movable_parts": ["wheel_fl", "wheel_fr"], "traps": ["silent_ev_on_podium"] },
+      { "id": "tata_ace_mini_truck",        "dims_m": [3.80, 1.54, 1.92], "semantic_id": 33, "mass_kg": 1550.0,"movable_parts": ["rear_tailgate"], "traps": ["movers_unloading_ramp", "blocks_tower_entry"] }
+    ],
+    "actors": [
+      { "id": "sleeping_stray_dog",         "dims_m": [0.76, 0.48, 0.25], "semantic_id": 41, "mass_kg": 18.0, "movable_parts": [], "traps": ["flat_mound_looks_like_sack", "sleeps_mid_road"] },
+      { "id": "tiny_pet_dog_leash",         "dims_m": [2.10, 0.46, 1.65], "semantic_id": 42, "mass_kg": 64.0, "movable_parts": [], "traps": ["22cm_tiny_dog", "invisible_retractable_cord"] },
+      { "id": "cat_on_car_bonnet",          "dims_m": [0.46, 0.22, 0.30], "semantic_id": 14, "mass_kg": 4.0,  "movable_parts": ["tail"], "traps": ["sudden_jump_down_from_hood"] },
+      { "id": "pigeon_flock_ground",        "dims_m": [1.40, 1.20, 0.24], "semantic_id": 43, "mass_kg": 2.0,  "movable_parts": [], "traps": ["harmless_sudden_takeoff_no_panic_brake"] },
+      { "id": "kid_chasing_football",       "dims_m": [1.55, 0.46, 1.18], "semantic_id": 10, "mass_kg": 24.0, "movable_parts": ["leg_l", "leg_r"], "traps": ["ball_first_child_1s_later"] },
+      { "id": "resident_wheelchair",        "dims_m": [1.08, 0.68, 1.32], "semantic_id": 34, "mass_kg": 86.0, "movable_parts": [], "traps": ["footrest_protrudes_forward", "needs_wide_yield"] },
+      { "id": "parent_baby_pram",           "dims_m": [1.35, 0.58, 1.66], "semantic_id": 34, "mass_kg": 76.0, "movable_parts": [], "traps": ["pram_front_wheels_ahead_of_parent"] }
+    ],
+    "props_corridor": [
+      { "id": "detailed_shoes_chappals_mix","dims_m": [0.78, 0.52, 0.13], "semantic_id": 17, "mass_kg": 1.6,  "movable_parts": [], "traps": ["hawaii_chappals_crocs_sneakers_wheel_snag"] },
+      { "id": "bisleri_water_can_stack",    "dims_m": [0.62, 0.34, 0.98], "semantic_id": 35, "mass_kg": 42.0, "movable_parts": [], "traps": ["translucent_blue_plastic_refraction"] },
+      { "id": "flat_door_dustbins_pair",    "dims_m": [0.62, 0.32, 0.42], "semantic_id": 38, "mass_kg": 3.5,  "movable_parts": ["bin_lid"], "traps": ["morning_corridor_narrowing"] },
+      { "id": "overflowing_trash_bags",     "dims_m": [0.68, 0.54, 0.52], "semantic_id": 38, "mass_kg": 6.0,  "movable_parts": [], "traps": ["glossy_black_plastic_low_contrast"] },
+      { "id": "cloth_drying_stand_rack",    "dims_m": [1.32, 0.58, 1.06], "semantic_id": 40, "mass_kg": 5.5,  "movable_parts": [], "traps": ["thin_steel_rods_and_hanging_clothes"] },
+      { "id": "wet_open_umbrella",          "dims_m": [0.96, 0.96, 0.62], "semantic_id": 40, "mass_kg": 0.6,  "movable_parts": [], "traps": ["monsoon_doorstep_dome_blocker"] },
+      { "id": "renovation_ladder_paint",    "dims_m": [1.15, 0.68, 1.85], "semantic_id": 39, "mass_kg": 16.0, "movable_parts": [], "traps": ["see_through_aframe_ladder_and_buckets"] },
+      { "id": "corridor_cement_tiles_stack","dims_m": [0.95, 0.72, 0.64], "semantic_id": 39, "mass_kg": 95.0, "movable_parts": [], "traps": ["dusty_cement_bags_and_sharp_tile_boxes"] }
+    ],
+    "props_society": [
+      { "id": "mud_pot_tree_gamla",         "dims_m": [0.68, 0.68, 1.65], "semantic_id": 37, "mass_kg": 34.0, "movable_parts": [], "traps": ["terracotta_pot_spilled_mud_and_palm_fronds"] },
+      { "id": "concrete_planter_box_soil",  "dims_m": [1.60, 0.55, 1.10], "semantic_id": 37, "mass_kg": 120.0,"movable_parts": [], "traps": ["walkway_edging_with_overhanging_shrubs"] },
+      { "id": "football_on_floor",          "dims_m": [0.23, 0.23, 0.23], "semantic_id": 31, "mass_kg": 0.45, "movable_parts": [], "traps": ["rolls_suddenly_child_follows"] },
+      { "id": "cricket_bat_stumps_ball",    "dims_m": [0.75, 0.52, 0.74], "semantic_id": 31, "mass_kg": 2.2,  "movable_parts": [], "traps": ["evening_podium_cricket_pitch"] },
+      { "id": "kids_rideon_toy_car",        "dims_m": [0.84, 0.48, 0.46], "semantic_id": 30, "mass_kg": 6.5,  "movable_parts": [], "traps": ["abandoned_mid_podium_walkway"] },
+      { "id": "lpg_cylinder_and_crates",    "dims_m": [0.88, 0.52, 0.64], "semantic_id": 36, "mass_kg": 36.0, "movable_parts": [], "traps": ["service_lobby_red_cylinders"] },
+      { "id": "lobby_sofa_and_reception",   "dims_m": [2.20, 0.90, 0.95], "semantic_id": 8,  "mass_kg": 75.0, "movable_parts": [], "traps": ["polished_marble_lobby_layout"] },
+      { "id": "unpainted_concrete_speedbump","dims_m":[0.45, 5.80, 0.08], "semantic_id": 5,  "mass_kg": 0.0,  "movable_parts": [], "traps": ["no_yellow_paint_geometry_only_bump"] },
+      { "id": "garden_hose_and_leaves",     "dims_m": [3.20, 1.40, 0.06], "semantic_id": 25, "mass_kg": 4.0,  "movable_parts": [], "traps": ["coiled_hose_plus_dry_leaves_distractor"] }
+    ]
+  },
+  "stitched_society_zones": [
+    { "id": "zone_1_gate_retail",        "title": "Main/Service Gate & Supermarket Forecourt",          "origin_xyz": [0.0, 0.0, 0.0],    "size_xy": [64.0, 36.0] },
+    { "id": "zone_2_driveway_owc",       "title": "Perimeter Paver Loop, Tanker & OWC Waste Yard",      "origin_xyz": [64.0, 0.0, 0.0],   "size_xy": [56.0, 44.0] },
+    { "id": "zone_3_podium_kids_park",   "title": "Central Podium, Kids Play Park & Sports Edge",       "origin_xyz": [0.0, 36.0, 0.0],   "size_xy": [64.0, 44.0] },
+    { "id": "zone_4_clubhouse_stairs",   "title": "Clubhouse Pool Deck, Wet Granite & Stair Cliffs",    "origin_xyz": [64.0, 44.0, 0.0],  "size_xy": [56.0, 36.0] },
+    { "id": "zone_5_double_basement",    "title": "Double Cellar B1/B2, Blind Ramp & Car-Wash Bay",     "origin_xyz": [0.0, 0.0, -3.6],   "size_xy": [72.0, 48.0] },
+    { "id": "zone_6_tower_lift_f12",     "title": "Glass Lobby -> Service Lift -> Floor 12 Renovation", "origin_xyz": [20.0, 80.0, 0.0],  "size_xy": [36.0, 18.0] }
+  ]
+}

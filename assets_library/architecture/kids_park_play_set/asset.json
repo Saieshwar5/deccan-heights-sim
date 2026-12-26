@@ -1,0 +1,30 @@
+{
+  "id": "kids_park_play_set",
+  "category": "architecture",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    4.2,
+    3.6,
+    2.6
+  ],
+  "actual_bbox_m": [
+    4.2,
+    3.6,
+    2.602
+  ],
+  "semantic_id": 23,
+  "semantic_name": "barricade",
+  "triangle_count": 1488,
+  "collision_triangle_count": 36,
+  "vertex_count": 2034,
+  "movable_parts": [
+    "swing_seat"
+  ],
+  "traps": [
+    "darting_toddlers",
+    "rolling_balls"
+  ],
+  "friction": 0.72,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

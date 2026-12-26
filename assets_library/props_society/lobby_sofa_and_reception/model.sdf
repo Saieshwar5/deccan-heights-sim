@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="lobby_sofa_and_reception">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.4750 0 0 0</pose>
+        <mass>75.000</mass>
+        <inertia>
+          <ixx>10.81625</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>35.89063</iyy><iyz>0</iyz>
+          <izz>35.42563</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.780</mu>
+              <mu2>0.780</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

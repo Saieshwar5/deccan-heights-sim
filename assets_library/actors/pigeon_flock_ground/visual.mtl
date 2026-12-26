@@ -1,0 +1,49 @@
+# Material library for pigeon_flock_ground
+
+newmtl beak_orange
+Ka 0.2050 0.0950 0.0600
+Kd 0.8200 0.3800 0.2400
+Ks 0.1600 0.1400 0.1200
+Ns 24.00
+d 1.0000
+illum 2
+
+newmtl dry_leaf_gold
+Ka 0.1900 0.1400 0.0500
+Kd 0.7600 0.5600 0.2000
+Ks 0.1000 0.0900 0.0600
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl metal_dark
+Ka 0.0450 0.0475 0.0525
+Kd 0.1800 0.1900 0.2100
+Ks 0.4500 0.4500 0.4800
+Ns 80.00
+d 1.0000
+illum 2
+
+newmtl pigeon_grey
+Ka 0.1300 0.1375 0.1475
+Kd 0.5200 0.5500 0.5900
+Ks 0.1200 0.1200 0.1400
+Ns 20.00
+d 1.0000
+illum 2
+
+newmtl pigeon_neck
+Ka 0.0500 0.0950 0.0850
+Kd 0.2000 0.3800 0.3400
+Ks 0.4200 0.5200 0.4800
+Ns 64.00
+d 1.0000
+illum 2
+
+newmtl pigeon_white
+Ka 0.2150 0.2175 0.2200
+Kd 0.8600 0.8700 0.8800
+Ks 0.1200 0.1200 0.1200
+Ns 18.00
+d 1.0000
+illum 2

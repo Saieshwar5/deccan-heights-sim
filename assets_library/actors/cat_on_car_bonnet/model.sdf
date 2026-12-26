@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="cat_on_car_bonnet">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.1535 0 0 0</pose>
+        <mass>4.000</mass>
+        <inertia>
+          <ixx>0.04755</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.10863</iyy><iyz>0</iyz>
+          <izz>0.09335</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.650</mu>
+              <mu2>0.650</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="tail_link">
+      <inertial>
+        <pose>-0.1574 0.0000 0.1450 0 0 0</pose>
+        <mass>1.000</mass>
+        <inertia>
+          <ixx>0.00375</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.00375</iyy><iyz>0</iyz>
+          <izz>0.00375</izz>
+        </inertia>
+      </inertial>
+      <visual name="tail_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>tail</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="tail_joint" type="revolute">
+      <pose relative_to="base_link">-0.1574 0.0000 0.1450 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>tail_link</child>
+      <axis>
+        <xyz>0.0000 0.0000 1.0000</xyz>
+        <limit>
+          <lower>-0.9000</lower>
+          <upper>0.9000</upper>
+          <effort>5.0</effort>
+          <velocity>4.00</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

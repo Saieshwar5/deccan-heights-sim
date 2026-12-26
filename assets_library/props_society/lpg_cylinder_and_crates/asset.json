@@ -1,0 +1,27 @@
+{
+  "id": "lpg_cylinder_and_crates",
+  "category": "props_society",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.88,
+    0.52,
+    0.64
+  ],
+  "actual_bbox_m": [
+    0.87395,
+    0.512,
+    0.64
+  ],
+  "semantic_id": 36,
+  "semantic_name": "lpg_cylinder",
+  "triangle_count": 1668,
+  "collision_triangle_count": 12,
+  "vertex_count": 1680,
+  "movable_parts": [],
+  "traps": [
+    "service_lobby_red_cylinders"
+  ],
+  "friction": 0.78,
+  "mass_kg": 36.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

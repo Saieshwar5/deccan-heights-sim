@@ -1,0 +1,186 @@
+# Material library for supermarket_forecourt
+
+newmtl aluminum
+Ka 0.1900 0.1950 0.2025
+Kd 0.7600 0.7800 0.8100
+Ks 0.7500 0.7500 0.7800
+Ns 130.00
+d 1.0000
+illum 2
+
+newmtl awning_green
+Ka 0.0200 0.1200 0.0700
+Kd 0.0800 0.4800 0.2800
+Ks 0.1200 0.1400 0.1200
+Ns 20.00
+d 1.0000
+illum 2
+
+newmtl bin_green
+Ka 0.0250 0.1200 0.0600
+Kd 0.1000 0.4800 0.2400
+Ks 0.3200 0.3400 0.3200
+Ns 56.00
+d 1.0000
+illum 2
+
+newmtl chrome
+Ka 0.2100 0.2150 0.2250
+Kd 0.8400 0.8600 0.9000
+Ks 0.9500 0.9500 0.9800
+Ns 320.00
+d 1.0000
+illum 2
+
+newmtl coir_mat
+Ka 0.1400 0.1000 0.0600
+Kd 0.5600 0.4000 0.2400
+Ks 0.0500 0.0500 0.0500
+Ns 8.00
+d 1.0000
+illum 2
+
+newmtl corridor_wall
+Ka 0.2325 0.2275 0.2150
+Kd 0.9300 0.9100 0.8600
+Ks 0.1200 0.1200 0.1200
+Ns 20.00
+d 1.0000
+illum 2
+
+newmtl crate_blue
+Ka 0.0250 0.1000 0.1950
+Kd 0.1000 0.4000 0.7800
+Ks 0.3200 0.3400 0.3800
+Ns 56.00
+d 1.0000
+illum 2
+
+newmtl fruit_orange
+Ka 0.2400 0.1300 0.0200
+Kd 0.9600 0.5200 0.0800
+Ks 0.3000 0.2400 0.1800
+Ns 45.00
+d 1.0000
+illum 2
+
+newmtl fruit_red
+Ka 0.2150 0.0350 0.0350
+Kd 0.8600 0.1400 0.1400
+Ks 0.3600 0.2800 0.2800
+Ns 55.00
+d 1.0000
+illum 2
+
+newmtl glass_clear
+Ka 0.1800 0.2150 0.2350
+Kd 0.7200 0.8600 0.9400
+Ks 0.9200 0.9500 0.9800
+Ns 260.00
+d 0.2800
+illum 2
+
+newmtl hazard_yellow
+Ka 0.2375 0.1900 0.0200
+Kd 0.9500 0.7600 0.0800
+Ks 0.3500 0.3500 0.3000
+Ns 64.00
+d 1.0000
+illum 2
+
+newmtl metal_dark
+Ka 0.0450 0.0475 0.0525
+Kd 0.1800 0.1900 0.2100
+Ks 0.4500 0.4500 0.4800
+Ns 80.00
+d 1.0000
+illum 2
+
+newmtl milk_blue
+Ka 0.0400 0.1300 0.2200
+Kd 0.1600 0.5200 0.8800
+Ks 0.4000 0.4200 0.4800
+Ns 80.00
+d 1.0000
+illum 2
+
+newmtl safety_red
+Ka 0.2100 0.0300 0.0300
+Kd 0.8400 0.1200 0.1200
+Ks 0.4000 0.4000 0.4000
+Ns 72.00
+d 1.0000
+illum 2
+
+newmtl skirting_granite
+Ka 0.0800 0.0750 0.0725
+Kd 0.3200 0.3000 0.2900
+Ks 0.4500 0.4500 0.4500
+Ns 96.00
+d 1.0000
+illum 2
+
+newmtl steel_brushed
+Ka 0.1700 0.1775 0.1875
+Kd 0.6800 0.7100 0.7500
+Ks 0.7800 0.7800 0.8200
+Ns 140.00
+d 1.0000
+illum 2
+
+newmtl supermarket_sign_mat
+Ka 0.2450 0.2450 0.2450
+Kd 0.9800 0.9800 0.9800
+Ks 0.3500 0.3500 0.3500
+Ns 80.00
+d 1.0000
+illum 2
+map_Kd supermarket_sign.png
+
+newmtl swiggy_orange
+Ka 0.2450 0.1100 0.0125
+Kd 0.9800 0.4400 0.0500
+Ks 0.4500 0.4000 0.3600
+Ns 88.00
+d 1.0000
+illum 2
+
+newmtl teak_wood
+Ka 0.1050 0.0600 0.0300
+Kd 0.4200 0.2400 0.1200
+Ks 0.2500 0.2000 0.1600
+Ns 44.00
+d 1.0000
+illum 2
+
+newmtl veg_green
+Ka 0.0450 0.1550 0.0550
+Kd 0.1800 0.6200 0.2200
+Ks 0.2000 0.2400 0.1800
+Ns 32.00
+d 1.0000
+illum 2
+
+newmtl vitrified_floor
+Ka 0.2275 0.2225 0.2100
+Kd 0.9100 0.8900 0.8400
+Ks 0.6500 0.6500 0.6500
+Ns 140.00
+d 1.0000
+illum 2
+
+newmtl white_paint
+Ka 0.2350 0.2375 0.2400
+Kd 0.9400 0.9500 0.9600
+Ks 0.3500 0.3500 0.3500
+Ns 76.00
+d 1.0000
+illum 2
+
+newmtl wood_dark
+Ka 0.0700 0.0400 0.0225
+Kd 0.2800 0.1600 0.0900
+Ks 0.2200 0.1800 0.1400
+Ns 38.00
+d 1.0000
+illum 2

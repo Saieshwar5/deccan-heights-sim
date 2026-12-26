@@ -1,0 +1,30 @@
+{
+  "id": "tata_ace_mini_truck",
+  "category": "vehicles",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    3.8,
+    1.54,
+    1.92
+  ],
+  "actual_bbox_m": [
+    3.825,
+    1.54,
+    1.925
+  ],
+  "semantic_id": 33,
+  "semantic_name": "mini_truck",
+  "triangle_count": 2968,
+  "collision_triangle_count": 24,
+  "vertex_count": 3320,
+  "movable_parts": [
+    "rear_tailgate"
+  ],
+  "traps": [
+    "movers_unloading_ramp",
+    "blocks_tower_entry"
+  ],
+  "friction": 0.85,
+  "mass_kg": 1550.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

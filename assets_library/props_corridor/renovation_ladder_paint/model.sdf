@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="renovation_ladder_paint">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.9255 0 0 0</pose>
+        <mass>16.000</mass>
+        <inertia>
+          <ixx>5.15838</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>6.20368</iyy><iyz>0</iyz>
+          <izz>2.22552</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.680</mu>
+              <mu2>0.680</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

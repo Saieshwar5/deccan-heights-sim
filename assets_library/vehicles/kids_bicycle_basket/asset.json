@@ -1,0 +1,28 @@
+{
+  "id": "kids_bicycle_basket",
+  "category": "vehicles",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    1.16,
+    0.5,
+    0.74
+  ],
+  "actual_bbox_m": [
+    1.16,
+    0.5,
+    0.736
+  ],
+  "semantic_id": 29,
+  "semantic_name": "bicycle",
+  "triangle_count": 2780,
+  "collision_triangle_count": 12,
+  "vertex_count": 2378,
+  "movable_parts": [],
+  "traps": [
+    "parked_crooked_corridor",
+    "training_wheels"
+  ],
+  "friction": 0.85,
+  "mass_kg": 8.5,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

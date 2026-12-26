@@ -1,0 +1,2515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DeccanHeights_Sim v5 — Full-World 6-Zone Weather &amp; 75-Asset WebGL2 Studio</title>
+<style>
+  :root {
+    --bg: #0a0e17;
+    --panel: #111827;
+    --card: #162033;
+    --card-hover: #1e2a40;
+    --border: #26354d;
+    --text: #e6eef9;
+    --muted: #8ea1bc;
+    --primary: #38bdf8;
+    --primary-fg: #05131f;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --violet: #a855f7;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+    font-size: 13px; user-select: none;
+  }
+  .app { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+    flex-shrink: 0; flex-wrap: wrap; z-index: 20;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, #06b6d4, #6366f1, #ec4899);
+    color: #fff; font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 0 2px 12px rgba(56, 189, 248, 0.30);
+  }
+  .brand-title { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+    border: 1px solid transparent;
+  }
+  .badge-emerald { background: rgba(16,185,129,0.14); color: #34d399; border-color: rgba(16,185,129,0.35); }
+  .badge-sky { background: rgba(56,189,248,0.14); color: #7dd3fc; border-color: rgba(56,189,248,0.35); }
+  .badge-amber { background: rgba(245,158,11,0.15); color: #fbbf24; border-color: rgba(245,158,11,0.38); }
+  .badge-rose { background: rgba(244,63,94,0.16); color: #fda4af; border-color: rgba(244,63,94,0.40); }
+  .badge-violet { background: rgba(168,85,247,0.18); color: #d8b4fe; border-color: rgba(168,85,247,0.42); }
+
+  .tab-bar {
+    display: inline-flex; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 3px; gap: 3px;
+  }
+  .tab-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 6px 13px; border-radius: 7px; font-weight: 600; font-size: 12px; cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn[data-active="true"] {
+    background: var(--primary); color: var(--primary-fg);
+    box-shadow: 0 2px 8px rgba(56,189,248,0.32);
+  }
+
+  .header-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  select, input[type="text"] {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 9px; font-size: 12px; outline: none;
+  }
+  select:focus, input[type="text"]:focus { border-color: var(--primary); }
+  .btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.14s ease; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { background: var(--card-hover); border-color: #3c4f70; }
+  .btn[data-active="true"] { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  .btn-sm { padding: 4px 8px; font-size: 11px; }
+
+  .workspace { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+  .viewport-wrap { flex: 1; position: relative; min-width: 0; background: #060910; }
+  canvas#glCanvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+  .hud-top-left {
+    position: absolute; top: 10px; left: 10px; z-index: 10;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-width: calc(100% - 250px);
+  }
+  .hud-pill-group {
+    display: inline-flex; background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 9px; padding: 2px; gap: 2px;
+  }
+  .hud-top-right {
+    position: absolute; top: 10px; right: 10px; z-index: 10;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none;
+  }
+  .hud-stat-box {
+    background: rgba(17, 24, 39, 0.88); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 9px; padding: 6px 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px;
+    color: var(--text); pointer-events: auto;
+  }
+
+  /* LIVE WEATHER FLOATING PILL (TAB 2) */
+  .weather-hud {
+    position: absolute; bottom: 12px; right: 12px; z-index: 12;
+    background: rgba(13, 19, 32, 0.90); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 11px; padding: 9px 12px;
+    width: 248px; display: none; flex-direction: column; gap: 7px;
+  }
+  .weather-hud.active { display: flex; }
+
+  /* ROBOT POV RETICLE & RAIN LENS DROPS */
+  .pov-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 8; display: none; overflow: hidden; }
+  .pov-overlay.active { display: block; }
+  .pov-crosshair {
+    position: absolute; top: 50%; left: 50%; width: 46px; height: 46px;
+    transform: translate(-50%, -50%); border: 1.5px solid rgba(56,189,248,0.65); border-radius: 50%;
+  }
+  .pov-crosshair::before, .pov-crosshair::after { content: ""; position: absolute; background: rgba(56,189,248,0.75); }
+  .pov-crosshair::before { left: 50%; top: -8px; width: 1.5px; height: 62px; transform: translateX(-50%); }
+  .pov-crosshair::after { top: 50%; left: -8px; height: 1.5px; width: 62px; transform: translateY(-50%); }
+  .pov-bar {
+    position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(10, 15, 25, 0.88); backdrop-filter: blur(8px);
+    border: 1px solid rgba(56,189,248,0.45); border-radius: 10px; padding: 7px 14px;
+    display: flex; align-items: center; gap: 12px; font-family: ui-monospace, monospace; font-size: 11px;
+    white-space: nowrap;
+  }
+  .pov-alerts {
+    position: absolute; top: 56px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+  }
+  .lens-drops {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.25s;
+    background-image:
+      radial-gradient(circle 14px at 14% 24%, rgba(220,240,255,0.28), rgba(10,20,35,0.12) 68%, transparent 72%),
+      radial-gradient(circle 10px at 78% 18%, rgba(230,245,255,0.26), rgba(10,20,35,0.10) 65%, transparent 70%),
+      radial-gradient(circle 17px at 64% 72%, rgba(220,240,255,0.25), rgba(10,20,35,0.14) 68%, transparent 72%),
+      radial-gradient(circle 11px at 26% 68%, rgba(225,245,255,0.24), rgba(10,20,35,0.10) 66%, transparent 71%),
+      radial-gradient(circle 9px  at 86% 58%, rgba(225,245,255,0.22), rgba(10,20,35,0.10) 65%, transparent 70%),
+      radial-gradient(circle 13px at 42% 30%, rgba(235,248,255,0.24), rgba(10,20,35,0.11) 66%, transparent 71%);
+  }
+
+  .drive-pad {
+    position: absolute; bottom: 12px; left: 12px; z-index: 12;
+    background: rgba(17, 24, 39, 0.90); backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 11px; padding: 8px;
+    display: none; flex-direction: column; gap: 6px;
+  }
+  .drive-pad.active { display: flex; }
+  .dpad-grid { display: grid; grid-template-columns: repeat(3, 34px); gap: 4px; justify-content: center; }
+  .dpad-btn {
+    height: 30px; border-radius: 6px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-weight: 700; font-size: 12px; cursor: pointer;
+  }
+  .dpad-btn:active, .dpad-btn.pressed { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+
+  aside.inspector {
+    width: 390px; max-width: 44vw; background: var(--panel);
+    border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0;
+  }
+  .insp-section { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .insp-scroll { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+  .insp-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+
+  .cat-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .asset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 295px; overflow-y: auto; padding-right: 2px; }
+  .asset-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 8px; cursor: pointer; transition: all 0.12s ease; text-align: left;
+  }
+  .asset-card:hover { background: var(--card-hover); border-color: #425573; }
+  .asset-card[data-selected="true"] {
+    border-color: var(--primary); background: rgba(56, 189, 248, 0.13);
+    box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+  }
+  .asset-card-name { font-weight: 600; font-size: 11px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .asset-card-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 3px; font-size: 10px; color: var(--muted); }
+  .swatch { width: 9px; height: 9px; border-radius: 3px; display: inline-block; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
+  .v5-tag { color: #c084fc; font-weight: 700; font-size: 9.5px; }
+
+  .spec-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .kv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .kv-box { background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; }
+  .kv-label { font-size: 10px; color: var(--muted); }
+  .kv-val { font-size: 11.5px; font-weight: 700; font-family: ui-monospace, monospace; margin-top: 1px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .path-box {
+    background: #080c14; border: 1px solid var(--border); border-radius: 7px;
+    padding: 6px 8px; font-family: ui-monospace, monospace; font-size: 10.5px;
+    color: #93c5fd; word-break: break-all; line-height: 1.45;
+  }
+
+  .slider-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; }
+  .slider-row input[type="range"] { flex: 1; accent-color: var(--primary); }
+
+  .zone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .zone-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 8px; cursor: pointer; transition: all 0.13s ease; text-align: left;
+  }
+  .zone-card:hover { background: var(--card-hover); border-color: #465a7b; }
+  .zone-card[data-selected="true"] { border-color: var(--primary); background: rgba(56, 189, 248, 0.14); }
+
+  .hidden { display: none !important; }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: #2d3d57; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- TOP COMMAND BAR -->
+  <header>
+    <div class="brand">
+      <div class="logo">DH5</div>
+      <div>
+        <div class="brand-title">
+          DeccanHeights_Sim v5 — Full-World Stitched Society &amp; Weather Studio
+          <span class="badge badge-emerald">WebGL2 GPU · Zero-Dep</span>
+          <span class="badge badge-violet">75 Smart Assets + HydBot-4W</span>
+        </div>
+        <div class="brand-sub">45-Class Taxonomy · 14 Rough-to-Smooth Floorings · 8 Extreme Lighting Regimes · Live Rain, Dust &amp; 1st-Person POV</div>
+      </div>
+    </div>
+
+    <div class="tab-bar">
+      <button id="tabBtnStudio" class="tab-btn" data-active="true">1. All 75 Smart Assets (76)</button>
+      <button id="tabBtnWorld" class="tab-btn" data-active="false">2. 6-Zone Stitched Society &amp; Weather</button>
+    </div>
+
+    <div class="header-controls">
+      <select id="selShader" title="Render Shader Mode">
+        <option value="0">Shader: PBR Lit + Weather</option>
+        <option value="1">Shader: 45-Class Semantic</option>
+        <option value="2">Shader: Metric Depth (0..36m)</option>
+      </select>
+      <button id="btnToggleBBox" class="btn" data-active="false">Collision Boxes</button>
+      <button id="btnToggleAnim" class="btn" data-active="true">Animate: ON</button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <div class="viewport-wrap">
+      <canvas id="glCanvas"></canvas>
+
+      <!-- FLOATING TOP-LEFT CONTROLS -->
+      <div class="hud-top-left">
+        <div id="hudStudioCams" class="hud-pill-group">
+          <button class="btn btn-sm" data-cam-preset="iso">Iso</button>
+          <button class="btn btn-sm" data-cam-preset="front">Front (+X)</button>
+          <button class="btn btn-sm" data-cam-preset="side">Side (+Y)</button>
+          <button class="btn btn-sm" data-cam-preset="top">Top (+Z)</button>
+        </div>
+
+        <div id="hudWorldCams" class="hud-pill-group hidden">
+          <button id="btnCamOrbit" class="btn btn-sm" data-active="true">3D Orbit</button>
+          <button id="btnCamPOV" class="btn btn-sm" data-active="false">HydBot 1st-Person POV</button>
+          <button id="btnCamChase" class="btn btn-sm" data-active="false">Chase Bot</button>
+          <button id="btnCamOverview" class="btn btn-sm" data-active="false">Full 6-Zone View</button>
+        </div>
+
+        <select id="selRegime" class="hidden" title="8 Extreme Hyderabad Lighting Regimes">
+          <option value="summer_45c_high_noon">1. Summer 45°C High Noon (120k lux)</option>
+          <option value="sunset_blinding_glare">2. Sunset Blinding Glare (10° Sun)</option>
+          <option value="hdr_ramp_shock">3. HDR Ramp Shock (Exposure Blowout)</option>
+          <option value="monsoon_storm_overcast">4. Monsoon Storm Overcast (Rain+Wet)</option>
+          <option value="basement_low_light_flicker">5. Basement Low-Light Flicker (95 lux)</option>
+          <option value="night_patrol_streetlamps">6. Night Patrol Streetlamps (25 lux)</option>
+          <option value="night_suv_highbeam_glare">7. Night SUV High-Beam Glare</option>
+          <option value="dg_blackout_robot_led">8. DG Blackout (Robot LEDs ONLY)</option>
+        </select>
+
+        <button id="btnCutaway" class="btn btn-sm hidden" data-active="true">Cutaway Ceilings: ON</button>
+      </div>
+
+      <!-- FLOATING TOP-RIGHT TELEMETRY -->
+      <div class="hud-top-right">
+        <div id="hudFps" class="hud-stat-box">WebGL2 GPU · 60 FPS · 0 tris</div>
+        <div id="hudHint" class="hud-stat-box" style="color:var(--muted)">Drag: Orbit · Right/Shift-Drag: Pan · Scroll: Zoom</div>
+      </div>
+
+      <!-- HYDBOT-4W 1ST-PERSON STEREO POV OVERLAY -->
+      <div id="povOverlay" class="pov-overlay">
+        <div id="lensDrops" class="lens-drops"></div>
+        <div class="pov-crosshair"></div>
+        <div id="povAlerts" class="pov-alerts"></div>
+        <div class="pov-bar">
+          <span>CAM: <b>HydBot-4W Stereo (z=+0.88m · 110° HFOV)</b></span>
+          <span>SPEED: <b id="povSpeed">0.00 m/s</b></span>
+          <span>CLEARANCE: <b id="povClearance" style="color:#34d399">-- m</b></span>
+          <span>POSE: <b id="povPose">(14.0, 18.0)</b></span>
+        </div>
+      </div>
+
+      <!-- WASD ON-SCREEN DRIVE PAD (TAB 2) -->
+      <div id="drivePad" class="drive-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)">
+          <span><b style="color:var(--text)">Drive HydBot-4W</b> (WASD)</span>
+          <button id="btnRespawnBot" class="btn btn-sm" style="padding:2px 6px">Reset</button>
+        </div>
+        <div class="dpad-grid">
+          <div></div>
+          <button class="dpad-btn" data-key="KeyW">W</button>
+          <div></div>
+          <button class="dpad-btn" data-key="KeyA">A</button>
+          <button class="dpad-btn" data-key="KeyS">S</button>
+          <button class="dpad-btn" data-key="KeyD">D</button>
+        </div>
+      </div>
+
+      <!-- LIVE RAIN & FLOOR DUST SLIDERS (TAB 2) -->
+      <div id="weatherHud" class="weather-hud">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="insp-title" style="margin:0">Live Weather &amp; Dust FX</span>
+          <span id="lblRegimeTemp" class="badge badge-amber">44.5°C</span>
+        </div>
+        <div class="slider-row">
+          <span style="width:74px;color:var(--muted)">Rain / Wet:</span>
+          <input id="rngRain" type="range" min="0" max="100" value="0" />
+          <span id="lblRain" style="font-family:monospace;width:32px;text-align:right">0%</span>
+        </div>
+        <div class="slider-row">
+          <span style="width:74px;color:var(--muted)">Floor Dust:</span>
+          <input id="rngDust" type="range" min="0" max="100" value="45" />
+          <span id="lblDust" style="font-family:monospace;width:32px;text-align:right">45%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT INSPECTOR SIDEBAR -->
+    <aside class="inspector">
+
+      <!-- TAB 1: ALL 75 SMART ASSETS INSPECTOR -->
+      <div id="sideStudio" style="display:flex;flex-direction:column;height:100%;min-height:0">
+        <div class="insp-section">
+          <div class="insp-title">75 Modular Smart Assets (39 v4 + 36 v5) + HydBot-4W</div>
+          <input id="inpSearchAsset" type="text" placeholder="Search motorcycle, skateboard, football, gamla, stair, dog..." style="width:100%" />
+          <div id="catPills" class="cat-pills"></div>
+        </div>
+
+        <div class="insp-section" style="padding-top:8px;padding-bottom:8px">
+          <div id="assetGrid" class="asset-grid"></div>
+        </div>
+
+        <div class="insp-scroll">
+          <div class="spec-card">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+              <div>
+                <div id="specName" style="font-size:13.5px;font-weight:700">indian_motorcycle_pulsar</div>
+                <div id="specCat" style="font-size:11px;color:var(--muted)">Category: vehicles</div>
+              </div>
+              <span id="specSemBadge" class="badge badge-sky">Class 28 · motorcycle</span>
+            </div>
+
+            <div class="kv-grid">
+              <div class="kv-box">
+                <div class="kv-label">Dimensions (L × W × H)</div>
+                <div id="specDims" class="kv-val">2.06 × 0.78 × 1.12 m</div>
+              </div>
+              <div class="kv-box">
+                <div class="kv-label">Mass / Traversable</div>
+                <div id="specMass" class="kv-val">148 kg · NO</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="insp-title">Articulated Movable Parts</div>
+              <div id="specParts" class="chip-row"></div>
+              <div class="slider-row" style="margin-top:8px">
+                <span style="color:var(--muted)">Manual Pose:</span>
+                <input id="rngArticulate" type="range" min="0" max="100" value="65" />
+                <span id="lblArticulate" style="font-family:monospace;width:34px;text-align:right">65%</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="insp-title">Indian Society Sensor Traps</div>
+              <div id="specTraps" class="chip-row"></div>
+            </div>
+
+            <div>
+              <div class="insp-title">Shared Contract Asset Paths</div>
+              <div id="specPaths" class="path-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: 6-ZONE STITCHED SOCIETY & LIVE WEATHER -->
+      <div id="sideWorld" class="hidden" style="display:flex;flex-direction:column;height:100%;min-height:0">
+        <div class="insp-section">
+          <div class="insp-title">6-Zone Stitched West Hyderabad Society (120m × 98m)</div>
+          <div id="zoneGrid" class="zone-grid"></div>
+        </div>
+
+        <div class="insp-scroll">
+          <div class="spec-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="insp-title" style="margin:0">Active Zone &amp; Floorings</div>
+              <span id="zoneElevBadge" class="badge badge-sky">z = 0.0 m</span>
+            </div>
+            <div id="zoneDesc" style="font-size:11.5px;color:var(--muted);line-height:1.45"></div>
+            <div class="kv-grid">
+              <div class="kv-box">
+                <div class="kv-label">Lighting / Lux</div>
+                <div id="regimeLuxBox" class="kv-val">120,000 lux</div>
+              </div>
+              <div class="kv-box">
+                <div class="kv-label">World Instances</div>
+                <div id="worldInstBox" class="kv-val">181 objects</div>
+              </div>
+            </div>
+            <div>
+              <div class="insp-title">Zone Indian Floorings (Dry / Wet μ)</div>
+              <div id="zoneFloors" class="chip-row"></div>
+            </div>
+          </div>
+
+          <div class="spec-card">
+            <div class="insp-title">HydBot-4W Stereo POV Telemetry</div>
+            <div class="kv-grid">
+              <div class="kv-box">
+                <div class="kv-label">Robot Pose (X, Y, Z)</div>
+                <div id="botPosBox" class="kv-val">14.0, 18.0, 0.0</div>
+              </div>
+              <div class="kv-box">
+                <div class="kv-label">Heading / Speed</div>
+                <div id="botVelBox" class="kv-val">0° · 0.00 m/s</div>
+              </div>
+            </div>
+            <div>
+              <div class="insp-title">Nearby Sensor Hazards (&lt; 5.0 m)</div>
+              <div id="worldHazardFeed" class="chip-row"></div>
+            </div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.4">
+              Click any of the <b>6 Zones</b> to teleport HydBot-4W, switch among all <b>8 Extreme Lighting Regimes</b>, drag the live <b>Rain</b> &amp; <b>Floor Dust</b> sliders, and press <b>WASD</b> in <b>1st-Person POV</b>!
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================================
+ * 1. SINGLE SOURCE OF TRUTH: 45 SEMANTIC CLASSES, 14 FLOORINGS, 8 REGIMES, 75+1 ASSETS
+ * ============================================================================ */
+const SEMANTIC_CLASSES = [
+  { id: 0,  name: "pillar",              rgb: [168, 85, 247],  traversable: false },
+  { id: 1,  name: "car",                 rgb: [239, 68, 68],   traversable: false },
+  { id: 2,  name: "scooter",             rgb: [244, 63, 94],   traversable: false },
+  { id: 3,  name: "auto_rickshaw",       rgb: [250, 204, 21],  traversable: false },
+  { id: 4,  name: "water_tanker",        rgb: [6, 182, 212],   traversable: false },
+  { id: 5,  name: "speed_breaker",       rgb: [234, 179, 8],   traversable: true  },
+  { id: 6,  name: "glass_door",          rgb: [56, 189, 248],  traversable: false },
+  { id: 7,  name: "puddle",              rgb: [14, 165, 233],  traversable: false },
+  { id: 8,  name: "smart_locker",        rgb: [37, 99, 235],   traversable: false },
+  { id: 9,  name: "human_adult",         rgb: [249, 115, 22],  traversable: false },
+  { id: 10, name: "human_child",         rgb: [251, 146, 60],  traversable: false },
+  { id: 11, name: "human_toddler",       rgb: [253, 186, 116], traversable: false },
+  { id: 12, name: "human_elderly",       rgb: [194, 65, 12],   traversable: false },
+  { id: 13, name: "dog",                 rgb: [180, 83, 9],    traversable: false },
+  { id: 14, name: "cat",                 rgb: [217, 119, 6],   traversable: false },
+  { id: 15, name: "pet_leash_pair",      rgb: [245, 158, 11],  traversable: false },
+  { id: 16, name: "shoe_rack",           rgb: [147, 51, 234],  traversable: false },
+  { id: 17, name: "loose_footwear",      rgb: [192, 132, 252], traversable: false },
+  { id: 18, name: "potted_plant",        rgb: [34, 197, 94],   traversable: false },
+  { id: 19, name: "rangoli_nogo",        rgb: [236, 72, 153],  traversable: false },
+  { id: 20, name: "safety_grill_door",   rgb: [124, 58, 237],  traversable: false },
+  { id: 21, name: "fire_door",           rgb: [220, 38, 38],   traversable: false },
+  { id: 22, name: "lift_door",           rgb: [99, 102, 241],  traversable: false },
+  { id: 23, name: "barricade",           rgb: [248, 113, 113], traversable: false },
+  { id: 24, name: "caution_cone",        rgb: [254, 240, 138], traversable: false },
+  { id: 25, name: "water_hose_or_cable", rgb: [2, 132, 199],   traversable: false },
+  { id: 26, name: "bicycle_or_stroller", rgb: [20, 184, 166],  traversable: false },
+  { id: 27, name: "service_cart_or_bin", rgb: [16, 185, 129],  traversable: false },
+  { id: 28, name: "motorcycle",          rgb: [225, 29, 72],   traversable: false },
+  { id: 29, name: "bicycle",             rgb: [13, 148, 136],  traversable: false },
+  { id: 30, name: "skateboard",          rgb: [132, 204, 22],  traversable: false },
+  { id: 31, name: "rolling_ball",        rgb: [250, 204, 100], traversable: false },
+  { id: 32, name: "golf_cart",           rgb: [59, 130, 246],  traversable: false },
+  { id: 33, name: "mini_truck",          rgb: [29, 78, 216],   traversable: false },
+  { id: 34, name: "wheelchair_or_pram",  rgb: [96, 165, 250],  traversable: false },
+  { id: 35, name: "water_can_20l",       rgb: [14, 116, 144],  traversable: false },
+  { id: 36, name: "lpg_cylinder",        rgb: [185, 28, 28],   traversable: false },
+  { id: 37, name: "mud_tree_pot",        rgb: [154, 52, 18],   traversable: false },
+  { id: 38, name: "dustbin_small",       rgb: [21, 128, 61],   traversable: false },
+  { id: 39, name: "renovation_clutter",  rgb: [161, 98, 7],    traversable: false },
+  { id: 40, name: "cloth_drying_stand",  rgb: [129, 140, 248], traversable: false },
+  { id: 41, name: "sleeping_dog",        rgb: [146, 64, 14],   traversable: false },
+  { id: 42, name: "tiny_pet_dog",        rgb: [234, 88, 12],   traversable: false },
+  { id: 43, name: "pigeon_flock",        rgb: [148, 163, 184], traversable: true  },
+  { id: 44, name: "stair_cliff_nogo",    rgb: [255, 0, 110],   traversable: false },
+];
+
+const FLOORING_MATERIALS = {
+  vdf_basement_concrete:   { label: "VDF Concrete (B1/B2)",    dry: 0.72, wet: 0.28, rough: 0.48, rgb: [0.42, 0.45, 0.49] },
+  grooved_ramp_concrete:   { label: "Chevron Ramp (1:10/1:8)", dry: 0.88, wet: 0.48, rough: 0.86, rgb: [0.34, 0.37, 0.41] },
+  interlocking_pavers:     { label: "Interlocking Pavers",     dry: 0.85, wet: 0.54, rough: 0.84, rgb: [0.55, 0.51, 0.48] },
+  flamed_podium_granite:   { label: "Flamed Podium Granite",   dry: 0.82, wet: 0.42, rough: 0.65, rgb: [0.66, 0.63, 0.61] },
+  epdm_kids_rubber:        { label: "EPDM Kids Rubber",        dry: 0.90, wet: 0.60, rough: 0.90, rgb: [0.76, 0.35, 0.25] },
+  polished_lobby_marble:   { label: "Mirror Lobby Marble",     dry: 0.62, wet: 0.18, rough: 0.05, rgb: [0.87, 0.85, 0.81] },
+  kota_service_stone:      { label: "Kota Service Stone",      dry: 0.68, wet: 0.28, rough: 0.42, rgb: [0.37, 0.43, 0.42] },
+  vitrified_corridor_tile: { label: "Vitrified Tile (F12)",    dry: 0.68, wet: 0.24, rough: 0.14, rgb: [0.92, 0.90, 0.86] },
+  lift_chequered_steel:    { label: "Chequered Steel (Lift)",  dry: 0.76, wet: 0.35, rough: 0.28, rgb: [0.60, 0.64, 0.68] },
+  monsoon_puddle_water:    { label: "Monsoon Puddle (IOR1.33)",dry: 0.22, wet: 0.18, rough: 0.02, rgb: [0.16, 0.40, 0.54] },
+  soapy_carwash_epoxy:     { label: "Soapy Carwash Epoxy",     dry: 0.40, wet: 0.16, rough: 0.04, rgb: [0.36, 0.48, 0.56] },
+  broken_paver_rough:      { label: "Broken Rough Pavers",     dry: 0.80, wet: 0.44, rough: 0.92, rgb: [0.49, 0.45, 0.40] },
+  gravel_mud_soil:         { label: "Hyderabad Red Dust/Soil", dry: 0.55, wet: 0.30, rough: 0.96, rgb: [0.55, 0.35, 0.24] },
+  unpainted_concrete_bump: { label: "Unpainted Concrete Bump", dry: 0.84, wet: 0.45, rough: 0.88, rgb: [0.50, 0.52, 0.54] },
+};
+
+const LIGHTING_REGIMES = {
+  summer_45c_high_noon:     { label: "Summer 45°C Noon",      lux: 120000, temp: 44.5, bg: [0.54, 0.74, 0.95], sunDir: [0.18, 0.12, 0.97], sunCol: [1.15, 1.10, 0.98], amb: [0.50, 0.52, 0.55], ptStr: 0.18, botLed: 0.0, highbeam: 0.0, flicker: false, wet: 0.0,  rain: 0.0,  dust: 0.45, glare: 0.65, exp: 1.18 },
+  sunset_blinding_glare:    { label: "Sunset Blinding Glare", lux: 28000,  temp: 36.0, bg: [0.84, 0.44, 0.22], sunDir: [-0.94, 0.22, 0.18],sunCol: [1.20, 0.58, 0.24], amb: [0.38, 0.25, 0.20], ptStr: 0.42, botLed: 0.2, highbeam: 0.0, flicker: false, wet: 0.0,  rain: 0.0,  dust: 0.35, glare: 0.98, exp: 1.12 },
+  hdr_ramp_shock:           { label: "HDR Ramp Shock",        lux: 110000, temp: 41.0, bg: [0.82, 0.90, 0.98], sunDir: [0.30, 0.16, 0.94], sunCol: [1.45, 1.38, 1.24], amb: [0.58, 0.60, 0.64], ptStr: 0.70, botLed: 0.6, highbeam: 0.0, flicker: false, wet: 0.15, rain: 0.0,  dust: 0.30, glare: 0.92, exp: 1.48 },
+  monsoon_storm_overcast:   { label: "Monsoon Storm Overcast",lux: 6500,   temp: 24.0, bg: [0.24, 0.30, 0.38], sunDir: [0.18, 0.22, 0.95], sunCol: [0.48, 0.56, 0.68], amb: [0.32, 0.36, 0.42], ptStr: 0.65, botLed: 0.6, highbeam: 0.0, flicker: false, wet: 0.95, rain: 0.90, dust: 0.10, glare: 0.25, exp: 0.94 },
+  basement_low_light_flicker:{ label: "Basement Flicker",     lux: 95,     temp: 29.0, bg: [0.05, 0.06, 0.09], sunDir: [0.10, 0.10, 0.98], sunCol: [0.08, 0.10, 0.14], amb: [0.12, 0.14, 0.18], ptStr: 0.85, botLed: 1.0, highbeam: 0.0, flicker: true,  wet: 0.25, rain: 0.0,  dust: 0.55, glare: 0.20, exp: 0.88 },
+  night_patrol_streetlamps: { label: "Night Streetlamps",     lux: 25,     temp: 26.0, bg: [0.03, 0.05, 0.10], sunDir: [0.20, 0.12, 0.96], sunCol: [0.12, 0.17, 0.30], amb: [0.10, 0.13, 0.19], ptStr: 1.35, botLed: 1.1, highbeam: 0.0, flicker: false, wet: 0.20, rain: 0.0,  dust: 0.20, glare: 0.45, exp: 0.96 },
+  night_suv_highbeam_glare: { label: "Night SUV High-Beam",   lux: 20,     temp: 25.0, bg: [0.03, 0.04, 0.08], sunDir: [0.15, 0.10, 0.98], sunCol: [0.10, 0.14, 0.24], amb: [0.09, 0.11, 0.16], ptStr: 0.85, botLed: 1.1, highbeam: 1.8, flicker: false, wet: 0.35, rain: 0.25, dust: 0.15, glare: 1.00, exp: 1.08 },
+  dg_blackout_robot_led:    { label: "DG Blackout (LED Only)",lux: 2,      temp: 31.0, bg: [0.01, 0.015,0.025],sunDir: [0.0, 0.0, 1.0],    sunCol: [0.01, 0.015,0.025],amb: [0.025,0.03, 0.04], ptStr: 0.0,  botLed: 2.2, highbeam: 0.0, flicker: false, wet: 0.10, rain: 0.0,  dust: 0.40, glare: 0.30, exp: 0.84 },
+};
+
+const MODULAR_ASSETS = [
+  // Architecture (7 v4 + 6 v5 = 13)
+  { id: "corridor_segment_f12",     cat: "architecture",   dims: [3.0, 1.80, 2.90], sem: -1, mass: 0,     parts: [], traps: ["vitrified_glare", "narrow_width"], v5: false },
+  { id: "flat_door_with_grill",     cat: "architecture",   dims: [0.18, 1.05, 2.15],sem: 20, mass: 0,     parts: ["grill_door_leaf"], traps: ["outward_swing_mesh_grill"], v5: false },
+  { id: "service_lift_module",      cat: "architecture",   dims: [2.20, 1.80, 2.55],sem: 22, mass: 0,     parts: ["cabin", "cabin_door_l", "cabin_door_r", "landing_door_l", "landing_door_r"], traps: ["mirror_reflection", "metal_sill_gap_2cm"], v5: false },
+  { id: "basement_bay_8x8",         cat: "architecture",   dims: [8.0, 8.0, 3.40],  sem: 0,  mass: 0,     parts: [], traps: ["overhead_pipes", "repeating_pillars", "dim_150lux"], v5: false },
+  { id: "ramp_tunnel_1_to_10",      cat: "architecture",   dims: [18.0, 6.0, 3.80], sem: -1, mass: 0,     parts: [], traps: ["hdr_100k_to_150_lux", "rainwater_grate"], v5: false },
+  { id: "lobby_glass_entrance",     cat: "architecture",   dims: [4.5, 4.0, 3.60],  sem: 6,  mass: 0,     parts: ["glass_leaf_l", "glass_leaf_r"], traps: ["transparent_glass", "mirror_granite"], v5: false },
+  { id: "gate_security_hub",        cat: "architecture",   dims: [6.5, 4.2, 3.00],  sem: 8,  mass: 0,     parts: ["boom_arm"], traps: ["boom_gate", "tyre_killer", "mygate_congestion"], v5: false },
+  { id: "staircase_cliff_module",   cat: "architecture",   dims: [2.80, 2.40, 1.25],sem: 44, mass: 0,     parts: [], traps: ["open_step_cliff_dropoff", "shadow_hides_edge"], v5: true },
+  { id: "kids_park_play_set",       cat: "architecture",   dims: [4.20, 3.60, 2.60],sem: 23, mass: 0,     parts: ["swing_seat"], traps: ["darting_toddlers", "rolling_balls"], v5: true },
+  { id: "clubhouse_pool_deck",      cat: "architecture",   dims: [8.00, 6.00, 0.45],sem: 44, mass: 0,     parts: [], traps: ["pool_water_cliff", "wet_footprints_slip"], v5: true },
+  { id: "supermarket_forecourt",    cat: "architecture",   dims: [7.50, 3.80, 3.40],sem: 8,  mass: 0,     parts: [], traps: ["crowded_checkout", "water_can_stacks"], v5: true },
+  { id: "b2_blind_spiral_ramp",     cat: "architecture",   dims: [14.0, 7.20, 3.60],sem: 0,  mass: 0,     parts: [], traps: ["blind_90deg_turn", "convex_mirror", "steep_1_to_8"], v5: true },
+  { id: "carwash_bay_module",       cat: "architecture",   dims: [6.00, 4.20, 2.80],sem: 7,  mass: 0,     parts: [], traps: ["soapy_foam_mu_016", "water_jet_hose"], v5: true },
+  // Vehicles (6 v4 + 6 v5 = 12)
+  { id: "indian_suv_creta",         cat: "vehicles",       dims: [4.35, 1.82, 1.66],sem: 1,  mass: 1420,  parts: ["rear_boot_hatch", "wheel_fl", "wheel_fr"], traps: ["open_boot_overhang", "led_headlight_glare"], v5: false },
+  { id: "indian_hatchback_swift",   cat: "vehicles",       dims: [3.86, 1.74, 1.52],sem: 1,  mass: 960,   parts: ["rear_boot_hatch"], traps: ["compact_reversing", "flapping_car_cover"], v5: false },
+  { id: "indian_scooter_activa",    cat: "vehicles",       dims: [1.84, 0.71, 1.15],sem: 2,  mass: 108,   parts: [], traps: ["crooked_driveway_parking"], v5: false },
+  { id: "delivery_scooter_swiggy",  cat: "vehicles",       dims: [1.92, 0.74, 1.38],sem: 2,  mass: 122,   parts: [], traps: ["gate_cluster_jam", "fast_darting"], v5: false },
+  { id: "indian_auto_rickshaw",     cat: "vehicles",       dims: [2.65, 1.32, 1.72],sem: 3,  mass: 380,   parts: [], traps: ["sudden_u_turn_at_gate"], v5: false },
+  { id: "indian_water_tanker",      cat: "vehicles",       dims: [7.20, 2.38, 2.95],sem: 4,  mass: 12000, parts: [], traps: ["blocks_fire_lane", "attached_rubber_hose"], v5: false },
+  { id: "indian_motorcycle_pulsar", cat: "vehicles",       dims: [2.06, 0.78, 1.12],sem: 28, mass: 148,   parts: ["front_fork"], traps: ["leaning_kickstand_15deg", "spoked_wheels"], v5: true },
+  { id: "adult_bicycle_mtb",        cat: "vehicles",       dims: [1.76, 0.62, 1.04],sem: 29, mass: 14.5,  parts: ["front_wheel"], traps: ["thin_spokes_depth_hole"], v5: true },
+  { id: "kids_bicycle_basket",      cat: "vehicles",       dims: [1.16, 0.50, 0.74],sem: 29, mass: 8.5,   parts: [], traps: ["parked_crooked_corridor", "training_wheels"], v5: true },
+  { id: "skateboard_waveboard",     cat: "vehicles",       dims: [0.80, 0.23, 0.11],sem: 30, mass: 2.8,   parts: [], traps: ["ultra_low_11cm_floor_trap", "rolls_when_bumped"], v5: true },
+  { id: "society_golf_cart",        cat: "vehicles",       dims: [2.88, 1.26, 1.84],sem: 32, mass: 460,   parts: ["wheel_fl", "wheel_fr"], traps: ["silent_ev_on_podium"], v5: true },
+  { id: "tata_ace_mini_truck",      cat: "vehicles",       dims: [3.80, 1.54, 1.92],sem: 33, mass: 1550,  parts: ["rear_tailgate"], traps: ["movers_unloading_ramp", "blocks_tower_entry"], v5: true },
+  // Actors (10 v4 + 7 v5 = 17)
+  { id: "human_toddler_2yr",        cat: "actors",         dims: [0.34, 0.30, 0.85],sem: 11, mass: 13,    parts: ["leg_l", "leg_r"], traps: ["below_waist_height", "erratic_waddle"], v5: false },
+  { id: "human_child_7yr",          cat: "actors",         dims: [0.42, 0.34, 1.20],sem: 10, mass: 25,    parts: ["leg_l", "leg_r", "arm_l", "arm_r"], traps: ["darts_from_cover", "curious_surround"], v5: false },
+  { id: "human_adult_saree",        cat: "actors",         dims: [0.48, 0.44, 1.60],sem: 9,  mass: 58,    parts: ["leg_l", "leg_r"], traps: ["flowing_drape_silhouette"], v5: false },
+  { id: "human_adult_casual",       cat: "actors",         dims: [0.52, 0.40, 1.76],sem: 9,  mass: 72,    parts: ["leg_l", "leg_r"], traps: ["phone_distracted_walk"], v5: false },
+  { id: "human_elderly_walker",     cat: "actors",         dims: [0.54, 0.48, 1.64],sem: 12, mass: 62,    parts: ["leg_l", "leg_r"], traps: ["slow_speed_needs_early_yield"], v5: false },
+  { id: "human_delivery_rider",     cat: "actors",         dims: [0.58, 0.46, 1.74],sem: 9,  mass: 74,    parts: ["leg_l", "leg_r"], traps: ["bulky_insulated_backpack"], v5: false },
+  { id: "human_security_guard",     cat: "actors",         dims: [0.52, 0.42, 1.75],sem: 9,  mass: 75,    parts: ["arm_r"], traps: ["hand_stop_gesture"], v5: false },
+  { id: "stray_dog_indian",         cat: "actors",         dims: [0.88, 0.30, 0.54],sem: 13, mass: 18,    parts: ["leg_fl", "leg_fr", "leg_rl", "leg_rr"], traps: ["fast_dart", "driveway_roaming"], v5: false },
+  { id: "society_cat",              cat: "actors",         dims: [0.52, 0.18, 0.28],sem: 14, mass: 4.2,   parts: ["tail"], traps: ["under_car_dart", "tiny_profile"], v5: false },
+  { id: "pet_dog_leash_pair",       cat: "actors",         dims: [2.40, 0.50, 1.70],sem: 15, mass: 78,    parts: [], traps: ["invisible_retractable_leash_barrier"], v5: false },
+  { id: "sleeping_stray_dog",       cat: "actors",         dims: [0.76, 0.48, 0.25],sem: 41, mass: 18,    parts: [], traps: ["flat_mound_looks_like_sack", "sleeps_mid_road"], v5: true },
+  { id: "tiny_pet_dog_leash",       cat: "actors",         dims: [2.10, 0.46, 1.65],sem: 42, mass: 64,    parts: [], traps: ["22cm_tiny_dog", "invisible_retractable_cord"], v5: true },
+  { id: "cat_on_car_bonnet",        cat: "actors",         dims: [0.46, 0.22, 0.30],sem: 14, mass: 4.0,   parts: ["tail"], traps: ["sudden_jump_down_from_hood"], v5: true },
+  { id: "pigeon_flock_ground",      cat: "actors",         dims: [1.40, 1.20, 0.24],sem: 43, mass: 2.0,   parts: [], traps: ["harmless_sudden_takeoff_no_panic_brake"], v5: true },
+  { id: "kid_chasing_football",     cat: "actors",         dims: [1.55, 0.46, 1.18],sem: 10, mass: 24,    parts: ["leg_l", "leg_r"], traps: ["ball_first_child_1s_later"], v5: true },
+  { id: "resident_wheelchair",      cat: "actors",         dims: [1.08, 0.68, 1.32],sem: 34, mass: 86,    parts: [], traps: ["footrest_protrudes_forward", "needs_wide_yield"], v5: true },
+  { id: "parent_baby_pram",         cat: "actors",         dims: [1.35, 0.58, 1.66],sem: 34, mass: 76,    parts: [], traps: ["pram_front_wheels_ahead_of_parent"], v5: true },
+  // Corridor Props (7 v4 + 8 v5 = 15)
+  { id: "wooden_shoe_rack",         cat: "props_corridor", dims: [0.85, 0.36, 0.92],sem: 16, mass: 18,    parts: [], traps: ["narrows_corridor"], v5: false },
+  { id: "loose_chappals_cluster",   cat: "props_corridor", dims: [0.60, 0.45, 0.08],sem: 17, mass: 0.8,   parts: [], traps: ["low_wheel_jam"], v5: false },
+  { id: "potted_plant_tulsi",       cat: "props_corridor", dims: [0.42, 0.42, 0.82],sem: 18, mass: 9.5,   parts: [], traps: ["overhanging_foliage"], v5: false },
+  { id: "rangoli_kolam_decal",      cat: "props_corridor", dims: [1.10, 1.10, 0.004],sem:19, mass: 0,     parts: [], traps: ["cultural_no_drive_zone"], v5: false },
+  { id: "delivery_boxes_milkbag",   cat: "props_corridor", dims: [0.55, 0.42, 0.46],sem: 16, mass: 4.0,   parts: [], traps: ["doorstep_occlusion"], v5: false },
+  { id: "kids_tricycle_stroller",   cat: "props_corridor", dims: [0.82, 0.52, 0.72],sem: 26, mass: 7.5,   parts: [], traps: ["thin_spokes_depth_hole"], v5: false },
+  { id: "fire_hose_cabinet",        cat: "props_corridor", dims: [0.28, 0.75, 0.90],sem: 21, mass: 0,     parts: [], traps: ["vslam_landmark"], v5: false },
+  { id: "detailed_shoes_chappals_mix",cat:"props_corridor",dims: [0.78, 0.52, 0.13],sem: 17, mass: 1.6,   parts: [], traps: ["hawaii_chappals_crocs_sneakers_wheel_snag"], v5: true },
+  { id: "bisleri_water_can_stack",  cat: "props_corridor", dims: [0.62, 0.34, 0.98],sem: 35, mass: 42,    parts: [], traps: ["translucent_blue_plastic_refraction"], v5: true },
+  { id: "flat_door_dustbins_pair",  cat: "props_corridor", dims: [0.62, 0.32, 0.42],sem: 38, mass: 3.5,   parts: ["bin_lid"], traps: ["morning_corridor_narrowing"], v5: true },
+  { id: "overflowing_trash_bags",   cat: "props_corridor", dims: [0.68, 0.54, 0.52],sem: 38, mass: 6.0,   parts: [], traps: ["glossy_black_plastic_low_contrast"], v5: true },
+  { id: "cloth_drying_stand_rack",  cat: "props_corridor", dims: [1.32, 0.58, 1.06],sem: 40, mass: 5.5,   parts: [], traps: ["thin_steel_rods_and_hanging_clothes"], v5: true },
+  { id: "wet_open_umbrella",        cat: "props_corridor", dims: [0.96, 0.96, 0.62],sem: 40, mass: 0.6,   parts: [], traps: ["monsoon_doorstep_dome_blocker"], v5: true },
+  { id: "renovation_ladder_paint",  cat: "props_corridor", dims: [1.15, 0.68, 1.85],sem: 39, mass: 16,    parts: [], traps: ["see_through_aframe_ladder_and_buckets"], v5: true },
+  { id: "corridor_cement_tiles_stack",cat:"props_corridor",dims: [0.95, 0.72, 0.64],sem: 39, mass: 95,    parts: [], traps: ["dusty_cement_bags_and_sharp_tile_boxes"], v5: true },
+  // Society Props (9 v4 + 9 v5 = 18)
+  { id: "society_barricade_steel",  cat: "props_society",  dims: [1.80, 0.65, 1.15],sem: 23, mass: 28,    parts: [], traps: ["path_blockage_reroute"], v5: false },
+  { id: "traffic_cone_set",         cat: "props_society",  dims: [0.36, 0.36, 0.72],sem: 24, mass: 2.5,   parts: [], traps: ["maintenance_cordon"], v5: false },
+  { id: "wet_floor_aframe",         cat: "props_society",  dims: [0.32, 0.34, 0.64],sem: 24, mass: 1.2,   parts: [], traps: ["slick_granite_warning"], v5: false },
+  { id: "speed_breaker_rubber",     cat: "props_society",  dims: [0.38, 6.00, 0.075],sem:5,  mass: 0,     parts: [], traps: ["curry_spill_bump"], v5: false },
+  { id: "water_tanker_hose",        cat: "props_society",  dims: [4.20, 0.14, 0.10],sem: 25, mass: 12,    parts: [], traps: ["cross_driveway_bump_pipe"], v5: false },
+  { id: "ev_wallbox_and_cable",     cat: "props_society",  dims: [1.60, 0.50, 1.40],sem: 25, mass: 14,    parts: [], traps: ["floor_cable_hazard"], v5: false },
+  { id: "housekeeping_mop_cart",    cat: "props_society",  dims: [1.10, 0.56, 0.98],sem: 27, mass: 32,    parts: [], traps: ["lobby_and_corridor_blocker"], v5: false },
+  { id: "wheeled_waste_bin",        cat: "props_society",  dims: [0.72, 0.62, 1.08],sem: 27, mass: 24,    parts: [], traps: ["b1_alcove_obstacle"], v5: false },
+  { id: "smart_locker_bank",        cat: "props_society",  dims: [0.68, 2.40, 1.98],sem: 8,  mass: 0,     parts: [], traps: ["visual_docking_target"], v5: false },
+  { id: "mud_pot_tree_gamla",       cat: "props_society",  dims: [0.68, 0.68, 1.65],sem: 37, mass: 34,    parts: [], traps: ["terracotta_pot_spilled_mud_and_palm_fronds"], v5: true },
+  { id: "concrete_planter_box_soil",cat: "props_society",  dims: [1.60, 0.55, 1.10],sem: 37, mass: 120,   parts: [], traps: ["walkway_edging_with_overhanging_shrubs"], v5: true },
+  { id: "football_on_floor",        cat: "props_society",  dims: [0.23, 0.23, 0.23],sem: 31, mass: 0.45,  parts: [], traps: ["rolls_suddenly_child_follows"], v5: true },
+  { id: "cricket_bat_stumps_ball",  cat: "props_society",  dims: [0.75, 0.52, 0.74],sem: 31, mass: 2.2,   parts: [], traps: ["evening_podium_cricket_pitch"], v5: true },
+  { id: "kids_rideon_toy_car",      cat: "props_society",  dims: [0.84, 0.48, 0.46],sem: 30, mass: 6.5,   parts: [], traps: ["abandoned_mid_podium_walkway"], v5: true },
+  { id: "lpg_cylinder_and_crates",  cat: "props_society",  dims: [0.88, 0.52, 0.64],sem: 36, mass: 36,    parts: [], traps: ["service_lobby_red_cylinders"], v5: true },
+  { id: "lobby_sofa_and_reception", cat: "props_society",  dims: [2.20, 0.90, 0.95],sem: 8,  mass: 75,    parts: [], traps: ["polished_marble_lobby_layout"], v5: true },
+  { id: "unpainted_concrete_speedbump",cat:"props_society",dims: [0.45, 5.80, 0.08],sem: 5,  mass: 0,     parts: [], traps: ["no_yellow_paint_geometry_only_bump"], v5: true },
+  { id: "garden_hose_and_leaves",   cat: "props_society",  dims: [3.20, 1.40, 0.06],sem: 25, mass: 4.0,   parts: [], traps: ["coiled_hose_plus_dry_leaves_distractor"], v5: true },
+  // Hero Robot (+1 = 76)
+  { id: "hydbot_4w",                cat: "robot",          dims: [0.66, 0.50, 0.95],sem: -1, mass: 38,    parts: ["wheel_fl", "wheel_fr", "wheel_rl", "wheel_rr"], traps: ["4ws_bidirectional_0deg_lift_exit", "6x_global_shutter_cams"], v5: false },
+];
+
+const ASSET_MAP = Object.fromEntries(MODULAR_ASSETS.map(a => [a.id, a]));
+const SEM_MAP = Object.fromEntries(SEMANTIC_CLASSES.map(s => [s.id, s]));
+
+/* ============================================================================
+ * 2. STITCHED 6-ZONE WEST HYDERABAD SOCIETY DEFINITION (120m x 98m + B1 + F12)
+ * ============================================================================ */
+const ZONES = [
+  {
+    id: "zone_1_gate_retail", short: "Z1 · Gate & Retail", elev: "z = 0.0 m",
+    desc: "Main security boom gate, smart locker hub, Swiggy cluster, Pulsar motorcycle, auto-rickshaw, rubber & unpainted concrete speedbumps, supermarket forecourt with Bisleri 20L water cans & LPG cylinders.",
+    spawn: { x: 14.0, y: 18.0, z: 0.0, yaw: 0.0 }, orbitTarget: [28, 17, 1.2], orbitDist: 38,
+    floorings: ["interlocking_pavers", "unpainted_concrete_bump", "monsoon_puddle_water"],
+  },
+  {
+    id: "zone_2_driveway_owc", short: "Z2 · Driveway & OWC", elev: "z = 0.0 m",
+    desc: "Interlocking paver perimeter loop with sunken broken-paver rough patch, Hyderabad red dust/gravel strip, water tanker + snaking hose, Tata Ace mini-truck, sleeping stray dog, steel barricades & OWC waste yard.",
+    spawn: { x: 72.0, y: 20.5, z: 0.0, yaw: 0.0 }, orbitTarget: [91, 20, 1.4], orbitDist: 38,
+    floorings: ["interlocking_pavers", "broken_paver_rough", "gravel_mud_soil", "unpainted_concrete_bump", "monsoon_puddle_water"],
+  },
+  {
+    id: "zone_3_podium_kids_park", short: "Z3 · Podium & Kids Park", elev: "z = 0.0 m",
+    desc: "Flamed rough granite central podium & EPDM poured rubber kids play park: slide/swing set, rolling football + chasing kid, cricket pitch, 11cm skateboard trap, MTB & kids bicycles, silent golf cart, gamlas, pigeons, tiny pet dog, wheelchair & baby pram.",
+    spawn: { x: 14.5, y: 49.0, z: 0.0, yaw: 0.25 }, orbitTarget: [32, 55, 1.4], orbitDist: 42,
+    floorings: ["flamed_podium_granite", "epdm_kids_rubber", "gravel_mud_soil", "monsoon_puddle_water"],
+  },
+  {
+    id: "zone_4_clubhouse_stairs", short: "Z4 · Clubhouse & Stairs", elev: "z = 0.0 m",
+    desc: "Clubhouse swimming pool cliff deck, Kota stone open staircase drop-offs, frameless glass entrance, lobby sofa & reception on mirror-polished marble with monsoon puddles & wet-floor warnings.",
+    spawn: { x: 72.0, y: 58.0, z: 0.0, yaw: 0.15 }, orbitTarget: [88, 60, 1.4], orbitDist: 36,
+    floorings: ["flamed_podium_granite", "polished_lobby_marble", "kota_service_stone", "monsoon_puddle_water"],
+  },
+  {
+    id: "zone_5_double_basement", short: "Z5 · Cellar B1/B2 & Wash", elev: "z = -3.6 m",
+    desc: "Enclosed 5x4 tiled VDF concrete cellar bays with 1:10 grooved ramp, B2 blind spiral ramp, soapy car-wash epoxy bay (μ=0.16), SUVs with open boots & blinding LED high-beams, cat on car bonnet, Pulsar bikes, EV cable & renovation clutter.",
+    spawn: { x: 14.0, y: 23.5, z: -3.6, yaw: 0.0 }, orbitTarget: [32, 23, -2.0], orbitDist: 46,
+    floorings: ["vdf_basement_concrete", "grooved_ramp_concrete", "soapy_carwash_epoxy"],
+  },
+  {
+    id: "zone_6_tower_lift_f12", short: "Z6 · Tower Lift & Floor 12", elev: "z = 0 / 38 m",
+    desc: "Ground glass marble lobby -> working multi-floor Service Lift T1 -> enclosed Floor 12 vitrified-tile corridor packed with outward safety grills, detailed chappals/sneakers, Bisleri cans, dustbins, cloth drying stand, wet umbrella, rangolis & renovation ladder/tiles.",
+    spawn: { x: 23.2, y: 89.0, z: 38.0, yaw: 0.0 }, orbitTarget: [36, 89, 39.2], orbitDist: 22,
+    floorings: ["polished_lobby_marble", "kota_service_stone", "lift_chequered_steel", "vitrified_corridor_tile"],
+  },
+];
+const ZONE_MAP = Object.fromEntries(ZONES.map(z => [z.id, z]));
+
+const STITCHED_FLOORS = [
+  { mat: "interlocking_pavers",    c: [32, 18, 0.0],    s: [64, 36, 0.14] },
+  { mat: "unpainted_concrete_bump",c: [34, 18, 0.012],  s: [7, 10, 0.04] },
+  { mat: "monsoon_puddle_water",   c: [24.5, 16.5, 0.02],s:[3.6, 2.4, 0.01], puddle: true, sem: 7 },
+
+  { mat: "interlocking_pavers",    c: [92, 22, 0.0],    s: [56, 44, 0.14] },
+  { mat: "broken_paver_rough",     c: [78, 20, 0.015],  s: [10, 8, 0.04] },
+  { mat: "gravel_mud_soil",        c: [101, 12, 0.018], s: [16, 8, 0.04] },
+  { mat: "unpainted_concrete_bump",c: [84, 35, 0.014],  s: [8, 6, 0.04] },
+  { mat: "monsoon_puddle_water",   c: [85, 22.8, 0.022],s: [4.2, 2.6, 0.01], puddle: true, sem: 7 },
+
+  { mat: "flamed_podium_granite",  c: [32, 58, 0.01],   s: [64, 44, 0.14] },
+  { mat: "epdm_kids_rubber",       c: [24, 58, 0.025],  s: [20, 16, 0.04] },
+  { mat: "gravel_mud_soil",        c: [47, 66, 0.024],  s: [10, 4.5, 0.03] },
+  { mat: "monsoon_puddle_water",   c: [38, 53, 0.030],  s: [3.8, 2.4, 0.01], puddle: true, sem: 7 },
+
+  { mat: "flamed_podium_granite",  c: [92, 62, 0.01],   s: [56, 36, 0.14] },
+  { mat: "kota_service_stone",     c: [73, 52, 0.022],  s: [12, 10, 0.04] },
+  { mat: "polished_lobby_marble",  c: [89, 67, 0.026],  s: [20, 15, 0.04] },
+  { mat: "monsoon_puddle_water",   c: [87.5, 64, 0.038],s: [3.2, 2.2, 0.01], puddle: true, sem: 7 },
+  { mat: "monsoon_puddle_water",   c: [98.5, 58, 0.030],s: [2.8, 3.6, 0.01], puddle: true, sem: 7 },
+
+  { mat: "vdf_basement_concrete",  c: [26, 24, -3.6],   s: [52, 44, 0.14] },
+  { mat: "soapy_carwash_epoxy",    c: [44, 8.5, -3.58], s: [7.5, 5.8, 0.03], puddle: true, sem: 7 },
+
+  { mat: "polished_lobby_marble",  c: [38, 89, 0.02],   s: [36, 18, 0.12] },
+  { mat: "kota_service_stone",     c: [25, 89, 0.032],  s: [4.0, 6.0, 0.05] },
+  { mat: "vitrified_corridor_tile",c: [38, 89, 38.0],   s: [24, 1.88, 0.10] },
+  { mat: "kota_service_stone",     c: [24.9, 89, 38.0], s: [2.4, 5.4, 0.10] },
+  { mat: "lift_chequered_steel",   c: [22.7, 89, 38.01],s: [2.2, 1.8, 0.04] },
+];
+
+const STITCHED_ENCLOSURES = [
+  { c: [0.2, 7, 1.4],      s: [0.35, 14, 2.8], rgb: [0.82, 0.78, 0.72] },
+  { c: [0.2, 29, 1.4],     s: [0.35, 14, 2.8], rgb: [0.82, 0.78, 0.72] },
+  { c: [60, 0.2, 1.4],     s: [120, 0.35, 2.8],rgb: [0.81, 0.77, 0.72] },
+  { c: [119.8, 40, 1.4],   s: [0.35, 80, 2.8], rgb: [0.81, 0.78, 0.73] },
+  { c: [0.2, 58, 1.2],     s: [0.35, 44, 2.4], rgb: [0.84, 0.81, 0.76] },
+  { c: [90, 68, 3.85],     s: [18, 14, 0.28],  rgb: [0.78, 0.76, 0.72], ceiling: true },
+  { c: [90, 75, 1.9],      s: [18, 0.30, 3.8], rgb: [0.86, 0.84, 0.80] },
+  // B1 Cellar enclosure (z = -3.6.. -0.2)
+  { c: [26, 24, -0.22],    s: [52.2, 44.2, 0.16], rgb: [0.46, 0.49, 0.53], ceiling: true },
+  { c: [0.1, 24, -1.9],    s: [0.25, 44.2, 3.45], rgb: [0.54, 0.56, 0.60] },
+  { c: [26, 2.1, -1.9],    s: [52.2, 0.25, 3.45], rgb: [0.54, 0.56, 0.60] },
+  { c: [26, 45.9, -1.9],   s: [52.2, 0.25, 3.45], rgb: [0.54, 0.56, 0.60] },
+  // Tower 1 Ground & Floor 12 enclosure
+  { c: [38, 89, 3.85],     s: [36, 18, 0.30],     rgb: [0.80, 0.78, 0.74], ceiling: true },
+  { c: [38, 97.8, 19.5],   s: [36, 0.35, 39.0],   rgb: [0.84, 0.82, 0.78] },
+  { c: [24.9, 89, 40.95],  s: [2.6, 5.4, 0.14],   rgb: [0.90, 0.89, 0.86], ceiling: true },
+  { c: [24.9, 91.7, 39.48],s: [2.6, 0.16, 2.96],  rgb: [0.87, 0.85, 0.80] },
+  { c: [24.9, 86.3, 39.48],s: [2.6, 0.16, 2.96],  rgb: [0.87, 0.85, 0.80] },
+  { c: [50.08, 89, 39.48], s: [0.18, 2.1, 2.96],  rgb: [0.87, 0.85, 0.80] },
+];
+
+const STITCHED_INSTANCES = [
+  // ZONE 1: Gate & Retail
+  { id: "gate_security_hub",            pos: [10, 18, 0],     yaw: 0,      z: "zone_1_gate_retail" },
+  { id: "supermarket_forecourt",        pos: [46.5, 8, 0],    yaw: 1.5708, z: "zone_1_gate_retail" },
+  { id: "smart_locker_bank",            pos: [18.5, 24.5, 0], yaw: -1.5708,z: "zone_1_gate_retail" },
+  { id: "speed_breaker_rubber",         pos: [18, 18, 0],     yaw: 0,      z: "zone_1_gate_retail" },
+  { id: "unpainted_concrete_speedbump", pos: [34, 18, 0.01],  yaw: 0,      z: "zone_1_gate_retail" },
+  { id: "bisleri_water_can_stack",      pos: [43.2, 10.6, 0], yaw: 0.15,   z: "zone_1_gate_retail" },
+  { id: "bisleri_water_can_stack",      pos: [44.2, 10.5, 0], yaw: -0.2,   z: "zone_1_gate_retail" },
+  { id: "lpg_cylinder_and_crates",      pos: [48.2, 10.8, 0], yaw: 0.25,   z: "zone_1_gate_retail" },
+  { id: "delivery_boxes_milkbag",       pos: [45.8, 10.7, 0], yaw: 0.1,    z: "zone_1_gate_retail" },
+  { id: "wet_open_umbrella",            pos: [46.8, 11.9, 0], yaw: 0.4,    z: "zone_1_gate_retail" },
+  { id: "mud_pot_tree_gamla",           pos: [15.5, 13, 0],   yaw: 0,      z: "zone_1_gate_retail" },
+  { id: "delivery_scooter_swiggy",      pos: [15.5, 25, 0],   yaw: -0.45,  z: "zone_1_gate_retail" },
+  { id: "delivery_scooter_swiggy",      pos: [17, 26.2, 0],   yaw: -0.85,  z: "zone_1_gate_retail" },
+  { id: "delivery_scooter_swiggy",      pos: [21.5, 25.2, 0], yaw: -1.2,   z: "zone_1_gate_retail" },
+  { id: "indian_motorcycle_pulsar",     pos: [36.5, 15.6, 0], yaw: -0.65,  z: "zone_1_gate_retail" },
+  { id: "indian_scooter_activa",        pos: [39, 11.8, 0],   yaw: 0.35,   z: "zone_1_gate_retail" },
+  { id: "indian_auto_rickshaw",         pos: [21, 15, 0],     yaw: 0.32,   z: "zone_1_gate_retail" },
+  { id: "indian_suv_creta",             pos: [28, 26.5, 0],   yaw: 0, paint: [0.92,0.93,0.95], headlights: true, z: "zone_1_gate_retail" },
+  { id: "human_security_guard",         pos: [11.6, 15.2, 0], yaw: 0.85,   z: "zone_1_gate_retail" },
+  { id: "human_delivery_rider",         pos: [19.2, 22.8, 0], yaw: 1.3,    patrol: [[19.2,22.8],[17.2,23.6]], speed: 1.0, z: "zone_1_gate_retail" },
+  { id: "human_adult_saree",            pos: [45.2, 12.8, 0], yaw: 2.9,    patrol: [[45.2,12.8],[49.0,13.0]], speed: 0.85, z: "zone_1_gate_retail" },
+  { id: "human_adult_casual",           pos: [32.5, 21.5, 0], yaw: -2.6,   patrol: [[32.5,21.5],[26.0,21.2]], speed: 1.0, z: "zone_1_gate_retail" },
+  { id: "stray_dog_indian",             pos: [26, 13.5, 0],   yaw: 0.5,    patrol: [[26,13.5],[30,14.5]], speed: 0.8, z: "zone_1_gate_retail" },
+
+  // ZONE 2: Driveway & OWC
+  { id: "indian_water_tanker",          pos: [86, 17, 0],     yaw: 0,      z: "zone_2_driveway_owc" },
+  { id: "water_tanker_hose",            pos: [85.2, 20.6, 0], yaw: 1.48,   z: "zone_2_driveway_owc" },
+  { id: "tata_ace_mini_truck",          pos: [103, 23.5, 0],  yaw: -2.75,  z: "zone_2_driveway_owc" },
+  { id: "society_barricade_steel",      pos: [76.5, 22.8, 0], yaw: 1.45,   z: "zone_2_driveway_owc" },
+  { id: "society_barricade_steel",      pos: [76.5, 17.2, 0], yaw: 1.62,   z: "zone_2_driveway_owc" },
+  { id: "sleeping_stray_dog",           pos: [79, 20, 0.02],  yaw: 0.45,   z: "zone_2_driveway_owc" },
+  { id: "stray_dog_indian",             pos: [94, 28, 0],     yaw: -1.2,   patrol: [[94,28],[99,26]], speed: 0.9, z: "zone_2_driveway_owc" },
+  { id: "human_security_guard",         pos: [99.5, 20.5, 0], yaw: 2.6,    z: "zone_2_driveway_owc" },
+  { id: "wheeled_waste_bin",            pos: [111.5, 16.5, 0],yaw: 3.14,   z: "zone_2_driveway_owc" },
+  { id: "wheeled_waste_bin",            pos: [111.5, 18.0, 0],yaw: 3.05,   z: "zone_2_driveway_owc" },
+  { id: "wheeled_waste_bin",            pos: [111.5, 19.5, 0],yaw: -2.95,  z: "zone_2_driveway_owc" },
+  { id: "overflowing_trash_bags",       pos: [110.2, 17.3, 0],yaw: 0.3,    z: "zone_2_driveway_owc" },
+  { id: "overflowing_trash_bags",       pos: [110.4, 19.2, 0],yaw: -0.5,   z: "zone_2_driveway_owc" },
+  { id: "traffic_cone_set",             pos: [99.8, 22.8, 0], yaw: 0,      z: "zone_2_driveway_owc" },
+  { id: "traffic_cone_set",             pos: [100.8, 21.8, 0],yaw: 0,      z: "zone_2_driveway_owc" },
+  { id: "traffic_cone_set",             pos: [74.5, 20, 0.02],yaw: 0,      z: "zone_2_driveway_owc" },
+  { id: "speed_breaker_rubber",         pos: [70, 22, 0],     yaw: 0,      z: "zone_2_driveway_owc" },
+  { id: "unpainted_concrete_speedbump", pos: [84, 35, 0.01],  yaw: 1.5708, z: "zone_2_driveway_owc" },
+  { id: "lpg_cylinder_and_crates",      pos: [110, 14.5, 0],  yaw: 2.9,    z: "zone_2_driveway_owc" },
+  { id: "corridor_cement_tiles_stack",  pos: [104.5, 13, 0.02],yaw: 0.2,   z: "zone_2_driveway_owc" },
+
+  // ZONE 3: Central Podium & Kids Play Park
+  { id: "kids_park_play_set",           pos: [21, 60.5, 0.03],yaw: -0.35,  z: "zone_3_podium_kids_park" },
+  { id: "football_on_floor",            pos: [27.5, 53.2, 0.03],yaw: 0,    patrol: [[27.5,53.2],[30.5,50.8]], speed: 1.6, z: "zone_3_podium_kids_park" },
+  { id: "kid_chasing_football",         pos: [26.2, 54.4, 0.03],yaw: -0.65,patrol: [[26.2,54.4],[29.2,52.0]], speed: 1.6, z: "zone_3_podium_kids_park" },
+  { id: "cricket_bat_stumps_ball",      pos: [30.5, 59.0, 0.03],yaw: 0.2,  z: "zone_3_podium_kids_park" },
+  { id: "skateboard_waveboard",         pos: [18.5, 50.2, 0.03],yaw: 0.65, z: "zone_3_podium_kids_park" },
+  { id: "adult_bicycle_mtb",            pos: [38.2, 48.2, 0.01],yaw: -0.95,z: "zone_3_podium_kids_park" },
+  { id: "kids_bicycle_basket",          pos: [36.8, 49.5, 0.01],yaw: -0.4, z: "zone_3_podium_kids_park" },
+  { id: "kids_rideon_toy_car",          pos: [21.0, 52.0, 0.03],yaw: -1.1, z: "zone_3_podium_kids_park" },
+  { id: "kids_tricycle_stroller",       pos: [16.5, 53.0, 0.03],yaw: 0.5,  z: "zone_3_podium_kids_park" },
+  { id: "society_golf_cart",            pos: [47.0, 56.5, 0.01],yaw: 3.05, patrol: [[47,56.5],[57,56.5]], speed: 1.8, z: "zone_3_podium_kids_park" },
+  { id: "mud_pot_tree_gamla",           pos: [44.2, 60.2, 0.01],yaw: 0,    z: "zone_3_podium_kids_park" },
+  { id: "mud_pot_tree_gamla",           pos: [48.5, 63.5, 0.02],yaw: 1.2,  z: "zone_3_podium_kids_park" },
+  { id: "mud_pot_tree_gamla",           pos: [14.0, 44.5, 0.01],yaw: 2.1,  z: "zone_3_podium_kids_park" },
+  { id: "concrete_planter_box_soil",    pos: [44.5, 65.5, 0.02],yaw: 0,    z: "zone_3_podium_kids_park" },
+  { id: "concrete_planter_box_soil",    pos: [49.5, 65.5, 0.02],yaw: 0,    z: "zone_3_podium_kids_park" },
+  { id: "garden_hose_and_leaves",       pos: [46.0, 62.5, 0.02],yaw: 0.35, z: "zone_3_podium_kids_park" },
+  { id: "pigeon_flock_ground",          pos: [36.5, 45.8, 0.01],yaw: 0.5,  z: "zone_3_podium_kids_park" },
+  { id: "pet_dog_leash_pair",           pos: [52.0, 50.0, 0.01],yaw: 2.4,  patrol: [[52,50],[46,52]], speed: 0.9, z: "zone_3_podium_kids_park" },
+  { id: "tiny_pet_dog_leash",           pos: [39.5, 46.5, 0.01],yaw: -2.4, patrol: [[39.5,46.5],[35.5,44.0]], speed: 0.85, z: "zone_3_podium_kids_park" },
+  { id: "resident_wheelchair",          pos: [46.2, 59.5, 0.01],yaw: -2.65,patrol: [[46.2,59.5],[42,58]], speed: 0.65, z: "zone_3_podium_kids_park" },
+  { id: "parent_baby_pram",             pos: [18.0, 54.0, 0.03],yaw: -0.4, patrol: [[18,54],[22,50.5]], speed: 0.8, z: "zone_3_podium_kids_park" },
+  { id: "human_toddler_2yr",            pos: [23.8, 56.5, 0.03],yaw: -1.2, patrol: [[23.8,56.5],[25.0,55.2]], speed: 0.45, z: "zone_3_podium_kids_park" },
+  { id: "human_child_7yr",              pos: [29.2, 57.5, 0.03],yaw: 0.55, patrol: [[29.2,57.5],[30.2,56.2]], speed: 1.2, z: "zone_3_podium_kids_park" },
+  { id: "human_adult_casual",           pos: [44.0, 51.0, 0.01],yaw: 3.0,  patrol: [[44,51],[37,51]], speed: 1.0, z: "zone_3_podium_kids_park" },
+  { id: "human_elderly_walker",         pos: [55.0, 58.0, 0.01],yaw: 3.1,  patrol: [[55,58],[51,58]], speed: 0.42, z: "zone_3_podium_kids_park" },
+
+  // ZONE 4: Clubhouse Pool Deck & Stair Cliffs
+  { id: "clubhouse_pool_deck",          pos: [104, 58, 0.01], yaw: 0,      z: "zone_4_clubhouse_stairs" },
+  { id: "staircase_cliff_module",       pos: [72.5, 52, 0.02],yaw: 0,      z: "zone_4_clubhouse_stairs" },
+  { id: "staircase_cliff_module",       pos: [76.2, 52, 0.02],yaw: 3.1416, z: "zone_4_clubhouse_stairs" },
+  { id: "lobby_glass_entrance",         pos: [82, 66, 0.03],  yaw: 0,      z: "zone_4_clubhouse_stairs" },
+  { id: "lobby_sofa_and_reception",     pos: [89.5, 67.5, 0.03],yaw: 3.1416,z: "zone_4_clubhouse_stairs" },
+  { id: "wet_floor_aframe",             pos: [80, 64.5, 0.03],yaw: 2.4,    z: "zone_4_clubhouse_stairs" },
+  { id: "wet_floor_aframe",             pos: [99.2, 60.5, 0.02],yaw: -0.9, z: "zone_4_clubhouse_stairs" },
+  { id: "housekeeping_mop_cart",        pos: [91, 64.2, 0.03],yaw: -2.2,   z: "zone_4_clubhouse_stairs" },
+  { id: "potted_plant_tulsi",           pos: [79.5, 68.5, 0.02],yaw: 0,    z: "zone_4_clubhouse_stairs" },
+  { id: "potted_plant_tulsi",           pos: [79.5, 63.5, 0.02],yaw: 1.1,  z: "zone_4_clubhouse_stairs" },
+  { id: "mud_pot_tree_gamla",           pos: [98, 54, 0.02],  yaw: 0.5,    z: "zone_4_clubhouse_stairs" },
+  { id: "society_barricade_steel",      pos: [70.5, 50, 0.02],yaw: 0.25,   z: "zone_4_clubhouse_stairs" },
+  { id: "human_adult_saree",            pos: [85, 66.5, 0.03],yaw: 2.95,   patrol: [[85,66.5],[88.5,66]], speed: 0.8, z: "zone_4_clubhouse_stairs" },
+  { id: "human_elderly_walker",         pos: [94, 62, 0.02],  yaw: -1.4,   patrol: [[94,62],[94,58.5]], speed: 0.4, z: "zone_4_clubhouse_stairs" },
+
+  // ZONE 5: Double Basement B1/B2 & Carwash Bay (z = -3.6)
+  ...[8, 16, 24, 32, 40].flatMap(x => [12, 20, 28, 36].map(y => ({ id: "basement_bay_8x8", pos: [x, y, -3.6], yaw: 0, z: "zone_5_double_basement" }))),
+  { id: "ramp_tunnel_1_to_10",          pos: [61, 24, -3.6],  yaw: 0,      z: "zone_5_double_basement" },
+  { id: "b2_blind_spiral_ramp",         pos: [55, 37.5, -3.6],yaw: 0,      z: "zone_5_double_basement" },
+  { id: "carwash_bay_module",           pos: [44, 8.5, -3.58],yaw: 0,      z: "zone_5_double_basement" },
+  { id: "indian_suv_creta",             pos: [18.5, 17.5, -3.6],yaw: 1.5708,paint: [0.34,0.37,0.41], bootOpen: 0.92, z: "zone_5_double_basement" },
+  { id: "indian_suv_creta",             pos: [35.0, 23.2, -3.6],yaw: 3.1416,paint: [0.94,0.94,0.96], headlights: true, z: "zone_5_double_basement" },
+  { id: "indian_suv_creta",             pos: [26.5, 30.2, -3.6],yaw: -1.5708,paint:[0.10,0.11,0.14], headlights: true, patrol: [[26.5,30.6],[26.5,28.0]], speed: 0.6, z: "zone_5_double_basement" },
+  { id: "indian_suv_creta",             pos: [13.5, 30.5, -3.6],yaw: -1.5708,paint:[0.74,0.14,0.16], bootOpen: 0.86, z: "zone_5_double_basement" },
+  { id: "indian_suv_creta",             pos: [44.0, 36.2, -3.6],yaw: 1.5708,paint: [0.89,0.91,0.94], z: "zone_5_double_basement" },
+  { id: "indian_suv_creta",             pos: [44.0, 8.5, -3.58],yaw: 3.1416,paint: [0.12,0.28,0.56], headlights: true, z: "zone_5_double_basement" },
+  { id: "indian_hatchback_swift",       pos: [10.5, 17.5, -3.6],yaw: -1.5708,paint:[0.78,0.12,0.15], z: "zone_5_double_basement" },
+  { id: "indian_hatchback_swift",       pos: [21.5, 31.0, -3.6],yaw: 1.5708,paint: [0.68,0.71,0.75], bootOpen: 0.78, z: "zone_5_double_basement" },
+  { id: "indian_hatchback_swift",       pos: [34.5, 17.5, -3.6],yaw: 1.5708,paint: [0.84,0.36,0.12], z: "zone_5_double_basement" },
+  { id: "indian_motorcycle_pulsar",     pos: [39.5, 13.0, -3.6],yaw: -0.85, z: "zone_5_double_basement" },
+  { id: "indian_motorcycle_pulsar",     pos: [41.2, 13.4, -3.6],yaw: -1.1,  z: "zone_5_double_basement" },
+  { id: "indian_scooter_activa",        pos: [45.0, 29.0, -3.6],yaw: -1.45, z: "zone_5_double_basement" },
+  { id: "cat_on_car_bonnet",            pos: [18.5, 19.0, -2.62],yaw: 2.1,  z: "zone_5_double_basement" },
+  { id: "society_cat",                  pos: [27.0, 22.0, -3.6],yaw: 1.35,  patrol: [[27,22],[27.4,24.5]], speed: 1.45, z: "zone_5_double_basement" },
+  { id: "sleeping_stray_dog",           pos: [16.5, 24.5, -3.6],yaw: 0.2,   z: "zone_5_double_basement" },
+  { id: "human_security_guard",         pos: [50.0, 26.2, -3.6],yaw: -2.4,  z: "zone_5_double_basement" },
+  { id: "ev_wallbox_and_cable",         pos: [45.5, 32.5, -3.6],yaw: 0.55,  z: "zone_5_double_basement" },
+  { id: "renovation_ladder_paint",      pos: [29.2, 22.4, -3.6],yaw: 0.45,  z: "zone_5_double_basement" },
+  { id: "corridor_cement_tiles_stack",  pos: [30.8, 22.8, -3.6],yaw: 0.1,   z: "zone_5_double_basement" },
+  { id: "wheeled_waste_bin",            pos: [6.0, 22.0, -3.6], yaw: 0,     z: "zone_5_double_basement" },
+  { id: "traffic_cone_set",             pos: [48.5, 21.8, -3.6],yaw: 0,     z: "zone_5_double_basement" },
+  { id: "traffic_cone_set",             pos: [40.2, 10.5, -3.6],yaw: 0,     z: "zone_5_double_basement" },
+
+  // ZONE 6: Tower Ground Glass Lobby (z=0) + Floor 12 Renovation Wing (z=38)
+  { id: "lobby_glass_entrance",         pos: [34, 82, 0.02],  yaw: 1.5708, z: "zone_6_tower_lift_f12" },
+  { id: "lobby_sofa_and_reception",     pos: [42, 91, 0.02],  yaw: -1.5708,z: "zone_6_tower_lift_f12" },
+  { id: "smart_locker_bank",            pos: [48, 89, 0.02],  yaw: 3.1416, z: "zone_6_tower_lift_f12" },
+  { id: "wet_floor_aframe",             pos: [32.5, 85.5, 0.02],yaw: 0.7,  z: "zone_6_tower_lift_f12" },
+  ...[27.5, 30.5, 33.5, 36.5, 39.5, 42.5, 45.5, 48.5].map(x => ({ id: "corridor_segment_f12", pos: [x, 89, 38.0], yaw: 0, z: "zone_6_tower_lift_f12" })),
+  { id: "service_lift_module",          pos: [22.7, 89, 38.0],yaw: 0,      z: "zone_6_tower_lift_f12" },
+  { id: "flat_door_with_grill",         pos: [29, 89.9, 38],  yaw: -1.5708,z: "zone_6_tower_lift_f12" },
+  { id: "flat_door_with_grill",         pos: [35, 89.9, 38],  yaw: -1.5708,z: "zone_6_tower_lift_f12" },
+  { id: "flat_door_with_grill",         pos: [41, 89.9, 38],  yaw: -1.5708,grillOpen: 0.76, z: "zone_6_tower_lift_f12" },
+  { id: "flat_door_with_grill",         pos: [47, 89.9, 38],  yaw: -1.5708,z: "zone_6_tower_lift_f12" },
+  { id: "flat_door_with_grill",         pos: [29, 88.1, 38],  yaw: 1.5708, z: "zone_6_tower_lift_f12" },
+  { id: "flat_door_with_grill",         pos: [35, 88.1, 38],  yaw: 1.5708, z: "zone_6_tower_lift_f12" },
+  { id: "flat_door_with_grill",         pos: [41, 88.1, 38],  yaw: 1.5708, z: "zone_6_tower_lift_f12" },
+  { id: "flat_door_with_grill",         pos: [47, 88.1, 38],  yaw: 1.5708, grillOpen: 0.82, z: "zone_6_tower_lift_f12" },
+  { id: "fire_hose_cabinet",            pos: [24.9, 86.52, 38.9],yaw: 1.5708, z: "zone_6_tower_lift_f12" },
+  { id: "fire_hose_cabinet",            pos: [49.84, 89, 38.9],yaw: 3.1416,z: "zone_6_tower_lift_f12" },
+  { id: "wooden_shoe_rack",             pos: [27.4, 89.7, 38],yaw: 0,      z: "zone_6_tower_lift_f12" },
+  { id: "wooden_shoe_rack",             pos: [44.2, 88.3, 38],yaw: 3.1416, z: "zone_6_tower_lift_f12" },
+  { id: "detailed_shoes_chappals_mix",  pos: [30.4, 88.45, 38],yaw: 0.2,   z: "zone_6_tower_lift_f12" },
+  { id: "detailed_shoes_chappals_mix",  pos: [45.6, 89.52, 38],yaw: -0.35, z: "zone_6_tower_lift_f12" },
+  { id: "loose_chappals_cluster",       pos: [28.4, 88.48, 38],yaw: 0.3,   z: "zone_6_tower_lift_f12" },
+  { id: "flat_door_dustbins_pair",      pos: [31.2, 89.66, 38],yaw: 0,     z: "zone_6_tower_lift_f12" },
+  { id: "flat_door_dustbins_pair",      pos: [43.0, 89.66, 38],yaw: 0.12,  z: "zone_6_tower_lift_f12" },
+  { id: "bisleri_water_can_stack",      pos: [32.3, 88.40, 38],yaw: 0,     z: "zone_6_tower_lift_f12" },
+  { id: "bisleri_water_can_stack",      pos: [46.1, 88.40, 38],yaw: 0.25,  z: "zone_6_tower_lift_f12" },
+  { id: "potted_plant_tulsi",           pos: [33.4, 89.65, 38],yaw: 0,     z: "zone_6_tower_lift_f12" },
+  { id: "rangoli_kolam_decal",          pos: [35.4, 88.62, 38.01],yaw: 0, scale: 0.84, z: "zone_6_tower_lift_f12" },
+  { id: "rangoli_kolam_decal",          pos: [46.8, 89.36, 38.01],yaw: 0.45,scale: 0.82,z: "zone_6_tower_lift_f12" },
+  { id: "cloth_drying_stand_rack",      pos: [36.8, 89.56, 38],yaw: 0.05,  z: "zone_6_tower_lift_f12" },
+  { id: "wet_open_umbrella",            pos: [36.1, 88.54, 38],yaw: 0.3,   z: "zone_6_tower_lift_f12" },
+  { id: "renovation_ladder_paint",      pos: [39.4, 89.50, 38],yaw: 0.1,   z: "zone_6_tower_lift_f12" },
+  { id: "corridor_cement_tiles_stack",  pos: [41.5, 88.48, 38],yaw: 0,     z: "zone_6_tower_lift_f12" },
+  { id: "overflowing_trash_bags",       pos: [38.2, 88.48, 38],yaw: -0.2,  z: "zone_6_tower_lift_f12" },
+  { id: "delivery_boxes_milkbag",       pos: [34.1, 89.62, 38],yaw: 0.12,  z: "zone_6_tower_lift_f12" },
+  { id: "kids_tricycle_stroller",       pos: [33.0, 88.45, 38],yaw: 0.15,  z: "zone_6_tower_lift_f12" },
+  { id: "kids_bicycle_basket",          pos: [43.5, 88.46, 38],yaw: 0.18,  z: "zone_6_tower_lift_f12" },
+  { id: "housekeeping_mop_cart",        pos: [48.2, 89.50, 38],yaw: 0,     z: "zone_6_tower_lift_f12" },
+  { id: "human_elderly_walker",         pos: [25.6, 89.9, 38], yaw: -1.35, patrol: [[25.6,89.9],[25.2,89.2]], speed: 0.42, z: "zone_6_tower_lift_f12" },
+  { id: "human_adult_saree",            pos: [42.6, 89.3, 38], yaw: 3.14,  patrol: [[42.6,89.3],[38.5,89.1]], speed: 0.85, z: "zone_6_tower_lift_f12" },
+  { id: "human_child_7yr",              pos: [45.8, 88.7, 38], yaw: 3.0,   patrol: [[45.8,88.7],[47.2,89.25]],speed: 1.2, z: "zone_6_tower_lift_f12" },
+];
+
+const WORLD_POINT_LIGHTS = [
+  [12, 22, 4.6], [44, 15, 4.6], [82, 24, 4.8], [108, 18, 4.8],
+  [26, 52, 4.4], [89, 67, 3.6], [22, 24, -0.4], [38, 89, 40.7],
+];
+
+/* ============================================================================
+ * 3. MINIMAL 3D MATRIX MATH (COLUMN-MAJOR FLOAT32 FOR WEBGL2)
+ * ============================================================================ */
+function mat4Identity() { const m = new Float32Array(16); m[0]=m[5]=m[10]=m[15]=1; return m; }
+function mat4Mul(a, b) {
+  const o = new Float32Array(16);
+  for (let c = 0; c < 4; c++) {
+    const b0=b[c*4], b1=b[c*4+1], b2=b[c*4+2], b3=b[c*4+3];
+    o[c*4]   = a[0]*b0 + a[4]*b1 + a[8]*b2  + a[12]*b3;
+    o[c*4+1] = a[1]*b0 + a[5]*b1 + a[9]*b2  + a[13]*b3;
+    o[c*4+2] = a[2]*b0 + a[6]*b1 + a[10]*b2 + a[14]*b3;
+    o[c*4+3] = a[3]*b0 + a[7]*b1 + a[11]*b2 + a[15]*b3;
+  }
+  return o;
+}
+function mat4Perspective(fovyRad, aspect, near, far) {
+  const f = 1 / Math.tan(fovyRad * 0.5), nf = 1 / (near - far);
+  const m = new Float32Array(16);
+  m[0]=f/aspect; m[5]=f; m[10]=(far+near)*nf; m[11]=-1; m[14]=2*far*near*nf;
+  return m;
+}
+function mat4LookAt(eye, target, up) {
+  let zx=eye[0]-target[0], zy=eye[1]-target[1], zz=eye[2]-target[2];
+  let len=Math.hypot(zx,zy,zz)||1; zx/=len; zy/=len; zz/=len;
+  let xx=up[1]*zz-up[2]*zy, xy=up[2]*zx-up[0]*zz, xz=up[0]*zy-up[1]*zx;
+  len=Math.hypot(xx,xy,xz)||1; xx/=len; xy/=len; xz/=len;
+  const yx=zy*xz-zz*xy, yy=zz*xx-zx*xz, yz=zx*xy-zy*xx;
+  const m = new Float32Array(16);
+  m[0]=xx; m[1]=yx; m[2]=zx; m[4]=xy; m[5]=yy; m[6]=zy; m[8]=xz; m[9]=yz; m[10]=zz;
+  m[12]=-(xx*eye[0]+xy*eye[1]+xz*eye[2]);
+  m[13]=-(yx*eye[0]+yy*eye[1]+yz*eye[2]);
+  m[14]=-(zx*eye[0]+zy*eye[1]+zz*eye[2]); m[15]=1;
+  return m;
+}
+function mat4TRS(tx, ty, tz, rx, ry, rz, sx, sy, sz) {
+  const cx=Math.cos(rx), sxr=Math.sin(rx), cy=Math.cos(ry), syr=Math.sin(ry), cz=Math.cos(rz), szr=Math.sin(rz);
+  const r00=cz*cy, r01=cz*syr*sxr-szr*cx, r02=cz*syr*cx+szr*sxr;
+  const r10=szr*cy, r11=szr*syr*sxr+cz*cx, r12=szr*syr*cx-cz*sxr;
+  const r20=-syr, r21=cy*sxr, r22=cy*cx;
+  const m = new Float32Array(16);
+  m[0]=r00*sx; m[1]=r10*sx; m[2]=r20*sx;
+  m[4]=r01*sy; m[5]=r11*sy; m[6]=r21*sy;
+  m[8]=r02*sz; m[9]=r12*sz; m[10]=r22*sz;
+  m[12]=tx; m[13]=ty; m[14]=tz; m[15]=1;
+  return m;
+}
+
+/* ============================================================================
+ * 4. WEBGL2 ENGINE & SHADERS (PBR + LIVE RAIN WETNESS + DECCAN DUST + 45-CLASS SEM + DEPTH)
+ * ============================================================================ */
+const canvas = document.getElementById("glCanvas");
+const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+if (!gl) { alert("WebGL2 is required for DeccanHeights_Sim v5 Studio."); }
+
+const VS_MAIN = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+layout(location=1) in vec3 aNorm;
+uniform mat4 uProj;
+uniform mat4 uView;
+uniform mat4 uModel;
+out vec3 vWorldPos;
+out vec3 vWorldNorm;
+out float vViewDist;
+void main() {
+  vec4 wp = uModel * vec4(aPos, 1.0);
+  vWorldPos = wp.xyz;
+  vWorldNorm = normalize(mat3(uModel) * aNorm);
+  vec4 vp = uView * wp;
+  vViewDist = -vp.z;
+  gl_Position = uProj * vp;
+}`;
+
+const FS_MAIN = `#version 300 es
+precision highp float;
+in vec3 vWorldPos;
+in vec3 vWorldNorm;
+in float vViewDist;
+
+uniform int uShaderMode;
+uniform vec3 uCamPos;
+uniform vec4 uColor;
+uniform vec3 uSemColor;
+uniform float uRoughness;
+uniform float uMetallic;
+uniform float uEmissive;
+
+uniform vec3 uSunDir;
+uniform vec3 uSunCol;
+uniform vec3 uAmbient;
+uniform float uPtStrength;
+uniform vec3 uPtLights[8];
+uniform int uNumPtLights;
+uniform vec3 uBotLedPos;
+uniform vec3 uBotLedDir;
+uniform float uBotLedStr;
+uniform vec3 uHighbeamPos;
+uniform vec3 uHighbeamDir;
+uniform float uHighbeamStr;
+uniform float uWetness;
+uniform float uDustLevel;
+uniform float uGlare;
+uniform float uExposure;
+
+out vec4 outColor;
+
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+float vnoise(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(
+    mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+    mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),
+    f.y
+  );
+}
+
+vec3 turboDepth(float d) {
+  float t = 1.0 - clamp(d / 36.0, 0.0, 1.0);
+  return vec3(
+    clamp(1.5 - abs(4.0*t - 3.0), 0.0, 1.0),
+    clamp(1.5 - abs(4.0*t - 2.0), 0.0, 1.0),
+    clamp(1.5 - abs(4.0*t - 1.0), 0.0, 1.0)
+  );
+}
+
+void main() {
+  if (uShaderMode == 1) { outColor = vec4(uSemColor, 1.0); return; }
+  if (uShaderMode == 2) { outColor = vec4(turboDepth(vViewDist), 1.0); return; }
+
+  vec3 N = normalize(vWorldNorm);
+  vec3 V = normalize(uCamPos - vWorldPos);
+  vec3 L = normalize(uSunDir);
+
+  // Live Hyderabad Deccan floor dust overlay + monsoon wetness darkening!
+  float upMask = step(0.75, N.z);
+  vec3 baseCol = uColor.rgb;
+  float rough = uRoughness;
+
+  if (uDustLevel > 0.01 && upMask > 0.5 && uColor.a > 0.9) {
+    float n1 = vnoise(vWorldPos.xy * 0.42);
+    float n2 = vnoise(vWorldPos.xy * 1.65);
+    float dustPatch = smoothstep(0.32, 0.76, n1 * 0.65 + n2 * 0.35);
+    float dustAmt = dustPatch * uDustLevel * (1.0 - 0.55 * uWetness) * 0.62;
+    baseCol = mix(baseCol, vec3(0.55, 0.37, 0.26), dustAmt);
+    rough = mix(rough, 0.95, dustAmt);
+  }
+  if (uWetness > 0.01 && uColor.a > 0.9) {
+    float wetLocal = uWetness * mix(0.35, 1.0, upMask);
+    baseCol *= (1.0 - 0.40 * wetLocal);
+    rough = mix(rough, 0.05, wetLocal * 0.88);
+  }
+
+  float shininess = mix(118.0, 7.0, clamp(rough, 0.02, 1.0));
+  float hemi = N.z * 0.5 + 0.5;
+  vec3 lit = baseCol * mix(uAmbient * 0.52, uAmbient * 1.16, hemi);
+
+  // Sun directional diffuse + Blinn-Phong specular
+  float ndl = max(dot(N, L), 0.0);
+  vec3 H = normalize(L + V);
+  float spec = pow(max(dot(N, H), 0.0), shininess) * mix(0.22, 1.05, 1.0 - rough);
+  lit += (baseCol * ndl + vec3(spec) * mix(vec3(1.0), baseCol, uMetallic)) * uSunCol;
+
+  // Local point lights (streetlamps, basement tubes, F12 corridor LEDs)
+  for (int i = 0; i < 8; i++) {
+    if (i >= uNumPtLights) break;
+    vec3 toL = uPtLights[i] - vWorldPos;
+    float dist = length(toL);
+    vec3 pl = toL / max(dist, 0.001);
+    float att = uPtStrength / (1.0 + 0.055*dist + 0.012*dist*dist);
+    float pndl = max(dot(N, pl), 0.0);
+    vec3 ph = normalize(pl + V);
+    float pspec = pow(max(dot(N, ph), 0.0), shininess) * (1.0 - rough) * 0.50;
+    vec3 pcol = (uPtLights[i].z > 4.0) ? vec3(1.0, 0.80, 0.48) : vec3(0.92, 0.96, 1.0);
+    lit += (baseCol * pndl + vec3(pspec)) * pcol * att;
+  }
+
+  // HydBot-4W Dual LED Headlight Cone (DG Blackout & Night Patrol!)
+  if (uBotLedStr > 0.01) {
+    vec3 toB = uBotLedPos - vWorldPos;
+    float d = length(toB);
+    vec3 ld = toB / max(d, 0.001);
+    float cone = smoothstep(0.55, 0.90, dot(-ld, normalize(uBotLedDir)));
+    float att = uBotLedStr * cone * 2.6 / (1.0 + 0.09*d + 0.022*d*d);
+    lit += baseCol * max(dot(N, ld), 0.0) * vec3(0.95, 0.98, 1.0) * att;
+  }
+
+  // Oncoming SUV Blinding High-Beam Spot (night_suv_highbeam_glare!)
+  if (uHighbeamStr > 0.01) {
+    vec3 toH = uHighbeamPos - vWorldPos;
+    float d = length(toH);
+    vec3 hd = toH / max(d, 0.001);
+    float cone = smoothstep(0.65, 0.94, dot(-hd, normalize(uHighbeamDir)));
+    float att = uHighbeamStr * cone * 3.8 / (1.0 + 0.06*d + 0.014*d*d);
+    lit += (baseCol * max(dot(N, hd), 0.0) + vec3(0.35) * (1.0 - rough)) * vec3(0.96, 0.98, 1.0) * att;
+  }
+
+  // Fresnel mirror-wet & frameless glass sheen
+  float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+  if (uColor.a < 0.95) {
+    lit += vec3(0.58, 0.82, 0.98) * fresnel * 0.70;
+  } else if (rough < 0.22) {
+    lit += (uAmbient + uSunCol * 0.22) * fresnel * mix(0.28, 0.72, uWetness);
+  }
+
+  // Emissive headlights / signage / LEDs
+  lit += uColor.rgb * uEmissive;
+
+  // Subtle airborne Hyderabad summer dust haze / glare veil at distance
+  if (uDustLevel > 0.35) {
+    float haze = clamp((vViewDist / 78.0) * (uDustLevel - 0.30) * 0.65, 0.0, 0.36);
+    lit = mix(lit, vec3(0.76, 0.60, 0.46) * max(0.35, uSunCol.r * 0.65), haze);
+  }
+  if (uGlare > 0.75) {
+    float gBoost = pow(max(dot(-V, L), 0.0), 6.0) * (uGlare - 0.70) * 1.45;
+    lit += uSunCol * gBoost;
+  }
+
+  lit *= uExposure;
+  lit = lit / (lit + vec3(0.85)) * 1.18;
+  outColor = vec4(lit, uColor.a);
+}`;
+
+const VS_LINE = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 aPos;
+uniform mat4 uProj;
+uniform mat4 uView;
+uniform mat4 uModel;
+void main() { gl_Position = uProj * uView * uModel * vec4(aPos, 1.0); }`;
+
+const FS_LINE = `#version 300 es
+precision highp float;
+uniform vec4 uColor;
+out vec4 outColor;
+void main() { outColor = uColor; }`;
+
+function compileProg(vsSrc, fsSrc) {
+  const vs = gl.createShader(gl.VERTEX_SHADER); gl.shaderSource(vs, vsSrc); gl.compileShader(vs);
+  if (!gl.getShaderParameter(vs, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(vs));
+  const fs = gl.createShader(gl.FRAGMENT_SHADER); gl.shaderSource(fs, fsSrc); gl.compileShader(fs);
+  if (!gl.getShaderParameter(fs, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(fs));
+  const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+
+const progMain = compileProg(VS_MAIN, FS_MAIN);
+const progLine = compileProg(VS_LINE, FS_LINE);
+const U_MAIN = {
+  proj: gl.getUniformLocation(progMain, "uProj"), view: gl.getUniformLocation(progMain, "uView"),
+  model: gl.getUniformLocation(progMain, "uModel"), shaderMode: gl.getUniformLocation(progMain, "uShaderMode"),
+  camPos: gl.getUniformLocation(progMain, "uCamPos"), color: gl.getUniformLocation(progMain, "uColor"),
+  semColor: gl.getUniformLocation(progMain, "uSemColor"), roughness: gl.getUniformLocation(progMain, "uRoughness"),
+  metallic: gl.getUniformLocation(progMain, "uMetallic"), emissive: gl.getUniformLocation(progMain, "uEmissive"),
+  sunDir: gl.getUniformLocation(progMain, "uSunDir"), sunCol: gl.getUniformLocation(progMain, "uSunCol"),
+  ambient: gl.getUniformLocation(progMain, "uAmbient"), ptStr: gl.getUniformLocation(progMain, "uPtStrength"),
+  ptLights: gl.getUniformLocation(progMain, "uPtLights[0]"), numPt: gl.getUniformLocation(progMain, "uNumPtLights"),
+  botLedPos: gl.getUniformLocation(progMain, "uBotLedPos"), botLedDir: gl.getUniformLocation(progMain, "uBotLedDir"),
+  botLedStr: gl.getUniformLocation(progMain, "uBotLedStr"), highbeamPos: gl.getUniformLocation(progMain, "uHighbeamPos"),
+  highbeamDir: gl.getUniformLocation(progMain, "uHighbeamDir"), highbeamStr: gl.getUniformLocation(progMain, "uHighbeamStr"),
+  wetness: gl.getUniformLocation(progMain, "uWetness"), dustLevel: gl.getUniformLocation(progMain, "uDustLevel"),
+  glare: gl.getUniformLocation(progMain, "uGlare"), exposure: gl.getUniformLocation(progMain, "uExposure"),
+};
+const U_LINE = {
+  proj: gl.getUniformLocation(progLine, "uProj"), view: gl.getUniformLocation(progLine, "uView"),
+  model: gl.getUniformLocation(progLine, "uModel"), color: gl.getUniformLocation(progLine, "uColor"),
+};
+
+/* ============================================================================
+ * 5. UNIT PRIMITIVES & LIVE 3D FALLING RAIN STREAK BUFFER
+ * ============================================================================ */
+function makeMeshVAO(posArr, normArr) {
+  const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  const pb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, pb);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(posArr), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+  if (normArr) {
+    const nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, nb);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(normArr), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+  }
+  gl.bindVertexArray(null);
+  return { vao, count: posArr.length / 3 };
+}
+
+function createUnitBox() {
+  const p = [], n = [];
+  const faces = [
+    [[0,0,1],  [[-.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[-.5,.5,.5]]],
+    [[0,0,-1], [[-.5,.5,-.5],[.5,.5,-.5],[.5,-.5,-.5],[-.5,-.5,-.5]]],
+    [[1,0,0],  [[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,.5],[.5,-.5,.5]]],
+    [[-1,0,0], [[-.5,.5,-.5],[-.5,-.5,-.5],[-.5,-.5,.5],[-.5,.5,.5]]],
+    [[0,1,0],  [[.5,.5,-.5],[-.5,.5,-.5],[-.5,.5,.5],[.5,.5,.5]]],
+    [[0,-1,0], [[-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,.5],[-.5,-.5,.5]]],
+  ];
+  for (const [nm, q] of faces) for (const i of [0,1,2,0,2,3]) { p.push(...q[i]); n.push(...nm); }
+  return makeMeshVAO(p, n);
+}
+
+function createUnitCylinder(seg = 14) {
+  const p = [], n = [];
+  for (let i = 0; i < seg; i++) {
+    const a0=(i/seg)*Math.PI*2, a1=((i+1)/seg)*Math.PI*2;
+    const c0=Math.cos(a0), s0=Math.sin(a0), c1=Math.cos(a1), s1=Math.sin(a1), r=0.5;
+    p.push(c0*r,s0*r,-0.5, c1*r,s1*r,-0.5, c1*r,s1*r,0.5); n.push(c0,s0,0, c1,s1,0, c1,s1,0);
+    p.push(c0*r,s0*r,-0.5, c1*r,s1*r,0.5, c0*r,s0*r,0.5);  n.push(c0,s0,0, c1,s1,0, c0,s0,0);
+    p.push(0,0,0.5, c0*r,s0*r,0.5, c1*r,s1*r,0.5);         n.push(0,0,1, 0,0,1, 0,0,1);
+    p.push(0,0,-0.5, c1*r,s1*r,-0.5, c0*r,s0*r,-0.5);      n.push(0,0,-1, 0,0,-1, 0,0,-1);
+  }
+  return makeMeshVAO(p, n);
+}
+
+function createUnitSphere(lat = 7, lon = 10) {
+  const p = [], n = [];
+  for (let i = 0; i < lat; i++) {
+    const t0=(i/lat)*Math.PI, t1=((i+1)/lat)*Math.PI;
+    for (let j = 0; j < lon; j++) {
+      const f0=(j/lon)*Math.PI*2, f1=((j+1)/lon)*Math.PI*2;
+      const pt = (t, f) => [Math.sin(t)*Math.cos(f), Math.sin(t)*Math.sin(f), Math.cos(t)];
+      const v00=pt(t0,f0), v10=pt(t1,f0), v11=pt(t1,f1), v01=pt(t0,f1);
+      for (const v of [v00,v10,v11,v00,v11,v01]) { p.push(v[0]*0.5,v[1]*0.5,v[2]*0.5); n.push(v[0],v[1],v[2]); }
+    }
+  }
+  return makeMeshVAO(p, n);
+}
+
+function createWireBox() {
+  const c = [
+    [-.5,-.5,-.5],[.5,-.5,-.5],[.5,-.5,-.5],[.5,.5,-.5],[.5,.5,-.5],[-.5,.5,-.5],[-.5,.5,-.5],[-.5,-.5,-.5],
+    [-.5,-.5,.5],[.5,-.5,.5],[.5,-.5,.5],[.5,.5,.5],[.5,.5,.5],[-.5,.5,.5],[-.5,.5,.5],[-.5,-.5,.5],
+    [-.5,-.5,-.5],[-.5,-.5,.5],[.5,-.5,-.5],[.5,-.5,.5],[.5,.5,-.5],[.5,.5,.5],[-.5,.5,-.5],[-.5,.5,.5],
+  ];
+  return makeMeshVAO(c.flat(), null);
+}
+
+function createGridLines(halfSize = 12, step = 1) {
+  const pts = [];
+  for (let i = -halfSize; i <= halfSize; i += step) {
+    pts.push(i, -halfSize, 0.002, i, halfSize, 0.002, -halfSize, i, 0.002, halfSize, i, 0.002);
+  }
+  return makeMeshVAO(pts, null);
+}
+
+const MESH_BOX = createUnitBox();
+const MESH_CYL = createUnitCylinder(14);
+const MESH_SPH = createUnitSphere(7, 10);
+const MESH_WIRE = createWireBox();
+const MESH_GRID = createGridLines(12, 1);
+
+// Live animated 3D falling rain streaks buffer (600 slanted streaks)
+const RAIN_COUNT = 600;
+const rainSeeds = Array.from({ length: RAIN_COUNT }, (_, i) => ({
+  x: (((i * 73.13) % 100) / 100 - 0.5) * 34.0,
+  y: (((i * 41.77) % 100) / 100 - 0.5) * 34.0,
+  z: ((i * 19.31) % 100) / 100 * 14.0,
+  len: 0.35 + ((i * 13) % 10) * 0.04,
+}));
+const rainVerts = new Float32Array(RAIN_COUNT * 6);
+const rainVAO = gl.createVertexArray();
+const rainVBO = gl.createBuffer();
+gl.bindVertexArray(rainVAO);
+gl.bindBuffer(gl.ARRAY_BUFFER, rainVBO);
+gl.bufferData(gl.ARRAY_BUFFER, rainVerts.byteLength, gl.DYNAMIC_DRAW);
+gl.enableVertexAttribArray(0);
+gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+gl.bindVertexArray(null);
+
+/* ============================================================================
+ * 6. PROCEDURAL 3D RENDERER FOR ALL 75 SMART ASSETS (+ HYDBOT-4W = 76)
+ * ============================================================================ */
+function semRgbNorm(semId) {
+  const s = SEM_MAP[semId];
+  return s ? [s.rgb[0]/255, s.rgb[1]/255, s.rgb[2]/255] : [0.16, 0.19, 0.25];
+}
+
+class DrawBatch {
+  constructor() { this.opaque = []; this.trans = []; this.wires = []; this.triCount = 0; }
+  clear() { this.opaque.length = 0; this.trans.length = 0; this.wires.length = 0; this.triCount = 0; }
+  add(mesh, model, color, opts = {}) {
+    const c4 = color.length === 4 ? color : [color[0], color[1], color[2], 1.0];
+    const item = { mesh, model, color: c4, sem: opts.sem || [0.16,0.19,0.25], rough: opts.rough ?? 0.52, metal: opts.metal ?? 0.0, emissive: opts.emissive ?? 0.0 };
+    if (c4[3] < 0.99) this.trans.push(item); else this.opaque.push(item);
+    this.triCount += mesh.count / 3;
+  }
+  addWire(model, color) { this.wires.push({ model, color }); }
+}
+
+function emitAsset3D(batch, assetId, rootMat, opts = {}) {
+  const spec = ASSET_MAP[assetId] || { dims: [1, 1, 1], sem: -1 };
+  const [L, W, H] = spec.dims;
+  const sem = semRgbNorm(spec.sem);
+  const anim = opts.animPhase ?? 0.5;
+  const cutaway = !!opts.cutaway;
+
+  const box = (x, y, z, sx, sy, sz, col, extra = {}) => {
+    const m = mat4Mul(rootMat, mat4TRS(x, y, z, extra.rx||0, extra.ry||0, extra.rz||0, sx, sy, sz));
+    batch.add(MESH_BOX, m, col, { sem, ...extra });
+  };
+  const cyl = (x, y, z, d, h, col, extra = {}) => {
+    const m = mat4Mul(rootMat, mat4TRS(x, y, z, extra.rx||0, extra.ry||0, extra.rz||0, d, d, h));
+    batch.add(MESH_CYL, m, col, { sem, ...extra });
+  };
+  const sph = (x, y, z, sx, sy, sz, col, extra = {}) => {
+    const m = mat4Mul(rootMat, mat4TRS(x, y, z, extra.rx||0, extra.ry||0, extra.rz||0, sx, sy, sz));
+    batch.add(MESH_SPH, m, col, { sem, ...extra });
+  };
+
+  if (opts.showBBox) {
+    const bm = mat4Mul(rootMat, mat4TRS(0, 0, Math.max(0.04, H) * 0.5, 0, 0, 0, L, W, Math.max(0.04, H)));
+    batch.addWire(bm, spec.sem >= 0 ? [...sem, 0.95] : [0.35, 0.85, 1.0, 0.85]);
+  }
+
+  switch (assetId) {
+    /* -------------------- ARCHITECTURE (13) -------------------- */
+    case "corridor_segment_f12": {
+      box(0,  0.94, H*0.5, L, 0.08, H, [0.89, 0.87, 0.82], { rough: 0.72 });
+      box(0, -0.94, H*0.5, L, 0.08, H, [0.89, 0.87, 0.82], { rough: 0.72 });
+      box(0,  0.89, 0.06, L, 0.02, 0.12, [0.36, 0.34, 0.32], { rough: 0.25 });
+      box(0, -0.89, 0.06, L, 0.02, 0.12, [0.36, 0.34, 0.32], { rough: 0.25 });
+      if (!cutaway) {
+        box(0, 0, H - 0.04, L, 1.96, 0.08, [0.92, 0.92, 0.90], { rough: 0.80 });
+        box(0, 0, H - 0.10, 1.15, 0.14, 0.03, [0.98, 0.98, 1.0], { emissive: 0.90 });
+      }
+      break;
+    }
+    case "flat_door_with_grill": {
+      box(-0.04, 0, H*0.5, 0.09, W, H, [0.44, 0.24, 0.12], { rough: 0.42 });
+      box(0.01, -W*0.48, H*0.5, 0.12, 0.06, H, [0.30, 0.17, 0.09]);
+      box(0.01,  W*0.48, H*0.5, 0.12, 0.06, H, [0.30, 0.17, 0.09]);
+      box(0.02, 0, 1.56, 0.02, 0.28, 0.12, [0.86, 0.68, 0.22], { metal: 0.85, rough: 0.2 });
+      const ang = (opts.grillOpen !== undefined ? opts.grillOpen : anim) * 1.28;
+      const hm = mat4Mul(rootMat, mat4TRS(0.07, -0.46, 0, 0, 0, ang, 1, 1, 1));
+      const gBox = (x,y,z,sx,sy,sz,c) => batch.add(MESH_BOX, mat4Mul(hm, mat4TRS(x,y,z,0,0,0,sx,sy,sz)), c, { sem, metal: 0.72, rough: 0.35 });
+      gBox(0, 0.46, 0.04, 0.04, 0.94, 0.05, [0.14,0.16,0.20]);
+      gBox(0, 0.46, 2.04, 0.04, 0.94, 0.05, [0.14,0.16,0.20]);
+      gBox(0, 0.02, 1.04, 0.04, 0.04, 2.05, [0.14,0.16,0.20]);
+      gBox(0, 0.92, 1.04, 0.04, 0.04, 2.05, [0.14,0.16,0.20]);
+      for (let i = 1; i <= 4; i++) gBox(0, i*0.18, 1.04, 0.02, 0.02, 1.98, [0.18,0.20,0.25]);
+      for (let j = 1; j <= 5; j++) gBox(0, 0.46, j*0.32, 0.02, 0.90, 0.02, [0.18,0.20,0.25]);
+      break;
+    }
+    case "service_lift_module": {
+      const slide = anim * 0.48;
+      box(0, 0, 0.03, L, W, 0.06, [0.56, 0.60, 0.65], { metal: 0.80, rough: 0.28 });
+      box(-L*0.48, 0, H*0.5, 0.08, W, H, [0.68, 0.72, 0.76], { metal: 0.85, rough: 0.14 });
+      box(0,  W*0.48, H*0.5, L, 0.08, H, [0.58, 0.62, 0.66], { metal: 0.75, rough: 0.30 });
+      box(0, -W*0.48, H*0.5, L, 0.08, H, [0.58, 0.62, 0.66], { metal: 0.75, rough: 0.30 });
+      if (!cutaway) box(0, 0, H - 0.04, L, W, 0.08, [0.76, 0.79, 0.82]);
+      box(L*0.48, -0.74, H*0.5, 0.14, 0.34, H, [0.45, 0.48, 0.52], { metal: 0.7 });
+      box(L*0.48,  0.74, H*0.5, 0.14, 0.34, H, [0.45, 0.48, 0.52], { metal: 0.7 });
+      box(L*0.48, 0, 2.34, 0.16, W, 0.42, [0.42, 0.45, 0.50], { metal: 0.7 });
+      box(L*0.57, 0, 2.32, 0.02, 0.24, 0.09, [0.12, 0.95, 0.45], { emissive: 1.0 });
+      box(L*0.44, -0.28 - slide, 1.08, 0.04, 0.55, 2.10, [0.52, 0.56, 0.62], { metal: 0.85, rough: 0.22 });
+      box(L*0.44,  0.28 + slide, 1.08, 0.04, 0.55, 2.10, [0.52, 0.56, 0.62], { metal: 0.85, rough: 0.22 });
+      box(L*0.50, -0.28 - slide, 1.08, 0.04, 0.55, 2.10, [0.64, 0.68, 0.74], { metal: 0.85, rough: 0.20 });
+      box(L*0.50,  0.28 + slide, 1.08, 0.04, 0.55, 2.10, [0.64, 0.68, 0.74], { metal: 0.85, rough: 0.20 });
+      break;
+    }
+    case "basement_bay_8x8": {
+      for (const px of [-3.72, 3.72]) for (const py of [-3.72, 3.72]) {
+        box(px, py, H*0.5, 0.56, 0.56, H, [0.56, 0.59, 0.63], { rough: 0.78 });
+        box(px, py, 0.50, 0.58, 0.58, 0.16, [0.95, 0.76, 0.08]);
+        box(px, py, 0.80, 0.58, 0.58, 0.16, [0.10, 0.11, 0.13]);
+        box(px, py, 1.10, 0.58, 0.58, 0.16, [0.95, 0.76, 0.08]);
+      }
+      box(0,  3.5, 0.008, 7.2, 0.10, 0.01, [0.92, 0.74, 0.12], { sem: [0.16,0.19,0.25] });
+      box(0, -3.5, 0.008, 7.2, 0.10, 0.01, [0.92, 0.74, 0.12], { sem: [0.16,0.19,0.25] });
+      if (!cutaway) {
+        cyl(0, 1.4, H - 0.42, 0.14, 8.0, [0.80, 0.14, 0.14], { ry: Math.PI*0.5, metal: 0.5, sem: [0.16,0.19,0.25] });
+        box(0, 0, H - 0.20, 1.8, 0.14, 0.06, [0.92, 0.97, 1.0], { emissive: 0.85, sem: [0.16,0.19,0.25] });
+      }
+      break;
+    }
+    case "ramp_tunnel_1_to_10": {
+      const pitch = -Math.atan2(1.8, 18.0);
+      box(0, 0, 0.90, 18.1, 6.0, 0.16, [0.34, 0.37, 0.42], { ry: pitch, rough: 0.86 });
+      box(-8.6, 0, 0.03, 0.45, 5.8, 0.04, [0.22, 0.24, 0.28], { metal: 0.75 });
+      for (let i = -7; i <= 7; i += 2) box(i, 0, 0.90 + (i/18)*1.8 + 0.09, 0.18, 5.6, 0.02, [0.54, 0.56, 0.60], { ry: pitch });
+      box(0,  3.1, 2.3, 18.0, 0.22, 3.4, [0.60, 0.62, 0.65], { ry: pitch*0.5 });
+      box(0, -3.1, 2.3, 18.0, 0.22, 3.4, [0.60, 0.62, 0.65], { ry: pitch*0.5 });
+      if (!cutaway) box(-2.5, 0, 3.85, 13.0, 6.4, 0.24, [0.52, 0.55, 0.60]);
+      break;
+    }
+    case "lobby_glass_entrance": {
+      const slide = anim * 0.65;
+      box(-2.0, -1.85, H*0.5, 0.45, 0.45, H, [0.30, 0.28, 0.27], { rough: 0.18 });
+      box(-2.0,  1.85, H*0.5, 0.45, 0.45, H, [0.30, 0.28, 0.27], { rough: 0.18 });
+      box(0, 0, H - 0.18, L, W + 0.4, 0.34, [0.78, 0.76, 0.72]);
+      box(-2.0, -1.35, 1.35, 0.03, 0.65, 2.65, [0.76, 0.92, 0.98, 0.28], { rough: 0.03 });
+      box(-2.0,  1.35, 1.35, 0.03, 0.65, 2.65, [0.76, 0.92, 0.98, 0.28], { rough: 0.03 });
+      box(-2.0, -0.52 - slide, 1.24, 0.03, 1.00, 2.45, [0.72, 0.92, 0.99, 0.26], { rough: 0.03 });
+      box(-2.0,  0.52 + slide, 1.24, 0.03, 1.00, 2.45, [0.72, 0.92, 0.99, 0.26], { rough: 0.03 });
+      box(-2.02, -0.52 - slide, 1.15, 0.04, 0.98, 0.10, [0.92, 0.96, 0.98, 0.55]);
+      box(-2.02,  0.52 + slide, 1.15, 0.04, 0.98, 0.10, [0.92, 0.96, 0.98, 0.55]);
+      break;
+    }
+    case "gate_security_hub": {
+      box(0, -1.8, 1.35, 2.6, 1.8, 2.7, [0.84, 0.86, 0.88]);
+      box(0, -1.8, 2.82, 3.1, 2.3, 0.24, [0.16, 0.34, 0.58]);
+      box(0, -0.88, 1.65, 1.9, 0.06, 0.95, [0.65, 0.88, 0.98, 0.38], { rough: 0.05 });
+      box(0, -0.70, 0.52, 0.36, 0.36, 1.04, [0.95, 0.68, 0.06]);
+      const bm = mat4Mul(rootMat, mat4TRS(0, -0.68, 0.95, anim * 1.35, 0, 0, 1, 1, 1));
+      for (let k = 0; k < 6; k++) batch.add(MESH_BOX, mat4Mul(bm, mat4TRS(0, 0.35 + k*0.65, 0, 0, 0, 0, 0.08, 0.64, 0.10)), k%2===0?[0.92,0.16,0.16]:[0.96,0.96,0.96], { sem });
+      box(1.1, 1.1, 0.03, 0.36, 3.8, 0.06, [0.92, 0.72, 0.08]);
+      break;
+    }
+    case "staircase_cliff_module": {
+      // Open step cliff drop-off with high-vis yellow/pink hazard nosings + stainless railing
+      for (let s = 0; s < 6; s++) {
+        const sx = -1.1 + s * 0.44, sh = 0.20 * (6 - s);
+        box(sx, 0, sh * 0.5, 0.44, W, sh, [0.40, 0.46, 0.45], { rough: 0.48 });
+        box(sx + 0.20, 0, sh + 0.01, 0.05, W * 0.96, 0.02, [0.96, 0.76, 0.08]);
+      }
+      for (const py of [-W*0.47, W*0.47]) {
+        cyl(-1.0, py, 1.45, 0.05, 0.90, [0.80, 0.84, 0.88], { metal: 0.85 });
+        cyl( 1.1, py, 0.65, 0.05, 0.90, [0.80, 0.84, 0.88], { metal: 0.85 });
+        box(0.05, py, 1.50, 2.35, 0.05, 0.05, [0.82, 0.86, 0.90], { ry: 0.36, metal: 0.85 });
+      }
+      break;
+    }
+    case "kids_park_play_set": {
+      // Climbing tower + yellow slide + A-frame swing with animated swing seat!
+      for (const px of [-1.7, -0.5]) for (const py of [-1.2, 0.2]) box(px, py, 1.1, 0.10, 0.10, 2.2, [0.16, 0.48, 0.86]);
+      box(-1.1, -0.5, 1.25, 1.35, 1.5, 0.10, [0.95, 0.32, 0.22]);
+      box(-1.1, -0.5, 2.35, 1.5, 1.65, 0.22, [0.96, 0.72, 0.10]);
+      // Slide chute
+      box(0.45, -0.5, 0.65, 2.1, 0.56, 0.08, [0.98, 0.78, 0.10], { ry: 0.56 });
+      // Swing beam & animated hanging seat
+      box(0.6, 1.15, 2.35, 2.6, 0.10, 0.10, [0.14, 0.68, 0.42]);
+      box(-0.6, 1.15, 1.18, 0.08, 0.9, 2.35, [0.14, 0.68, 0.42]);
+      box( 1.8, 1.15, 1.18, 0.08, 0.9, 2.35, [0.14, 0.68, 0.42]);
+      const swAng = (anim - 0.5) * 0.85;
+      const sm = mat4Mul(rootMat, mat4TRS(0.6, 1.15, 2.30, swAng, 0, 0, 1, 1, 1));
+      batch.add(MESH_BOX, mat4Mul(sm, mat4TRS(-0.22, 0, -0.82, 0,0,0, 0.025,0.025,1.65)), [0.22,0.24,0.28], { sem });
+      batch.add(MESH_BOX, mat4Mul(sm, mat4TRS( 0.22, 0, -0.82, 0,0,0, 0.025,0.025,1.65)), [0.22,0.24,0.28], { sem });
+      batch.add(MESH_BOX, mat4Mul(sm, mat4TRS( 0.0,  0, -1.64, 0,0,0, 0.52, 0.24, 0.05)), [0.95,0.22,0.32], { sem });
+      break;
+    }
+    case "clubhouse_pool_deck": {
+      // Raised wood/granite poolside coping surrounding recessed shimmering cyan swimming pool!
+      box(-3.6, 0, 0.16, 0.8, W, 0.32, [0.76, 0.68, 0.56], { rough: 0.45 });
+      box( 3.6, 0, 0.16, 0.8, W, 0.32, [0.76, 0.68, 0.56], { rough: 0.45 });
+      box(0, -2.6, 0.16, L, 0.8, 0.32, [0.76, 0.68, 0.56], { rough: 0.45 });
+      box(0,  2.6, 0.16, L, 0.8, 0.32, [0.76, 0.68, 0.56], { rough: 0.45 });
+      box(0, 0, 0.10, L - 1.5, W - 1.5, 0.06, [0.06, 0.62, 0.88, 0.82], { rough: 0.03 });
+      // Pool chrome entry ladder + striped lounge chair
+      cyl(-3.15, -1.2, 0.45, 0.04, 0.85, [0.85,0.88,0.92], { metal: 0.9 });
+      cyl(-3.15, -0.7, 0.45, 0.04, 0.85, [0.85,0.88,0.92], { metal: 0.9 });
+      box(-3.55, 1.5, 0.44, 0.58, 1.55, 0.18, [0.16, 0.48, 0.86]);
+      break;
+    }
+    case "supermarket_forecourt": {
+      // West Hyderabad society supermarket facade + green/orange fascia + glazed display windows
+      box(0, 0, H*0.5, L, W*0.72, H, [0.90, 0.88, 0.84], { rough: 0.62 });
+      box(0, W*0.42, 2.75, L*1.02, 1.1, 0.52, [0.08, 0.52, 0.30], { rough: 0.35 });
+      box(0, W*0.42, 3.10, L*1.02, 0.15, 0.22, [0.98, 0.52, 0.10], { emissive: 0.35 });
+      box(0, W*0.37, 1.25, L*0.82, 0.06, 2.1, [0.68, 0.90, 0.98, 0.38], { rough: 0.04 });
+      // Display vegetable/grocery rack outside forecourt
+      box(-1.8, W*0.46, 0.48, 1.8, 0.65, 0.92, [0.24, 0.56, 0.26]);
+      box( 1.8, W*0.46, 0.48, 1.8, 0.65, 0.92, [0.92, 0.56, 0.14]);
+      break;
+    }
+    case "b2_blind_spiral_ramp": {
+      // Steep 1:8 blind 90-deg spiral ramp walls + orange blind-spot convex mirror!
+      box(-2.0, 0, 0.70, 9.5, 6.2, 0.16, [0.35, 0.38, 0.43], { ry: -0.125, rough: 0.88 });
+      box( 4.0, -1.0, 1.35, 6.0, 6.2, 0.16, [0.35, 0.38, 0.43], { rx: 0.12, rough: 0.88 });
+      box(0,  3.2, 1.8, 13.5, 0.26, 3.5, [0.56, 0.58, 0.62]);
+      box(-2.0, -3.2, 1.8, 9.5, 0.26, 3.5, [0.56, 0.58, 0.62]);
+      box(6.8, -0.5, 1.8, 0.26, 7.2, 3.5, [0.56, 0.58, 0.62]);
+      // Iconic orange-rimmed convex blind-corner mirror
+      cyl(6.4, 2.7, 2.35, 0.76, 0.08, [0.98, 0.38, 0.06], { ry: Math.PI*0.5, rz: -0.75 });
+      sph(6.32, 2.62, 2.35, 0.18, 0.62, 0.62, [0.82, 0.88, 0.94], { metal: 0.95, rough: 0.04, rz: -0.75 });
+      break;
+    }
+    case "carwash_bay_module": {
+      // Blue gantry wash arches + foaming nozzles + water hose + glossy foam blobs
+      for (const gx of [-2.2, 2.2]) {
+        box(gx, -1.9, 1.35, 0.24, 0.24, 2.7, [0.10, 0.46, 0.82], { metal: 0.5 });
+        box(gx,  1.9, 1.35, 0.24, 0.24, 2.7, [0.10, 0.46, 0.82], { metal: 0.5 });
+        box(gx,  0.0, 2.65, 0.26, 4.0, 0.24, [0.10, 0.46, 0.82], { metal: 0.5 });
+      }
+      box(0, -1.9, 2.65, 4.6, 0.16, 0.16, [0.96, 0.76, 0.08]);
+      box(0,  1.9, 2.65, 4.6, 0.16, 0.16, [0.96, 0.76, 0.08]);
+      // White soapy foam patches on epoxy floor
+      for (const [fx,fy] of [[-1.6,0.9],[1.4,-1.1],[0.2,1.3],[-0.8,-1.2],[1.8,0.8]]) {
+        cyl(fx, fy, 0.015, 0.95, 0.02, [0.88, 0.95, 0.99, 0.72], { rough: 0.06 });
+      }
+      break;
+    }
+
+    /* -------------------- VEHICLES (12) -------------------- */
+    case "indian_suv_creta":
+    case "indian_hatchback_swift": {
+      const isSuv = assetId === "indian_suv_creta";
+      const paint = opts.paint || (isSuv ? [0.88, 0.90, 0.93] : [0.78, 0.13, 0.16]);
+      const bootFrac = opts.bootOpen !== undefined ? opts.bootOpen : anim;
+      box(0, 0, 0.58, L*0.98, W*0.95, 0.68, paint, { rough: 0.18, metal: 0.42 });
+      box(-0.22, 0, 1.24, L*0.54, W*0.82, 0.68, paint, { rough: 0.18, metal: 0.42 });
+      box(0.88, 0, 1.20, 0.52, W*0.78, 0.54, [0.12, 0.18, 0.26, 0.85], { ry: -0.45, rough: 0.05 });
+      box(L*0.49, 0, 0.54, 0.05, W*0.62, 0.30, [0.12, 0.13, 0.15], { metal: 0.6 });
+      const hlEm = opts.headlights ? 1.85 : 0.35;
+      box(L*0.49,  W*0.34, 0.66, 0.07, 0.28, 0.14, [1.0, 0.98, 0.88], { emissive: hlEm });
+      box(L*0.49, -W*0.34, 0.66, 0.07, 0.28, 0.14, [1.0, 0.98, 0.88], { emissive: hlEm });
+      box(-L*0.49, W*0.34, 0.68, 0.06, 0.26, 0.13, [0.95, 0.12, 0.12], { emissive: 0.45 });
+      box(-L*0.49,-W*0.34, 0.68, 0.06, 0.26, 0.13, [0.95, 0.12, 0.12], { emissive: 0.45 });
+      const pivot = mat4Mul(rootMat, mat4TRS(-L*0.36, 0, H - 0.10, 0, bootFrac * 1.32, 0, 1, 1, 1));
+      batch.add(MESH_BOX, mat4Mul(pivot, mat4TRS(-0.22, 0, -0.42, 0, 0.30, 0, 0.08, W*0.80, 0.86)), paint, { sem, rough: 0.18, metal: 0.42 });
+      const wr = isSuv ? 0.35 : 0.31;
+      for (const wx of [L*0.31, -L*0.31]) for (const wy of [-W*0.46, W*0.46]) {
+        cyl(wx, wy, wr, wr*2, 0.22, [0.11,0.12,0.14], { rx: Math.PI*0.5, rough: 0.82 });
+        cyl(wx, wy + (wy>0?0.02:-0.02), wr, wr*1.12, 0.20, [0.76,0.79,0.84], { rx: Math.PI*0.5, metal: 0.85 });
+      }
+      break;
+    }
+    case "indian_scooter_activa":
+    case "delivery_scooter_swiggy": {
+      const isDel = assetId === "delivery_scooter_swiggy";
+      const bodyCol = isDel ? [0.18, 0.20, 0.24] : [0.85, 0.87, 0.90];
+      box(0, 0, 0.45, 1.35, 0.46, 0.36, bodyCol, { rough: 0.28, metal: 0.35 });
+      box(0.58, 0, 0.82, 0.26, 0.40, 0.62, bodyCol, { rough: 0.28 });
+      box(0.56, 0, 1.06, 0.10, 0.68, 0.06, [0.15, 0.16, 0.18]);
+      box(0.70, 0, 0.96, 0.08, 0.18, 0.12, [1.0, 0.97, 0.85], { emissive: 0.7 });
+      box(-0.15, 0, 0.72, 0.72, 0.34, 0.14, [0.14, 0.14, 0.16]);
+      if (isDel) box(-0.66, 0, 1.04, 0.50, 0.48, 0.54, [0.98, 0.46, 0.08]);
+      cyl(0.62, 0, 0.24, 0.48, 0.12, [0.12,0.12,0.14], { rx: Math.PI*0.5 });
+      cyl(-0.56, 0, 0.24, 0.48, 0.12, [0.12,0.12,0.14], { rx: Math.PI*0.5 });
+      break;
+    }
+    case "indian_motorcycle_pulsar": {
+      // Leaning 12 deg on kickstand! Sporty red/black Bajaj Pulsar commuter bike
+      const lean = mat4Mul(rootMat, mat4TRS(0, 0, 0, 0.20, 0, 0, 1, 1, 1));
+      const b = (x,y,z,sx,sy,sz,c,ex={}) => batch.add(MESH_BOX, mat4Mul(lean, mat4TRS(x,y,z,ex.rx||0,ex.ry||0,ex.rz||0,sx,sy,sz)), c, { sem, ...ex });
+      const cy = (x,y,z,d,h,c,ex={}) => batch.add(MESH_CYL, mat4Mul(lean, mat4TRS(x,y,z,ex.rx||0,ex.ry||0,ex.rz||0,d,d,h)), c, { sem, ...ex });
+      cy(0.68, 0, 0.32, 0.64, 0.11, [0.11,0.12,0.14], { rx: Math.PI*0.5 });
+      cy(-0.66, 0, 0.32, 0.64, 0.13, [0.11,0.12,0.14], { rx: Math.PI*0.5 });
+      b(0.0, 0, 0.46, 0.76, 0.32, 0.38, [0.18,0.20,0.24], { metal: 0.65 }); // engine block
+      b(0.22, 0, 0.80, 0.58, 0.36, 0.28, [0.86,0.12,0.18], { rough: 0.20, metal: 0.45 }); // sculpted fuel tank
+      b(-0.34, 0, 0.74, 0.68, 0.26, 0.12, [0.12,0.13,0.15]); // split seat
+      b(0.54, 0, 0.78, 0.14, 0.16, 0.72, [0.76,0.79,0.84], { ry: -0.35, rz: (anim-0.5)*0.4, metal: 0.85 }); // front fork
+      b(0.50, 0, 1.02, 0.08, 0.72, 0.06, [0.14,0.15,0.18], { rz: (anim-0.5)*0.4 }); // handlebar
+      b(0.70, 0, 0.86, 0.12, 0.20, 0.18, [1.0,0.98,0.88], { emissive: 0.8 }); // headlamp
+      cy(-0.36, -0.18, 0.34, 0.09, 0.78, [0.22,0.24,0.28], { ry: Math.PI*0.48, metal: 0.75 }); // exhaust muffler
+      break;
+    }
+    case "adult_bicycle_mtb":
+    case "kids_bicycle_basket": {
+      const isKids = assetId === "kids_bicycle_basket";
+      const wr = isKids ? 0.21 : 0.33, wb = isKids ? 0.38 : 0.56;
+      const fCol = isKids ? [0.95, 0.28, 0.54] : [0.08, 0.62, 0.58];
+      cyl( wb, 0, wr, wr*2, 0.05, [0.12,0.13,0.15], { rx: Math.PI*0.5 });
+      cyl(-wb, 0, wr, wr*2, 0.05, [0.12,0.13,0.15], { rx: Math.PI*0.5 });
+      cyl( wb, 0, wr, wr*1.5, 0.03, [0.78,0.82,0.86], { rx: Math.PI*0.5, metal: 0.8 });
+      cyl(-wb, 0, wr, wr*1.5, 0.03, [0.78,0.82,0.86], { rx: Math.PI*0.5, metal: 0.8 });
+      box(0, 0, wr + (isKids?0.22:0.34), wb*1.45, 0.05, 0.06, fCol, { ry: -0.18 });
+      box(-wb*0.3, 0, wr + (isKids?0.16:0.24), 0.05, 0.05, isKids?0.36:0.52, fCol);
+      box( wb*0.72, 0, wr + (isKids?0.24:0.36), 0.06, 0.06, isKids?0.44:0.64, fCol, { ry: -0.25 });
+      box( wb*0.65, 0, H - 0.05, 0.06, W*0.92, 0.05, [0.15,0.16,0.18]);
+      box(-wb*0.32, 0, H - 0.14, 0.22, 0.14, 0.06, [0.14,0.14,0.16]);
+      if (isKids) {
+        // Front wire basket + rear training wheels!
+        box(wb*0.86, 0, H - 0.16, 0.22, 0.28, 0.20, [0.96, 0.82, 0.14]);
+        cyl(-wb, -0.22, 0.10, 0.18, 0.04, [0.95,0.95,0.96], { rx: Math.PI*0.5 });
+        cyl(-wb,  0.22, 0.10, 0.18, 0.04, [0.95,0.95,0.96], { rx: Math.PI*0.5 });
+      }
+      break;
+    }
+    case "skateboard_waveboard": {
+      box(0, 0, 0.09, L, W, 0.025, [0.46, 0.82, 0.14], { rough: 0.55 });
+      box(0, 0, 0.105, L*0.88, W*0.85, 0.008, [0.12, 0.13, 0.15], { rough: 0.92 });
+      for (const wx of [-0.24, 0.24]) for (const wy of [-0.085, 0.085]) cyl(wx, wy, 0.032, 0.064, 0.035, [0.96, 0.44, 0.08], { rx: Math.PI*0.5 });
+      break;
+    }
+    case "society_golf_cart": {
+      box(0, 0, 0.44, L*0.94, W*0.92, 0.42, [0.94, 0.96, 0.98], { rough: 0.24 });
+      box(-0.15, 0, 0.82, 1.35, W*0.84, 0.28, [0.22, 0.36, 0.58]); // bench seats
+      box(0.0, 0, H - 0.08, L*0.82, W*0.94, 0.10, [0.95, 0.96, 0.98]); // canopy roof
+      for (const px of [-0.95, 0.95]) for (const py of [-W*0.42, W*0.42]) cyl(px, py, 1.18, 0.045, 1.15, [0.20,0.22,0.26], { metal: 0.7 });
+      box(1.12, 0, 1.18, 0.04, W*0.84, 0.75, [0.72, 0.90, 0.98, 0.38], { ry: -0.15, rough: 0.04 });
+      box(L*0.47,  0.42, 0.50, 0.05, 0.18, 0.10, [1.0, 0.98, 0.88], { emissive: 0.8 });
+      box(L*0.47, -0.42, 0.50, 0.05, 0.18, 0.10, [1.0, 0.98, 0.88], { emissive: 0.8 });
+      for (const wx of [0.96, -0.96]) for (const wy of [-W*0.46, W*0.46]) cyl(wx, wy, 0.24, 0.48, 0.16, [0.12,0.13,0.15], { rx: Math.PI*0.5 });
+      break;
+    }
+    case "tata_ace_mini_truck": {
+      box(1.18, 0, 1.05, 1.38, W*0.94, 1.48, [0.94, 0.95, 0.97], { rough: 0.26 }); // white cab
+      box(1.88, 0, 1.28, 0.06, W*0.82, 0.62, [0.14, 0.24, 0.34, 0.82], { rough: 0.06 });
+      box(-0.62, 0, 0.66, 2.38, W*0.96, 0.20, [0.22, 0.25, 0.30], { metal: 0.5 });
+      box(-0.62,  W*0.46, 1.15, 2.34, 0.08, 0.82, [0.14, 0.44, 0.78]);
+      box(-0.62, -W*0.46, 1.15, 2.34, 0.08, 0.82, [0.14, 0.44, 0.78]);
+      box( 0.50,  0,      1.15, 0.08, W*0.94, 0.82, [0.14, 0.44, 0.78]);
+      // Animated rear tailgate lowering!
+      const tm = mat4Mul(rootMat, mat4TRS(-1.80, 0, 0.74, 0, anim * 1.45, 0, 1, 1, 1));
+      batch.add(MESH_BOX, mat4Mul(tm, mat4TRS(0, 0, 0.40, 0,0,0, 0.08, W*0.92, 0.80)), [0.14, 0.44, 0.78], { sem });
+      for (const wx of [1.18, -1.10]) for (const wy of [-W*0.46, W*0.46]) cyl(wx, wy, 0.32, 0.64, 0.20, [0.11,0.12,0.14], { rx: Math.PI*0.5 });
+      break;
+    }
+    case "indian_auto_rickshaw": {
+      box(-0.1, 0, 0.52, 2.35, 1.24, 0.58, [0.06, 0.48, 0.24]);
+      box(0.95, 0, 0.64, 0.52, 1.12, 0.76, [0.06, 0.48, 0.24]);
+      box(-0.22, 0, 1.56, 1.95, 1.26, 0.28, [0.98, 0.80, 0.08]);
+      box(0.68, 0, 1.20, 0.08, 1.08, 0.58, [0.70, 0.88, 0.96, 0.45], { ry: -0.20 });
+      cyl(0.96, 0, 0.22, 0.44, 0.14, [0.12,0.12,0.14], { rx: Math.PI*0.5 });
+      cyl(-0.84, -0.58, 0.22, 0.44, 0.14, [0.12,0.12,0.14], { rx: Math.PI*0.5 });
+      cyl(-0.84,  0.58, 0.22, 0.44, 0.14, [0.12,0.12,0.14], { rx: Math.PI*0.5 });
+      break;
+    }
+    case "indian_water_tanker": {
+      box(0, 0, 0.76, 6.8, 2.1, 0.32, [0.22,0.24,0.28], { metal: 0.5 });
+      box(2.45, 0, 1.65, 2.0, 2.24, 1.75, [0.90,0.48,0.12]);
+      cyl(-1.05, 0, 1.92, 2.05, 4.75, [0.12,0.56,0.76], { ry: Math.PI*0.5, metal: 0.45 });
+      cyl(-1.05, 0, 1.92, 2.08, 0.36, [0.95,0.95,0.96], { ry: Math.PI*0.5 });
+      for (const wx of [2.35, -1.45, -2.55]) for (const wy of [-1.06, 1.06]) cyl(wx, wy, 0.48, 0.96, 0.30, [0.11,0.12,0.14], { rx: Math.PI*0.5 });
+      break;
+    }
+
+    /* -------------------- ACTORS (17) -------------------- */
+    case "human_toddler_2yr":
+    case "human_child_7yr":
+    case "human_adult_saree":
+    case "human_adult_casual":
+    case "human_elderly_walker":
+    case "human_delivery_rider":
+    case "human_security_guard":
+    case "kid_chasing_football": {
+      const swing = (anim - 0.5) * (assetId === "kid_chasing_football" ? 1.05 : 0.65);
+      const skin = [0.72, 0.50, 0.36];
+      const topCols = {
+        human_toddler_2yr: [0.96, 0.76, 0.18], human_child_7yr: [0.22, 0.64, 0.94],
+        kid_chasing_football: [0.95, 0.24, 0.24], human_adult_saree: [0.84, 0.14, 0.46],
+        human_adult_casual: [0.24, 0.46, 0.72], human_elderly_walker: [0.88, 0.86, 0.80],
+        human_delivery_rider: [0.96, 0.44, 0.10], human_security_guard: [0.14, 0.26, 0.48],
+      };
+      const h = assetId === "kid_chasing_football" ? 1.18 : H;
+      const w = assetId === "kid_chasing_football" ? 0.36 : W;
+      const headR = h * 0.13, legH = h * 0.45, torsoH = h * 0.34;
+      if (assetId === "human_adult_saree") {
+        cyl(0, 0, legH*0.52, w*0.92, legH*1.04, topCols[assetId]);
+        box(0.06, 0.04, legH + torsoH*0.5, 0.24, w*0.92, torsoH, [0.92, 0.72, 0.18], { rx: 0.25 });
+      } else {
+        box(0, -w*0.20, legH*0.5, w*0.32, w*0.28, legH, [0.18,0.22,0.28], { ry: swing });
+        box(0,  w*0.20, legH*0.5, w*0.32, w*0.28, legH, [0.18,0.22,0.28], { ry: -swing });
+      }
+      box(0, 0, legH + torsoH*0.5, w*0.56, w*0.86, torsoH, topCols[assetId]);
+      sph(0, 0, h - headR*0.65, headR*1.4, headR*1.3, headR*1.5, skin);
+      const rArmPitch = assetId === "human_security_guard" ? -(1.1 + anim*0.55) : -swing*0.75;
+      box(0.02, -w*0.54, legH + torsoH*0.45, w*0.22, w*0.20, torsoH*0.92, topCols[assetId], { ry: rArmPitch });
+      box(0.02,  w*0.54, legH + torsoH*0.45, w*0.22, w*0.20, torsoH*0.92, topCols[assetId], { ry: swing*0.75 });
+      if (assetId === "human_delivery_rider") {
+        box(-0.26, 0, legH + torsoH*0.55, 0.34, 0.42, 0.52, [0.98, 0.45, 0.06]);
+        sph(0, 0, h - headR*0.45, headR*1.65, headR*1.55, headR*1.55, [0.14,0.16,0.20], { rough: 0.2 });
+      } else if (assetId === "human_elderly_walker") {
+        for (const wy of [-0.24, 0.24]) { cyl(0.38, wy, 0.44, 0.03, 0.88, [0.80,0.84,0.88], { metal: 0.85 }); cyl(0.18, wy, 0.44, 0.03, 0.88, [0.80,0.84,0.88], { metal: 0.85 }); }
+        box(0.38, 0, 0.84, 0.03, 0.50, 0.03, [0.80,0.84,0.88], { metal: 0.85 });
+      } else if (assetId === "kid_chasing_football") {
+        sph(0.62, 0.06, 0.12, 0.23, 0.23, 0.23, [0.96, 0.96, 0.96]); // football right ahead of kid!
+      }
+      break;
+    }
+    case "stray_dog_indian": {
+      const s = (anim - 0.5) * 0.7, fur = [0.74, 0.50, 0.26];
+      box(0, 0, 0.34, 0.56, 0.24, 0.22, fur);
+      box(0.34, 0, 0.46, 0.24, 0.18, 0.18, fur);
+      box(-0.34, 0, 0.44, 0.22, 0.05, 0.05, fur, { ry: -0.6 + s*0.5 });
+      for (const [lx,ly,ph] of [[0.20,-0.09,s],[0.20,0.09,-s],[-0.20,-0.09,-s],[-0.20,0.09,s]]) box(lx, ly, 0.14, 0.07, 0.06, 0.28, fur, { ry: ph });
+      break;
+    }
+    case "sleeping_stray_dog": {
+      const fur = [0.68, 0.44, 0.22];
+      sph(0, 0, 0.12, 0.72, 0.46, 0.24, fur, { rough: 0.88 });
+      sph(0.28, 0.12, 0.10, 0.22, 0.18, 0.15, [0.58, 0.36, 0.18]);
+      break;
+    }
+    case "society_cat":
+    case "cat_on_car_bonnet": {
+      const fur = assetId === "cat_on_car_bonnet" ? [0.22, 0.22, 0.25] : [0.85, 0.56, 0.26];
+      box(0, 0, 0.15, 0.34, 0.14, 0.14, fur);
+      sph(0.20, 0, 0.22, 0.14, 0.13, 0.13, fur);
+      box(-0.22, 0, 0.24, 0.20, 0.035, 0.035, fur, { ry: -0.9, rz: (anim-0.5)*0.95 });
+      for (const lx of [0.12, -0.12]) for (const ly of [-0.05, 0.05]) box(lx, ly, 0.06, 0.04, 0.04, 0.12, fur);
+      break;
+    }
+    case "pet_dog_leash_pair":
+    case "tiny_pet_dog_leash": {
+      const isTiny = assetId === "tiny_pet_dog_leash";
+      emitAsset3D(batch, "human_adult_casual", mat4Mul(rootMat, mat4TRS(-0.82, 0, 0, 0,0,0, 1,1,1)), { ...opts, showBBox: false });
+      if (isTiny) {
+        // Tiny 22cm fluffy Pomeranian/Shih-Tzu on +X
+        sph(0.80, 0, 0.12, 0.30, 0.18, 0.18, [0.95, 0.90, 0.80]);
+        sph(0.94, 0, 0.18, 0.13, 0.12, 0.12, [0.95, 0.90, 0.80]);
+        box(0.0, 0, 0.54, 1.55, 0.018, 0.018, [0.98, 0.22, 0.26], { ry: 0.44, emissive: 0.5 });
+      } else {
+        emitAsset3D(batch, "stray_dog_indian", mat4Mul(rootMat, mat4TRS(0.85, 0, 0, 0,0,0, 1,1,1)), { ...opts, showBBox: false });
+        box(0.0, 0, 0.72, 1.55, 0.024, 0.024, [0.95, 0.18, 0.22], { ry: 0.32, emissive: 0.45 });
+      }
+      break;
+    }
+    case "pigeon_flock_ground": {
+      const pts = [[-0.45,-0.25,0.4],[-0.15,0.32,1.8],[0.20,-0.38,-0.7],[0.48,0.14,2.6],[0.02,0.02,0.9],[-0.35,0.24,-1.2],[0.32,0.42,0.1]];
+      pts.forEach(([px, py, rz], i) => {
+        const bob = Math.sin(anim * 6.28 + i) * 0.025;
+        sph(px, py, 0.11 + bob, 0.22, 0.12, 0.13, [0.54, 0.58, 0.65], { rz });
+        sph(px + Math.cos(rz)*0.11, py + Math.sin(rz)*0.11, 0.18 + bob, 0.08, 0.07, 0.08, [0.32, 0.38, 0.44]);
+      });
+      break;
+    }
+    case "resident_wheelchair": {
+      // Wheelchair frame + large spoked wheels + protruding footrests + seated resident
+      box(-0.08, 0, 0.50, 0.52, 0.48, 0.08, [0.16, 0.20, 0.28]);
+      box(-0.32, 0, 0.84, 0.08, 0.48, 0.64, [0.16, 0.20, 0.28]);
+      box( 0.36, 0, 0.18, 0.24, 0.42, 0.05, [0.22, 0.25, 0.30], { metal: 0.7 }); // protruding footrests
+      for (const wy of [-0.30, 0.30]) {
+        cyl(-0.14, wy, 0.30, 0.60, 0.05, [0.14,0.15,0.17], { rx: Math.PI*0.5 });
+        cyl(-0.14, wy, 0.30, 0.48, 0.03, [0.78,0.82,0.86], { rx: Math.PI*0.5, metal: 0.85 });
+        cyl( 0.32, wy*0.8, 0.10, 0.20, 0.04, [0.14,0.15,0.17], { rx: Math.PI*0.5 });
+      }
+      box(-0.06, 0, 0.88, 0.32, 0.40, 0.52, [0.34, 0.54, 0.76]); // seated torso
+      sph(-0.04, 0, 1.24, 0.20, 0.18, 0.22, [0.72, 0.50, 0.36]); // head
+      break;
+    }
+    case "parent_baby_pram": {
+      emitAsset3D(batch, "human_adult_saree", mat4Mul(rootMat, mat4TRS(-0.42, 0, 0, 0,0,0, 1,1,1)), { ...opts, showBBox: false });
+      // Hooded 4-wheel baby pram pushed ahead on +X
+      box(0.28, 0, 0.54, 0.68, 0.46, 0.32, [0.18, 0.42, 0.74]);
+      sph(0.14, 0, 0.82, 0.42, 0.44, 0.38, [0.24, 0.54, 0.88]); // canopy hood
+      for (const wx of [0.02, 0.56]) for (const wy of [-0.22, 0.22]) cyl(wx, wy, 0.11, 0.22, 0.05, [0.14,0.15,0.17], { rx: Math.PI*0.5 });
+      break;
+    }
+
+    /* -------------------- CORRIDOR & SOCIETY PROPS (33) -------------------- */
+    case "wooden_shoe_rack": {
+      box(0, 0, H*0.5, L, W, H, [0.48, 0.28, 0.14]);
+      for (let s = 0; s < 3; s++) box(0, 0.03, 0.20 + s*0.26, L*0.88, W*0.92, 0.04, [0.34, 0.20, 0.10]);
+      break;
+    }
+    case "loose_chappals_cluster":
+    case "detailed_shoes_chappals_mix": {
+      const cols = [[0.18,0.52,0.88],[0.92,0.22,0.34],[0.96,0.96,0.98],[0.88,0.68,0.16],[0.16,0.72,0.42],[0.20,0.22,0.26]];
+      [[-0.24,-0.14,0.3],[-0.16,0.16,-0.25],[0.08,-0.12,0.75],[0.18,0.15,-0.5],[0.28,-0.04,0.15],[-0.02,0.04,-0.9]].forEach(([x,y,rz], i) => {
+        const isSneaker = assetId === "detailed_shoes_chappals_mix" && i >= 3;
+        box(x, y, isSneaker ? 0.055 : 0.025, 0.26, 0.10, isSneaker ? 0.10 : 0.04, cols[i], { rz });
+      });
+      break;
+    }
+    case "bisleri_water_can_stack": {
+      for (const [bx, bz] of [[-0.16, 0.25], [0.16, 0.25], [0.0, 0.72]]) {
+        cyl(bx, 0, bz, 0.28, 0.44, [0.12, 0.68, 0.88, 0.72], { rough: 0.14 });
+        cyl(bx, 0, bz + 0.25, 0.08, 0.07, [0.06, 0.44, 0.68]);
+      }
+      break;
+    }
+    case "flat_door_dustbins_pair": {
+      // Iconic Indian Green (wet waste) + Blue (dry waste) doorstep dustbins with animated lid!
+      box(-0.16, 0, 0.18, 0.26, 0.26, 0.36, [0.10, 0.58, 0.28]);
+      box( 0.16, 0, 0.18, 0.26, 0.26, 0.36, [0.14, 0.46, 0.82]);
+      const lm = mat4Mul(rootMat, mat4TRS(-0.16, -0.13, 0.37, -anim * 1.15, 0, 0, 1, 1, 1));
+      batch.add(MESH_BOX, mat4Mul(lm, mat4TRS(0, 0.13, 0.02, 0,0,0, 0.28, 0.28, 0.04)), [0.08, 0.46, 0.22], { sem });
+      box(0.16, 0, 0.38, 0.28, 0.28, 0.04, [0.10, 0.36, 0.68]);
+      break;
+    }
+    case "overflowing_trash_bags": {
+      sph(-0.14, -0.06, 0.22, 0.44, 0.38, 0.44, [0.10, 0.11, 0.13], { rough: 0.24 });
+      sph( 0.18,  0.10, 0.18, 0.38, 0.34, 0.38, [0.12, 0.13, 0.16], { rough: 0.24 });
+      sph( 0.04, -0.14, 0.14, 0.30, 0.26, 0.28, [0.14, 0.36, 0.68], { rough: 0.30 });
+      break;
+    }
+    case "cloth_drying_stand_rack": {
+      for (const sx of [-0.58, 0.58]) {
+        cyl(sx, 0, 0.48, 0.03, 1.05, [0.80,0.84,0.88], { rx: 0.26, metal: 0.85 });
+        cyl(sx, 0, 0.48, 0.03, 1.05, [0.80,0.84,0.88], { rx: -0.26, metal: 0.85 });
+      }
+      box(0, 0, 0.96, 1.28, 0.54, 0.03, [0.80,0.84,0.88], { metal: 0.85 });
+      // Draped colorful Indian clothes / towels
+      box(-0.34, 0.14, 0.68, 0.42, 0.05, 0.52, [0.92, 0.24, 0.46]);
+      box( 0.24, -0.14, 0.72, 0.48, 0.05, 0.46, [0.22, 0.62, 0.88]);
+      box( 0.02, 0.0, 0.74, 0.32, 0.05, 0.42, [0.96, 0.78, 0.16]);
+      break;
+    }
+    case "wet_open_umbrella": {
+      sph(0, 0, 0.32, 0.94, 0.94, 0.52, [0.14, 0.24, 0.56], { ry: 0.42, rough: 0.14 });
+      cyl(0.24, 0, 0.18, 0.025, 0.72, [0.22,0.24,0.28], { ry: 1.15, metal: 0.8 });
+      break;
+    }
+    case "renovation_ladder_paint": {
+      // Aluminum A-frame ladder + white/yellow paint buckets!
+      for (const ly of [-0.24, 0.24]) {
+        box(-0.26, ly, 0.90, 0.05, 0.05, 1.84, [0.80,0.84,0.88], { ry: 0.20, metal: 0.8 });
+        box( 0.26, ly, 0.90, 0.05, 0.05, 1.84, [0.80,0.84,0.88], { ry: -0.20, metal: 0.8 });
+      }
+      for (let r = 1; r <= 5; r++) box(-0.34 + r*0.06, 0, r*0.32, 0.06, 0.50, 0.03, [0.76,0.80,0.84], { metal: 0.8 });
+      cyl(0.38, -0.12, 0.18, 0.28, 0.34, [0.94, 0.94, 0.95]); // white Asian Paints bucket
+      cyl(0.44,  0.18, 0.15, 0.24, 0.28, [0.96, 0.78, 0.10]);
+      break;
+    }
+    case "corridor_cement_tiles_stack": {
+      for (let k = 0; k < 3; k++) box(-0.18, 0, 0.09 + k*0.17, 0.52, 0.64, 0.15, [0.58, 0.56, 0.52], { rz: (k-1)*0.08, rough: 0.95 });
+      box(0.28, 0.04, 0.28, 0.34, 0.62, 0.54, [0.76, 0.58, 0.36], { rough: 0.85 }); // tile carton boxes
+      break;
+    }
+    case "potted_plant_tulsi": {
+      cyl(0, 0, 0.20, 0.34, 0.40, [0.76, 0.36, 0.20]);
+      sph(0, 0, 0.56, 0.42, 0.42, 0.46, [0.16, 0.62, 0.26]);
+      break;
+    }
+    case "mud_pot_tree_gamla": {
+      // Terracotta clay gamla + spilled soil ring + multi-stem palm/ficus tree!
+      cyl(0, 0, 0.02, 0.82, 0.03, [0.52, 0.32, 0.20], { rough: 0.95 });
+      cyl(0, 0, 0.26, 0.52, 0.50, [0.74, 0.34, 0.18], { rough: 0.84 });
+      cyl(0, 0, 0.86, 0.10, 0.85, [0.42, 0.28, 0.16]);
+      sph(0, 0, 1.35, 0.78, 0.78, 0.66, [0.14, 0.58, 0.22], { rough: 0.86 });
+      sph(0.20, 0.14, 1.50, 0.42, 0.42, 0.38, [0.22, 0.68, 0.28]);
+      break;
+    }
+    case "concrete_planter_box_soil": {
+      box(0, 0, 0.28, L, W, 0.56, [0.68, 0.67, 0.64], { rough: 0.82 });
+      box(0, 0, 0.54, L*0.92, W*0.86, 0.08, [0.46, 0.28, 0.16], { rough: 0.96 });
+      for (const sx of [-0.48, 0.0, 0.48]) sph(sx, 0, 0.84, 0.52, 0.48, 0.52, [0.16, 0.58, 0.24]);
+      break;
+    }
+    case "football_on_floor": {
+      sph(0, 0, 0.115, 0.23, 0.23, 0.23, [0.95, 0.95, 0.96], { rough: 0.42 });
+      sph(0.06, 0.04, 0.16, 0.09, 0.09, 0.09, [0.12, 0.13, 0.15]);
+      break;
+    }
+    case "cricket_bat_stumps_ball": {
+      for (const sy of [-0.11, 0, 0.11]) cyl(0, sy, 0.36, 0.036, 0.72, [0.84, 0.68, 0.42]);
+      box(0, 0, 0.73, 0.03, 0.26, 0.03, [0.92, 0.76, 0.44]); // bails
+      box(0.24, 0.18, 0.32, 0.04, 0.11, 0.74, [0.86, 0.72, 0.46], { ry: -0.35, rz: 0.4 }); // cricket bat
+      sph(0.32, -0.18, 0.04, 0.08, 0.08, 0.08, [0.88, 0.14, 0.16]); // red cricket ball
+      break;
+    }
+    case "kids_rideon_toy_car": {
+      box(0, 0, 0.20, 0.80, 0.44, 0.22, [0.95, 0.18, 0.22], { rough: 0.28 });
+      box(0.14, 0, 0.38, 0.22, 0.34, 0.18, [0.98, 0.80, 0.10]);
+      for (const wx of [-0.26, 0.26]) for (const wy of [-0.22, 0.22]) cyl(wx, wy, 0.09, 0.18, 0.06, [0.14,0.15,0.17], { rx: Math.PI*0.5 });
+      break;
+    }
+    case "lpg_cylinder_and_crates": {
+      for (const cy of [-0.14, 0.16]) {
+        cyl(-0.18, cy, 0.28, 0.30, 0.52, [0.84, 0.14, 0.14], { rough: 0.35, metal: 0.35 });
+        cyl(-0.18, cy, 0.58, 0.16, 0.10, [0.84, 0.14, 0.14]);
+      }
+      box(0.22, 0, 0.18, 0.42, 0.44, 0.34, [0.16, 0.52, 0.86]);
+      box(0.22, 0, 0.46, 0.40, 0.42, 0.24, [0.96, 0.56, 0.10]);
+      break;
+    }
+    case "lobby_sofa_and_reception": {
+      box(0, -0.18, 0.26, 2.1, 0.72, 0.44, [0.34, 0.26, 0.22], { rough: 0.42 });
+      box(0, -0.46, 0.62, 2.1, 0.18, 0.56, [0.30, 0.22, 0.18], { rough: 0.42 });
+      box(0, 0.36, 0.24, 1.15, 0.48, 0.08, [0.76, 0.90, 0.96, 0.48], { rough: 0.05 });
+      break;
+    }
+    case "unpainted_concrete_speedbump": {
+      box(0, 0, H*0.5, L, W, H, [0.52, 0.54, 0.56], { rough: 0.90 });
+      break;
+    }
+    case "garden_hose_and_leaves": {
+      cyl(-0.4, 0, 0.03, 0.07, 2.8, [0.12, 0.64, 0.26], { ry: Math.PI*0.5, rz: 0.22 });
+      cyl( 0.5, 0.25, 0.03, 0.07, 1.6, [0.12, 0.64, 0.26], { ry: Math.PI*0.5, rz: -0.45 });
+      for (let i = 0; i < 6; i++) box(-1.1 + i*0.44, (i%2?-0.3:0.35), 0.015, 0.14, 0.09, 0.02, [0.64, 0.44, 0.18], { rz: i });
+      break;
+    }
+    case "rangoli_kolam_decal": {
+      cyl(0, 0, 0.004, L, 0.008, [0.95, 0.94, 0.92]);
+      cyl(0, 0, 0.006, L*0.76, 0.008, [0.92, 0.20, 0.56]);
+      cyl(0, 0, 0.008, L*0.48, 0.008, [0.98, 0.78, 0.10]);
+      cyl(0, 0, 0.010, L*0.22, 0.008, [0.10, 0.78, 0.82]);
+      break;
+    }
+    case "delivery_boxes_milkbag": {
+      box(-0.08, 0, 0.18, 0.38, 0.32, 0.36, [0.72, 0.54, 0.34]);
+      box(0.16, 0.06, 0.12, 0.24, 0.24, 0.24, [0.66, 0.48, 0.30], { rz: 0.25 });
+      box(-0.06, -0.02, 0.40, 0.20, 0.14, 0.09, [0.22, 0.62, 0.96]);
+      break;
+    }
+    case "kids_tricycle_stroller": {
+      cyl(0.28, 0, 0.16, 0.32, 0.06, [0.14,0.14,0.16], { rx: Math.PI*0.5 });
+      cyl(-0.24, -0.22, 0.14, 0.28, 0.06, [0.14,0.14,0.16], { rx: Math.PI*0.5 });
+      cyl(-0.24,  0.22, 0.14, 0.28, 0.06, [0.14,0.14,0.16], { rx: Math.PI*0.5 });
+      box(0, 0, 0.32, 0.62, 0.08, 0.08, [0.92, 0.18, 0.22]);
+      box(0.26, 0, 0.62, 0.08, 0.46, 0.06, [0.18, 0.72, 0.64]);
+      break;
+    }
+    case "fire_hose_cabinet": {
+      box(0, 0, H*0.5, L, W, H, [0.84, 0.12, 0.12], { metal: 0.45 });
+      box(L*0.52, 0, H*0.52, 0.02, W*0.68, H*0.64, [0.76, 0.92, 0.98, 0.42]);
+      break;
+    }
+    case "society_barricade_steel": {
+      box(0, 0, 0.84, L, 0.09, 0.56, [0.95, 0.74, 0.06], { metal: 0.45 });
+      for (let i = -3; i <= 3; i += 2) box(i*0.24, 0, 0.84, 0.18, 0.11, 0.54, [0.12, 0.13, 0.15]);
+      box(-L*0.44, 0, 0.55, 0.07, 0.58, 1.10, [0.22, 0.25, 0.30], { metal: 0.7 });
+      box( L*0.44, 0, 0.55, 0.07, 0.58, 1.10, [0.22, 0.25, 0.30], { metal: 0.7 });
+      break;
+    }
+    case "traffic_cone_set": {
+      box(0, 0, 0.03, 0.36, 0.36, 0.06, [0.14,0.15,0.17]);
+      cyl(0, 0, 0.36, 0.22, 0.66, [0.98, 0.38, 0.06]);
+      cyl(0, 0, 0.44, 0.23, 0.14, [0.96, 0.98, 0.99], { emissive: 0.25 });
+      break;
+    }
+    case "wet_floor_aframe": {
+      box(-0.08, 0, 0.32, 0.04, 0.32, 0.64, [0.98, 0.82, 0.08], { ry: 0.22 });
+      box( 0.08, 0, 0.32, 0.04, 0.32, 0.64, [0.98, 0.82, 0.08], { ry: -0.22 });
+      break;
+    }
+    case "speed_breaker_rubber": {
+      for (let i = 0; i < 12; i++) box(0, -W*0.5 + (i+0.5)*(W/12), H*0.5, L, (W/12)*0.96, H, i%2===0?[0.96,0.78,0.08]:[0.12,0.13,0.15]);
+      break;
+    }
+    case "water_tanker_hose": {
+      cyl(0, 0, 0.05, 0.11, L, [0.12,0.14,0.18], { ry: Math.PI*0.5 });
+      for (let x = -L*0.45; x <= L*0.45; x += 0.55) cyl(x, 0, 0.05, 0.125, 0.06, [0.10,0.48,0.72], { ry: Math.PI*0.5 });
+      break;
+    }
+    case "ev_wallbox_and_cable": {
+      box(-0.55, 0, 1.15, 0.24, 0.34, 0.48, [0.92,0.95,0.98]);
+      box(-0.42, 0, 1.22, 0.03, 0.22, 0.08, [0.10,0.92,0.52], { emissive: 0.9 });
+      cyl(-0.55, 0, 0.48, 0.12, 0.96, [0.22,0.25,0.30], { metal: 0.6 });
+      cyl(0.15, 0.06, 0.035, 0.06, 1.45, [0.98,0.44,0.08], { ry: Math.PI*0.5, rz: 0.18 });
+      break;
+    }
+    case "housekeeping_mop_cart": {
+      box(0, 0, 0.42, 0.95, 0.50, 0.52, [0.16, 0.48, 0.84]);
+      box(0.24, 0, 0.78, 0.38, 0.38, 0.36, [0.96, 0.78, 0.10]);
+      cyl(-0.32, 0.14, 0.72, 0.035, 1.15, [0.85,0.86,0.88], { ry: -0.18 });
+      break;
+    }
+    case "wheeled_waste_bin": {
+      box(0, 0, 0.52, 0.62, 0.56, 0.86, [0.12, 0.56, 0.32]);
+      box(0, 0, 1.00, 0.66, 0.60, 0.12, [0.09, 0.44, 0.24]);
+      break;
+    }
+    case "smart_locker_bank": {
+      box(0, 0, H*0.5, L, W, H, [0.16, 0.34, 0.64], { metal: 0.35 });
+      box(L*0.51, 0, 1.24, 0.03, 0.38, 0.34, [0.22, 0.82, 0.98], { emissive: 0.9 });
+      break;
+    }
+    case "hydbot_4w": {
+      box(0, 0, 0.19, 0.62, 0.44, 0.16, [0.18,0.22,0.28], { metal: 0.5 });
+      box(0, 0, 0.58, 0.60, 0.46, 0.64, [0.94,0.96,0.98], { rough: 0.22 });
+      box(0, 0, 0.38, 0.62, 0.47, 0.03, [0.06,0.68,0.94], { emissive: 0.5 });
+      box(0, 0, 0.89, 0.64, 0.47, 0.11, [0.08,0.10,0.14], { rough: 0.15 });
+      box(0.325,  0.07, 0.89, 0.02, 0.05, 0.05, [0.20,0.85,1.0], { emissive: 0.95 });
+      box(0.325, -0.07, 0.89, 0.02, 0.05, 0.05, [0.20,0.85,1.0], { emissive: 0.95 });
+      box(0.325, 0, 0.78, 0.02, 0.28, 0.04, [1.0,0.98,0.92], { emissive: 1.25 });
+      for (const wx of [0.23, -0.23]) for (const wy of [-0.21, 0.21]) cyl(wx, wy, 0.12, 0.24, 0.065, [0.34,0.38,0.42], { rx: Math.PI*0.5 });
+      break;
+    }
+    default: box(0, 0, H*0.5, L, W, H, [0.65, 0.70, 0.76]);
+  }
+}
+
+/* ============================================================================
+ * 7. APPLICATION STATE, ZONE TELEPORT, LIVE WEATHER & WASD ROBOT PHYSICS
+ * ============================================================================ */
+const state = {
+  tab: "studio",
+  shaderMode: 0,
+  showBBox: false,
+  animate: true,
+  manualArticulation: 0.65,
+  selectedCat: "all",
+  searchText: "",
+  selectedAsset: "indian_motorcycle_pulsar",
+  selectedZone: "zone_1_gate_retail",
+  worldCamMode: "orbit",
+  regime: "summer_45c_high_noon",
+  rainLevel: 0.0,
+  dustLevel: 0.45,
+  cutawayCeiling: true,
+
+  orbitYaw: -2.35, orbitPitch: 0.42, orbitDist: 4.5, orbitTarget: [0, 0, 0.7],
+  bot: { x: 14.0, y: 18.0, z: 0.0, yaw: 0.0, speed: 0.0 },
+  keys: {},
+  simTime: 0, frameCount: 0, fpsAcc: 0, fpsDisplay: 60,
+};
+
+function focusCameraOnAsset(assetId) {
+  const a = ASSET_MAP[assetId] || ASSET_MAP.indian_motorcycle_pulsar;
+  const maxDim = Math.max(a.dims[0], a.dims[1], a.dims[2], 0.75);
+  state.orbitTarget = [0, 0, Math.max(0.22, a.dims[2] * 0.46)];
+  state.orbitDist = Math.max(1.5, maxDim * 1.95);
+  state.orbitYaw = -2.35;
+  state.orbitPitch = 0.38;
+}
+
+function applyRegimePreset(regimeKey) {
+  state.regime = regimeKey;
+  const r = LIGHTING_REGIMES[regimeKey] || LIGHTING_REGIMES.summer_45c_high_noon;
+  state.rainLevel = r.rain;
+  state.dustLevel = r.dust;
+  document.getElementById("selRegime").value = regimeKey;
+  document.getElementById("rngRain").value = Math.round(r.rain * 100);
+  document.getElementById("lblRain").textContent = `${Math.round(r.rain * 100)}%`;
+  document.getElementById("rngDust").value = Math.round(r.dust * 100);
+  document.getElementById("lblDust").textContent = `${Math.round(r.dust * 100)}%`;
+  document.getElementById("lblRegimeTemp").textContent = `${r.temp.toFixed(1)}°C`;
+  document.getElementById("regimeLuxBox").textContent = `${r.lux.toLocaleString()} lux`;
+}
+
+function selectZone(zoneId) {
+  state.selectedZone = zoneId;
+  const z = ZONE_MAP[zoneId] || ZONES[0];
+  state.bot = { x: z.spawn.x, y: z.spawn.y, z: z.spawn.z, yaw: z.spawn.yaw, speed: 0 };
+  if (state.worldCamMode === "overview") setWorldCam("orbit");
+  state.orbitTarget = [...z.orbitTarget];
+  state.orbitDist = z.orbitDist;
+  state.orbitYaw = -2.18;
+  state.orbitPitch = 0.56;
+  renderZoneSidebar();
+}
+
+function setWorldCam(mode) {
+  state.worldCamMode = mode;
+  document.getElementById("btnCamOrbit").dataset.active = mode === "orbit";
+  document.getElementById("btnCamPOV").dataset.active = mode === "pov";
+  document.getElementById("btnCamChase").dataset.active = mode === "chase";
+  document.getElementById("btnCamOverview").dataset.active = mode === "overview";
+  document.getElementById("povOverlay").classList.toggle("active", state.tab === "world" && mode === "pov");
+  if (mode === "overview") {
+    state.orbitTarget = [58, 46, 2.0];
+    state.orbitDist = 118;
+    state.orbitYaw = -2.15;
+    state.orbitPitch = 0.72;
+  }
+}
+
+/* ============================================================================
+ * 8. UI WIRING (TAB 1: 75 ASSETS + v5 NEW! FILTER | TAB 2: 6 ZONES & WEATHER)
+ * ============================================================================ */
+function renderCatPills() {
+  const counts = {};
+  for (const a of MODULAR_ASSETS) counts[a.cat] = (counts[a.cat] || 0) + 1;
+  const v5Count = MODULAR_ASSETS.filter(a => a.v5).length;
+  const cats = [
+    ["all", `All (${MODULAR_ASSETS.length})`],
+    ["v5_new", `★ v5 New! (${v5Count})`],
+    ["architecture", `Arch (${counts.architecture})`],
+    ["vehicles", `Vehicles (${counts.vehicles})`],
+    ["actors", `Actors (${counts.actors})`],
+    ["props_corridor", `Corridor (${counts.props_corridor})`],
+    ["props_society", `Society (${counts.props_society})`],
+    ["robot", `Robot (${counts.robot})`],
+  ];
+  const el = document.getElementById("catPills");
+  el.innerHTML = cats.map(([k, lbl]) =>
+    `<button class="btn btn-sm" data-cat="${k}" data-active="${state.selectedCat === k}">${lbl}</button>`
+  ).join("");
+  el.querySelectorAll("button").forEach(btn => {
+    btn.onclick = () => { state.selectedCat = btn.dataset.cat; renderCatPills(); renderAssetGrid(); };
+  });
+}
+
+function renderAssetGrid() {
+  const q = state.searchText.trim().toLowerCase();
+  const filtered = MODULAR_ASSETS.filter(a => {
+    if (state.selectedCat === "v5_new" && !a.v5) return false;
+    else if (state.selectedCat !== "all" && state.selectedCat !== "v5_new" && a.cat !== state.selectedCat) return false;
+    if (!q) return true;
+    const semName = SEM_MAP[a.sem]?.name || "";
+    return a.id.includes(q) || a.cat.includes(q) || semName.includes(q) || a.traps.some(t => t.includes(q));
+  });
+  const grid = document.getElementById("assetGrid");
+  grid.innerHTML = filtered.map(a => {
+    const sem = SEM_MAP[a.sem];
+    const col = sem ? `rgb(${sem.rgb.join(",")})` : "#64748b";
+    return `
+      <button class="asset-card" data-id="${a.id}" data-selected="${state.selectedAsset === a.id}">
+        <div class="asset-card-name" title="${a.id}">${a.v5 ? '<span class="v5-tag">★ </span>' : ''}${a.id}</div>
+        <div class="asset-card-meta">
+          <span>${a.dims[0].toFixed(1)}×${a.dims[1].toFixed(1)}×${a.dims[2].toFixed(1)}m</span>
+          <span style="display:flex;align-items:center;gap:4px">
+            ${a.parts.length ? '<span style="color:#38bdf8">⚙</span>' : ''}
+            <span class="swatch" style="background:${col}"></span>
+          </span>
+        </div>
+      </button>`;
+  }).join("");
+  grid.querySelectorAll(".asset-card").forEach(btn => {
+    btn.onclick = () => {
+      state.selectedAsset = btn.dataset.id;
+      focusCameraOnAsset(state.selectedAsset);
+      renderAssetGrid();
+      renderAssetSpec();
+    };
+  });
+}
+
+function renderAssetSpec() {
+  const a = ASSET_MAP[state.selectedAsset];
+  const sem = SEM_MAP[a.sem];
+  document.getElementById("specName").textContent = (a.v5 ? "★ " : "") + a.id;
+  document.getElementById("specCat").textContent = `Category: ${a.cat} · ${a.v5 ? "v5 Expansion Asset" : "v4 Core Asset"} · Bottom-Center Z=0`;
+  const badge = document.getElementById("specSemBadge");
+  if (sem) {
+    badge.textContent = `Class ${sem.id} · ${sem.name}`;
+    badge.style.background = `rgba(${sem.rgb.join(",")}, 0.24)`;
+    badge.style.borderColor = `rgba(${sem.rgb.join(",")}, 0.60)`;
+    badge.style.color = "#fff";
+  } else {
+    badge.textContent = "Background / Ego";
+    badge.style.background = "rgba(100,116,139,0.22)";
+    badge.style.borderColor = "rgba(100,116,139,0.45)";
+    badge.style.color = "#cbd5e1";
+  }
+  document.getElementById("specDims").textContent = `${a.dims[0].toFixed(2)} × ${a.dims[1].toFixed(2)} × ${a.dims[2].toFixed(2)} m`;
+  const trav = sem ? (sem.traversable ? "YES" : "NO") : "N/A";
+  document.getElementById("specMass").textContent = `${a.mass} kg · Trav: ${trav}`;
+  document.getElementById("specParts").innerHTML = a.parts.length
+    ? a.parts.map(p => `<span class="badge badge-sky">⚙ ${p}</span>`).join("")
+    : `<span style="font-size:11px;color:var(--muted)">Rigid modular prop (no movable subparts)</span>`;
+  document.getElementById("specTraps").innerHTML = a.traps.map(tr => `<span class="badge badge-amber">⚠ ${tr}</span>`).join("");
+  const pfx = a.cat === "robot" ? "exports/robot/hydbot_4w.urdf" : `assets_library/${a.cat}/${a.id}/`;
+  document.getElementById("specPaths").innerHTML = a.cat === "robot"
+    ? `URDF: ${pfx}<br>Mesh: exports/assets/meshes/hydbot_4w_body.obj`
+    : `Visual:    ${pfx}visual.obj<br>Collision: ${pfx}collision.obj<br>Gazebo:    ${pfx}model.sdf`;
+}
+
+function renderZoneSidebar() {
+  const grid = document.getElementById("zoneGrid");
+  grid.innerHTML = ZONES.map(z => `
+    <button class="zone-card" data-zone="${z.id}" data-selected="${state.selectedZone === z.id}">
+      <div style="font-weight:700;font-size:11.5px;color:var(--text)">${z.short}</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:2px">${z.elev} · ${z.floorings.length} floors</div>
+    </button>
+  `).join("");
+  grid.querySelectorAll(".zone-card").forEach(btn => { btn.onclick = () => selectZone(btn.dataset.zone); });
+
+  const z = ZONE_MAP[state.selectedZone];
+  document.getElementById("zoneElevBadge").textContent = z.elev;
+  document.getElementById("zoneDesc").textContent = z.desc;
+  document.getElementById("worldInstBox").textContent = `${STITCHED_INSTANCES.length} linked objects`;
+  document.getElementById("zoneFloors").innerHTML = z.floorings.map(fid => {
+    const f = FLOORING_MATERIALS[fid];
+    return `<span class="badge badge-sky">${f.label} (μ=${f.dry}/${f.wet})</span>`;
+  }).join("");
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  const isStudio = tab === "studio";
+  document.getElementById("tabBtnStudio").dataset.active = isStudio;
+  document.getElementById("tabBtnWorld").dataset.active = !isStudio;
+  document.getElementById("sideStudio").classList.toggle("hidden", !isStudio);
+  document.getElementById("sideWorld").classList.toggle("hidden", isStudio);
+  document.getElementById("hudStudioCams").classList.toggle("hidden", !isStudio);
+  document.getElementById("hudWorldCams").classList.toggle("hidden", isStudio);
+  document.getElementById("selRegime").classList.toggle("hidden", isStudio);
+  document.getElementById("btnCutaway").classList.toggle("hidden", isStudio);
+  document.getElementById("drivePad").classList.toggle("active", !isStudio);
+  document.getElementById("weatherHud").classList.toggle("active", !isStudio);
+  document.getElementById("povOverlay").classList.toggle("active", !isStudio && state.worldCamMode === "pov");
+  if (isStudio) focusCameraOnAsset(state.selectedAsset); else selectZone(state.selectedZone);
+}
+
+document.getElementById("tabBtnStudio").onclick = () => switchTab("studio");
+document.getElementById("tabBtnWorld").onclick = () => switchTab("world");
+document.getElementById("selShader").onchange = e => { state.shaderMode = Number(e.target.value); };
+document.getElementById("btnToggleBBox").onclick = e => { state.showBBox = !state.showBBox; e.target.dataset.active = state.showBBox; };
+document.getElementById("btnToggleAnim").onclick = e => {
+  state.animate = !state.animate; e.target.dataset.active = state.animate;
+  e.target.textContent = state.animate ? "Animate: ON" : "Animate: PAUSED";
+};
+document.getElementById("rngArticulate").oninput = e => {
+  state.manualArticulation = Number(e.target.value) / 100;
+  document.getElementById("lblArticulate").textContent = `${e.target.value}%`;
+  state.animate = false;
+  const b = document.getElementById("btnToggleAnim"); b.dataset.active = "false"; b.textContent = "Animate: MANUAL";
+};
+document.getElementById("inpSearchAsset").oninput = e => { state.searchText = e.target.value; renderAssetGrid(); };
+document.getElementById("selRegime").onchange = e => applyRegimePreset(e.target.value);
+document.getElementById("rngRain").oninput = e => {
+  state.rainLevel = Number(e.target.value) / 100;
+  document.getElementById("lblRain").textContent = `${e.target.value}%`;
+};
+document.getElementById("rngDust").oninput = e => {
+  state.dustLevel = Number(e.target.value) / 100;
+  document.getElementById("lblDust").textContent = `${e.target.value}%`;
+};
+document.getElementById("btnCutaway").onclick = e => {
+  state.cutawayCeiling = !state.cutawayCeiling; e.target.dataset.active = state.cutawayCeiling;
+  e.target.textContent = state.cutawayCeiling ? "Cutaway Ceilings: ON" : "Cutaway Ceilings: OFF";
+};
+document.querySelectorAll("[data-cam-preset]").forEach(btn => {
+  btn.onclick = () => {
+    const p = btn.dataset.camPreset;
+    if (p === "iso") { state.orbitYaw = -2.35; state.orbitPitch = 0.42; }
+    else if (p === "front") { state.orbitYaw = 0; state.orbitPitch = 0.14; }
+    else if (p === "side") { state.orbitYaw = Math.PI*0.5; state.orbitPitch = 0.14; }
+    else if (p === "top") { state.orbitYaw = -Math.PI*0.5; state.orbitPitch = 1.48; }
+  };
+});
+document.getElementById("btnCamOrbit").onclick = () => setWorldCam("orbit");
+document.getElementById("btnCamPOV").onclick = () => setWorldCam("pov");
+document.getElementById("btnCamChase").onclick = () => setWorldCam("chase");
+document.getElementById("btnCamOverview").onclick = () => setWorldCam("overview");
+document.getElementById("btnRespawnBot").onclick = () => selectZone(state.selectedZone);
+
+let dragging = false, dragBtn = 0, lastX = 0, lastY = 0;
+canvas.addEventListener("contextmenu", e => e.preventDefault());
+canvas.addEventListener("pointerdown", e => { dragging = true; dragBtn = e.button; lastX = e.clientX; lastY = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const dx = e.clientX - lastX, dy = e.clientY - lastY; lastX = e.clientX; lastY = e.clientY;
+  if (dragBtn === 2 || e.shiftKey) {
+    const sc = state.orbitDist * 0.0018;
+    const rx = -Math.sin(state.orbitYaw), ry = Math.cos(state.orbitYaw);
+    state.orbitTarget[0] -= rx * dx * sc; state.orbitTarget[1] -= ry * dx * sc;
+    state.orbitTarget[2] += dy * sc;
+  } else {
+    state.orbitYaw -= dx * 0.007;
+    state.orbitPitch = Math.max(-0.15, Math.min(1.52, state.orbitPitch + dy * 0.006));
+  }
+});
+canvas.addEventListener("pointerup", () => { dragging = false; });
+canvas.addEventListener("wheel", e => { e.preventDefault(); state.orbitDist = Math.max(1.1, Math.min(175, state.orbitDist * (1 + e.deltaY * 0.0011))); }, { passive: false });
+window.addEventListener("keydown", e => { if (document.activeElement?.tagName === "INPUT") return; state.keys[e.code] = true; });
+window.addEventListener("keyup", e => { state.keys[e.code] = false; });
+document.querySelectorAll(".dpad-btn").forEach(btn => {
+  const k = btn.dataset.key;
+  btn.addEventListener("pointerdown", () => { state.keys[k] = true; btn.classList.add("pressed"); });
+  const up = () => { state.keys[k] = false; btn.classList.remove("pressed"); };
+  btn.addEventListener("pointerup", up); btn.addEventListener("pointerleave", up);
+});
+
+/* ============================================================================
+ * 9. LIVE 60 FPS RENDER LOOP (6-ZONE WORLD + LIVE RAIN STREAKS + FLOOR DUST)
+ * ============================================================================ */
+const batch = new DrawBatch();
+let prevTs = performance.now();
+
+function getDynamicPose(inst, t) {
+  let x = inst.pos[0], y = inst.pos[1], z = inst.pos[2], yaw = inst.yaw || 0;
+  if (inst.patrol && inst.patrol.length >= 2) {
+    const [a, b] = inst.patrol;
+    const dist = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const period = (dist / (inst.speed || 0.8)) * 2;
+    const phase = (t % period) / period;
+    const u = phase < 0.5 ? phase * 2 : (1 - phase) * 2;
+    x = a[0] + (b[0] - a[0]) * u; y = a[1] + (b[1] - a[1]) * u;
+    yaw = phase < 0.5 ? Math.atan2(b[1] - a[1], b[0] - a[0]) : Math.atan2(a[1] - b[1], a[0] - b[0]);
+  }
+  return { x, y, z, yaw };
+}
+
+function updateRobotPhysics(dt) {
+  if (state.tab !== "world") return;
+  const k = state.keys;
+  const fwd = (k.KeyW || k.ArrowUp ? 1 : 0) - (k.KeyS || k.ArrowDown ? 1 : 0);
+  const turn = (k.KeyA || k.ArrowLeft ? 1 : 0) - (k.KeyD || k.ArrowRight ? 1 : 0);
+  const isF12 = state.bot.z > 20.0;
+  const maxV = isF12 ? 1.55 : 3.2;
+  state.bot.speed += (fwd * maxV - state.bot.speed) * Math.min(1, dt * 7);
+  state.bot.yaw += turn * 1.9 * dt;
+  state.bot.x += Math.cos(state.bot.yaw) * state.bot.speed * dt;
+  state.bot.y += Math.sin(state.bot.yaw) * state.bot.speed * dt;
+
+  if (isF12) {
+    state.bot.x = Math.max(21.9, Math.min(49.5, state.bot.x));
+    state.bot.y = state.bot.x < 26.0 ? Math.max(86.8, Math.min(91.2, state.bot.y)) : Math.max(88.35, Math.min(89.65, state.bot.y));
+  } else if (state.bot.z < -1.0) {
+    state.bot.x = Math.max(1.5, Math.min(69.0, state.bot.x));
+    state.bot.y = Math.max(3.5, Math.min(44.5, state.bot.y));
+    state.bot.z = state.bot.x > 52.0 ? Math.min(-1.8, -3.6 + (state.bot.x - 52.0) * 0.1) : -3.6;
+  } else {
+    state.bot.x = Math.max(1.5, Math.min(118.5, state.bot.x));
+    state.bot.y = Math.max(1.5, Math.min(96.5, state.bot.y));
+  }
+}
+
+function updateHazardHud(t) {
+  const hazards = [];
+  let minClear = 99.0;
+  for (const inst of STITCHED_INSTANCES) {
+    if (inst.id === "corridor_segment_f12" || inst.id === "basement_bay_8x8" || inst.id === "ramp_tunnel_1_to_10") continue;
+    const p = getDynamicPose(inst, t);
+    if (Math.abs(p.z - state.bot.z) > 3.0) continue;
+    const d = Math.hypot(p.x - state.bot.x, p.y - state.bot.y);
+    if (d < minClear) minClear = d;
+    if (d < 5.0) hazards.push({ d, label: `${inst.id} (${d.toFixed(1)}m)`, trap: ASSET_MAP[inst.id]?.traps?.[0] || "" });
+  }
+  hazards.sort((a, b) => a.d - b.d);
+
+  document.getElementById("botPosBox").textContent = `${state.bot.x.toFixed(1)}, ${state.bot.y.toFixed(1)}, ${state.bot.z.toFixed(1)}`;
+  const deg = Math.round(((state.bot.yaw * 180 / Math.PI) % 360 + 360) % 360);
+  document.getElementById("botVelBox").textContent = `${deg}° · ${Math.abs(state.bot.speed).toFixed(2)} m/s`;
+  document.getElementById("povSpeed").textContent = `${Math.abs(state.bot.speed).toFixed(2)} m/s`;
+  document.getElementById("povPose").textContent = `(${state.bot.x.toFixed(1)}, ${state.bot.y.toFixed(1)}, z=${state.bot.z.toFixed(1)})`;
+
+  const clEl = document.getElementById("povClearance");
+  clEl.textContent = minClear < 50 ? `${minClear.toFixed(2)} m` : "> 10 m";
+  clEl.style.color = minClear < 1.3 ? "#f43f5e" : (minClear < 2.6 ? "#fbbf24" : "#34d399");
+
+  const top4 = hazards.slice(0, 4);
+  document.getElementById("worldHazardFeed").innerHTML = top4.length
+    ? top4.map(h => `<span class="badge ${h.d < 2.0 ? 'badge-rose' : 'badge-amber'}">⚠ ${h.label}</span>`).join("")
+    : `<span class="badge badge-emerald">Path Clear (&gt; 5.0 m)</span>`;
+  document.getElementById("povAlerts").innerHTML = top4.filter(h => h.d < 4.0)
+    .map(h => `<span class="badge ${h.d < 1.8 ? 'badge-rose' : 'badge-amber'}">TRAP: ${h.trap || h.label} (${h.d.toFixed(1)}m)</span>`).join("");
+
+  const rainDropsEl = document.getElementById("lensDrops");
+  const outdoorRain = (state.bot.z >= -0.5 && state.bot.z < 10.0) ? state.rainLevel : 0.0;
+  rainDropsEl.style.opacity = outdoorRain > 0.15 ? String(Math.min(0.95, outdoorRain)) : "0";
+}
+
+function renderFrame(now) {
+  const dt = Math.min(0.05, (now - prevTs) / 1000);
+  prevTs = now;
+  if (state.animate) state.simTime += dt;
+  updateRobotPhysics(dt);
+
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cw = Math.floor(canvas.clientWidth * dpr), ch = Math.floor(canvas.clientHeight * dpr);
+  if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
+  gl.viewport(0, 0, cw, ch);
+
+  const reg = state.tab === "studio" ? LIGHTING_REGIMES.summer_45c_high_noon : (LIGHTING_REGIMES[state.regime] || LIGHTING_REGIMES.summer_45c_high_noon);
+  if (state.shaderMode === 1) gl.clearColor(0.07, 0.09, 0.13, 1);
+  else if (state.shaderMode === 2) gl.clearColor(0.02, 0.04, 0.16, 1);
+  else if (state.tab === "studio") gl.clearColor(0.07, 0.10, 0.15, 1);
+  else {
+    // Darken sky slightly as user raises rain slider live!
+    const rDark = 1.0 - 0.45 * state.rainLevel;
+    gl.clearColor(reg.bg[0]*rDark, reg.bg[1]*rDark, reg.bg[2]*rDark, 1);
+  }
+
+  gl.enable(gl.DEPTH_TEST);
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+  let camPos, camTarget, fovRad = 52 * Math.PI / 180;
+  if (state.tab === "world" && state.worldCamMode === "pov") {
+    const aspect = cw / Math.max(1, ch);
+    fovRad = 2 * Math.atan(Math.tan(110 * Math.PI / 360) / aspect);
+    const fx = Math.cos(state.bot.yaw), fy = Math.sin(state.bot.yaw);
+    camPos = [state.bot.x + fx*0.32, state.bot.y + fy*0.32, state.bot.z + 0.88];
+    camTarget = [camPos[0] + fx*4.5, camPos[1] + fy*4.5, camPos[2] - 0.42];
+  } else if (state.tab === "world" && state.worldCamMode === "chase") {
+    const fx = Math.cos(state.bot.yaw), fy = Math.sin(state.bot.yaw);
+    camPos = [state.bot.x - fx*3.8, state.bot.y - fy*3.8, state.bot.z + 2.3];
+    camTarget = [state.bot.x + fx*2.4, state.bot.y + fy*2.4, state.bot.z + 0.75];
+  } else {
+    camTarget = state.orbitTarget;
+    camPos = [
+      camTarget[0] + state.orbitDist * Math.cos(state.orbitPitch) * Math.cos(state.orbitYaw),
+      camTarget[1] + state.orbitDist * Math.cos(state.orbitPitch) * Math.sin(state.orbitYaw),
+      camTarget[2] + state.orbitDist * Math.sin(state.orbitPitch),
+    ];
+  }
+  const proj = mat4Perspective(fovRad, cw / Math.max(1, ch), 0.08, 320.0);
+  const view = mat4LookAt(camPos, camTarget, [0, 0, 1]);
+
+  batch.clear();
+  const animVal = state.animate ? (0.5 + 0.5 * Math.sin(state.simTime * 1.9)) : state.manualArticulation;
+  let ptLights = [[4, 4, 6], [-4, -4, 5]];
+  let botLedPos = [0,0,-100], botLedDir = [1,0,0], botLedStr = 0;
+  let hbPos = [0,0,-100], hbDir = [-1,0,0], hbStr = 0;
+
+  if (state.tab === "studio") {
+    batch.add(MESH_BOX, mat4TRS(0, 0, -0.05, 0, 0, 0, 24, 24, 0.1), [0.11, 0.14, 0.20, 1], { rough: 0.72, sem: [0.08,0.09,0.13] });
+    emitAsset3D(batch, state.selectedAsset, mat4Identity(), { animPhase: animVal, showBBox: state.showBBox, headlights: true, cutaway: false });
+  } else {
+    const hideCeil = state.cutawayCeiling && (state.worldCamMode === "orbit" || state.worldCamMode === "overview");
+    ptLights = WORLD_POINT_LIGHTS;
+    botLedPos = [state.bot.x + Math.cos(state.bot.yaw)*0.34, state.bot.y + Math.sin(state.bot.yaw)*0.34, state.bot.z + 0.78];
+    botLedDir = [Math.cos(state.bot.yaw), Math.sin(state.bot.yaw), -0.15];
+    botLedStr = reg.botLed;
+    hbPos = [state.bot.x + Math.cos(state.bot.yaw)*10.5, state.bot.y + Math.sin(state.bot.yaw)*10.5, state.bot.z + 0.76];
+    hbDir = [-Math.cos(state.bot.yaw), -Math.sin(state.bot.yaw), -0.04];
+    hbStr = reg.highbeam;
+
+    for (const fl of STITCHED_FLOORS) {
+      const fm = FLOORING_MATERIALS[fl.mat] || FLOORING_MATERIALS.interlocking_pavers;
+      const a = fl.puddle ? 0.80 : 1.0;
+      batch.add(MESH_BOX, mat4TRS(fl.c[0], fl.c[1], fl.c[2] - fl.s[2]*0.5, 0,0,0, fl.s[0], fl.s[1], fl.s[2]), [fm.rgb[0], fm.rgb[1], fm.rgb[2], a], {
+        rough: fm.rough, metal: fl.mat === "lift_chequered_steel" ? 0.75 : 0.0, sem: semRgbNorm(fl.sem ?? -1),
+      });
+    }
+    for (const enc of STITCHED_ENCLOSURES) {
+      if (enc.ceiling && hideCeil) continue;
+      batch.add(MESH_BOX, mat4TRS(enc.c[0], enc.c[1], enc.c[2], 0,0,0, enc.s[0], enc.s[1], enc.s[2]), enc.rgb, { rough: 0.78 });
+    }
+    for (const inst of STITCHED_INSTANCES) {
+      const p = getDynamicPose(inst, state.simTime);
+      const sc = inst.scale || 1.0;
+      emitAsset3D(batch, inst.id, mat4TRS(p.x, p.y, p.z, 0, 0, p.yaw, sc, sc, 1.0), {
+        animPhase: animVal, showBBox: state.showBBox, paint: inst.paint,
+        headlights: inst.headlights || reg.highbeam > 0.5, bootOpen: inst.bootOpen, grillOpen: inst.grillOpen, cutaway: hideCeil,
+      });
+    }
+    if (state.worldCamMode !== "pov") {
+      emitAsset3D(batch, "hydbot_4w", mat4TRS(state.bot.x, state.bot.y, state.bot.z, 0, 0, state.bot.yaw, 1, 1, 1), {
+        animPhase: animVal, showBBox: state.showBBox,
+      });
+    }
+    updateHazardHud(state.simTime);
+  }
+
+  // Flicker modulation for basement_low_light_flicker regime!
+  let effPtStr = state.tab === "studio" ? 0.55 : reg.ptStr;
+  if (state.tab === "world" && reg.flicker) {
+    const flk = 0.55 + 0.45 * Math.sin(state.simTime * 29.0) * Math.cos(state.simTime * 11.3);
+    effPtStr *= Math.max(0.15, flk);
+  }
+
+  const effWet = state.tab === "studio" ? 0.0 : Math.max(reg.wet * 0.4, state.rainLevel);
+  const effDust = state.tab === "studio" ? 0.0 : state.dustLevel;
+
+  gl.useProgram(progMain);
+  gl.uniformMatrix4fv(U_MAIN.proj, false, proj);
+  gl.uniformMatrix4fv(U_MAIN.view, false, view);
+  gl.uniform1i(U_MAIN.shaderMode, state.shaderMode);
+  gl.uniform3fv(U_MAIN.camPos, camPos);
+  gl.uniform3fv(U_MAIN.sunDir, reg.sunDir);
+  gl.uniform3fv(U_MAIN.sunCol, state.tab === "studio" ? [0.98, 0.98, 1.0] : reg.sunCol);
+  gl.uniform3fv(U_MAIN.ambient, state.tab === "studio" ? [0.44, 0.48, 0.56] : reg.amb);
+  gl.uniform1f(U_MAIN.ptStr, effPtStr);
+  gl.uniform1f(U_MAIN.wetness, effWet);
+  gl.uniform1f(U_MAIN.dustLevel, effDust);
+  gl.uniform1f(U_MAIN.glare, state.tab === "studio" ? 0.0 : reg.glare);
+  gl.uniform1f(U_MAIN.exposure, state.tab === "studio" ? 1.05 : reg.exp);
+  gl.uniform3fv(U_MAIN.botLedPos, botLedPos);
+  gl.uniform3fv(U_MAIN.botLedDir, botLedDir);
+  gl.uniform1f(U_MAIN.botLedStr, botLedStr);
+  gl.uniform3fv(U_MAIN.highbeamPos, hbPos);
+  gl.uniform3fv(U_MAIN.highbeamDir, hbDir);
+  gl.uniform1f(U_MAIN.highbeamStr, hbStr);
+
+  const flatPts = new Float32Array(24);
+  const nPts = Math.min(8, ptLights.length);
+  for (let i = 0; i < nPts; i++) { flatPts[i*3]=ptLights[i][0]; flatPts[i*3+1]=ptLights[i][1]; flatPts[i*3+2]=ptLights[i][2]; }
+  gl.uniform3fv(U_MAIN.ptLights, flatPts);
+  gl.uniform1i(U_MAIN.numPt, nPts);
+
+  let lastVao = null;
+  const drawList = list => {
+    for (const it of list) {
+      if (it.mesh.vao !== lastVao) { gl.bindVertexArray(it.mesh.vao); lastVao = it.mesh.vao; }
+      gl.uniformMatrix4fv(U_MAIN.model, false, it.model);
+      gl.uniform4fv(U_MAIN.color, it.color);
+      gl.uniform3fv(U_MAIN.semColor, it.sem);
+      gl.uniform1f(U_MAIN.roughness, it.rough);
+      gl.uniform1f(U_MAIN.metallic, it.metal);
+      gl.uniform1f(U_MAIN.emissive, it.emissive);
+      gl.drawArrays(gl.TRIANGLES, 0, it.mesh.count);
+    }
+  };
+
+  gl.disable(gl.BLEND); gl.depthMask(true);
+  drawList(batch.opaque);
+  if (batch.trans.length > 0) {
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    drawList(batch.trans);
+    gl.depthMask(true); gl.disable(gl.BLEND);
+  }
+
+  // Draw Grid, Collision Wireframes & Live 3D Animated Slanted Rain Streaks!
+  gl.useProgram(progLine);
+  gl.uniformMatrix4fv(U_LINE.proj, false, proj);
+  gl.uniformMatrix4fv(U_LINE.view, false, view);
+
+  if (state.tab === "studio") {
+    gl.bindVertexArray(MESH_GRID.vao);
+    gl.uniformMatrix4fv(U_LINE.model, false, mat4Identity());
+    gl.uniform4f(U_LINE.color, 0.24, 0.34, 0.48, 0.55);
+    gl.drawArrays(gl.LINES, 0, MESH_GRID.count);
+  }
+  if (batch.wires.length > 0) {
+    gl.bindVertexArray(MESH_WIRE.vao);
+    for (const w of batch.wires) {
+      gl.uniformMatrix4fv(U_LINE.model, false, w.model);
+      gl.uniform4fv(U_LINE.color, w.color);
+      gl.drawArrays(gl.LINES, 0, MESH_WIRE.count);
+    }
+  }
+  if (state.tab === "world" && state.shaderMode === 0 && state.rainLevel > 0.03) {
+    const activeDrops = Math.min(RAIN_COUNT, Math.floor(80 + 520 * state.rainLevel));
+    const cx = camTarget[0], cy = camTarget[1], czBase = Math.max(0.0, state.bot.z);
+    const fallSpeed = 16.0;
+    for (let i = 0; i < activeDrops; i++) {
+      const s = rainSeeds[i];
+      const zMod = ((s.z - state.simTime * fallSpeed) % 14.0 + 14.0) % 14.0;
+      const x0 = cx + s.x, y0 = cy + s.y, z0 = czBase + zMod;
+      const Lr = s.len * (0.7 + 0.8 * state.rainLevel);
+      const idx = i * 6;
+      rainVerts[idx] = x0; rainVerts[idx+1] = y0; rainVerts[idx+2] = z0;
+      rainVerts[idx+3] = x0 + Lr*0.18; rainVerts[idx+4] = y0 + Lr*0.08; rainVerts[idx+5] = z0 + Lr;
+    }
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.bindVertexArray(rainVAO);
+    gl.bindBuffer(gl.ARRAY_BUFFER, rainVBO);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, rainVerts.subarray(0, activeDrops * 6));
+    gl.uniformMatrix4fv(U_LINE.model, false, mat4Identity());
+    gl.uniform4f(U_LINE.color, 0.72, 0.86, 0.98, 0.25 + 0.45 * state.rainLevel);
+    gl.drawArrays(gl.LINES, 0, activeDrops * 2);
+    gl.disable(gl.BLEND);
+  }
+  gl.bindVertexArray(null);
+
+  state.frameCount++; state.fpsAcc += dt;
+  if (state.fpsAcc >= 0.45) {
+    state.fpsDisplay = Math.round(state.frameCount / state.fpsAcc);
+    state.frameCount = 0; state.fpsAcc = 0;
+    document.getElementById("hudFps").textContent =
+      `WebGL2 GPU · ${state.fpsDisplay} FPS · ${Math.round(batch.triCount).toLocaleString()} tris`;
+  }
+  requestAnimationFrame(renderFrame);
+}
+
+/* ============================================================================
+ * 10. BOOTSTRAP
+ * ============================================================================ */
+renderCatPills();
+renderAssetGrid();
+renderAssetSpec();
+renderZoneSidebar();
+applyRegimePreset("summer_45c_high_noon");
+focusCameraOnAsset(state.selectedAsset);
+requestAnimationFrame(renderFrame);
+</script>
+</body>
+</html>

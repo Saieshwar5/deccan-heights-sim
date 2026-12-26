@@ -1,19 +1,34 @@
 {
-  "schema_version": "2.0.0",
-  "generated_utc": "2026-12-26T16:19:31.190624+00:00",
+  "schema_version": "5.0.0",
+  "catalog": "config/indian_society_v5_catalog.json",
+  "generated_utc": "2026-12-26T17:56:35.939063+00:00",
   "license": "CC0-1.0",
   "polyhaven_api": "https://api.polyhaven.com/files/<asset_id>",
+  "summary": {
+    "total_materials": 14,
+    "polyhaven_downloaded": 13,
+    "procedural_fallback": 1,
+    "total_hdris": 4,
+    "hdris_polyhaven": 4
+  },
   "materials": {
     "vdf_basement_concrete": {
-      "label": "VDF Vacuum Dewatered Concrete (Cellar B1)",
-      "source": "procedural_cc0_fallback",
-      "polyhaven_asset_id": null,
+      "label": "VDF Vacuum Dewatered Concrete (Cellar B1/B2)",
+      "roughness_tier": "medium",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "concrete_floor_worn_001",
       "license": "CC0-1.0",
       "resolution": "1024x1024",
       "dry_friction": 0.72,
       "wet_friction": 0.28,
       "roughness": 0.48,
-      "note": "Procedural 1K PBR generator (CC0)",
+      "bump_mm": 1.0,
+      "note": "Downloaded from Poly Haven CC0 (concrete_floor_worn_001 @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_1k.png"
+      },
       "files": {
         "albedo": "assets_library/materials_pbr_1k/vdf_basement_concrete/albedo.png",
         "roughness": "assets_library/materials_pbr_1k/vdf_basement_concrete/roughness.png",
@@ -21,15 +36,22 @@
       }
     },
     "grooved_ramp_concrete": {
-      "label": "Chevron-Grooved Anti-Skid Concrete Ramp (1:10)",
-      "source": "procedural_cc0_fallback",
-      "polyhaven_asset_id": null,
+      "label": "Chevron-Grooved Anti-Skid Concrete Ramp (1:10 / 1:8)",
+      "roughness_tier": "rough",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "anti_slip_concrete",
       "license": "CC0-1.0",
       "resolution": "1024x1024",
       "dry_friction": 0.88,
       "wet_friction": 0.48,
       "roughness": 0.86,
-      "note": "Procedural 1K PBR generator (CC0)",
+      "bump_mm": 6.0,
+      "note": "Downloaded from Poly Haven CC0 (anti_slip_concrete @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/anti_slip_concrete/anti_slip_concrete_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/anti_slip_concrete/anti_slip_concrete_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/anti_slip_concrete/anti_slip_concrete_nor_gl_1k.png"
+      },
       "files": {
         "albedo": "assets_library/materials_pbr_1k/grooved_ramp_concrete/albedo.png",
         "roughness": "assets_library/materials_pbr_1k/grooved_ramp_concrete/roughness.png",
@@ -38,14 +60,21 @@
     },
     "interlocking_pavers": {
       "label": "Interlocking Concrete Paver Blocks (Driveway)",
-      "source": "procedural_cc0_fallback",
-      "polyhaven_asset_id": null,
+      "roughness_tier": "rough",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "hexagonal_concrete_paving",
       "license": "CC0-1.0",
       "resolution": "1024x1024",
       "dry_friction": 0.85,
       "wet_friction": 0.54,
       "roughness": 0.84,
-      "note": "Procedural 1K PBR generator (CC0)",
+      "bump_mm": 4.5,
+      "note": "Downloaded from Poly Haven CC0 (hexagonal_concrete_paving @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/hexagonal_concrete_paving/hexagonal_concrete_paving_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/hexagonal_concrete_paving/hexagonal_concrete_paving_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/hexagonal_concrete_paving/hexagonal_concrete_paving_nor_gl_1k.png"
+      },
       "files": {
         "albedo": "assets_library/materials_pbr_1k/interlocking_pavers/albedo.png",
         "roughness": "assets_library/materials_pbr_1k/interlocking_pavers/roughness.png",
@@ -54,14 +83,21 @@
     },
     "flamed_podium_granite": {
       "label": "Flamed Rough Granite Walkway (Central Podium)",
-      "source": "procedural_cc0_fallback",
-      "polyhaven_asset_id": null,
+      "roughness_tier": "rough",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "granite_tile_02",
       "license": "CC0-1.0",
       "resolution": "1024x1024",
       "dry_friction": 0.82,
       "wet_friction": 0.42,
       "roughness": 0.65,
-      "note": "Procedural 1K PBR generator (CC0)",
+      "bump_mm": 2.5,
+      "note": "Downloaded from Poly Haven CC0 (granite_tile_02 @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/granite_tile_02/granite_tile_02_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/granite_tile_02/granite_tile_02_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/granite_tile_02/granite_tile_02_nor_gl_1k.png"
+      },
       "files": {
         "albedo": "assets_library/materials_pbr_1k/flamed_podium_granite/albedo.png",
         "roughness": "assets_library/materials_pbr_1k/flamed_podium_granite/roughness.png",
@@ -69,15 +105,22 @@
       }
     },
     "epdm_kids_rubber": {
-      "label": "EPDM Soft Poured Rubber (Kids Play Zone)",
-      "source": "procedural_cc0_fallback",
-      "polyhaven_asset_id": null,
+      "label": "EPDM Soft Poured Rubber (Kids Play Park)",
+      "roughness_tier": "medium",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "rubberized_track",
       "license": "CC0-1.0",
       "resolution": "1024x1024",
       "dry_friction": 0.9,
       "wet_friction": 0.6,
       "roughness": 0.9,
-      "note": "Procedural 1K PBR generator (CC0)",
+      "bump_mm": 2.0,
+      "note": "Downloaded from Poly Haven CC0 (rubberized_track @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubberized_track/rubberized_track_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubberized_track/rubberized_track_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/rubberized_track/rubberized_track_nor_gl_1k.png"
+      },
       "files": {
         "albedo": "assets_library/materials_pbr_1k/epdm_kids_rubber/albedo.png",
         "roughness": "assets_library/materials_pbr_1k/epdm_kids_rubber/roughness.png",
@@ -86,14 +129,21 @@
     },
     "polished_lobby_marble": {
       "label": "Mirror-Polished Italian Marble / Granite (Tower Lobby)",
-      "source": "procedural_cc0_fallback",
-      "polyhaven_asset_id": null,
+      "roughness_tier": "ultra_smooth",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "marble_01",
       "license": "CC0-1.0",
       "resolution": "1024x1024",
       "dry_friction": 0.62,
-      "wet_friction": 0.2,
-      "roughness": 0.06,
-      "note": "Procedural 1K PBR generator (CC0)",
+      "wet_friction": 0.18,
+      "roughness": 0.05,
+      "bump_mm": 0.1,
+      "note": "Downloaded from Poly Haven CC0 (marble_01 @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_01/marble_01_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_01/marble_01_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/marble_01/marble_01_nor_gl_1k.png"
+      },
       "files": {
         "albedo": "assets_library/materials_pbr_1k/polished_lobby_marble/albedo.png",
         "roughness": "assets_library/materials_pbr_1k/polished_lobby_marble/roughness.png",
@@ -102,14 +152,21 @@
     },
     "kota_service_stone": {
       "label": "Kota Stone (Service Lobby & Fire Staircase)",
-      "source": "procedural_cc0_fallback",
-      "polyhaven_asset_id": null,
+      "roughness_tier": "medium",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "slate_floor_02",
       "license": "CC0-1.0",
       "resolution": "1024x1024",
       "dry_friction": 0.68,
       "wet_friction": 0.28,
       "roughness": 0.42,
-      "note": "Procedural 1K PBR generator (CC0)",
+      "bump_mm": 0.6,
+      "note": "Downloaded from Poly Haven CC0 (slate_floor_02 @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/slate_floor_02/slate_floor_02_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/slate_floor_02/slate_floor_02_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/slate_floor_02/slate_floor_02_nor_gl_1k.png"
+      },
       "files": {
         "albedo": "assets_library/materials_pbr_1k/kota_service_stone/albedo.png",
         "roughness": "assets_library/materials_pbr_1k/kota_service_stone/roughness.png",
@@ -118,14 +175,21 @@
     },
     "vitrified_corridor_tile": {
       "label": "Glazed 600x600 Double-Charge Vitrified Tile (Floor 12)",
-      "source": "procedural_cc0_fallback",
-      "polyhaven_asset_id": null,
+      "roughness_tier": "ultra_smooth",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "floor_tiles_06",
       "license": "CC0-1.0",
       "resolution": "1024x1024",
       "dry_friction": 0.68,
       "wet_friction": 0.24,
-      "roughness": 0.16,
-      "note": "Procedural 1K PBR generator (CC0)",
+      "roughness": 0.14,
+      "bump_mm": 0.2,
+      "note": "Downloaded from Poly Haven CC0 (floor_tiles_06 @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/floor_tiles_06/floor_tiles_06_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/floor_tiles_06/floor_tiles_06_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/floor_tiles_06/floor_tiles_06_nor_gl_1k.png"
+      },
       "files": {
         "albedo": "assets_library/materials_pbr_1k/vitrified_corridor_tile/albedo.png",
         "roughness": "assets_library/materials_pbr_1k/vitrified_corridor_tile/roughness.png",
@@ -134,14 +198,21 @@
     },
     "lift_chequered_steel": {
       "label": "Chequered Stainless Steel / Plywood Lift Floor",
-      "source": "procedural_cc0_fallback",
-      "polyhaven_asset_id": null,
+      "roughness_tier": "medium",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "metal_plate_02",
       "license": "CC0-1.0",
       "resolution": "1024x1024",
       "dry_friction": 0.76,
       "wet_friction": 0.35,
       "roughness": 0.28,
-      "note": "Procedural 1K PBR generator (CC0)",
+      "bump_mm": 2.0,
+      "note": "Downloaded from Poly Haven CC0 (metal_plate_02 @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/metal_plate_02/metal_plate_02_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/metal_plate_02/metal_plate_02_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/metal_plate_02/metal_plate_02_nor_gl_1k.png"
+      },
       "files": {
         "albedo": "assets_library/materials_pbr_1k/lift_chequered_steel/albedo.png",
         "roughness": "assets_library/materials_pbr_1k/lift_chequered_steel/roughness.png",
@@ -150,6 +221,7 @@
     },
     "monsoon_puddle_water": {
       "label": "Reflective Monsoon Water Puddle (IOR 1.33)",
+      "roughness_tier": "ultra_smooth",
       "source": "procedural_cc0_fallback",
       "polyhaven_asset_id": null,
       "license": "CC0-1.0",
@@ -157,11 +229,105 @@
       "dry_friction": 0.22,
       "wet_friction": 0.18,
       "roughness": 0.02,
+      "bump_mm": 0.0,
       "note": "Procedural 1K PBR generator (CC0)",
+      "downloaded_urls": {},
       "files": {
         "albedo": "assets_library/materials_pbr_1k/monsoon_puddle_water/albedo.png",
         "roughness": "assets_library/materials_pbr_1k/monsoon_puddle_water/roughness.png",
         "normal": "assets_library/materials_pbr_1k/monsoon_puddle_water/normal.png"
+      }
+    },
+    "soapy_carwash_epoxy": {
+      "label": "Soapy Car-Wash Epoxy / Wet Foam Patch (B1/B2)",
+      "roughness_tier": "ultra_smooth",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "concrete_floor_painted",
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.4,
+      "wet_friction": 0.16,
+      "roughness": 0.04,
+      "bump_mm": 0.3,
+      "note": "Downloaded from Poly Haven CC0 (concrete_floor_painted @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_painted/concrete_floor_painted_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_painted/concrete_floor_painted_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_painted/concrete_floor_painted_nor_gl_1k.png"
+      },
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/soapy_carwash_epoxy/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/soapy_carwash_epoxy/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/soapy_carwash_epoxy/normal.png"
+      }
+    },
+    "broken_paver_rough": {
+      "label": "Sunken & Broken Rough Interlocking Pavers (15mm relief)",
+      "roughness_tier": "very_rough",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "concrete_floor_damaged_01",
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.8,
+      "wet_friction": 0.44,
+      "roughness": 0.92,
+      "bump_mm": 15.0,
+      "note": "Downloaded from Poly Haven CC0 (concrete_floor_damaged_01 @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_damaged_01/concrete_floor_damaged_01_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_damaged_01/concrete_floor_damaged_01_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/concrete_floor_damaged_01/concrete_floor_damaged_01_nor_gl_1k.png"
+      },
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/broken_paver_rough/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/broken_paver_rough/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/broken_paver_rough/normal.png"
+      }
+    },
+    "gravel_mud_soil": {
+      "label": "Loose Hyderabad Red Dust, Gravel & Spilled Pot Soil",
+      "roughness_tier": "very_rough",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "red_dirt_mud_01",
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.55,
+      "wet_friction": 0.3,
+      "roughness": 0.96,
+      "bump_mm": 20.0,
+      "note": "Downloaded from Poly Haven CC0 (red_dirt_mud_01 @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_dirt_mud_01/red_dirt_mud_01_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_dirt_mud_01/red_dirt_mud_01_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/red_dirt_mud_01/red_dirt_mud_01_nor_gl_1k.png"
+      },
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/gravel_mud_soil/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/gravel_mud_soil/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/gravel_mud_soil/normal.png"
+      }
+    },
+    "unpainted_concrete_bump": {
+      "label": "Unpainted Faded Concrete Speed Breaker & Apron",
+      "roughness_tier": "rough",
+      "source": "polyhaven_cc0",
+      "polyhaven_asset_id": "chipped_concrete",
+      "license": "CC0-1.0",
+      "resolution": "1024x1024",
+      "dry_friction": 0.84,
+      "wet_friction": 0.45,
+      "roughness": 0.88,
+      "bump_mm": 8.0,
+      "note": "Downloaded from Poly Haven CC0 (chipped_concrete @ 1k: Diffuse/Rough/nor_gl)",
+      "downloaded_urls": {
+        "albedo": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/chipped_concrete/chipped_concrete_diff_1k.png",
+        "roughness": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/chipped_concrete/chipped_concrete_rough_1k.png",
+        "normal": "https://dl.polyhaven.org/file/ph-assets/Textures/png/1k/chipped_concrete/chipped_concrete_nor_gl_1k.png"
+      },
+      "files": {
+        "albedo": "assets_library/materials_pbr_1k/unpainted_concrete_bump/albedo.png",
+        "roughness": "assets_library/materials_pbr_1k/unpainted_concrete_bump/roughness.png",
+        "normal": "assets_library/materials_pbr_1k/unpainted_concrete_bump/normal.png"
       }
     }
   },

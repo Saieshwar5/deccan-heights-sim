@@ -1,0 +1,27 @@
+{
+  "id": "bisleri_water_can_stack",
+  "category": "props_corridor",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.62,
+    0.34,
+    0.98
+  ],
+  "actual_bbox_m": [
+    0.63524,
+    0.34,
+    0.98
+  ],
+  "semantic_id": 35,
+  "semantic_name": "water_can_20l",
+  "triangle_count": 2112,
+  "collision_triangle_count": 52,
+  "vertex_count": 1476,
+  "movable_parts": [],
+  "traps": [
+    "translucent_blue_plastic_refraction"
+  ],
+  "friction": 0.68,
+  "mass_kg": 42.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

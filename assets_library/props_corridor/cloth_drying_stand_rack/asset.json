@@ -1,0 +1,27 @@
+{
+  "id": "cloth_drying_stand_rack",
+  "category": "props_corridor",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    1.32,
+    0.58,
+    1.06
+  ],
+  "actual_bbox_m": [
+    1.32891,
+    0.566,
+    1.04743
+  ],
+  "semantic_id": 40,
+  "semantic_name": "cloth_drying_stand",
+  "triangle_count": 844,
+  "collision_triangle_count": 12,
+  "vertex_count": 966,
+  "movable_parts": [],
+  "traps": [
+    "thin_steel_rods_and_hanging_clothes"
+  ],
+  "friction": 0.68,
+  "mass_kg": 5.5,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

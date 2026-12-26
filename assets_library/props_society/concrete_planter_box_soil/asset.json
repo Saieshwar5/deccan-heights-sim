@@ -1,0 +1,27 @@
+{
+  "id": "concrete_planter_box_soil",
+  "category": "props_society",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    1.6,
+    0.55,
+    1.1
+  ],
+  "actual_bbox_m": [
+    1.63189,
+    0.55,
+    1.08559
+  ],
+  "semantic_id": 37,
+  "semantic_name": "mud_tree_pot",
+  "triangle_count": 2496,
+  "collision_triangle_count": 24,
+  "vertex_count": 1756,
+  "movable_parts": [],
+  "traps": [
+    "walkway_edging_with_overhanging_shrubs"
+  ],
+  "friction": 0.78,
+  "mass_kg": 120.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

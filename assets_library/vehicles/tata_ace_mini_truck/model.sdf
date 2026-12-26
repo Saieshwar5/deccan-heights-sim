@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="tata_ace_mini_truck">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.9625 0 0 0</pose>
+        <mass>1550.000</mass>
+        <inertia>
+          <ixx>784.97490</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>2368.43229</iyy><iyz>0</iyz>
+          <izz>2196.12073</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.850</mu>
+              <mu2>0.850</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="rear_tailgate_link">
+      <inertial>
+        <pose>-1.8625 0.0000 0.7000 0 0 0</pose>
+        <mass>93.000</mass>
+        <inertia>
+          <ixx>2.94366</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>8.88162</iyy><iyz>0</iyz>
+          <izz>8.23545</izz>
+        </inertia>
+      </inertial>
+      <visual name="rear_tailgate_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>rear_tailgate</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="rear_tailgate_joint" type="revolute">
+      <pose relative_to="base_link">-1.8625 0.0000 0.7000 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>rear_tailgate_link</child>
+      <axis>
+        <xyz>0.0000 1.0000 0.0000</xyz>
+        <limit>
+          <lower>0.0000</lower>
+          <upper>1.8000</upper>
+          <effort>120.0</effort>
+          <velocity>1.50</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

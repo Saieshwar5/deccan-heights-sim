@@ -1,0 +1,27 @@
+{
+  "id": "unpainted_concrete_speedbump",
+  "category": "props_society",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.45,
+    5.8,
+    0.08
+  ],
+  "actual_bbox_m": [
+    0.45,
+    5.8,
+    0.08
+  ],
+  "semantic_id": 5,
+  "semantic_name": "speed_breaker",
+  "triangle_count": 288,
+  "collision_triangle_count": 32,
+  "vertex_count": 492,
+  "movable_parts": [],
+  "traps": [
+    "no_yellow_paint_geometry_only_bump"
+  ],
+  "friction": 0.84,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

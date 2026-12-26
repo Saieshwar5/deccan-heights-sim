@@ -1,0 +1,33 @@
+# Material library for flat_door_dustbins_pair
+
+newmtl bin_green
+Ka 0.0250 0.1200 0.0600
+Kd 0.1000 0.4800 0.2400
+Ks 0.3200 0.3400 0.3200
+Ns 56.00
+d 1.0000
+illum 2
+
+newmtl milk_blue
+Ka 0.0400 0.1300 0.2200
+Kd 0.1600 0.5200 0.8800
+Ks 0.4000 0.4200 0.4800
+Ns 80.00
+d 1.0000
+illum 2
+
+newmtl plastic_dark
+Ka 0.0400 0.0425 0.0475
+Kd 0.1600 0.1700 0.1900
+Ks 0.2200 0.2200 0.2400
+Ns 36.00
+d 1.0000
+illum 2
+
+newmtl white_paint
+Ka 0.2350 0.2375 0.2400
+Kd 0.9400 0.9500 0.9600
+Ks 0.3500 0.3500 0.3500
+Ns 76.00
+d 1.0000
+illum 2

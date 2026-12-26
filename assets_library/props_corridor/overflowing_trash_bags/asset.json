@@ -1,0 +1,27 @@
+{
+  "id": "overflowing_trash_bags",
+  "category": "props_corridor",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.68,
+    0.54,
+    0.52
+  ],
+  "actual_bbox_m": [
+    0.6741,
+    0.54,
+    0.52972
+  ],
+  "semantic_id": 38,
+  "semantic_name": "dustbin_small",
+  "triangle_count": 984,
+  "collision_triangle_count": 12,
+  "vertex_count": 600,
+  "movable_parts": [],
+  "traps": [
+    "glossy_black_plastic_low_contrast"
+  ],
+  "friction": 0.68,
+  "mass_kg": 6.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "lobby_sofa_and_reception",
+  "category": "props_society",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    2.2,
+    0.9,
+    0.95
+  ],
+  "actual_bbox_m": [
+    2.2,
+    0.91,
+    0.95
+  ],
+  "semantic_id": 8,
+  "semantic_name": "smart_locker",
+  "triangle_count": 476,
+  "collision_triangle_count": 24,
+  "vertex_count": 832,
+  "movable_parts": [],
+  "traps": [
+    "polished_marble_lobby_layout"
+  ],
+  "friction": 0.78,
+  "mass_kg": 75.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

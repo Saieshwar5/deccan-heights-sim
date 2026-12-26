@@ -1,0 +1,27 @@
+{
+  "id": "kids_rideon_toy_car",
+  "category": "props_society",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.84,
+    0.48,
+    0.46
+  ],
+  "actual_bbox_m": [
+    0.84,
+    0.45848,
+    0.46
+  ],
+  "semantic_id": 30,
+  "semantic_name": "skateboard",
+  "triangle_count": 2728,
+  "collision_triangle_count": 12,
+  "vertex_count": 2414,
+  "movable_parts": [],
+  "traps": [
+    "abandoned_mid_podium_walkway"
+  ],
+  "friction": 0.78,
+  "mass_kg": 6.5,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

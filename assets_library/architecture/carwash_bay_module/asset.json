@@ -1,0 +1,28 @@
+{
+  "id": "carwash_bay_module",
+  "category": "architecture",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    6.0,
+    4.2,
+    2.8
+  ],
+  "actual_bbox_m": [
+    6.0,
+    4.3,
+    2.8
+  ],
+  "semantic_id": 7,
+  "semantic_name": "puddle",
+  "triangle_count": 2640,
+  "collision_triangle_count": 72,
+  "vertex_count": 2864,
+  "movable_parts": [],
+  "traps": [
+    "soapy_foam_mu_016",
+    "water_jet_hose"
+  ],
+  "friction": 0.16,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

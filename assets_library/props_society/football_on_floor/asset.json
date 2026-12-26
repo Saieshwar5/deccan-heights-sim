@@ -1,0 +1,27 @@
+{
+  "id": "football_on_floor",
+  "category": "props_society",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.23,
+    0.23,
+    0.23
+  ],
+  "actual_bbox_m": [
+    0.22189,
+    0.22189,
+    0.22189
+  ],
+  "semantic_id": 31,
+  "semantic_name": "rolling_ball",
+  "triangle_count": 180,
+  "collision_triangle_count": 120,
+  "vertex_count": 212,
+  "movable_parts": [],
+  "traps": [
+    "rolls_suddenly_child_follows"
+  ],
+  "friction": 0.78,
+  "mass_kg": 0.45,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

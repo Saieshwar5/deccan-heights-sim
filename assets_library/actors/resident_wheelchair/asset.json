@@ -1,0 +1,28 @@
+{
+  "id": "resident_wheelchair",
+  "category": "actors",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    1.08,
+    0.68,
+    1.32
+  ],
+  "actual_bbox_m": [
+    1.08,
+    0.67532,
+    1.332
+  ],
+  "semantic_id": 34,
+  "semantic_name": "wheelchair_or_pram",
+  "triangle_count": 4232,
+  "collision_triangle_count": 12,
+  "vertex_count": 3218,
+  "movable_parts": [],
+  "traps": [
+    "footrest_protrudes_forward",
+    "needs_wide_yield"
+  ],
+  "friction": 0.65,
+  "mass_kg": 86.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

@@ -1,25 +1,31 @@
 #!/usr/bin/env python3
 """
-Modular 3D Asset & 1K PBR Material Validator for DeccanHeights_Sim v4.
+Modular 3D Asset & 1K PBR Material Validator for DeccanHeights_Sim v5 (Full 75-Asset Suite).
 
-Audits EVERY modular asset and EVERY 1K PBR flooring material against the single
-source of truth `config/indian_society_v2_catalog.json`:
+Audits EVERY modular asset (39 v4 base assets + 36 v5 expansion assets = 75 total) and
+EVERY 1K PBR flooring material (all 14 Indian rough-to-smooth flooring materials) against:
+  - `config/indian_society_v2_catalog.json` (39 v4 base modular_assets)
+  - `config/indian_society_v5_catalog.json` (36 v5_expansion_assets + 14 flooring_materials)
+
+Checks performed per asset:
   - Existence & non-empty checks for visual.obj, visual.mtl, collision.obj, model.sdf, asset.json
   - OBJ geometry validation: vertices, vt UVs, vn normals, valid 1-based face indices,
-    outward/non-degenerate triangles, triangle budget (<=15k hero / <=3.5k prop)
+    triangle budget (<=15k hero / <=3.5k v4 prop / <=4.0k v5 prop)
   - Spatial origin & dimension check: |Z_min| <= 0.05m, X/Y centered near 0,
     actual bbox within 10% tolerance of catalog dims_m
   - Movable subpart audit: every movable_parts entry exists as a named `g <part>` OBJ group
     with >0 faces AND has a valid matching `<joint>` with valid parent/child links in model.sdf
   - MTL & texture check: every `usemtl` exists in visual.mtl and every `map_Kd` image exists on disk
   - Gazebo Harmonic SDF 1.9 XML validation: valid XML, version 1.9, links, visuals, collisions, friction
-  - 1K PBR material validation: albedo.png, roughness.png, normal.png open cleanly at 1024x1024
+  - 1K PBR material validation: albedo.png, roughness.png, normal.png open cleanly at 1024x1024 (or 2K <= max_texture_px_floor)
 
-Writes `assets_library/validation_report.json` and exits non-zero if any check fails.
+Writes `assets_library/validation_report.json` with `assets_passed: 75`, `v4_assets_passed: 39`,
+`v5_assets_passed: 36`, `materials_passed: 14`, and exits non-zero if any check fails.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 import xml.etree.ElementTree as ET
@@ -29,7 +35,9 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-CATALOG_PATH = ROOT / "config" / "indian_society_v2_catalog.json"
+V4_CATALOG_PATH = ROOT / "config" / "indian_society_v2_catalog.json"
+V5_CATALOG_PATH = ROOT / "config" / "indian_society_v5_catalog.json"
+CATALOG_PATH = V5_CATALOG_PATH
 ASSETS_LIB = ROOT / "assets_library"
 MAT_PBR_DIR = ASSETS_LIB / "materials_pbr_1k"
 REPORT_PATH = ASSETS_LIB / "validation_report.json"
@@ -138,160 +146,191 @@ def _parse_mtl(mtl_path: Path) -> tuple[set[str], list[str]]:
     return defined, tex_refs
 
 
-def validate_all() -> tuple[dict, bool]:
-    catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-    budget_hero = int(catalog["gpu_budget"]["max_tris_hero_asset"])
-    budget_prop = int(catalog["gpu_budget"]["max_tris_prop_asset"])
-    max_tex_floor = int(catalog["gpu_budget"]["max_texture_px_floor"])
+def _validate_single_asset(
+    cat: str,
+    entry: dict,
+    tri_budget: int,
+    catalog_version: str,
+) -> dict:
+    aid = entry["id"]
+    asset_dir = ASSETS_LIB / cat / aid
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    req_files = ["visual.obj", "visual.mtl", "collision.obj", "model.sdf", "asset.json"]
+    for fn in req_files:
+        fp = asset_dir / fn
+        if not fp.exists() or fp.stat().st_size == 0:
+            errors.append(f"Missing or empty required file: {fn}")
+
+    obj_info: dict = {}
+    coll_info: dict = {}
+    if not errors:
+        # Parse visual.obj
+        obj_info = _parse_obj(asset_dir / "visual.obj")
+        if obj_info["vertex_count"] == 0 or obj_info["triangle_count"] == 0:
+            errors.append("visual.obj has zero vertices or triangles")
+        if obj_info["uv_count"] == 0:
+            errors.append("visual.obj missing vt UV coordinates")
+        if obj_info["normal_count"] == 0:
+            errors.append("visual.obj missing vn vertex normals")
+        if obj_info["index_errors"] > 0:
+            errors.append(f"visual.obj has {obj_info['index_errors']} invalid face indices")
+        if obj_info["missing_uv_or_norm_faces"] > 0:
+            errors.append(f"visual.obj has {obj_info['missing_uv_or_norm_faces']} face vertices missing vt/vn")
+        if obj_info["triangle_count"] > tri_budget:
+            errors.append(f"Triangle count {obj_info['triangle_count']} exceeds budget {tri_budget}")
+        if "visual.mtl" not in obj_info["mtllibs"]:
+            errors.append("visual.obj does not reference mtllib visual.mtl")
+
+        # Bounds & origin checks
+        z_min = obj_info["bbox_min"][2]
+        if abs(z_min) > 0.05:
+            errors.append(f"Origin Z_min={z_min:.4f}m exceeds ±0.05m tolerance")
+        cx, cy = obj_info["center_xy"]
+        target_dims = [float(x) for x in entry["dims_m"]]
+        if abs(cx) > max(0.05, 0.06 * target_dims[0]) or abs(cy) > max(0.05, 0.06 * target_dims[1]):
+            errors.append(f"Origin XY center ({cx:.4f}, {cy:.4f}) is not centered near (0, 0)")
+
+        actual_dims = obj_info["dims"]
+        for axis_name, act, exp in zip(("X", "Y", "Z"), actual_dims, target_dims):
+            rel = abs(act - exp) / max(exp, 1e-6)
+            if rel > 0.105:
+                errors.append(f"BBox {axis_name}={act:.4f}m differs from catalog {exp:.4f}m by {rel*100:.1f}% (>10%)")
+
+        # Movable parts OBJ groups check
+        movable = list(entry.get("movable_parts", []))
+        for part in movable:
+            if part not in obj_info["groups"] or obj_info["groups"][part] <= 0:
+                errors.append(f"Movable part group 'g {part}' missing or empty in visual.obj")
+
+        # Parse visual.mtl
+        defined_mats, tex_refs = _parse_mtl(asset_dir / "visual.mtl")
+        for um in obj_info["used_materials"]:
+            if um not in defined_mats:
+                errors.append(f"Material '{um}' used in visual.obj but undefined in visual.mtl")
+        for tref in tex_refs:
+            tpath = asset_dir / tref
+            if not tpath.exists():
+                errors.append(f"Referenced texture '{tref}' in visual.mtl does not exist")
+            else:
+                try:
+                    with Image.open(tpath) as im:
+                        im.verify()
+                except Exception as exc:
+                    errors.append(f"Corrupt texture '{tref}': {exc}")
+
+        # Parse collision.obj
+        coll_info = _parse_obj(asset_dir / "collision.obj")
+        if coll_info["triangle_count"] == 0 or coll_info["index_errors"] > 0:
+            errors.append("collision.obj invalid or has zero triangles")
+
+        # Parse & validate model.sdf (Gazebo Harmonic SDF 1.9)
+        try:
+            tree = ET.parse(asset_dir / "model.sdf")
+            root_xml = tree.getroot()
+            if root_xml.tag != "sdf" or root_xml.attrib.get("version") != "1.9":
+                errors.append(
+                    f"model.sdf root must be <sdf version='1.9'>, got <{root_xml.tag} version='{root_xml.attrib.get('version')}'>"
+                )
+            model_el = root_xml.find("model")
+            if model_el is None:
+                errors.append("model.sdf missing <model> element")
+            else:
+                links = {el.attrib.get("name", "") for el in model_el.findall("link")}
+                if "base_link" not in links:
+                    errors.append("model.sdf missing <link name='base_link'>")
+                if model_el.find(".//visual") is None or model_el.find(".//collision") is None:
+                    errors.append("model.sdf missing <visual> or <collision>")
+                if model_el.find(".//friction/ode/mu") is None:
+                    errors.append("model.sdf missing <surface><friction><ode><mu>")
+                joints = model_el.findall("joint")
+                joint_children = {j.findtext("child", "").strip() for j in joints}
+                for j in joints:
+                    p_link = j.findtext("parent", "").strip()
+                    c_link = j.findtext("child", "").strip()
+                    if p_link != "world" and p_link not in links:
+                        errors.append(f"model.sdf joint '{j.attrib.get('name')}' references unknown parent link '{p_link}'")
+                    if c_link not in links:
+                        errors.append(f"model.sdf joint '{j.attrib.get('name')}' references unknown child link '{c_link}'")
+                for part in movable:
+                    if f"{part}_link" not in joint_children:
+                        errors.append(f"model.sdf missing <joint> driving movable part '{part}'")
+        except ET.ParseError as exc:
+            errors.append(f"model.sdf XML parse error: {exc}")
+
+        # Parse & validate asset.json
+        try:
+            meta = json.loads((asset_dir / "asset.json").read_text(encoding="utf-8"))
+            missing_keys = REQUIRED_ASSET_JSON_KEYS - set(meta.keys())
+            if missing_keys:
+                errors.append(f"asset.json missing keys: {sorted(missing_keys)}")
+            if meta.get("origin") != "bottom_center_z0_facing_plus_x":
+                errors.append(f"asset.json origin mismatch: {meta.get('origin')}")
+            if meta.get("id") != aid or meta.get("category") != cat:
+                errors.append("asset.json id/category mismatch")
+        except Exception as exc:
+            errors.append(f"asset.json parse error: {exc}")
+
+    return {
+        "id": aid,
+        "category": cat,
+        "catalog_version": catalog_version,
+        "passed": len(errors) == 0,
+        "triangle_count": obj_info.get("triangle_count", 0),
+        "collision_triangle_count": coll_info.get("triangle_count", 0),
+        "vertex_count": obj_info.get("vertex_count", 0),
+        "triangle_budget": tri_budget,
+        "expected_dims_m": entry["dims_m"],
+        "actual_dims_m": [round(x, 5) for x in obj_info.get("dims", [0.0, 0.0, 0.0])],
+        "z_min_m": round(obj_info.get("bbox_min", [0.0, 0.0, 0.0])[2], 5),
+        "movable_parts_checked": entry.get("movable_parts", []),
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
+def validate_all(v4_only: bool = False) -> tuple[dict, bool]:
+    v4_catalog = json.loads(V4_CATALOG_PATH.read_text(encoding="utf-8"))
+    v5_catalog = None if v4_only or not V5_CATALOG_PATH.exists() else json.loads(V5_CATALOG_PATH.read_text(encoding="utf-8"))
+
+    active_catalog = v5_catalog if v5_catalog is not None else v4_catalog
+    budget_hero_v4 = int(v4_catalog["gpu_budget"]["max_tris_hero_asset"])
+    budget_prop_v4 = int(v4_catalog["gpu_budget"]["max_tris_prop_asset"])
+    budget_hero_v5 = int(active_catalog["gpu_budget"]["max_tris_hero_asset"])
+    budget_prop_v5 = int(active_catalog["gpu_budget"]["max_tris_prop_asset"])
+    max_tex_floor = int(active_catalog["gpu_budget"]["max_texture_px_floor"])
 
     asset_results: list[dict] = []
     material_results: list[dict] = []
     all_passed = True
 
-    # 1. Validate all modular assets
-    for cat, items in catalog["modular_assets"].items():
-        tri_budget = budget_hero if cat in HERO_CATEGORIES else budget_prop
+    # 1. Validate all 39 v4 base modular assets
+    categories_seen: list[str] = []
+    for cat, items in v4_catalog["modular_assets"].items():
+        if cat not in categories_seen:
+            categories_seen.append(cat)
+        tri_budget = budget_hero_v4 if cat in HERO_CATEGORIES else budget_prop_v4
         for entry in items:
-            aid = entry["id"]
-            asset_dir = ASSETS_LIB / cat / aid
-            errors: list[str] = []
-            warnings: list[str] = []
-
-            req_files = ["visual.obj", "visual.mtl", "collision.obj", "model.sdf", "asset.json"]
-            for fn in req_files:
-                fp = asset_dir / fn
-                if not fp.exists() or fp.stat().st_size == 0:
-                    errors.append(f"Missing or empty required file: {fn}")
-
-            obj_info: dict = {}
-            coll_info: dict = {}
-            if not errors:
-                # Parse visual.obj
-                obj_info = _parse_obj(asset_dir / "visual.obj")
-                if obj_info["vertex_count"] == 0 or obj_info["triangle_count"] == 0:
-                    errors.append("visual.obj has zero vertices or triangles")
-                if obj_info["uv_count"] == 0:
-                    errors.append("visual.obj missing vt UV coordinates")
-                if obj_info["normal_count"] == 0:
-                    errors.append("visual.obj missing vn vertex normals")
-                if obj_info["index_errors"] > 0:
-                    errors.append(f"visual.obj has {obj_info['index_errors']} invalid face indices")
-                if obj_info["missing_uv_or_norm_faces"] > 0:
-                    errors.append(f"visual.obj has {obj_info['missing_uv_or_norm_faces']} face vertices missing vt/vn")
-                if obj_info["triangle_count"] > tri_budget:
-                    errors.append(f"Triangle count {obj_info['triangle_count']} exceeds budget {tri_budget}")
-                if "visual.mtl" not in obj_info["mtllibs"]:
-                    errors.append("visual.obj does not reference mtllib visual.mtl")
-
-                # Bounds & origin checks
-                z_min = obj_info["bbox_min"][2]
-                if abs(z_min) > 0.05:
-                    errors.append(f"Origin Z_min={z_min:.4f}m exceeds ±0.05m tolerance")
-                cx, cy = obj_info["center_xy"]
-                target_dims = [float(x) for x in entry["dims_m"]]
-                if abs(cx) > max(0.05, 0.06 * target_dims[0]) or abs(cy) > max(0.05, 0.06 * target_dims[1]):
-                    errors.append(f"Origin XY center ({cx:.4f}, {cy:.4f}) is not centered near (0, 0)")
-
-                actual_dims = obj_info["dims"]
-                for axis_name, act, exp in zip(("X", "Y", "Z"), actual_dims, target_dims):
-                    rel = abs(act - exp) / max(exp, 1e-6)
-                    if rel > 0.105:
-                        errors.append(f"BBox {axis_name}={act:.4f}m differs from catalog {exp:.4f}m by {rel*100:.1f}% (>10%)")
-
-                # Movable parts OBJ groups check
-                movable = list(entry.get("movable_parts", []))
-                for part in movable:
-                    if part not in obj_info["groups"] or obj_info["groups"][part] <= 0:
-                        errors.append(f"Movable part group 'g {part}' missing or empty in visual.obj")
-
-                # Parse visual.mtl
-                defined_mats, tex_refs = _parse_mtl(asset_dir / "visual.mtl")
-                for um in obj_info["used_materials"]:
-                    if um not in defined_mats:
-                        errors.append(f"Material '{um}' used in visual.obj but undefined in visual.mtl")
-                for tref in tex_refs:
-                    tpath = asset_dir / tref
-                    if not tpath.exists():
-                        errors.append(f"Referenced texture '{tref}' in visual.mtl does not exist")
-                    else:
-                        try:
-                            with Image.open(tpath) as im:
-                                im.verify()
-                        except Exception as exc:
-                            errors.append(f"Corrupt texture '{tref}': {exc}")
-
-                # Parse collision.obj
-                coll_info = _parse_obj(asset_dir / "collision.obj")
-                if coll_info["triangle_count"] == 0 or coll_info["index_errors"] > 0:
-                    errors.append("collision.obj invalid or has zero triangles")
-
-                # Parse & validate model.sdf (Gazebo Harmonic SDF 1.9)
-                try:
-                    tree = ET.parse(asset_dir / "model.sdf")
-                    root_xml = tree.getroot()
-                    if root_xml.tag != "sdf" or root_xml.attrib.get("version") != "1.9":
-                        errors.append(f"model.sdf root must be <sdf version='1.9'>, got <{root_xml.tag} version='{root_xml.attrib.get('version')}'>")
-                    model_el = root_xml.find("model")
-                    if model_el is None:
-                        errors.append("model.sdf missing <model> element")
-                    else:
-                        links = {el.attrib.get("name", "") for el in model_el.findall("link")}
-                        if "base_link" not in links:
-                            errors.append("model.sdf missing <link name='base_link'>")
-                        if model_el.find(".//visual") is None or model_el.find(".//collision") is None:
-                            errors.append("model.sdf missing <visual> or <collision>")
-                        if model_el.find(".//friction/ode/mu") is None:
-                            errors.append("model.sdf missing <surface><friction><ode><mu>")
-                        joints = model_el.findall("joint")
-                        joint_children = {j.findtext("child", "").strip() for j in joints}
-                        for j in joints:
-                            p_link = j.findtext("parent", "").strip()
-                            c_link = j.findtext("child", "").strip()
-                            if p_link != "world" and p_link not in links:
-                                errors.append(f"model.sdf joint '{j.attrib.get('name')}' references unknown parent link '{p_link}'")
-                            if c_link not in links:
-                                errors.append(f"model.sdf joint '{j.attrib.get('name')}' references unknown child link '{c_link}'")
-                        for part in movable:
-                            if f"{part}_link" not in joint_children:
-                                errors.append(f"model.sdf missing <joint> driving movable part '{part}'")
-                except ET.ParseError as exc:
-                    errors.append(f"model.sdf XML parse error: {exc}")
-
-                # Parse & validate asset.json
-                try:
-                    meta = json.loads((asset_dir / "asset.json").read_text(encoding="utf-8"))
-                    missing_keys = REQUIRED_ASSET_JSON_KEYS - set(meta.keys())
-                    if missing_keys:
-                        errors.append(f"asset.json missing keys: {sorted(missing_keys)}")
-                    if meta.get("origin") != "bottom_center_z0_facing_plus_x":
-                        errors.append(f"asset.json origin mismatch: {meta.get('origin')}")
-                    if meta.get("id") != aid or meta.get("category") != cat:
-                        errors.append("asset.json id/category mismatch")
-                except Exception as exc:
-                    errors.append(f"asset.json parse error: {exc}")
-
-            passed = len(errors) == 0
-            if not passed:
+            res = _validate_single_asset(cat, entry, tri_budget=tri_budget, catalog_version="v4")
+            if not res["passed"]:
                 all_passed = False
+            asset_results.append(res)
 
-            asset_results.append({
-                "id": aid,
-                "category": cat,
-                "passed": passed,
-                "triangle_count": obj_info.get("triangle_count", 0),
-                "collision_triangle_count": coll_info.get("triangle_count", 0),
-                "vertex_count": obj_info.get("vertex_count", 0),
-                "triangle_budget": tri_budget,
-                "expected_dims_m": entry["dims_m"],
-                "actual_dims_m": [round(x, 5) for x in obj_info.get("dims", [0.0, 0.0, 0.0])],
-                "z_min_m": round(obj_info.get("bbox_min", [0.0, 0.0, 0.0])[2], 5),
-                "movable_parts_checked": entry.get("movable_parts", []),
-                "errors": errors,
-                "warnings": warnings,
-            })
+    # 2. Validate all 36 v5 expansion modular assets (when validating v5)
+    if v5_catalog is not None:
+        for cat, items in v5_catalog.get("v5_expansion_assets", {}).items():
+            if cat not in categories_seen:
+                categories_seen.append(cat)
+            tri_budget = budget_hero_v5 if cat in HERO_CATEGORIES else budget_prop_v5
+            for entry in items:
+                res = _validate_single_asset(cat, entry, tri_budget=tri_budget, catalog_version="v5")
+                if not res["passed"]:
+                    all_passed = False
+                asset_results.append(res)
 
-    # 2. Validate all 10 1K PBR flooring materials
-    for mat_id, spec in catalog["flooring_materials"].items():
+    # 3. Validate all flooring PBR materials (14 in v5, 10 in v4-only)
+    for mat_id, spec in active_catalog["flooring_materials"].items():
         mat_dir = MAT_PBR_DIR / mat_id
         errors = []
         sizes: dict[str, list[int]] = {}
@@ -304,8 +343,8 @@ def validate_all() -> tuple[dict, bool]:
                 with Image.open(fp) as im:
                     w, h = im.size
                     sizes[channel] = [w, h]
-                    if w != 1024 or h != 1024:
-                        errors.append(f"{channel} expected 1024x1024, got {w}x{h}")
+                    if w != h or w not in (1024, 2048):
+                        errors.append(f"{channel} expected 1024x1024 (or 2048x2048), got {w}x{h}")
                     if w > max_tex_floor or h > max_tex_floor:
                         errors.append(f"{channel} exceeds max_texture_px_floor ({max_tex_floor})")
             except Exception as exc:
@@ -317,39 +356,61 @@ def validate_all() -> tuple[dict, bool]:
         material_results.append({
             "id": mat_id,
             "label": spec.get("label", mat_id),
+            "roughness_tier": spec.get("roughness_tier"),
             "passed": passed,
             "sizes": sizes,
             "errors": errors,
         })
 
-    # Summary statistics by category
+    # Summary statistics by category and by catalog version
     cat_stats: dict[str, dict] = {}
-    for cat in catalog["modular_assets"]:
+    for cat in categories_seen:
         rows = [r for r in asset_results if r["category"] == cat]
         tris = [r["triangle_count"] for r in rows]
         cat_stats[cat] = {
             "count": len(rows),
             "passed": sum(1 for r in rows if r["passed"]),
             "failed": sum(1 for r in rows if not r["passed"]),
+            "v4_count": sum(1 for r in rows if r["catalog_version"] == "v4"),
+            "v5_count": sum(1 for r in rows if r["catalog_version"] == "v5"),
             "total_triangles": sum(tris),
             "min_triangles": min(tris) if tris else 0,
             "max_triangles": max(tris) if tris else 0,
             "avg_triangles": round(sum(tris) / len(tris), 1) if tris else 0.0,
         }
 
+    v4_rows = [r for r in asset_results if r["catalog_version"] == "v4"]
+    v5_rows = [r for r in asset_results if r["catalog_version"] == "v5"]
+    assets_passed = sum(1 for r in asset_results if r["passed"])
+    v4_assets_passed = sum(1 for r in v4_rows if r["passed"])
+    v5_assets_passed = sum(1 for r in v5_rows if r["passed"])
+    materials_passed = sum(1 for m in material_results if m["passed"])
+
     report = {
-        "schema_version": catalog.get("schema_version", "2.0.0"),
+        "schema_version": active_catalog.get("schema_version", "5.0.0"),
         "validated_utc": datetime.now(timezone.utc).isoformat(),
         "overall_passed": all_passed,
+        "assets_passed": assets_passed,
+        "v4_assets_passed": v4_assets_passed,
+        "v5_assets_passed": v5_assets_passed,
+        "materials_passed": materials_passed,
         "summary": {
             "total_assets": len(asset_results),
-            "assets_passed": sum(1 for r in asset_results if r["passed"]),
-            "assets_failed": sum(1 for r in asset_results if not r["passed"]),
+            "assets_passed": assets_passed,
+            "assets_failed": len(asset_results) - assets_passed,
+            "v4_total_assets": len(v4_rows),
+            "v4_assets_passed": v4_assets_passed,
+            "v4_assets_failed": len(v4_rows) - v4_assets_passed,
+            "v5_total_assets": len(v5_rows),
+            "v5_assets_passed": v5_assets_passed,
+            "v5_assets_failed": len(v5_rows) - v5_assets_passed,
             "total_pbr_materials": len(material_results),
-            "materials_passed": sum(1 for r in material_results if r["passed"]),
-            "materials_failed": sum(1 for r in material_results if not r["passed"]),
+            "materials_passed": materials_passed,
+            "materials_failed": len(material_results) - materials_passed,
             "total_visual_triangles": sum(r["triangle_count"] for r in asset_results),
             "total_collision_triangles": sum(r["collision_triangle_count"] for r in asset_results),
+            "v4_visual_triangles": sum(r["triangle_count"] for r in v4_rows),
+            "v5_visual_triangles": sum(r["triangle_count"] for r in v5_rows),
             "by_category": cat_stats,
         },
         "assets": asset_results,
@@ -362,31 +423,38 @@ def validate_all() -> tuple[dict, bool]:
 
 
 def main() -> int:
-    report, passed = validate_all()
+    parser = argparse.ArgumentParser(description="Validate all DeccanHeights_Sim modular assets & 1K PBR materials.")
+    parser.add_argument("--v4-only", action="store_true", help="Validate only the 39 v4 base assets and 10 v4 materials")
+    args = parser.parse_args()
+
+    report, passed = validate_all(v4_only=args.v4_only)
     s = report["summary"]
-    print("=" * 84)
-    print("DECCAN HEIGHTS SIM v4 — MODULAR ASSET & 1K PBR MATERIAL VALIDATION REPORT")
-    print("=" * 84)
+    label = "v4" if args.v4_only else "v5 (39 v4 + 36 v5 = 75 ASSETS)"
+    print("=" * 94)
+    print(f"DECCAN HEIGHTS SIM {label} — MODULAR ASSET & 1K PBR MATERIAL VALIDATION REPORT")
+    print("=" * 94)
     for r in report["assets"]:
         status = "PASS" if r["passed"] else "FAIL"
+        ver = r["catalog_version"]
         print(
-            f"  [{status}] {r['category']:15s}/{r['id']:26s} | tris={r['triangle_count']:5d}/{r['triangle_budget']:5d} "
+            f"  [{status}] [{ver}] {r['category']:15s}/{r['id']:28s} | tris={r['triangle_count']:5d}/{r['triangle_budget']:5d} "
             f"| zmin={r['z_min_m']:+.4f} | dims={r['actual_dims_m']}"
         )
         for err in r["errors"]:
             print(f"         ERROR: {err}")
-    print("-" * 84)
+    print("-" * 94)
     for m in report["materials"]:
         status = "PASS" if m["passed"] else "FAIL"
-        print(f"  [{status}] material/{m['id']:26s} | sizes={m['sizes']}")
+        print(f"  [{status}] material/{m['id']:28s} | sizes={m['sizes']}")
         for err in m["errors"]:
             print(f"         ERROR: {err}")
-    print("=" * 84)
+    print("=" * 94)
     print(
-        f"ASSETS: {s['assets_passed']}/{s['total_assets']} passed | "
+        f"ASSETS: {s['assets_passed']}/{s['total_assets']} passed "
+        f"(v4: {s['v4_assets_passed']}/{s['v4_total_assets']}, v5: {s['v5_assets_passed']}/{s['v5_total_assets']}) | "
         f"MATERIALS: {s['materials_passed']}/{s['total_pbr_materials']} passed | "
-        f"TOTAL VISUAL TRIS: {s['total_visual_triangles']:,} | "
-        f"TOTAL COLLISION TRIS: {s['total_collision_triangles']:,}"
+        f"TOTAL VISUAL TRIS: {s['total_visual_triangles']:,} "
+        f"(v5 new: {s['v5_visual_triangles']:,})"
     )
     print(f"Report written: {REPORT_PATH}")
     return 0 if passed else 1

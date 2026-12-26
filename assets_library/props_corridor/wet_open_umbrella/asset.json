@@ -1,0 +1,27 @@
+{
+  "id": "wet_open_umbrella",
+  "category": "props_corridor",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.96,
+    0.96,
+    0.62
+  ],
+  "actual_bbox_m": [
+    0.96,
+    0.96789,
+    0.62
+  ],
+  "semantic_id": 40,
+  "semantic_name": "cloth_drying_stand",
+  "triangle_count": 624,
+  "collision_triangle_count": 12,
+  "vertex_count": 670,
+  "movable_parts": [],
+  "traps": [
+    "monsoon_doorstep_dome_blocker"
+  ],
+  "friction": 0.68,
+  "mass_kg": 0.6,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

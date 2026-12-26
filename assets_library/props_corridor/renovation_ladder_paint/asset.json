@@ -1,0 +1,27 @@
+{
+  "id": "renovation_ladder_paint",
+  "category": "props_corridor",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    1.15,
+    0.68,
+    1.85
+  ],
+  "actual_bbox_m": [
+    1.1075,
+    0.66527,
+    1.851
+  ],
+  "semantic_id": 39,
+  "semantic_name": "renovation_clutter",
+  "triangle_count": 756,
+  "collision_triangle_count": 24,
+  "vertex_count": 950,
+  "movable_parts": [],
+  "traps": [
+    "see_through_aframe_ladder_and_buckets"
+  ],
+  "friction": 0.68,
+  "mass_kg": 16.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

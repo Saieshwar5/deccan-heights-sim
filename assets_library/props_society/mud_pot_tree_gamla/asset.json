@@ -1,0 +1,27 @@
+{
+  "id": "mud_pot_tree_gamla",
+  "category": "props_society",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.68,
+    0.68,
+    1.65
+  ],
+  "actual_bbox_m": [
+    0.66,
+    0.68,
+    1.65497
+  ],
+  "semantic_id": 37,
+  "semantic_name": "mud_tree_pot",
+  "triangle_count": 1738,
+  "collision_triangle_count": 80,
+  "vertex_count": 1717,
+  "movable_parts": [],
+  "traps": [
+    "terracotta_pot_spilled_mud_and_palm_fronds"
+  ],
+  "friction": 0.78,
+  "mass_kg": 34.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

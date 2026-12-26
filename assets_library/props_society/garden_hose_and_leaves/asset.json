@@ -1,0 +1,27 @@
+{
+  "id": "garden_hose_and_leaves",
+  "category": "props_society",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    3.2,
+    1.4,
+    0.06
+  ],
+  "actual_bbox_m": [
+    3.14938,
+    1.4,
+    0.06191
+  ],
+  "semantic_id": 25,
+  "semantic_name": "water_hose_or_cable",
+  "triangle_count": 654,
+  "collision_triangle_count": 12,
+  "vertex_count": 559,
+  "movable_parts": [],
+  "traps": [
+    "coiled_hose_plus_dry_leaves_distractor"
+  ],
+  "friction": 0.78,
+  "mass_kg": 4.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

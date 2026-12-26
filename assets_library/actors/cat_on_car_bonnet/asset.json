@@ -1,0 +1,29 @@
+{
+  "id": "cat_on_car_bonnet",
+  "category": "actors",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.46,
+    0.22,
+    0.3
+  ],
+  "actual_bbox_m": [
+    0.4813,
+    0.22,
+    0.307
+  ],
+  "semantic_id": 14,
+  "semantic_name": "cat",
+  "triangle_count": 1432,
+  "collision_triangle_count": 12,
+  "vertex_count": 962,
+  "movable_parts": [
+    "tail"
+  ],
+  "traps": [
+    "sudden_jump_down_from_hood"
+  ],
+  "friction": 0.65,
+  "mass_kg": 4.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

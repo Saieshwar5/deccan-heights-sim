@@ -1,0 +1,28 @@
+{
+  "id": "staircase_cliff_module",
+  "category": "architecture",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    2.8,
+    2.4,
+    1.25
+  ],
+  "actual_bbox_m": [
+    2.8,
+    2.4,
+    1.262
+  ],
+  "semantic_id": 44,
+  "semantic_name": "stair_cliff_nogo",
+  "triangle_count": 744,
+  "collision_triangle_count": 96,
+  "vertex_count": 928,
+  "movable_parts": [],
+  "traps": [
+    "open_step_cliff_dropoff",
+    "shadow_hides_edge"
+  ],
+  "friction": 0.72,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

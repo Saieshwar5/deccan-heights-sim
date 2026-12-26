@@ -1,0 +1,28 @@
+{
+  "id": "sleeping_stray_dog",
+  "category": "actors",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.76,
+    0.48,
+    0.25
+  ],
+  "actual_bbox_m": [
+    0.7818,
+    0.48481,
+    0.24746
+  ],
+  "semantic_id": 41,
+  "semantic_name": "sleeping_dog",
+  "triangle_count": 888,
+  "collision_triangle_count": 40,
+  "vertex_count": 644,
+  "movable_parts": [],
+  "traps": [
+    "flat_mound_looks_like_sack",
+    "sleeps_mid_road"
+  ],
+  "friction": 0.65,
+  "mass_kg": 18.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

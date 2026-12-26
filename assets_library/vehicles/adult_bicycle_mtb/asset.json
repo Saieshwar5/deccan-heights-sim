@@ -1,0 +1,29 @@
+{
+  "id": "adult_bicycle_mtb",
+  "category": "vehicles",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    1.76,
+    0.62,
+    1.04
+  ],
+  "actual_bbox_m": [
+    1.76,
+    0.62339,
+    1.03683
+  ],
+  "semantic_id": 29,
+  "semantic_name": "bicycle",
+  "triangle_count": 2024,
+  "collision_triangle_count": 12,
+  "vertex_count": 1634,
+  "movable_parts": [
+    "front_wheel"
+  ],
+  "traps": [
+    "thin_spokes_depth_hole"
+  ],
+  "friction": 0.85,
+  "mass_kg": 14.5,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

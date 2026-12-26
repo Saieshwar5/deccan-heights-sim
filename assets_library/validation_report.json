@@ -1,61 +1,83 @@
 {
-  "schema_version": "2.0.0",
-  "validated_utc": "2026-12-26T16:30:59.206437+00:00",
+  "schema_version": "5.0.0",
+  "validated_utc": "2026-12-26T18:19:25.560251+00:00",
   "overall_passed": true,
+  "assets_passed": 75,
+  "v4_assets_passed": 39,
+  "v5_assets_passed": 36,
+  "materials_passed": 14,
   "summary": {
-    "total_assets": 39,
-    "assets_passed": 39,
+    "total_assets": 75,
+    "assets_passed": 75,
     "assets_failed": 0,
-    "total_pbr_materials": 10,
-    "materials_passed": 10,
+    "v4_total_assets": 39,
+    "v4_assets_passed": 39,
+    "v4_assets_failed": 0,
+    "v5_total_assets": 36,
+    "v5_assets_passed": 36,
+    "v5_assets_failed": 0,
+    "total_pbr_materials": 14,
+    "materials_passed": 14,
     "materials_failed": 0,
-    "total_visual_triangles": 56306,
-    "total_collision_triangles": 1192,
+    "total_visual_triangles": 117596,
+    "total_collision_triangles": 2432,
+    "v4_visual_triangles": 56306,
+    "v5_visual_triangles": 61290,
     "by_category": {
       "architecture": {
-        "count": 7,
-        "passed": 7,
+        "count": 13,
+        "passed": 13,
         "failed": 0,
-        "total_triangles": 7126,
+        "v4_count": 7,
+        "v5_count": 6,
+        "total_triangles": 16448,
         "min_triangles": 544,
-        "max_triangles": 1776,
-        "avg_triangles": 1018.0
+        "max_triangles": 2640,
+        "avg_triangles": 1265.2
       },
       "vehicles": {
-        "count": 6,
-        "passed": 6,
+        "count": 12,
+        "passed": 12,
         "failed": 0,
-        "total_triangles": 16612,
-        "min_triangles": 1716,
+        "v4_count": 6,
+        "v5_count": 6,
+        "total_triangles": 30454,
+        "min_triangles": 590,
         "max_triangles": 4924,
-        "avg_triangles": 2768.7
+        "avg_triangles": 2537.8
       },
       "actors": {
-        "count": 10,
-        "passed": 10,
+        "count": 17,
+        "passed": 17,
         "failed": 0,
-        "total_triangles": 19472,
-        "min_triangles": 1000,
-        "max_triangles": 3200,
-        "avg_triangles": 1947.2
+        "v4_count": 10,
+        "v5_count": 7,
+        "total_triangles": 39074,
+        "min_triangles": 888,
+        "max_triangles": 4232,
+        "avg_triangles": 2298.5
       },
       "props_corridor": {
-        "count": 7,
-        "passed": 7,
+        "count": 15,
+        "passed": 15,
         "failed": 0,
-        "total_triangles": 6038,
-        "min_triangles": 216,
-        "max_triangles": 2088,
-        "avg_triangles": 862.6
+        "v4_count": 7,
+        "v5_count": 8,
+        "total_triangles": 13434,
+        "min_triangles": 204,
+        "max_triangles": 2112,
+        "avg_triangles": 895.6
       },
       "props_society": {
-        "count": 9,
-        "passed": 9,
+        "count": 18,
+        "passed": 18,
         "failed": 0,
-        "total_triangles": 7058,
+        "v4_count": 9,
+        "v5_count": 9,
+        "total_triangles": 18186,
         "min_triangles": 52,
-        "max_triangles": 2568,
-        "avg_triangles": 784.2
+        "max_triangles": 2728,
+        "avg_triangles": 1010.3
       }
     }
   },
@@ -63,6 +85,7 @@
     {
       "id": "corridor_segment_f12",
       "category": "architecture",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 560,
       "collision_triangle_count": 48,
@@ -86,6 +109,7 @@
     {
       "id": "flat_door_with_grill",
       "category": "architecture",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 544,
       "collision_triangle_count": 12,
@@ -111,6 +135,7 @@
     {
       "id": "service_lift_module",
       "category": "architecture",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1044,
       "collision_triangle_count": 60,
@@ -140,6 +165,7 @@
     {
       "id": "basement_bay_8x8",
       "category": "architecture",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1444,
       "collision_triangle_count": 60,
@@ -163,6 +189,7 @@
     {
       "id": "ramp_tunnel_1_to_10",
       "category": "architecture",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1776,
       "collision_triangle_count": 56,
@@ -186,6 +213,7 @@
     {
       "id": "lobby_glass_entrance",
       "category": "architecture",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 800,
       "collision_triangle_count": 72,
@@ -212,6 +240,7 @@
     {
       "id": "gate_security_hub",
       "category": "architecture",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 958,
       "collision_triangle_count": 92,
@@ -237,6 +266,7 @@
     {
       "id": "indian_suv_creta",
       "category": "vehicles",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 3148,
       "collision_triangle_count": 24,
@@ -266,6 +296,7 @@
     {
       "id": "indian_hatchback_swift",
       "category": "vehicles",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 2632,
       "collision_triangle_count": 24,
@@ -291,6 +322,7 @@
     {
       "id": "indian_scooter_activa",
       "category": "vehicles",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1716,
       "collision_triangle_count": 12,
@@ -314,6 +346,7 @@
     {
       "id": "delivery_scooter_swiggy",
       "category": "vehicles",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1836,
       "collision_triangle_count": 12,
@@ -337,6 +370,7 @@
     {
       "id": "indian_auto_rickshaw",
       "category": "vehicles",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 2356,
       "collision_triangle_count": 12,
@@ -360,6 +394,7 @@
     {
       "id": "indian_water_tanker",
       "category": "vehicles",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 4924,
       "collision_triangle_count": 24,
@@ -383,6 +418,7 @@
     {
       "id": "human_toddler_2yr",
       "category": "actors",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1888,
       "collision_triangle_count": 40,
@@ -409,6 +445,7 @@
     {
       "id": "human_child_7yr",
       "category": "actors",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1900,
       "collision_triangle_count": 40,
@@ -437,6 +474,7 @@
     {
       "id": "human_adult_saree",
       "category": "actors",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 2332,
       "collision_triangle_count": 40,
@@ -465,6 +503,7 @@
     {
       "id": "human_adult_casual",
       "category": "actors",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1912,
       "collision_triangle_count": 40,
@@ -493,6 +532,7 @@
     {
       "id": "human_elderly_walker",
       "category": "actors",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 2272,
       "collision_triangle_count": 40,
@@ -519,6 +559,7 @@
     {
       "id": "human_delivery_rider",
       "category": "actors",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 2048,
       "collision_triangle_count": 40,
@@ -545,6 +586,7 @@
     {
       "id": "human_security_guard",
       "category": "actors",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1920,
       "collision_triangle_count": 40,
@@ -570,6 +612,7 @@
     {
       "id": "stray_dog_indian",
       "category": "actors",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1000,
       "collision_triangle_count": 12,
@@ -598,6 +641,7 @@
     {
       "id": "society_cat",
       "category": "actors",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1000,
       "collision_triangle_count": 12,
@@ -623,6 +667,7 @@
     {
       "id": "pet_dog_leash_pair",
       "category": "actors",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 3200,
       "collision_triangle_count": 64,
@@ -646,6 +691,7 @@
     {
       "id": "wooden_shoe_rack",
       "category": "props_corridor",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1188,
       "collision_triangle_count": 12,
@@ -669,6 +715,7 @@
     {
       "id": "loose_chappals_cluster",
       "category": "props_corridor",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 504,
       "collision_triangle_count": 12,
@@ -692,6 +739,7 @@
     {
       "id": "potted_plant_tulsi",
       "category": "props_corridor",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1252,
       "collision_triangle_count": 80,
@@ -715,6 +763,7 @@
     {
       "id": "rangoli_kolam_decal",
       "category": "props_corridor",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 302,
       "collision_triangle_count": 12,
@@ -738,6 +787,7 @@
     {
       "id": "delivery_boxes_milkbag",
       "category": "props_corridor",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 216,
       "collision_triangle_count": 12,
@@ -761,6 +811,7 @@
     {
       "id": "kids_tricycle_stroller",
       "category": "props_corridor",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 2088,
       "collision_triangle_count": 12,
@@ -784,6 +835,7 @@
     {
       "id": "fire_hose_cabinet",
       "category": "props_corridor",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 488,
       "collision_triangle_count": 12,
@@ -807,6 +859,7 @@
     {
       "id": "society_barricade_steel",
       "category": "props_society",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 576,
       "collision_triangle_count": 12,
@@ -830,6 +883,7 @@
     {
       "id": "traffic_cone_set",
       "category": "props_society",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 344,
       "collision_triangle_count": 40,
@@ -853,6 +907,7 @@
     {
       "id": "wet_floor_aframe",
       "category": "props_society",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 52,
       "collision_triangle_count": 12,
@@ -876,6 +931,7 @@
     {
       "id": "speed_breaker_rubber",
       "category": "props_society",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 520,
       "collision_triangle_count": 28,
@@ -899,6 +955,7 @@
     {
       "id": "water_tanker_hose",
       "category": "props_society",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 960,
       "collision_triangle_count": 12,
@@ -922,6 +979,7 @@
     {
       "id": "ev_wallbox_and_cable",
       "category": "props_society",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 320,
       "collision_triangle_count": 24,
@@ -945,6 +1003,7 @@
     {
       "id": "housekeeping_mop_cart",
       "category": "props_society",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 2568,
       "collision_triangle_count": 12,
@@ -968,6 +1027,7 @@
     {
       "id": "wheeled_waste_bin",
       "category": "props_society",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 1236,
       "collision_triangle_count": 12,
@@ -991,6 +1051,7 @@
     {
       "id": "smart_locker_bank",
       "category": "props_society",
+      "catalog_version": "v4",
       "passed": true,
       "triangle_count": 482,
       "collision_triangle_count": 12,
@@ -1010,12 +1071,895 @@
       "movable_parts_checked": [],
       "errors": [],
       "warnings": []
+    },
+    {
+      "id": "staircase_cliff_module",
+      "category": "architecture",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 744,
+      "collision_triangle_count": 96,
+      "vertex_count": 928,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        2.8,
+        2.4,
+        1.25
+      ],
+      "actual_dims_m": [
+        2.8,
+        2.4,
+        1.262
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "kids_park_play_set",
+      "category": "architecture",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 1488,
+      "collision_triangle_count": 36,
+      "vertex_count": 2034,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        4.2,
+        3.6,
+        2.6
+      ],
+      "actual_dims_m": [
+        4.2,
+        3.6,
+        2.602
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [
+        "swing_seat"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "clubhouse_pool_deck",
+      "category": "architecture",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 716,
+      "collision_triangle_count": 60,
+      "vertex_count": 816,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        8.0,
+        6.0,
+        0.45
+      ],
+      "actual_dims_m": [
+        8.0,
+        6.0,
+        0.45793
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "supermarket_forecourt",
+      "category": "architecture",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2558,
+      "collision_triangle_count": 36,
+      "vertex_count": 3124,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        7.5,
+        3.8,
+        3.4
+      ],
+      "actual_dims_m": [
+        7.5,
+        3.8,
+        3.4
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "b2_blind_spiral_ramp",
+      "category": "architecture",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 1176,
+      "collision_triangle_count": 52,
+      "vertex_count": 1762,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        14.0,
+        7.2,
+        3.6
+      ],
+      "actual_dims_m": [
+        14.0078,
+        7.2,
+        3.62267
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "carwash_bay_module",
+      "category": "architecture",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2640,
+      "collision_triangle_count": 72,
+      "vertex_count": 2864,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        6.0,
+        4.2,
+        2.8
+      ],
+      "actual_dims_m": [
+        6.0,
+        4.3,
+        2.8
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "indian_motorcycle_pulsar",
+      "category": "vehicles",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2500,
+      "collision_triangle_count": 12,
+      "vertex_count": 2378,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        2.06,
+        0.78,
+        1.12
+      ],
+      "actual_dims_m": [
+        2.06888,
+        0.78,
+        1.12
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [
+        "front_fork"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "adult_bicycle_mtb",
+      "category": "vehicles",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2024,
+      "collision_triangle_count": 12,
+      "vertex_count": 1634,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        1.76,
+        0.62,
+        1.04
+      ],
+      "actual_dims_m": [
+        1.76,
+        0.62338,
+        1.03683
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [
+        "front_wheel"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "kids_bicycle_basket",
+      "category": "vehicles",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2780,
+      "collision_triangle_count": 12,
+      "vertex_count": 2378,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        1.16,
+        0.5,
+        0.74
+      ],
+      "actual_dims_m": [
+        1.16,
+        0.5,
+        0.736
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "skateboard_waveboard",
+      "category": "vehicles",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 590,
+      "collision_triangle_count": 12,
+      "vertex_count": 751,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        0.8,
+        0.23,
+        0.11
+      ],
+      "actual_dims_m": [
+        0.8,
+        0.23,
+        0.1093
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "society_golf_cart",
+      "category": "vehicles",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2980,
+      "collision_triangle_count": 12,
+      "vertex_count": 3116,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        2.88,
+        1.26,
+        1.84
+      ],
+      "actual_dims_m": [
+        2.88,
+        1.26,
+        1.84
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [
+        "wheel_fl",
+        "wheel_fr"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "tata_ace_mini_truck",
+      "category": "vehicles",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2968,
+      "collision_triangle_count": 24,
+      "vertex_count": 3320,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        3.8,
+        1.54,
+        1.92
+      ],
+      "actual_dims_m": [
+        3.825,
+        1.54,
+        1.925
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [
+        "rear_tailgate"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "sleeping_stray_dog",
+      "category": "actors",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 888,
+      "collision_triangle_count": 40,
+      "vertex_count": 644,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        0.76,
+        0.48,
+        0.25
+      ],
+      "actual_dims_m": [
+        0.7818,
+        0.48482,
+        0.24746
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "tiny_pet_dog_leash",
+      "category": "actors",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 3288,
+      "collision_triangle_count": 64,
+      "vertex_count": 2194,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        2.1,
+        0.46,
+        1.65
+      ],
+      "actual_dims_m": [
+        2.06778,
+        0.46746,
+        1.66518
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "cat_on_car_bonnet",
+      "category": "actors",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 1432,
+      "collision_triangle_count": 12,
+      "vertex_count": 962,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        0.46,
+        0.22,
+        0.3
+      ],
+      "actual_dims_m": [
+        0.4813,
+        0.22,
+        0.307
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [
+        "tail"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "pigeon_flock_ground",
+      "category": "actors",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 3732,
+      "collision_triangle_count": 12,
+      "vertex_count": 3036,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        1.4,
+        1.2,
+        0.24
+      ],
+      "actual_dims_m": [
+        1.42416,
+        1.17836,
+        0.24258
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "kid_chasing_football",
+      "category": "actors",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2068,
+      "collision_triangle_count": 136,
+      "vertex_count": 1478,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        1.55,
+        0.46,
+        1.18
+      ],
+      "actual_dims_m": [
+        1.55,
+        0.46,
+        1.1939
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [
+        "leg_l",
+        "leg_r"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "resident_wheelchair",
+      "category": "actors",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 4232,
+      "collision_triangle_count": 12,
+      "vertex_count": 3218,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        1.08,
+        0.68,
+        1.32
+      ],
+      "actual_dims_m": [
+        1.08,
+        0.67532,
+        1.332
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "parent_baby_pram",
+      "category": "actors",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 3962,
+      "collision_triangle_count": 52,
+      "vertex_count": 3428,
+      "triangle_budget": 15000,
+      "expected_dims_m": [
+        1.35,
+        0.58,
+        1.66
+      ],
+      "actual_dims_m": [
+        1.295,
+        0.58,
+        1.674
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "detailed_shoes_chappals_mix",
+      "category": "props_corridor",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 1128,
+      "collision_triangle_count": 12,
+      "vertex_count": 1220,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.78,
+        0.52,
+        0.13
+      ],
+      "actual_dims_m": [
+        0.77844,
+        0.52216,
+        0.124
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "bisleri_water_can_stack",
+      "category": "props_corridor",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2112,
+      "collision_triangle_count": 52,
+      "vertex_count": 1476,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.62,
+        0.34,
+        0.98
+      ],
+      "actual_dims_m": [
+        0.63524,
+        0.34,
+        0.98
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "flat_door_dustbins_pair",
+      "category": "props_corridor",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 204,
+      "collision_triangle_count": 12,
+      "vertex_count": 428,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.62,
+        0.32,
+        0.42
+      ],
+      "actual_dims_m": [
+        0.616,
+        0.3175,
+        0.42
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [
+        "bin_lid"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "overflowing_trash_bags",
+      "category": "props_corridor",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 984,
+      "collision_triangle_count": 12,
+      "vertex_count": 600,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.68,
+        0.54,
+        0.52
+      ],
+      "actual_dims_m": [
+        0.6741,
+        0.54,
+        0.52972
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "cloth_drying_stand_rack",
+      "category": "props_corridor",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 844,
+      "collision_triangle_count": 12,
+      "vertex_count": 966,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        1.32,
+        0.58,
+        1.06
+      ],
+      "actual_dims_m": [
+        1.32892,
+        0.566,
+        1.04743
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "wet_open_umbrella",
+      "category": "props_corridor",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 624,
+      "collision_triangle_count": 12,
+      "vertex_count": 670,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.96,
+        0.96,
+        0.62
+      ],
+      "actual_dims_m": [
+        0.96,
+        0.9679,
+        0.62
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "renovation_ladder_paint",
+      "category": "props_corridor",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 756,
+      "collision_triangle_count": 24,
+      "vertex_count": 950,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        1.15,
+        0.68,
+        1.85
+      ],
+      "actual_dims_m": [
+        1.1075,
+        0.66526,
+        1.851
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "corridor_cement_tiles_stack",
+      "category": "props_corridor",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 744,
+      "collision_triangle_count": 12,
+      "vertex_count": 714,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.95,
+        0.72,
+        0.64
+      ],
+      "actual_dims_m": [
+        0.9362,
+        0.72,
+        0.63959
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "mud_pot_tree_gamla",
+      "category": "props_society",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 1738,
+      "collision_triangle_count": 80,
+      "vertex_count": 1717,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.68,
+        0.68,
+        1.65
+      ],
+      "actual_dims_m": [
+        0.66,
+        0.68,
+        1.65497
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "concrete_planter_box_soil",
+      "category": "props_society",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2496,
+      "collision_triangle_count": 24,
+      "vertex_count": 1756,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        1.6,
+        0.55,
+        1.1
+      ],
+      "actual_dims_m": [
+        1.6319,
+        0.55,
+        1.08559
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "football_on_floor",
+      "category": "props_society",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 180,
+      "collision_triangle_count": 120,
+      "vertex_count": 212,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.23,
+        0.23,
+        0.23
+      ],
+      "actual_dims_m": [
+        0.2219,
+        0.2219,
+        0.22189
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "cricket_bat_stumps_ball",
+      "category": "props_society",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 900,
+      "collision_triangle_count": 12,
+      "vertex_count": 684,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.75,
+        0.52,
+        0.74
+      ],
+      "actual_dims_m": [
+        0.75,
+        0.52,
+        0.736
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "kids_rideon_toy_car",
+      "category": "props_society",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 2728,
+      "collision_triangle_count": 12,
+      "vertex_count": 2414,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.84,
+        0.48,
+        0.46
+      ],
+      "actual_dims_m": [
+        0.84,
+        0.45848,
+        0.46
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "lpg_cylinder_and_crates",
+      "category": "props_society",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 1668,
+      "collision_triangle_count": 12,
+      "vertex_count": 1680,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.88,
+        0.52,
+        0.64
+      ],
+      "actual_dims_m": [
+        0.87394,
+        0.512,
+        0.64
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "lobby_sofa_and_reception",
+      "category": "props_society",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 476,
+      "collision_triangle_count": 24,
+      "vertex_count": 832,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        2.2,
+        0.9,
+        0.95
+      ],
+      "actual_dims_m": [
+        2.2,
+        0.91,
+        0.95
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "unpainted_concrete_speedbump",
+      "category": "props_society",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 288,
+      "collision_triangle_count": 32,
+      "vertex_count": 492,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        0.45,
+        5.8,
+        0.08
+      ],
+      "actual_dims_m": [
+        0.45,
+        5.8,
+        0.08
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "id": "garden_hose_and_leaves",
+      "category": "props_society",
+      "catalog_version": "v5",
+      "passed": true,
+      "triangle_count": 654,
+      "collision_triangle_count": 12,
+      "vertex_count": 559,
+      "triangle_budget": 4000,
+      "expected_dims_m": [
+        3.2,
+        1.4,
+        0.06
+      ],
+      "actual_dims_m": [
+        3.14938,
+        1.4,
+        0.06191
+      ],
+      "z_min_m": 0.0,
+      "movable_parts_checked": [],
+      "errors": [],
+      "warnings": []
     }
   ],
   "materials": [
     {
       "id": "vdf_basement_concrete",
-      "label": "VDF Vacuum Dewatered Concrete (Cellar B1)",
+      "label": "VDF Vacuum Dewatered Concrete (Cellar B1/B2)",
+      "roughness_tier": "medium",
       "passed": true,
       "sizes": {
         "albedo.png": [
@@ -1035,7 +1979,8 @@
     },
     {
       "id": "grooved_ramp_concrete",
-      "label": "Chevron-Grooved Anti-Skid Concrete Ramp (1:10)",
+      "label": "Chevron-Grooved Anti-Skid Concrete Ramp (1:10 / 1:8)",
+      "roughness_tier": "rough",
       "passed": true,
       "sizes": {
         "albedo.png": [
@@ -1056,6 +2001,7 @@
     {
       "id": "interlocking_pavers",
       "label": "Interlocking Concrete Paver Blocks (Driveway)",
+      "roughness_tier": "rough",
       "passed": true,
       "sizes": {
         "albedo.png": [
@@ -1076,6 +2022,7 @@
     {
       "id": "flamed_podium_granite",
       "label": "Flamed Rough Granite Walkway (Central Podium)",
+      "roughness_tier": "rough",
       "passed": true,
       "sizes": {
         "albedo.png": [
@@ -1095,7 +2042,8 @@
     },
     {
       "id": "epdm_kids_rubber",
-      "label": "EPDM Soft Poured Rubber (Kids Play Zone)",
+      "label": "EPDM Soft Poured Rubber (Kids Play Park)",
+      "roughness_tier": "medium",
       "passed": true,
       "sizes": {
         "albedo.png": [
@@ -1116,6 +2064,7 @@
     {
       "id": "polished_lobby_marble",
       "label": "Mirror-Polished Italian Marble / Granite (Tower Lobby)",
+      "roughness_tier": "ultra_smooth",
       "passed": true,
       "sizes": {
         "albedo.png": [
@@ -1136,6 +2085,7 @@
     {
       "id": "kota_service_stone",
       "label": "Kota Stone (Service Lobby & Fire Staircase)",
+      "roughness_tier": "medium",
       "passed": true,
       "sizes": {
         "albedo.png": [
@@ -1156,6 +2106,7 @@
     {
       "id": "vitrified_corridor_tile",
       "label": "Glazed 600x600 Double-Charge Vitrified Tile (Floor 12)",
+      "roughness_tier": "ultra_smooth",
       "passed": true,
       "sizes": {
         "albedo.png": [
@@ -1176,6 +2127,7 @@
     {
       "id": "lift_chequered_steel",
       "label": "Chequered Stainless Steel / Plywood Lift Floor",
+      "roughness_tier": "medium",
       "passed": true,
       "sizes": {
         "albedo.png": [
@@ -1196,6 +2148,91 @@
     {
       "id": "monsoon_puddle_water",
       "label": "Reflective Monsoon Water Puddle (IOR 1.33)",
+      "roughness_tier": "ultra_smooth",
+      "passed": true,
+      "sizes": {
+        "albedo.png": [
+          1024,
+          1024
+        ],
+        "roughness.png": [
+          1024,
+          1024
+        ],
+        "normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "soapy_carwash_epoxy",
+      "label": "Soapy Car-Wash Epoxy / Wet Foam Patch (B1/B2)",
+      "roughness_tier": "ultra_smooth",
+      "passed": true,
+      "sizes": {
+        "albedo.png": [
+          1024,
+          1024
+        ],
+        "roughness.png": [
+          1024,
+          1024
+        ],
+        "normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "broken_paver_rough",
+      "label": "Sunken & Broken Rough Interlocking Pavers (15mm relief)",
+      "roughness_tier": "very_rough",
+      "passed": true,
+      "sizes": {
+        "albedo.png": [
+          1024,
+          1024
+        ],
+        "roughness.png": [
+          1024,
+          1024
+        ],
+        "normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "gravel_mud_soil",
+      "label": "Loose Hyderabad Red Dust, Gravel & Spilled Pot Soil",
+      "roughness_tier": "very_rough",
+      "passed": true,
+      "sizes": {
+        "albedo.png": [
+          1024,
+          1024
+        ],
+        "roughness.png": [
+          1024,
+          1024
+        ],
+        "normal.png": [
+          1024,
+          1024
+        ]
+      },
+      "errors": []
+    },
+    {
+      "id": "unpainted_concrete_bump",
+      "label": "Unpainted Faded Concrete Speed Breaker & Apron",
+      "roughness_tier": "rough",
       "passed": true,
       "sizes": {
         "albedo.png": [

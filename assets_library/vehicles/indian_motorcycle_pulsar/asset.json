@@ -1,0 +1,30 @@
+{
+  "id": "indian_motorcycle_pulsar",
+  "category": "vehicles",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    2.06,
+    0.78,
+    1.12
+  ],
+  "actual_bbox_m": [
+    2.06889,
+    0.78,
+    1.12
+  ],
+  "semantic_id": 28,
+  "semantic_name": "motorcycle",
+  "triangle_count": 2500,
+  "collision_triangle_count": 12,
+  "vertex_count": 2378,
+  "movable_parts": [
+    "front_fork"
+  ],
+  "traps": [
+    "leaning_kickstand_15deg",
+    "spoked_wheels"
+  ],
+  "friction": 0.85,
+  "mass_kg": 148.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

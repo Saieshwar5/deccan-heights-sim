@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="arena_rough_paver_sand_course">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" solver="Newton" iterations="50" cone="elliptic" impratio="5"/>
+  <visual>
+    <headlight ambient="0.35 0.37 0.40" diffuse="0.65 0.65 0.65" specular="0.25 0.25 0.25"/>
+    <rgba haze="0.18 0.24 0.32 1"/>
+    <global offwidth="1280" offheight="720"/>
+  </visual>
+  <default>
+    <joint limited="false" damping="0.05"/>
+    <geom condim="4" solref="0.012 1.0" solimp="0.9 0.95 0.001" friction="0.80 0.01 0.002"/>
+  </default>
+  <asset>
+    <texture name="tex_skybox" type="skybox" builtin="gradient" rgb1="0.72 0.83 0.95" rgb2="0.20 0.26 0.34" width="512" height="512"/>
+    <texture name="tex_grid_floor" type="2d" builtin="checker" rgb1="0.45 0.48 0.52" rgb2="0.40 0.43 0.47" width="256" height="256" mark="edge" markrgb="0.32 0.35 0.38"/>
+    <texture name="tex_pavers" type="2d" builtin="checker" rgb1="0.56 0.52 0.48" rgb2="0.49 0.46 0.42" width="256" height="256" mark="edge" markrgb="0.36 0.34 0.31"/>
+    <texture name="tex_granite" type="2d" builtin="checker" rgb1="0.86 0.83 0.79" rgb2="0.81 0.78 0.74" width="256" height="256" mark="edge" markrgb="0.68 0.65 0.60"/>
+    <material name="mat_shell_pearl" rgba="0.94 0.96 0.98 1" specular="0.45" shininess="0.55"/>
+    <material name="mat_chassis_dark" rgba="0.14 0.17 0.22 1" specular="0.25" shininess="0.35"/>
+    <material name="mat_accent_teal" rgba="0.05 0.58 0.53 1" specular="0.40" shininess="0.50"/>
+    <material name="mat_tire_tpr" rgba="0.48 0.52 0.56 1" specular="0.10" shininess="0.15"/>
+    <material name="mat_wheel_hub" rgba="0.22 0.26 0.31 1" specular="0.55" shininess="0.60"/>
+    <material name="mat_spoke_orange" rgba="0.95 0.50 0.12 1" specular="0.30" shininess="0.30"/>
+    <material name="mat_camera_lens" rgba="0.06 0.09 0.14 1" specular="0.80" shininess="0.85"/>
+    <material name="mat_led_strip" rgba="0.85 0.96 1.0 1" emission="0.55"/>
+    <material name="mat_bay_heavy" rgba="0.25 0.36 0.52 0.85"/>
+    <material name="mat_bay_hotfood" rgba="0.85 0.42 0.16 0.85"/>
+    <material name="mat_vdf_concrete" texture="tex_grid_floor" texrepeat="16 10" texuniform="true" rgba="0.4235 0.451 0.4863 1" specular="0.15" shininess="0.20"/>
+    <material name="mat_grooved_ramp" rgba="0.3412 0.3725 0.4118 1" specular="0.08" shininess="0.10"/>
+    <material name="mat_wet_zone" rgba="0.24 0.34 0.44 1" specular="0.85" shininess="0.90" reflectance="0.35"/>
+    <material name="mat_podium_granite" rgba="0.6588 0.6353 0.6196 1" specular="0.18" shininess="0.22"/>
+    <material name="mat_pavers" texture="tex_pavers" texrepeat="28 8" texuniform="true" specular="0.10" shininess="0.12"/>
+    <material name="mat_wet_granite" texture="tex_granite" texrepeat="12 10" texuniform="true" specular="0.90" shininess="0.95" reflectance="0.42"/>
+    <material name="mat_coir_mat" rgba="0.55 0.37 0.20 1" specular="0.04" shininess="0.05"/>
+    <material name="mat_iron_grate" rgba="0.22 0.24 0.27 1" specular="0.45" shininess="0.45"/>
+    <material name="mat_speed_black" rgba="0.11 0.12 0.14 1" specular="0.12" shininess="0.15"/>
+    <material name="mat_speed_yellow" rgba="0.94 0.74 0.08 1" specular="0.18" shininess="0.22"/>
+    <material name="mat_water_hose" rgba="0.08 0.45 0.68 1" specular="0.28" shininess="0.35"/>
+    <material name="mat_steel_sill" rgba="0.74 0.77 0.80 1" specular="0.75" shininess="0.80"/>
+    <material name="mat_lift_floor" rgba="0.6039 0.6392 0.6784 1" specular="0.55" shininess="0.60"/>
+    <material name="mat_lift_wall" rgba="0.78 0.80 0.83 1" specular="0.55" shininess="0.65"/>
+    <material name="mat_curb_yellow" rgba="0.88 0.70 0.14 1" specular="0.15" shininess="0.18"/>
+    <material name="mat_wall_concrete" rgba="0.66 0.68 0.70 1" specular="0.10" shininess="0.12"/>
+    <texture name="tex_red_soil" type="2d" builtin="checker" rgb1="0.56 0.36 0.24" rgb2="0.49 0.31 0.20" width="256" height="256" mark="random" markrgb="0.42 0.26 0.16" random="0.08"/>
+    <texture name="tex_soapy_epoxy" type="2d" builtin="checker" rgb1="0.35 0.48 0.56" rgb2="0.31 0.44 0.52" width="256" height="256" mark="edge" markrgb="0.55 0.68 0.76"/>
+    <material name="mat_cliff_sensor_pod" rgba="0.08 0.10 0.14 1" specular="0.55" shininess="0.60"/>
+    <material name="mat_broken_paver_high" rgba="0.4863 0.4471 0.4039 1" specular="0.07" shininess="0.09"/>
+    <material name="mat_broken_paver_mid" rgba="0.44 0.40 0.36 1" specular="0.06" shininess="0.08"/>
+    <material name="mat_broken_paver_sunken" rgba="0.37 0.34 0.31 1" specular="0.05" shininess="0.07"/>
+    <material name="mat_red_gravel_soil" texture="tex_red_soil" texrepeat="14 8" texuniform="true" rgba="0.5451 0.3529 0.2353 1" specular="0.04" shininess="0.05"/>
+    <material name="mat_gravel_stone_ridge" rgba="0.42 0.31 0.24 1" specular="0.05" shininess="0.06"/>
+    <material name="mat_unpainted_concrete" rgba="0.498 0.5176 0.5412 1" specular="0.08" shininess="0.10"/>
+    <material name="mat_soapy_epoxy" texture="tex_soapy_epoxy" texrepeat="12 6" texuniform="true" rgba="0.3569 0.4627 0.5294 1" specular="0.95" shininess="0.98" reflectance="0.48"/>
+    <material name="mat_soap_foam" rgba="0.92 0.96 0.99 0.78" specular="0.40" shininess="0.35"/>
+    <material name="mat_skateboard_deck" rgba="0.52 0.80 0.09 1" specular="0.25" shininess="0.30"/>
+    <material name="mat_skateboard_wheel" rgba="0.95 0.35 0.10 1" specular="0.20" shininess="0.25"/>
+    <material name="mat_chappal_sole" rgba="0.15 0.52 0.82 1" specular="0.10" shininess="0.12"/>
+    <material name="mat_chappal_strap" rgba="0.92 0.94 0.96 1" specular="0.10" shininess="0.12"/>
+    <material name="mat_stair_concrete" rgba="0.62 0.64 0.67 1" specular="0.12" shininess="0.15"/>
+    <material name="mat_stair_nosing" rgba="0.95 0.72 0.10 1" specular="0.20" shininess="0.25"/>
+    <material name="mat_terrace_planter" rgba="0.50 0.44 0.38 1" specular="0.08" shininess="0.10"/>
+    <material name="mat_cliff_warning" rgba="0.92 0.14 0.28 1" specular="0.20" shininess="0.25"/>
+  </asset>
+  <worldbody>
+    <light pos="6 -6 10" dir="0 0.3 -1" diffuse="0.90 0.88 0.84"/>
+    <light pos="18 4 9" dir="-0.1 -0.2 -1" diffuse="0.85 0.88 0.92"/>
+    <geom name="rough_course_subfloor" type="plane" pos="12 0 -0.5" size="40 16 0.1" contype="1" conaffinity="1" priority="1" friction="0.75 0.01 0.002" material="mat_vdf_concrete"/>
+    <geom name="zone_a_spawn_approach" type="box" pos="-0.725 0 -0.05" size="1.275 2.2 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_pavers"/>
+    <geom name="zone_a_paver_subbase" type="box" pos="3.275 0 -0.072" size="2.725 2.2 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_vdf_concrete"/>
+    <geom name="zone_a_verge_south" type="box" pos="3.275 -1.85 -0.05" size="2.725 0.35 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_pavers"/>
+    <geom name="zone_a_verge_north" type="box" pos="3.275 1.85 -0.05" size="2.725 0.35 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_pavers"/>
+    <geom name="zone_a_paver_r00_c00" type="box" pos="0.74464 -1.29 -0.01935" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99996 0.00912 0 0"/>
+    <geom name="zone_a_paver_r00_c01" type="box" pos="0.74464 -0.87 -0.01883" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99994 -0.00781 0.00762 0.00006"/>
+    <geom name="zone_a_paver_r00_c02" type="box" pos="0.74464 -0.45 -0.0327" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99999 0.00427 -0.00196 0.00001"/>
+    <geom name="zone_a_paver_r00_c03" type="box" pos="0.74464 -0.03 -0.01946" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99997 0.00049 -0.00711 0"/>
+    <geom name="zone_a_paver_r00_c04" type="box" pos="0.74464 0.39 -0.02022" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_mid" quat="0.99998 -0.00512 0.00379 0.00002"/>
+    <geom name="zone_a_paver_r00_c05" type="box" pos="0.74464 0.81 -0.02947" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_mid" quat="0.99995 0.00828 0.00613 -0.00005"/>
+    <geom name="zone_a_paver_r00_c06" type="box" pos="0.74464 1.26 -0.01889" size="0.19064 0.236 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99994 -0.00907 -0.00537 -0.00005"/>
+    <geom name="zone_a_paver_r01_c00" type="box" pos="1.13393 -1.38 -0.01515" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99992 0.00282 0.01205 -0.00003"/>
+    <geom name="zone_a_paver_r01_c01" type="box" pos="1.13393 -1.05 -0.0365" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99995 0.00601 -0.00854 0.00005"/>
+    <geom name="zone_a_paver_r01_c02" type="box" pos="1.13393 -0.63 -0.01368" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99987 -0.01311 -0.00985 -0.00013"/>
+    <geom name="zone_a_paver_r01_c03" type="box" pos="1.13393 -0.21 -0.01424" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.9998 0.01647 0.01108 -0.00018"/>
+    <geom name="zone_a_paver_r01_c04" type="box" pos="1.13393 0.21 -0.03871" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99986 -0.01511 0.00699 0.00011"/>
+    <geom name="zone_a_paver_r01_c05" type="box" pos="1.13393 0.63 -0.01478" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99987 0.00942 -0.01288 0.00012"/>
+    <geom name="zone_a_paver_r01_c06" type="box" pos="1.13393 1.05 -0.03371" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99999 -0.00104 -0.00368 0"/>
+    <geom name="zone_a_paver_r01_c07" type="box" pos="1.13393 1.38 -0.01589" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99988 -0.00764 0.01383 0.00011"/>
+    <geom name="zone_a_paver_r02_c00" type="box" pos="1.52321 -1.29 -0.01618" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.9998 -0.01562 -0.01217 -0.00019"/>
+    <geom name="zone_a_paver_r02_c01" type="box" pos="1.52321 -0.87 -0.03507" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99985 0.01625 -0.00522 0.00008"/>
+    <geom name="zone_a_paver_r02_c02" type="box" pos="1.52321 -0.45 -0.01551" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99983 -0.01223 0.01351 0.00017"/>
+    <geom name="zone_a_paver_r02_c03" type="box" pos="1.52321 -0.03 -0.03744" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99999 0.0047 0.00174 -0.00001"/>
+    <geom name="zone_a_paver_r02_c04" type="box" pos="1.52321 0.39 -0.01282" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99989 0.00417 -0.01396 0.00006"/>
+    <geom name="zone_a_paver_r02_c05" type="box" pos="1.52321 0.81 -0.01486" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99993 -0.01184 0.00186 0.00002"/>
+    <geom name="zone_a_paver_r02_c06" type="box" pos="1.52321 1.26 -0.03787" size="0.19064 0.236 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99978 0.01613 0.01348 -0.00022"/>
+    <geom name="zone_a_paver_r03_c00" type="box" pos="1.9125 -1.38 -0.03859" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99997 -0.00813 0.00023 0"/>
+    <geom name="zone_a_paver_r03_c01" type="box" pos="1.9125 -1.05 -0.01216" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.9999 -0.00048 0.01381 0.00001"/>
+    <geom name="zone_a_paver_r03_c02" type="box" pos="1.9125 -0.63 -0.03304" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99995 0.00896 -0.00379 0.00003"/>
+    <geom name="zone_a_paver_r03_c03" type="box" pos="1.9125 -0.21 -0.01646" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99981 -0.01487 -0.01283 -0.00019"/>
+    <geom name="zone_a_paver_r03_c04" type="box" pos="1.9125 0.21 -0.03397" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99984 0.01652 0.0071 -0.00012"/>
+    <geom name="zone_a_paver_r03_c05" type="box" pos="1.9125 0.63 -0.03808" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99985 -0.01345 0.011 0.00015"/>
+    <geom name="zone_a_paver_r03_c06" type="box" pos="1.9125 1.05 -0.01219" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99993 0.00652 -0.00994 0.00006"/>
+    <geom name="zone_a_paver_r03_c07" type="box" pos="1.9125 1.38 -0.0156" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99996 0.00227 -0.00844 0.00002"/>
+    <geom name="zone_a_paver_r04_c00" type="box" pos="2.30179 -1.29 -0.0129" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99985 0.01286 0.01193 -0.00015"/>
+    <geom name="zone_a_paver_r04_c01" type="box" pos="2.30179 -0.87 -0.03383" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99983 -0.01641 -0.00873 -0.00014"/>
+    <geom name="zone_a_paver_r04_c02" type="box" pos="2.30179 -0.45 -0.03817" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99984 0.01527 -0.00968 0.00015"/>
+    <geom name="zone_a_paver_r04_c03" type="box" pos="2.30179 -0.03 -0.01249" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99989 -0.00976 0.01122 0.00011"/>
+    <geom name="zone_a_paver_r04_c04" type="box" pos="2.30179 0.39 -0.01616" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99998 0.00145 0.00679 -0.00001"/>
+    <geom name="zone_a_paver_r04_c05" type="box" pos="2.30179 0.81 -0.03403" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99989 0.00727 -0.01297 0.00009"/>
+    <geom name="zone_a_paver_r04_c06" type="box" pos="2.30179 1.26 -0.01669" size="0.19064 0.236 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.9999 -0.01391 -0.00345 -0.00005"/>
+    <geom name="zone_a_paver_r05_c00" type="box" pos="2.69107 -1.38 -0.01541" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99985 0.0125 -0.01228 0.00015"/>
+    <geom name="zone_a_paver_r05_c01" type="box" pos="2.69107 -1.05 -0.03557" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99997 -0.0051 -0.005 -0.00003"/>
+    <geom name="zone_a_paver_r05_c02" type="box" pos="2.69107 -0.63 -0.01182" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.9999 -0.00377 0.01357 0.00005"/>
+    <geom name="zone_a_paver_r05_c03" type="box" pos="2.69107 -0.21 -0.0345" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99993 0.01155 0.0015 -0.00002"/>
+    <geom name="zone_a_paver_r05_c04" type="box" pos="2.69107 0.21 -0.03745" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99977 -0.01603 -0.01396 -0.00022"/>
+    <geom name="zone_a_paver_r05_c05" type="box" pos="2.69107 0.63 -0.01313" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99987 0.01592 0.00209 -0.00003"/>
+    <geom name="zone_a_paver_r05_c06" type="box" pos="2.69107 1.05 -0.03452" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99985 -0.01125 0.01342 0.00015"/>
+    <geom name="zone_a_paver_r05_c07" type="box" pos="2.69107 1.38 -0.01445" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99998 0.00337 -0.00555 0.00002"/>
+    <geom name="zone_a_paver_r06_c00" type="box" pos="3.08036 -1.29 -0.03545" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99996 -0.00861 0.00047 0"/>
+    <geom name="zone_a_paver_r06_c01" type="box" pos="3.08036 -0.87 -0.03393" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.9998 0.01468 0.01378 -0.0002"/>
+    <geom name="zone_a_paver_r06_c02" type="box" pos="3.08036 -0.45 -0.01666" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99985 -0.01655 -0.00402 -0.00007"/>
+    <geom name="zone_a_paver_r06_c03" type="box" pos="3.08036 -0.03 -0.03573" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99983 0.01368 -0.01274 0.00017"/>
+    <geom name="zone_a_paver_r06_c04" type="box" pos="3.08036 0.39 -0.01105" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99995 -0.0069 0.0073 0.00005"/>
+    <geom name="zone_a_paver_r06_c05" type="box" pos="3.08036 0.81 -0.03509" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99994 -0.00186 0.01086 0.00002"/>
+    <geom name="zone_a_paver_r06_c06" type="box" pos="3.08036 1.26 -0.03647" size="0.19064 0.236 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.9999 0.01009 -0.0101 0.0001"/>
+    <geom name="zone_a_paver_r07_c00" type="box" pos="3.46964 -1.38 -0.03534" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99981 -0.01543 0.01181 0.00018"/>
+    <geom name="zone_a_paver_r07_c01" type="box" pos="3.46964 -1.05 -0.01109" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99991 0.01009 -0.00891 0.00009"/>
+    <geom name="zone_a_paver_r07_c02" type="box" pos="3.46964 -0.63 -0.03555" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99995 -0.00186 -0.00951 -0.00002"/>
+    <geom name="zone_a_paver_r07_c03" type="box" pos="3.46964 -0.21 -0.01658" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99991 -0.0069 0.01136 0.00008"/>
+    <geom name="zone_a_paver_r07_c04" type="box" pos="3.46964 0.21 -0.03397" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99988 0.01368 0.00658 -0.00009"/>
+    <geom name="zone_a_paver_r07_c05" type="box" pos="3.46964 0.63 -0.03567" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99978 -0.01655 -0.01306 -0.00022"/>
+    <geom name="zone_a_paver_r07_c06" type="box" pos="3.46964 1.05 -0.011" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99989 0.01468 -0.00322 0.00005"/>
+    <geom name="zone_a_paver_r07_c07" type="box" pos="3.46964 1.38 -0.03554" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99987 -0.00861 0.01389 0.00012"/>
+    <geom name="zone_a_paver_r08_c00" type="box" pos="3.85893 -1.29 -0.01296" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99992 0.00337 -0.01239 0.00004"/>
+    <geom name="zone_a_paver_r08_c01" type="box" pos="3.85893 -0.87 -0.03735" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99993 -0.01125 -0.00478 -0.00005"/>
+    <geom name="zone_a_paver_r08_c02" type="box" pos="3.85893 -0.45 -0.03475" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99978 0.01592 0.01362 -0.00022"/>
+    <geom name="zone_a_paver_r08_c03" type="box" pos="3.85893 -0.03 -0.01188" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99987 -0.01603 0.00127 0.00002"/>
+    <geom name="zone_a_paver_r08_c04" type="box" pos="3.85893 0.39 -0.03543" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99984 0.01155 -0.01395 0.00016"/>
+    <geom name="zone_a_paver_r08_c05" type="box" pos="3.85893 0.81 -0.01531" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99999 -0.00377 0.00232 0.00001"/>
+    <geom name="zone_a_paver_r08_c06" type="box" pos="3.85893 1.26 -0.03526" size="0.19064 0.236 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.9999 -0.0051 0.01335 0.00007"/>
+    <geom name="zone_a_paver_r09_c00" type="box" pos="4.24821 -1.38 -0.03392" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99986 0.01657 0.0007 -0.00001"/>
+    <geom name="zone_a_paver_r09_c01" type="box" pos="4.24821 -1.05 -0.01611" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99981 -0.01391 0.01374 0.00019"/>
+    <geom name="zone_a_paver_r09_c02" type="box" pos="4.24821 -0.63 -0.01231" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99996 0.00727 -0.00424 0.00003"/>
+    <geom name="zone_a_paver_r09_c03" type="box" pos="4.24821 -0.21 -0.03804" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99992 0.00145 -0.01264 0.00002"/>
+    <geom name="zone_a_paver_r09_c04" type="box" pos="4.24821 0.21 -0.03406" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99992 -0.00976 0.0075 0.00007"/>
+    <geom name="zone_a_paver_r09_c05" type="box" pos="4.24821 0.63 -0.01298" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99983 0.01527 0.01071 -0.00016"/>
+    <geom name="zone_a_paver_r09_c06" type="box" pos="4.24821 1.05 -0.03509" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99981 -0.01641 -0.01026 -0.00017"/>
+    <geom name="zone_a_paver_r09_c07" type="box" pos="4.24821 1.38 -0.01418" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99988 0.01286 -0.00807 0.0001"/>
+    <geom name="zone_a_paver_r10_c00" type="box" pos="4.6375 -1.29 -0.03791" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99993 0.00227 0.01168 -0.00003"/>
+    <geom name="zone_a_paver_r10_c01" type="box" pos="4.6375 -0.87 -0.03388" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99994 0.00652 -0.00909 0.00006"/>
+    <geom name="zone_a_paver_r10_c02" type="box" pos="4.6375 -0.45 -0.01634" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99987 -0.01345 -0.00934 -0.00013"/>
+    <geom name="zone_a_paver_r10_c03" type="box" pos="4.6375 -0.03 -0.03314" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.9998 0.01652 0.01149 -0.00019"/>
+    <geom name="zone_a_paver_r10_c04" type="box" pos="4.6375 0.39 -0.01197" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99987 -0.01487 0.00638 0.00009"/>
+    <geom name="zone_a_paver_r10_c05" type="box" pos="4.6375 0.81 -0.03844" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99987 0.00896 -0.01314 0.00012"/>
+    <geom name="zone_a_paver_r10_c06" type="box" pos="4.6375 1.26 -0.01667" size="0.19064 0.236 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="1 -0.00048 -0.00299 0"/>
+    <geom name="zone_a_paver_r11_c00" type="box" pos="5.02679 -1.38 -0.01509" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.9998 -0.0158 -0.0125 -0.0002"/>
+    <geom name="zone_a_paver_r11_c01" type="box" pos="5.02679 -1.05 -0.01268" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99986 0.01613 -0.00456 0.00007"/>
+    <geom name="zone_a_paver_r11_c02" type="box" pos="5.02679 -0.63 -0.03727" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99984 -0.01184 0.01367 0.00016"/>
+    <geom name="zone_a_paver_r11_c03" type="box" pos="5.02679 -0.21 -0.01553" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99999 0.00417 0.00104 0"/>
+    <geom name="zone_a_paver_r11_c04" type="box" pos="5.02679 0.21 -0.03519" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99989 0.0047 -0.01394 0.00007"/>
+    <geom name="zone_a_paver_r11_c05" type="box" pos="5.02679 0.63 -0.01633" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99992 -0.01223 0.00256 0.00003"/>
+    <geom name="zone_a_paver_r11_c06" type="box" pos="5.02679 1.05 -0.01197" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99978 0.01625 0.01328 -0.00022"/>
+    <geom name="zone_a_paver_r11_c07" type="box" pos="5.02679 1.38 -0.0385" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99986 -0.01562 -0.00598 -0.00009"/>
+    <geom name="zone_a_paver_r12_c00" type="box" pos="5.41607 -1.29 -0.01461" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99997 -0.00764 0.00094 0.00001"/>
+    <geom name="zone_a_paver_r12_c01" type="box" pos="5.41607 -0.87 -0.03879" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99991 -0.00104 0.01369 0.00001"/>
+    <geom name="zone_a_paver_r12_c02" type="box" pos="5.41607 -0.45 -0.01448" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99995 0.00942 -0.00447 0.00004"/>
+    <geom name="zone_a_paver_r12_c03" type="box" pos="5.41607 -0.03 -0.01358" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99981 -0.01511 -0.01254 -0.00019"/>
+    <geom name="zone_a_paver_r12_c04" type="box" pos="5.41607 0.39 -0.03635" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99983 0.01647 0.0077 -0.00013"/>
+    <geom name="zone_a_paver_r12_c05" type="box" pos="5.41607 0.81 -0.01512" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99986 -0.01311 0.01056 0.00014"/>
+    <geom name="zone_a_paver_r12_c06" type="box" pos="5.41607 1.26 -0.03659" size="0.19064 0.236 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99993 0.00601 -0.01042 0.00006"/>
+    <geom name="zone_a_paver_r13_c00" type="box" pos="5.80536 -1.38 -0.02949" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_mid" quat="0.99995 0.00726 0.00635 -0.00005"/>
+    <geom name="zone_a_paver_r13_c01" type="box" pos="5.80536 -1.05 -0.02018" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_mid" quat="0.99995 -0.00907 -0.0051 -0.00005"/>
+    <geom name="zone_a_paver_r13_c02" type="box" pos="5.80536 -0.63 -0.01935" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99995 0.00828 -0.00504 0.00004"/>
+    <geom name="zone_a_paver_r13_c03" type="box" pos="5.80536 -0.21 -0.0327" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99997 -0.00512 0.0064 0.00003"/>
+    <geom name="zone_a_paver_r13_c04" type="box" pos="5.80536 0.21 -0.01896" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99999 0.00049 0.00339 0"/>
+    <geom name="zone_a_paver_r13_c05" type="box" pos="5.80536 0.63 -0.01931" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99996 0.00427 -0.00727 0.00003"/>
+    <geom name="zone_a_paver_r13_c06" type="box" pos="5.80536 1.05 -0.0306" size="0.19064 0.206 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_sunken" quat="0.99997 -0.00781 -0.00152 -0.00001"/>
+    <geom name="zone_a_paver_r13_c07" type="box" pos="5.80536 1.38 -0.01944" size="0.19064 0.116 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_broken_paver_high" quat="0.99993 0.00912 0.00766 -0.00007"/>
+    <geom name="zone_b_gravel_soil_bed" type="box" pos="8.5 0 -0.05" size="2.5 2.2 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.026 1.0" solimp="0.9 0.95 0.001" material="mat_red_gravel_soil"/>
+    <geom name="zone_b_gravel_ridge_1" type="cylinder" pos="6.6 0 -0.32583" size="0.34083 2.1" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.032 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_b_gravel_ridge_2" type="cylinder" pos="7.35 0 -0.32583" size="0.34083 2.1" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.032 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_b_gravel_ridge_3" type="cylinder" pos="8.1 0 -0.32583" size="0.34083 2.1" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.032 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_b_gravel_ridge_4" type="cylinder" pos="8.85 0 -0.32583" size="0.34083 2.1" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.032 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_b_gravel_ridge_5" type="cylinder" pos="9.6 0 -0.32583" size="0.34083 2.1" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.032 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_b_gravel_ridge_6" type="cylinder" pos="10.35 0 -0.32583" size="0.34083 2.1" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.032 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_b_stone_clump_1" type="cylinder" pos="6.95 0.26 -0.18196" size="0.19496 0.22" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.030 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_b_stone_clump_2" type="cylinder" pos="7.7 -0.24 -0.18196" size="0.19496 0.22" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.030 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_b_stone_clump_3" type="cylinder" pos="8.48 0.22 -0.18196" size="0.19496 0.22" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.030 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_b_stone_clump_4" type="cylinder" pos="9.22 -0.28 -0.18196" size="0.19496 0.22" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.030 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_b_stone_clump_5" type="cylinder" pos="10 0.25 -0.18196" size="0.19496 0.22" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.34 0.01 0.002" solref="0.030 1.0" solimp="0.85 0.94 0.002" material="mat_gravel_stone_ridge"/>
+    <geom name="zone_c_concrete_apron" type="box" pos="13.5 0 -0.05" size="2.5 2.2 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.84 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_unpainted_concrete"/>
+    <geom name="zone_c_concrete_bump_approach" type="box" pos="12.44331 0 0.01342" size="0.11133 2.15 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.84 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_unpainted_concrete" quat="0.98569 0 -0.16859 0"/>
+    <geom name="zone_c_concrete_bump_departure" type="box" pos="12.80401 0 0.01273" size="0.1545 2.15 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.84 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_unpainted_concrete" quat="0.9927 0 0.12063 0"/>
+    <geom name="zone_c_concrete_bump_crown_80mm" type="cylinder" pos="12.6 0 -0.223" size="0.303 2.15" zaxis="0 1 0" contype="1" conaffinity="1" priority="1" condim="4" friction="0.84 0.01 0.002" solref="0.015 1.0" solimp="0.9 0.95 0.001" material="mat_unpainted_concrete"/>
+    <geom name="zone_c_skateboard_deck_11cm" type="box" pos="14.2 0.62 0.055" size="0.32 0.115 0.055" contype="1" conaffinity="1" priority="1" condim="4" friction="0.65 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_skateboard_deck"/>
+    <geom name="zone_c_skateboard_tail_f" type="box" pos="14.55 0.62 0.095" size="0.06 0.11 0.012" contype="1" conaffinity="1" priority="1" condim="4" friction="0.65 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_skateboard_deck" quat="0.99396 0 -0.10978 0"/>
+    <geom name="zone_c_skateboard_tail_r" type="box" pos="13.85 0.62 0.095" size="0.06 0.11 0.012" contype="1" conaffinity="1" priority="1" condim="4" friction="0.65 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_skateboard_deck" quat="0.99396 0 0.10978 0"/>
+    <geom name="zone_c_skateboard_wheel_0" type="cylinder" pos="13.98 0.54 0.028" size="0.028 0.018" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_skateboard_wheel"/>
+    <geom name="zone_c_skateboard_wheel_1" type="cylinder" pos="13.98 0.7 0.028" size="0.028 0.018" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_skateboard_wheel"/>
+    <geom name="zone_c_skateboard_wheel_2" type="cylinder" pos="14.42 0.54 0.028" size="0.028 0.018" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_skateboard_wheel"/>
+    <geom name="zone_c_skateboard_wheel_3" type="cylinder" pos="14.42 0.7 0.028" size="0.028 0.018" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_skateboard_wheel"/>
+    <geom name="zone_c_loose_chappal_5cm_a" type="box" pos="15.02 -0.54 0.025" size="0.135 0.055 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.72 0.01 0.002" solref="0.028 1.0" solimp="0.9 0.95 0.001" material="mat_chappal_sole" quat="0.9922 0 0 0.12467"/>
+    <geom name="zone_c_loose_chappal_5cm_a_strap_vis" type="box" pos="15.02 -0.54 0.046" size="0.055 0.048 0.005" quat="0.9922 0 0 0.12467" contype="0" conaffinity="0" material="mat_chappal_strap"/>
+    <geom name="zone_c_loose_chappal_5cm_b" type="box" pos="15.16 -0.68 0.025" size="0.135 0.055 0.025" contype="1" conaffinity="1" priority="1" condim="4" friction="0.72 0.01 0.002" solref="0.028 1.0" solimp="0.9 0.95 0.001" material="mat_chappal_sole" quat="0.98007 0 0 -0.19867"/>
+    <geom name="zone_c_loose_chappal_5cm_b_strap_vis" type="box" pos="15.16 -0.68 0.046" size="0.055 0.048 0.005" quat="0.98007 0 0 -0.19867" contype="0" conaffinity="0" material="mat_chappal_strap"/>
+    <geom name="zone_d_soapy_carwash_epoxy_mu016" type="box" pos="19.25 0 -0.05" size="3.25 2.2 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.16 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_soapy_epoxy"/>
+    <geom name="zone_d_soap_foam_vis_1" type="box" pos="16.9 -0.55 0.0006" size="0.65 0.35 0.0005" contype="0" conaffinity="0" material="mat_soap_foam"/>
+    <geom name="zone_d_soap_foam_vis_2" type="box" pos="17.8 0.4 0.0006" size="0.85 0.42 0.0005" contype="0" conaffinity="0" material="mat_soap_foam"/>
+    <geom name="zone_d_soap_foam_vis_3" type="box" pos="18.9 -0.15 0.0006" size="0.9 0.55 0.0005" contype="0" conaffinity="0" material="mat_soap_foam"/>
+    <geom name="zone_d_soap_foam_vis_4" type="box" pos="20.1 0.55 0.0006" size="0.75 0.38 0.0005" contype="0" conaffinity="0" material="mat_soap_foam"/>
+    <geom name="zone_d_soap_foam_vis_5" type="box" pos="21.2 -0.35 0.0006" size="0.8 0.48 0.0005" contype="0" conaffinity="0" material="mat_soap_foam"/>
+    <geom name="zone_d_exit_apron" type="box" pos="23.75 0 -0.05" size="1.25 2.2 0.05" contype="1" conaffinity="1" priority="1" condim="4" friction="0.8 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_vdf_concrete"/>
+    <geom name="track_curb_south" type="box" pos="11.5 -2.35 0.1" size="13.5 0.15 0.1" contype="1" conaffinity="1" priority="1" condim="4" friction="0.75 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_curb_yellow"/>
+    <geom name="track_curb_north" type="box" pos="11.5 2.35 0.1" size="13.5 0.15 0.1" contype="1" conaffinity="1" priority="1" condim="4" friction="0.75 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_curb_yellow"/>
+    <body name="hydbot_chassis" pos="0 0 0.02" quat="1 0 0 0">
+      <freejoint name="hydbot_root_joint"/>
+      <inertial pos="0 0 0.35626" mass="23.5" diaginertia="1.43 1.77 1.17"/>
+      <camera name="track_side_cam" mode="trackcom" pos="0 -2.6 1.15" xyaxes="1 0 0 0 0.38 0.925"/>
+      <camera name="cam_front_ego" pos="0.33 0 0.88" xyaxes="0 -1 0 0.14 0 0.99" fovy="72"/>
+      <geom name="chassis_belly_scrape" type="box" pos="0 0 0.1725" size="0.14 0.145 0.0975" contype="4" conaffinity="1" priority="0" condim="3" friction="0.35 0.005 0.001" material="mat_chassis_dark"/>
+      <geom name="chassis_skid_front" type="box" pos="0.20495 0 0.11413" size="0.07433 0.145 0.015" quat="0.98533 0 -0.17067 0" contype="4" conaffinity="1" priority="0" condim="3" friction="0.35 0.005 0.001" material="mat_chassis_dark"/>
+      <geom name="chassis_skid_rear" type="box" pos="-0.20495 0 0.11413" size="0.07433 0.145 0.015" quat="0.98533 0 0.17067 0" contype="4" conaffinity="1" priority="0" condim="3" friction="0.35 0.005 0.001" material="mat_chassis_dark"/>
+      <geom name="chassis_upper_col" type="box" pos="0 0 0.61" size="0.33 0.25 0.34" contype="4" conaffinity="1" priority="0" condim="3" friction="0.35 0.005 0.001" material="mat_shell_pearl"/>
+      <geom name="chassis_accent_band" type="box" pos="0 0 0.29" size="0.333 0.253 0.025" contype="0" conaffinity="0" material="mat_accent_teal"/>
+      <geom name="led_front_vis" type="box" pos="0.332 0 0.78" size="0.006 0.14 0.015" contype="0" conaffinity="0" material="mat_led_strip"/>
+      <geom name="led_rear_vis" type="box" pos="-0.332 0 0.78" size="0.006 0.14 0.015" contype="0" conaffinity="0" material="mat_led_strip"/>
+      <geom name="cam_front_left_vis" type="box" pos="0.32 0.07 0.88" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <geom name="cam_front_right_vis" type="box" pos="0.32 -0.07 0.88" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <geom name="cam_rear_left_vis" type="box" pos="-0.32 -0.07 0.88" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <geom name="cam_rear_right_vis" type="box" pos="-0.32 0.07 0.88" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <geom name="cam_left_wide_vis" type="box" pos="0 0.245 0.86" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <geom name="cam_right_wide_vis" type="box" pos="0 -0.245 0.86" size="0.015 0.02 0.015" contype="0" conaffinity="0" material="mat_camera_lens"/>
+      <site name="imu_site" pos="0 0 0.28" size="0.018" rgba="0.1 0.9 0.2 0.8"/>
+      <site name="chassis_gt_site" pos="0 0 0" size="0.015" rgba="0.2 0.6 1.0 0.6"/>
+      <body name="bay_bottom_heavy" pos="0 0 0.34">
+        <inertial pos="0 0 0" mass="1" diaginertia="0.01571 0.02287 0.03123"/>
+        <geom name="bay_bottom_heavy_vis" type="box" size="0.24 0.19 0.105" contype="0" conaffinity="0" material="mat_bay_heavy"/>
+      </body>
+      <body name="bay_mid_hot_food" pos="0 0 0.59">
+        <inertial pos="0 0 0" mass="0.75" diaginertia="0.01025 0.01562 0.02343"/>
+        <geom name="bay_mid_hot_food_vis" type="box" size="0.24 0.19 0.07" contype="0" conaffinity="0" material="mat_bay_hotfood"/>
+      </body>
+      <body name="bay_top_hot_food" pos="0 0 0.77">
+        <inertial pos="0 0 0" mass="0.75" diaginertia="0.01008 0.01546 0.02343"/>
+        <geom name="bay_top_hot_food_vis" type="box" size="0.24 0.19 0.065" contype="0" conaffinity="0" material="mat_bay_hotfood"/>
+        <site name="bay3_accel_site" pos="0 0 0.04" size="0.02" rgba="1.0 0.25 0.1 0.9"/>
+      </body>
+      <body name="susp_fl" pos="0.23 0.21 0.104">
+        <joint name="susp_fl_joint" type="slide" axis="0 0 1" limited="true" range="-0.02 0.025" stiffness="5600.0" damping="340.0" springref="-0.016" solreflimit="0.020 1.0" solimplimit="0.9 0.95 0.001"/>
+        <inertial pos="0 0 0.02" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+        <geom name="susp_fl_strut_vis" type="cylinder" pos="0 0 0.09" size="0.016 0.065" contype="0" conaffinity="0" material="mat_chassis_dark"/>
+        <body name="steer_fl" pos="0 0 0">
+          <joint name="steer_fl_joint" type="hinge" axis="0 0 1" limited="true" range="-1.5708 1.5708" damping="0.3" armature="0.01"/>
+          <inertial pos="0 0 0" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+          <geom name="steer_fl_yoke_vis" type="box" pos="0 0 0.025" size="0.022 0.042 0.018" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+          <body name="wheel_fl" pos="0 0 0">
+            <joint name="wheel_fl_joint" type="hinge" axis="0 1 0" limited="false" damping="0.05" armature="0.008"/>
+            <inertial pos="0 0 0" mass="2" diaginertia="0.0079 0.0144 0.0079"/>
+            <geom name="wheel_fl_tire" type="cylinder" size="0.12 0.0325" zaxis="0 1 0" contype="2" conaffinity="1" priority="0" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_tire_tpr"/>
+            <geom name="wheel_fl_hub_vis" type="cylinder" size="0.068 0.0345" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+            <geom name="wheel_fl_spoke_vis" type="box" size="0.095 0.0355 0.01" contype="0" conaffinity="0" material="mat_spoke_orange"/>
+          </body>
+        </body>
+      </body>
+      <body name="susp_fr" pos="0.23 -0.21 0.104">
+        <joint name="susp_fr_joint" type="slide" axis="0 0 1" limited="true" range="-0.02 0.025" stiffness="5600.0" damping="340.0" springref="-0.016" solreflimit="0.020 1.0" solimplimit="0.9 0.95 0.001"/>
+        <inertial pos="0 0 0.02" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+        <geom name="susp_fr_strut_vis" type="cylinder" pos="0 0 0.09" size="0.016 0.065" contype="0" conaffinity="0" material="mat_chassis_dark"/>
+        <body name="steer_fr" pos="0 0 0">
+          <joint name="steer_fr_joint" type="hinge" axis="0 0 1" limited="true" range="-1.5708 1.5708" damping="0.3" armature="0.01"/>
+          <inertial pos="0 0 0" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+          <geom name="steer_fr_yoke_vis" type="box" pos="0 0 0.025" size="0.022 0.042 0.018" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+          <body name="wheel_fr" pos="0 0 0">
+            <joint name="wheel_fr_joint" type="hinge" axis="0 1 0" limited="false" damping="0.05" armature="0.008"/>
+            <inertial pos="0 0 0" mass="2" diaginertia="0.0079 0.0144 0.0079"/>
+            <geom name="wheel_fr_tire" type="cylinder" size="0.12 0.0325" zaxis="0 1 0" contype="2" conaffinity="1" priority="0" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_tire_tpr"/>
+            <geom name="wheel_fr_hub_vis" type="cylinder" size="0.068 0.0345" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+            <geom name="wheel_fr_spoke_vis" type="box" size="0.095 0.0355 0.01" contype="0" conaffinity="0" material="mat_spoke_orange"/>
+          </body>
+        </body>
+      </body>
+      <body name="susp_rl" pos="-0.23 0.21 0.104">
+        <joint name="susp_rl_joint" type="slide" axis="0 0 1" limited="true" range="-0.02 0.025" stiffness="5600.0" damping="340.0" springref="-0.016" solreflimit="0.020 1.0" solimplimit="0.9 0.95 0.001"/>
+        <inertial pos="0 0 0.02" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+        <geom name="susp_rl_strut_vis" type="cylinder" pos="0 0 0.09" size="0.016 0.065" contype="0" conaffinity="0" material="mat_chassis_dark"/>
+        <body name="steer_rl" pos="0 0 0">
+          <joint name="steer_rl_joint" type="hinge" axis="0 0 1" limited="true" range="-1.5708 1.5708" damping="0.3" armature="0.01"/>
+          <inertial pos="0 0 0" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+          <geom name="steer_rl_yoke_vis" type="box" pos="0 0 0.025" size="0.022 0.042 0.018" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+          <body name="wheel_rl" pos="0 0 0">
+            <joint name="wheel_rl_joint" type="hinge" axis="0 1 0" limited="false" damping="0.05" armature="0.008"/>
+            <inertial pos="0 0 0" mass="2" diaginertia="0.0079 0.0144 0.0079"/>
+            <geom name="wheel_rl_tire" type="cylinder" size="0.12 0.0325" zaxis="0 1 0" contype="2" conaffinity="1" priority="0" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_tire_tpr"/>
+            <geom name="wheel_rl_hub_vis" type="cylinder" size="0.068 0.0345" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+            <geom name="wheel_rl_spoke_vis" type="box" size="0.095 0.0355 0.01" contype="0" conaffinity="0" material="mat_spoke_orange"/>
+          </body>
+        </body>
+      </body>
+      <body name="susp_rr" pos="-0.23 -0.21 0.104">
+        <joint name="susp_rr_joint" type="slide" axis="0 0 1" limited="true" range="-0.02 0.025" stiffness="5600.0" damping="340.0" springref="-0.016" solreflimit="0.020 1.0" solimplimit="0.9 0.95 0.001"/>
+        <inertial pos="0 0 0.02" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+        <geom name="susp_rr_strut_vis" type="cylinder" pos="0 0 0.09" size="0.016 0.065" contype="0" conaffinity="0" material="mat_chassis_dark"/>
+        <body name="steer_rr" pos="0 0 0">
+          <joint name="steer_rr_joint" type="hinge" axis="0 0 1" limited="true" range="-1.5708 1.5708" damping="0.3" armature="0.01"/>
+          <inertial pos="0 0 0" mass="0.5" diaginertia="0.0015 0.0015 0.0015"/>
+          <geom name="steer_rr_yoke_vis" type="box" pos="0 0 0.025" size="0.022 0.042 0.018" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+          <body name="wheel_rr" pos="0 0 0">
+            <joint name="wheel_rr_joint" type="hinge" axis="0 1 0" limited="false" damping="0.05" armature="0.008"/>
+            <inertial pos="0 0 0" mass="2" diaginertia="0.0079 0.0144 0.0079"/>
+            <geom name="wheel_rr_tire" type="cylinder" size="0.12 0.0325" zaxis="0 1 0" contype="2" conaffinity="1" priority="0" condim="4" friction="0.85 0.01 0.002" solref="0.012 1.0" solimp="0.9 0.95 0.001" material="mat_tire_tpr"/>
+            <geom name="wheel_rr_hub_vis" type="cylinder" size="0.068 0.0345" zaxis="0 1 0" contype="0" conaffinity="0" material="mat_wheel_hub"/>
+            <geom name="wheel_rr_spoke_vis" type="box" size="0.095 0.0355 0.01" contype="0" conaffinity="0" material="mat_spoke_orange"/>
+          </body>
+        </body>
+      </body>
+      <geom name="cliff_fl_pod_vis" type="box" pos="0.344 0.215 0.086" size="0.012 0.014 0.010" contype="0" conaffinity="0" material="mat_cliff_sensor_pod"/>
+      <site name="cliff_fl_site" pos="0.358 0.215 0.076" zaxis="0.769751 0.280166 -0.573576" size="0.008" rgba="1.0 0.15 0.45 0.9"/>
+      <geom name="cliff_fr_pod_vis" type="box" pos="0.344 -0.215 0.086" size="0.012 0.014 0.010" contype="0" conaffinity="0" material="mat_cliff_sensor_pod"/>
+      <site name="cliff_fr_site" pos="0.358 -0.215 0.076" zaxis="0.769751 -0.280166 -0.573576" size="0.008" rgba="1.0 0.15 0.45 0.9"/>
+      <geom name="cliff_rl_pod_vis" type="box" pos="-0.344 0.215 0.086" size="0.012 0.014 0.010" contype="0" conaffinity="0" material="mat_cliff_sensor_pod"/>
+      <site name="cliff_rl_site" pos="-0.358 0.215 0.076" zaxis="-0.769751 0.280166 -0.573576" size="0.008" rgba="1.0 0.15 0.45 0.9"/>
+      <geom name="cliff_rr_pod_vis" type="box" pos="-0.344 -0.215 0.086" size="0.012 0.014 0.010" contype="0" conaffinity="0" material="mat_cliff_sensor_pod"/>
+      <site name="cliff_rr_site" pos="-0.358 -0.215 0.076" zaxis="-0.769751 -0.280166 -0.573576" size="0.008" rgba="1.0 0.15 0.45 0.9"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="act_steer_fl" joint="steer_fl_joint" kp="50.0" kv="2.5" ctrllimited="true" ctrlrange="-1.5708 1.5708" forcelimited="true" forcerange="-25.0 25.0"/>
+    <position name="act_steer_fr" joint="steer_fr_joint" kp="50.0" kv="2.5" ctrllimited="true" ctrlrange="-1.5708 1.5708" forcelimited="true" forcerange="-25.0 25.0"/>
+    <position name="act_steer_rl" joint="steer_rl_joint" kp="50.0" kv="2.5" ctrllimited="true" ctrlrange="-1.5708 1.5708" forcelimited="true" forcerange="-25.0 25.0"/>
+    <position name="act_steer_rr" joint="steer_rr_joint" kp="50.0" kv="2.5" ctrllimited="true" ctrlrange="-1.5708 1.5708" forcelimited="true" forcerange="-25.0 25.0"/>
+    <velocity name="act_drive_fl" joint="wheel_fl_joint" kv="18.0" ctrllimited="true" ctrlrange="-15.0 15.0" forcelimited="true" forcerange="-22.0 22.0"/>
+    <velocity name="act_drive_fr" joint="wheel_fr_joint" kv="18.0" ctrllimited="true" ctrlrange="-15.0 15.0" forcelimited="true" forcerange="-22.0 22.0"/>
+    <velocity name="act_drive_rl" joint="wheel_rl_joint" kv="18.0" ctrllimited="true" ctrlrange="-15.0 15.0" forcelimited="true" forcerange="-22.0 22.0"/>
+    <velocity name="act_drive_rr" joint="wheel_rr_joint" kv="18.0" ctrllimited="true" ctrlrange="-15.0 15.0" forcelimited="true" forcerange="-22.0 22.0"/>
+  </actuator>
+  <sensor>
+    <accelerometer name="chassis_accel" site="imu_site"/>
+    <gyro name="chassis_gyro" site="imu_site"/>
+    <accelerometer name="bay3_curry_accel" site="bay3_accel_site"/>
+    <jointvel name="wheel_vel_fl" joint="wheel_fl_joint"/>
+    <jointvel name="wheel_vel_fr" joint="wheel_fr_joint"/>
+    <jointvel name="wheel_vel_rl" joint="wheel_rl_joint"/>
+    <jointvel name="wheel_vel_rr" joint="wheel_rr_joint"/>
+    <jointpos name="steer_pos_fl" joint="steer_fl_joint"/>
+    <jointpos name="steer_pos_fr" joint="steer_fr_joint"/>
+    <jointpos name="steer_pos_rl" joint="steer_rl_joint"/>
+    <jointpos name="steer_pos_rr" joint="steer_rr_joint"/>
+    <jointpos name="susp_pos_fl" joint="susp_fl_joint"/>
+    <jointpos name="susp_pos_fr" joint="susp_fr_joint"/>
+    <jointpos name="susp_pos_rl" joint="susp_rl_joint"/>
+    <jointpos name="susp_pos_rr" joint="susp_rr_joint"/>
+    <actuatorfrc name="drive_trq_fl" actuator="act_drive_fl"/>
+    <actuatorfrc name="drive_trq_fr" actuator="act_drive_fr"/>
+    <actuatorfrc name="drive_trq_rl" actuator="act_drive_rl"/>
+    <actuatorfrc name="drive_trq_rr" actuator="act_drive_rr"/>
+    <framepos name="chassis_pos" objtype="site" objname="chassis_gt_site"/>
+    <framequat name="chassis_quat" objtype="site" objname="chassis_gt_site"/>
+    <framelinvel name="chassis_linvel" objtype="site" objname="chassis_gt_site"/>
+    <frameangvel name="chassis_angvel" objtype="site" objname="chassis_gt_site"/>
+    <rangefinder name="cliff_fl" site="cliff_fl_site" cutoff="2.5"/>
+    <rangefinder name="cliff_fr" site="cliff_fr_site" cutoff="2.5"/>
+    <rangefinder name="cliff_rl" site="cliff_rl_site" cutoff="2.5"/>
+    <rangefinder name="cliff_rr" site="cliff_rr_site" cutoff="2.5"/>
+  </sensor>
+</mujoco>

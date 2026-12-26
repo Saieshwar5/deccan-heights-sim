@@ -1,0 +1,57 @@
+# Material library for cricket_bat_stumps_ball
+
+newmtl hazard_yellow
+Ka 0.2375 0.1900 0.0200
+Kd 0.9500 0.7600 0.0800
+Ks 0.3500 0.3500 0.3000
+Ns 64.00
+d 1.0000
+illum 2
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl safety_red
+Ka 0.2100 0.0300 0.0300
+Kd 0.8400 0.1200 0.1200
+Ks 0.4000 0.4000 0.4000
+Ns 72.00
+d 1.0000
+illum 2
+
+newmtl teak_wood
+Ka 0.1050 0.0600 0.0300
+Kd 0.4200 0.2400 0.1200
+Ks 0.2500 0.2000 0.1600
+Ns 44.00
+d 1.0000
+illum 2
+
+newmtl tennis_green
+Ka 0.1800 0.2350 0.0400
+Kd 0.7200 0.9400 0.1600
+Ks 0.0800 0.0900 0.0600
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl white_paint
+Ka 0.2350 0.2375 0.2400
+Kd 0.9400 0.9500 0.9600
+Ks 0.3500 0.3500 0.3500
+Ns 76.00
+d 1.0000
+illum 2
+
+newmtl willow_wood
+Ka 0.2150 0.1875 0.1350
+Kd 0.8600 0.7500 0.5400
+Ks 0.2400 0.2200 0.1800
+Ns 42.00
+d 1.0000
+illum 2

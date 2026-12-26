@@ -1,0 +1,27 @@
+{
+  "id": "detailed_shoes_chappals_mix",
+  "category": "props_corridor",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.78,
+    0.52,
+    0.13
+  ],
+  "actual_bbox_m": [
+    0.77844,
+    0.52215,
+    0.124
+  ],
+  "semantic_id": 17,
+  "semantic_name": "loose_footwear",
+  "triangle_count": 1128,
+  "collision_triangle_count": 12,
+  "vertex_count": 1220,
+  "movable_parts": [],
+  "traps": [
+    "hawaii_chappals_crocs_sneakers_wheel_snag"
+  ],
+  "friction": 0.68,
+  "mass_kg": 1.6,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

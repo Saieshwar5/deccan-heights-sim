@@ -1,0 +1,27 @@
+{
+  "id": "pigeon_flock_ground",
+  "category": "actors",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    1.4,
+    1.2,
+    0.24
+  ],
+  "actual_bbox_m": [
+    1.42415,
+    1.17836,
+    0.24258
+  ],
+  "semantic_id": 43,
+  "semantic_name": "pigeon_flock",
+  "triangle_count": 3732,
+  "collision_triangle_count": 12,
+  "vertex_count": 3036,
+  "movable_parts": [],
+  "traps": [
+    "harmless_sudden_takeoff_no_panic_brake"
+  ],
+  "friction": 0.65,
+  "mass_kg": 2.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

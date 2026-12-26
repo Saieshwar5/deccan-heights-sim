@@ -1,0 +1,29 @@
+{
+  "id": "flat_door_dustbins_pair",
+  "category": "props_corridor",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.62,
+    0.32,
+    0.42
+  ],
+  "actual_bbox_m": [
+    0.616,
+    0.3175,
+    0.42
+  ],
+  "semantic_id": 38,
+  "semantic_name": "dustbin_small",
+  "triangle_count": 204,
+  "collision_triangle_count": 12,
+  "vertex_count": 428,
+  "movable_parts": [
+    "bin_lid"
+  ],
+  "traps": [
+    "morning_corridor_narrowing"
+  ],
+  "friction": 0.68,
+  "mass_kg": 3.5,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

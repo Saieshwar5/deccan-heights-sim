@@ -1,0 +1,30 @@
+{
+  "id": "kid_chasing_football",
+  "category": "actors",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    1.55,
+    0.46,
+    1.18
+  ],
+  "actual_bbox_m": [
+    1.55,
+    0.46,
+    1.1939
+  ],
+  "semantic_id": 10,
+  "semantic_name": "human_child",
+  "triangle_count": 2068,
+  "collision_triangle_count": 136,
+  "vertex_count": 1478,
+  "movable_parts": [
+    "leg_l",
+    "leg_r"
+  ],
+  "traps": [
+    "ball_first_child_1s_later"
+  ],
+  "friction": 0.65,
+  "mass_kg": 24.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

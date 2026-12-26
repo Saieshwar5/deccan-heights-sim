@@ -1,0 +1,27 @@
+{
+  "id": "corridor_cement_tiles_stack",
+  "category": "props_corridor",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.95,
+    0.72,
+    0.64
+  ],
+  "actual_bbox_m": [
+    0.9362,
+    0.72,
+    0.63959
+  ],
+  "semantic_id": 39,
+  "semantic_name": "renovation_clutter",
+  "triangle_count": 744,
+  "collision_triangle_count": 12,
+  "vertex_count": 714,
+  "movable_parts": [],
+  "traps": [
+    "dusty_cement_bags_and_sharp_tile_boxes"
+  ],
+  "friction": 0.68,
+  "mass_kg": 95.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

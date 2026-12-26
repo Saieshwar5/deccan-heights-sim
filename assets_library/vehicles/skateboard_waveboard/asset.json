@@ -1,0 +1,28 @@
+{
+  "id": "skateboard_waveboard",
+  "category": "vehicles",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    0.8,
+    0.23,
+    0.11
+  ],
+  "actual_bbox_m": [
+    0.8,
+    0.23,
+    0.1093
+  ],
+  "semantic_id": 30,
+  "semantic_name": "skateboard",
+  "triangle_count": 590,
+  "collision_triangle_count": 12,
+  "vertex_count": 751,
+  "movable_parts": [],
+  "traps": [
+    "ultra_low_11cm_floor_trap",
+    "rolls_when_bumped"
+  ],
+  "friction": 0.35,
+  "mass_kg": 2.8,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

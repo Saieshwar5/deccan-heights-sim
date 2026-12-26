@@ -1,0 +1,28 @@
+{
+  "id": "supermarket_forecourt",
+  "category": "architecture",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    7.5,
+    3.8,
+    3.4
+  ],
+  "actual_bbox_m": [
+    7.5,
+    3.8,
+    3.4
+  ],
+  "semantic_id": 8,
+  "semantic_name": "smart_locker",
+  "triangle_count": 2558,
+  "collision_triangle_count": 36,
+  "vertex_count": 3124,
+  "movable_parts": [],
+  "traps": [
+    "crowded_checkout",
+    "water_can_stacks"
+  ],
+  "friction": 0.72,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

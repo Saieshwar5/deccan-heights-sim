@@ -1,0 +1,28 @@
+{
+  "id": "clubhouse_pool_deck",
+  "category": "architecture",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    8.0,
+    6.0,
+    0.45
+  ],
+  "actual_bbox_m": [
+    8.0,
+    6.0,
+    0.45793
+  ],
+  "semantic_id": 44,
+  "semantic_name": "stair_cliff_nogo",
+  "triangle_count": 716,
+  "collision_triangle_count": 60,
+  "vertex_count": 816,
+  "movable_parts": [],
+  "traps": [
+    "pool_water_cliff",
+    "wet_footprints_slip"
+  ],
+  "friction": 0.42,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

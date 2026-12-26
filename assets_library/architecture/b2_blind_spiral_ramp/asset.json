@@ -1,0 +1,29 @@
+{
+  "id": "b2_blind_spiral_ramp",
+  "category": "architecture",
+  "catalog_version": "5.0.0",
+  "dims_m": [
+    14.0,
+    7.2,
+    3.6
+  ],
+  "actual_bbox_m": [
+    14.00779,
+    7.2,
+    3.62267
+  ],
+  "semantic_id": 0,
+  "semantic_name": "pillar",
+  "triangle_count": 1176,
+  "collision_triangle_count": 52,
+  "vertex_count": 1762,
+  "movable_parts": [],
+  "traps": [
+    "blind_90deg_turn",
+    "convex_mirror",
+    "steep_1_to_8"
+  ],
+  "friction": 0.88,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

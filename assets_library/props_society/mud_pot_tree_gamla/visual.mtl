@@ -1,0 +1,65 @@
+# Material library for mud_pot_tree_gamla
+
+newmtl dry_leaf_brown
+Ka 0.1450 0.0900 0.0400
+Kd 0.5800 0.3600 0.1600
+Ks 0.0800 0.0700 0.0500
+Ns 12.00
+d 1.0000
+illum 2
+
+newmtl dry_leaf_gold
+Ka 0.1900 0.1400 0.0500
+Kd 0.7600 0.5600 0.2000
+Ks 0.1000 0.0900 0.0600
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl leaf_green
+Ka 0.0400 0.1250 0.0500
+Kd 0.1600 0.5000 0.2000
+Ks 0.1800 0.2200 0.1600
+Ns 28.00
+d 1.0000
+illum 2
+
+newmtl leaf_tulsi_dark
+Ka 0.0300 0.0950 0.0400
+Kd 0.1200 0.3800 0.1600
+Ks 0.1600 0.2000 0.1400
+Ns 26.00
+d 1.0000
+illum 2
+
+newmtl mud_spilled
+Ka 0.0950 0.0550 0.0325
+Kd 0.3800 0.2200 0.1300
+Ks 0.0400 0.0400 0.0400
+Ns 8.00
+d 1.0000
+illum 2
+
+newmtl palm_frond
+Ka 0.0450 0.1400 0.0550
+Kd 0.1800 0.5600 0.2200
+Ks 0.2200 0.2600 0.1800
+Ns 32.00
+d 1.0000
+illum 2
+
+newmtl soil_dark
+Ka 0.0550 0.0400 0.0275
+Kd 0.2200 0.1600 0.1100
+Ks 0.0400 0.0400 0.0400
+Ns 8.00
+d 1.0000
+illum 2
+
+newmtl terracotta
+Ka 0.1800 0.0850 0.0500
+Kd 0.7200 0.3400 0.2000
+Ks 0.1200 0.1000 0.0800
+Ns 18.00
+d 1.0000
+illum 2
