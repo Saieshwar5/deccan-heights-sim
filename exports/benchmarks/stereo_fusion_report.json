@@ -1,0 +1,147 @@
+{
+  "schema_version": "6.0.0",
+  "mode": "self_test",
+  "robot": "HydBot-4W",
+  "opencv_version": "5.1.0",
+  "stereo_config": {
+    "resolution": [
+      640,
+      360
+    ],
+    "hfov_deg": 110.0,
+    "fx_px": 224.066,
+    "baseline_m": 0.14,
+    "filter_mode": "speckle_median_5x5",
+    "num_disparities": 96,
+    "block_size": 5,
+    "valid_disparity_ratio": 0.8273
+  },
+  "accuracy_metrics": {
+    "raw_stereo_solid_mae_m": 0.0784,
+    "fused_solid_mae_m": 0.0784,
+    "raw_stereo_hazard_mae_m": 12.5364,
+    "fused_hazard_mae_m": 0.0,
+    "hazard_mae_reduction_pct": 100.0
+  },
+  "safety_recall": {
+    "raw_stereo_only_recall": 0.0,
+    "fused_multi_sensor_recall": 1.0,
+    "raw_checks": {
+      "glass_hard_stop_detected": false,
+      "puddle_fake_pit_eliminated": false,
+      "deep_flood_nogo_marked": false,
+      "open_drain_cliff_marked": false
+    },
+    "fused_checks": {
+      "glass_hard_stop_detected": true,
+      "puddle_fake_pit_eliminated": true,
+      "deep_flood_nogo_marked": true,
+      "open_drain_cliff_marked": true
+    }
+  },
+  "override_diagnostics": {
+    "dead_ultrasonic_indices": [],
+    "front_ultrasonic_min_m": 0.9,
+    "cliff_sensor_max_m": 0.42,
+    "overrides_triggered": [
+      "glass_hard_stop",
+      "puddle_reflection_clamp",
+      "deep_flood_nogo_abort",
+      "cliff_nogo_wall"
+    ],
+    "glass_override": {
+      "triggered": true,
+      "mode": "semantic_plus_ultrasonic_override",
+      "stereo_see_through_median_m": 7.842,
+      "ultrasonic_measured_m": 0.9,
+      "injected_depth_m": 0.9,
+      "affected_pixels": 25066,
+      "revolving_glass_present": false
+    },
+    "puddle_override": {
+      "triggered": true,
+      "affected_pixels": 10080,
+      "fake_pit_pixels_rescued": 9838,
+      "raw_stereo_fake_pit_max_m": 33.461,
+      "clamped_ground_median_m": 1.695,
+      "action": "clamp_floor_height_mark_slow_detour"
+    },
+    "flood_override": {
+      "triggered": true,
+      "affected_pixels": 12800,
+      "estimated_water_depth_cm": 6.8,
+      "hub_motor_threshold_cm": 5.0,
+      "nearest_flood_edge_m": 1.138,
+      "action": "STRICT_NO_GO_ABORT_PROTECT_HUB_MOTORS"
+    },
+    "cliff_override": {
+      "triggered": true,
+      "visual_cliff_pixels": 7085,
+      "nearest_visual_cliff_m": 1.054,
+      "has_open_drain": true,
+      "has_stair_cliff": false,
+      "hardware_cliff_sensors": [
+        {
+          "id": 0,
+          "name": "cliff_fl",
+          "range_m": 0.42
+        }
+      ],
+      "action": "STRICT_CLIFF_NO_GO_WALL"
+    }
+  },
+  "costmap_2d": {
+    "grid_shape": [
+      60,
+      60
+    ],
+    "resolution_m": 0.1,
+    "extent_m": {
+      "x": [
+        -1.0,
+        5.0
+      ],
+      "y": [
+        -3.0,
+        3.0
+      ]
+    },
+    "cell_counts": {
+      "free": 3087,
+      "slow_detour": 149,
+      "obstacle": 63,
+      "flood_nogo_abort": 189,
+      "cliff_nogo": 112
+    },
+    "nearest_obstacle_m": 0.255,
+    "front_corridor_blocked": true,
+    "mean_build_time_ms": 1.92,
+    "throughput_hz": 520.9,
+    "meets_50hz_target": true
+  },
+  "fisheye_side_bev_undistortion": {
+    "passed": true,
+    "side_hfov_deg": 140.0,
+    "k1": -0.26,
+    "k2": 0.06,
+    "resolution": [
+      640,
+      360
+    ],
+    "new_fx_px": 500.03,
+    "runtime_ms": 0.434,
+    "fps": 2306.5
+  },
+  "extra_fault_resilience_checks": {
+    "revolving_glass_with_dead_ultra0_passed": true,
+    "staircase_cliff_class44_passed": true
+  },
+  "runtime_ms": {
+    "stereo_sgbm_ms": 18.162,
+    "sensor_fusion_ms": 12.06,
+    "costmap_2d_ms": 1.92,
+    "fisheye_undistort_ms": 0.434,
+    "total_front_pipeline_ms": 32.142
+  },
+  "overall_pass": true
+}

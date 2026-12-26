@@ -1,0 +1,27 @@
+{
+  "id": "stacked_granite_marble_slabs",
+  "category": "props_corridor",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    1.65,
+    0.72,
+    1.35
+  ],
+  "actual_bbox_m": [
+    1.64,
+    0.70492,
+    1.36424
+  ],
+  "semantic_id": 39,
+  "semantic_name": "renovation_clutter",
+  "triangle_count": 784,
+  "collision_triangle_count": 12,
+  "vertex_count": 908,
+  "movable_parts": [],
+  "traps": [
+    "heavy_narrow_corridor_slab_rack"
+  ],
+  "friction": 0.68,
+  "mass_kg": 420.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

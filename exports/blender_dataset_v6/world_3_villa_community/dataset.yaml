@@ -1,0 +1,61 @@
+# DeccanHeights_Sim v6 Stereo Multi-World Dataset (world_3_villa_community, 55 Classes)
+path: C:/my_folder/deccan-heights-sim/exports/blender_dataset_v6/world_3_villa_community
+train: images
+val: images
+nc: 55
+names:
+  0: pillar
+  1: car
+  2: scooter
+  3: auto_rickshaw
+  4: water_tanker
+  5: speed_breaker
+  6: glass_door
+  7: puddle
+  8: smart_locker
+  9: human_adult
+  10: human_child
+  11: human_toddler
+  12: human_elderly
+  13: dog
+  14: cat
+  15: pet_leash_pair
+  16: shoe_rack
+  17: loose_footwear
+  18: potted_plant
+  19: rangoli_nogo
+  20: safety_grill_door
+  21: fire_door
+  22: lift_door
+  23: barricade
+  24: caution_cone
+  25: water_hose_or_cable
+  26: bicycle_or_stroller
+  27: service_cart_or_bin
+  28: motorcycle
+  29: bicycle
+  30: skateboard
+  31: rolling_ball
+  32: golf_cart
+  33: mini_truck
+  34: wheelchair_or_pram
+  35: water_can_20l
+  36: lpg_cylinder
+  37: mud_tree_pot
+  38: dustbin_small
+  39: renovation_clutter
+  40: cloth_drying_stand
+  41: sleeping_dog
+  42: tiny_pet_dog
+  43: pigeon_flock
+  44: stair_cliff_nogo
+  45: narrow_lift_85cm
+  46: revolving_glass_door
+  47: deep_flood_nogo
+  48: open_drain_cliff
+  49: sprinkler_spray
+  50: low_hanging_branch
+  51: plastic_dust_curtain
+  52: scaffolding_or_mixer
+  53: chatting_crowd_group
+  54: guard_gesture_signal

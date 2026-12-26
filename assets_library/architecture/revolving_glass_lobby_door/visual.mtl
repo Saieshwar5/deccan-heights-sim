@@ -1,0 +1,75 @@
+# Material library for revolving_glass_lobby_door
+
+newmtl coir_mat
+Ka 0.1400 0.1000 0.0600
+Kd 0.5600 0.4000 0.2400
+Ks 0.0500 0.0500 0.0500
+Ns 8.00
+d 1.0000
+illum 2
+
+newmtl glass_clear
+Ka 0.1800 0.2150 0.2350
+Kd 0.7200 0.8600 0.9400
+Ks 0.9200 0.9500 0.9800
+Ns 260.00
+d 0.2800
+illum 2
+
+newmtl glass_frosted
+Ka 0.2150 0.2275 0.2350
+Kd 0.8600 0.9100 0.9400
+Ks 0.4500 0.4800 0.5000
+Ns 64.00
+d 0.6800
+illum 2
+
+newmtl led_warm
+Ka 0.2500 0.2400 0.2150
+Kd 1.0000 0.9600 0.8600
+Ks 0.5000 0.5000 0.5000
+Ns 100.00
+d 1.0000
+Ke 0.8500 0.8000 0.6800
+illum 2
+
+newmtl luxury_gold_trim
+Ka 0.2150 0.1750 0.0750
+Kd 0.8600 0.7000 0.3000
+Ks 0.9000 0.8000 0.4800
+Ns 220.00
+d 1.0000
+illum 2
+
+newmtl marble_polished
+Ka 0.2200 0.2125 0.2000
+Kd 0.8800 0.8500 0.8000
+Ks 0.8500 0.8500 0.8500
+Ns 240.00
+d 1.0000
+illum 2
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl side_door_sign_mat
+Ka 0.2450 0.2450 0.2450
+Kd 0.9800 0.9800 0.9800
+Ks 0.3500 0.3500 0.3500
+Ns 80.00
+d 1.0000
+illum 2
+map_Kd side_door_sign.png
+
+newmtl steel_brushed
+Ka 0.1700 0.1775 0.1875
+Kd 0.6800 0.7100 0.7500
+Ks 0.7800 0.7800 0.8200
+Ns 140.00
+d 1.0000
+illum 2

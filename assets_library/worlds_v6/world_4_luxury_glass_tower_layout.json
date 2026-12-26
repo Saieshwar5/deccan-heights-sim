@@ -1,0 +1,1461 @@
+{
+  "schema_version": "6.0.0",
+  "project": "DeccanHeights_Sim_v6_MultiWorld",
+  "world_id": "world_4_luxury_glass_tower",
+  "archetype": "world_4_luxury_glass_tower",
+  "title": "World 4 \u2014 Ultra-Luxury Glass & Marble Tower (Neopolis / Mumbai Style)",
+  "description": "Grand mirror-polished Italian marble hall featuring 6-door multi-lift bank, revolving glass NO-GO door beside sliding glass bypass entrance, plush carpet runners, reception sofas, wet-floor signs, tulsi planters, wheelchair resident, saree pedestrian, and B3 spiral helix ramp to luxury SUV parking.",
+  "coordinate_convention": {
+    "up_axis": "+Z",
+    "forward_axis": "+X",
+    "origin": "bottom_center_z0_facing_plus_x",
+    "units": "meters",
+    "angles": "radians"
+  },
+  "shared_contract": {
+    "v2_catalog": "config/indian_society_v2_catalog.json",
+    "v5_catalog": "config/indian_society_v5_catalog.json",
+    "v6_catalog": "config/indian_society_v6_catalog.json",
+    "assets_root": "assets_library",
+    "materials_pbr_root": "assets_library/materials_pbr_1k",
+    "hdri_root": "assets_library/materials_pbr_1k/hdri",
+    "hdri_root_fallback": "assets_library/materials_pbr_1k/hdris",
+    "robot_urdf": "exports/robot/hydbot_4w.urdf",
+    "robot_mesh_fallback": "exports/assets/meshes/hydbot_4w_body.obj"
+  },
+  "bounds_m": {
+    "x_min": 0.0,
+    "x_max": 46.0,
+    "y_min": 0.0,
+    "y_max": 60.0,
+    "z_min": -3.8,
+    "z_max": 5.0
+  },
+  "robot_camera_spec": {
+    "name": "HydBot-4W-v6",
+    "camera_height_m": 0.88,
+    "camera_forward_offset_m": 0.32,
+    "stereo_baseline_m": 0.14,
+    "hfov_deg": 110.0,
+    "pitch_down_deg": 8.0,
+    "fisheye_side_hfov_deg": 140.0,
+    "fisheye_k1": -0.26,
+    "fisheye_k2": 0.06,
+    "render_resolution": [
+      640,
+      360
+    ],
+    "footprint_m": [
+      0.66,
+      0.5,
+      0.95
+    ]
+  },
+  "robot_spawn": {
+    "x": 6.4,
+    "y": 12.2,
+    "z": 0.0,
+    "yaw": 0.0,
+    "zone_id": "w4_grand_glass_lobby"
+  },
+  "zones": [
+    {
+      "id": "w4_grand_glass_lobby",
+      "title": "Grand Mirror-Marble Lobby, Revolving Glass Door & 6-Door Multi-Lift Bank",
+      "origin_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_xy": [
+        42.0,
+        26.0
+      ],
+      "floor_z": 0.0,
+      "enclosed": false,
+      "floorings": [
+        "flamed_podium_granite",
+        "polished_lobby_marble",
+        "vitrified_corridor_tile",
+        "lift_chequered_steel",
+        "monsoon_puddle_water"
+      ]
+    },
+    {
+      "id": "w4_b3_helix_suv_cellar",
+      "title": "B3 Spiral Helix Ramp & Luxury SUV Underground Valet Cellar",
+      "origin_xyz": [
+        0.0,
+        32.0,
+        -3.8
+      ],
+      "size_xy": [
+        46.0,
+        28.0
+      ],
+      "floor_z": -3.8,
+      "enclosed": true,
+      "floorings": [
+        "grooved_ramp_concrete",
+        "vdf_basement_concrete",
+        "soapy_carwash_epoxy"
+      ]
+    }
+  ],
+  "camera_waypoints": [
+    {
+      "id": "w4_wp01_portico_revolving",
+      "zone_id": "w4_grand_glass_lobby",
+      "pos": [
+        6.4,
+        12.2,
+        0.88
+      ],
+      "yaw": 0.02,
+      "pitch_deg": -5.0,
+      "tag": "w4_revolving_glass_door_portico"
+    },
+    {
+      "id": "w4_wp02_side_glass_bypass",
+      "zone_id": "w4_grand_glass_lobby",
+      "pos": [
+        6.8,
+        17.2,
+        0.88
+      ],
+      "yaw": 0.08,
+      "pitch_deg": -5.0,
+      "tag": "w4_side_glass_entrance_guard_stop"
+    },
+    {
+      "id": "w4_wp03_carpet_runner_marble",
+      "zone_id": "w4_grand_glass_lobby",
+      "pos": [
+        13.5,
+        12.2,
+        0.88
+      ],
+      "yaw": 0.04,
+      "pitch_deg": -9.0,
+      "tag": "w4_plush_carpet_runner_mirror_marble"
+    },
+    {
+      "id": "w4_wp04_wheelchair_wet_aframe",
+      "zone_id": "w4_grand_glass_lobby",
+      "pos": [
+        14.2,
+        17.4,
+        0.88
+      ],
+      "yaw": -0.3,
+      "pitch_deg": -8.0,
+      "tag": "w4_resident_wheelchair_wet_floor_aframe"
+    },
+    {
+      "id": "w4_wp05_sofa_tulsi_saree",
+      "zone_id": "w4_grand_glass_lobby",
+      "pos": [
+        18.8,
+        10.6,
+        0.88
+      ],
+      "yaw": 0.26,
+      "pitch_deg": -6.0,
+      "tag": "w4_lobby_sofa_tulsi_human_saree"
+    },
+    {
+      "id": "w4_wp06_marble_glare_wet",
+      "zone_id": "w4_grand_glass_lobby",
+      "pos": [
+        18.8,
+        15.4,
+        0.88
+      ],
+      "yaw": 0.2,
+      "pitch_deg": -9.0,
+      "tag": "w4_wet_marble_puddle_mop_reception"
+    },
+    {
+      "id": "w4_wp07_6door_lift_bank_center",
+      "zone_id": "w4_grand_glass_lobby",
+      "pos": [
+        23.8,
+        13.0,
+        0.88
+      ],
+      "yaw": 0.0,
+      "pitch_deg": -5.0,
+      "tag": "w4_multi_lift_bank_6door_saree"
+    },
+    {
+      "id": "w4_wp08_6door_lift_crowd",
+      "zone_id": "w4_grand_glass_lobby",
+      "pos": [
+        25.6,
+        15.4,
+        0.88
+      ],
+      "yaw": -0.45,
+      "pitch_deg": -6.0,
+      "tag": "w4_multi_lift_bank_chatting_crowd"
+    },
+    {
+      "id": "w4_wp09_b3_suv_openboot_ev",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "pos": [
+        9.0,
+        46.5,
+        -2.92
+      ],
+      "yaw": 0.52,
+      "pitch_deg": -7.0,
+      "tag": "w4_b3_luxury_suv_openboot_ev_charger"
+    },
+    {
+      "id": "w4_wp10_b3_suv_valet_aisle",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "pos": [
+        16.8,
+        46.0,
+        -2.92
+      ],
+      "yaw": -0.05,
+      "pitch_deg": -7.0,
+      "tag": "w4_b3_oncoming_suv_highbeam_pillars"
+    },
+    {
+      "id": "w4_wp11_b3_helix_approach",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "pos": [
+        22.8,
+        46.2,
+        -2.92
+      ],
+      "yaw": 0.04,
+      "pitch_deg": -5.0,
+      "tag": "w4_b3_spiral_helix_ramp_mirror"
+    },
+    {
+      "id": "w4_wp12_b3_helix_mouth",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "pos": [
+        29.4,
+        46.0,
+        -2.92
+      ],
+      "yaw": 0.0,
+      "pitch_deg": -4.0,
+      "tag": "w4_b3_spiral_helix_ramp_hdr"
+    }
+  ],
+  "floor_zones": [
+    {
+      "id": "w4_floor_portico_granite",
+      "zone_id": "w4_grand_glass_lobby",
+      "material": "flamed_podium_granite",
+      "center": [
+        5.5,
+        13.0,
+        0.0
+      ],
+      "size": [
+        11.2,
+        24.0,
+        0.14
+      ],
+      "uv_scale": [
+        10.0,
+        20.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w4_floor_grand_marble",
+      "zone_id": "w4_grand_glass_lobby",
+      "material": "polished_lobby_marble",
+      "center": [
+        24.5,
+        13.0,
+        0.012
+      ],
+      "size": [
+        27.0,
+        22.0,
+        0.12
+      ],
+      "uv_scale": [
+        14.0,
+        11.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w4_floor_lift_wing_vitrified",
+      "zone_id": "w4_grand_glass_lobby",
+      "material": "vitrified_corridor_tile",
+      "center": [
+        35.5,
+        13.0,
+        0.018
+      ],
+      "size": [
+        5.5,
+        14.0,
+        0.04
+      ],
+      "uv_scale": [
+        3.5,
+        9.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w4_floor_lift_sill_steel",
+      "zone_id": "w4_grand_glass_lobby",
+      "material": "lift_chequered_steel",
+      "center": [
+        31.5,
+        13.0,
+        0.022
+      ],
+      "size": [
+        1.4,
+        9.6,
+        0.02
+      ],
+      "uv_scale": [
+        1.5,
+        8.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w4_puddle_wet_marble",
+      "zone_id": "w4_grand_glass_lobby",
+      "material": "monsoon_puddle_water",
+      "center": [
+        22.2,
+        16.4,
+        0.025
+      ],
+      "size": [
+        3.0,
+        2.0,
+        0.01
+      ],
+      "is_puddle": true,
+      "semantic_id": 7
+    },
+    {
+      "id": "w4_floor_b3_vdf_concrete",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "material": "vdf_basement_concrete",
+      "center": [
+        23.0,
+        46.0,
+        -3.8
+      ],
+      "size": [
+        44.0,
+        26.0,
+        0.14
+      ],
+      "uv_scale": [
+        16.0,
+        10.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w4_floor_b3_helix_grooved",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "material": "grooved_ramp_concrete",
+      "center": [
+        35.0,
+        46.0,
+        -3.788
+      ],
+      "size": [
+        14.0,
+        8.0,
+        0.04
+      ],
+      "uv_scale": [
+        6.0,
+        3.5
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w4_floor_b3_valet_epoxy",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "material": "soapy_carwash_epoxy",
+      "center": [
+        12.0,
+        40.0,
+        -3.786
+      ],
+      "size": [
+        8.0,
+        5.5,
+        0.03
+      ],
+      "uv_scale": [
+        3.5,
+        2.5
+      ],
+      "semantic_id": 7
+    }
+  ],
+  "enclosure_surfaces": [
+    {
+      "id": "w4_lobby_ceiling",
+      "zone_id": "w4_grand_glass_lobby",
+      "center": [
+        24.5,
+        13.0,
+        4.35
+      ],
+      "size": [
+        27.4,
+        22.4,
+        0.24
+      ],
+      "color": [
+        0.92,
+        0.9,
+        0.87
+      ],
+      "ceiling": true
+    },
+    {
+      "id": "w4_lobby_wall_north",
+      "zone_id": "w4_grand_glass_lobby",
+      "center": [
+        24.5,
+        24.0,
+        2.15
+      ],
+      "size": [
+        27.4,
+        0.3,
+        4.3
+      ],
+      "color": [
+        0.89,
+        0.86,
+        0.81
+      ]
+    },
+    {
+      "id": "w4_lobby_wall_south",
+      "zone_id": "w4_grand_glass_lobby",
+      "center": [
+        24.5,
+        2.0,
+        2.15
+      ],
+      "size": [
+        27.4,
+        0.3,
+        4.3
+      ],
+      "color": [
+        0.89,
+        0.86,
+        0.81
+      ]
+    },
+    {
+      "id": "w4_lobby_wall_east",
+      "zone_id": "w4_grand_glass_lobby",
+      "center": [
+        38.0,
+        13.0,
+        2.15
+      ],
+      "size": [
+        0.3,
+        22.4,
+        4.3
+      ],
+      "color": [
+        0.86,
+        0.83,
+        0.78
+      ]
+    },
+    {
+      "id": "w4_facade_pier_s",
+      "zone_id": "w4_grand_glass_lobby",
+      "center": [
+        11.0,
+        5.6,
+        2.15
+      ],
+      "size": [
+        0.35,
+        7.2,
+        4.3
+      ],
+      "color": [
+        0.82,
+        0.8,
+        0.77
+      ]
+    },
+    {
+      "id": "w4_facade_pier_n",
+      "zone_id": "w4_grand_glass_lobby",
+      "center": [
+        11.0,
+        22.2,
+        2.15
+      ],
+      "size": [
+        0.35,
+        3.6,
+        4.3
+      ],
+      "color": [
+        0.82,
+        0.8,
+        0.77
+      ]
+    },
+    {
+      "id": "w4_portico_canopy",
+      "zone_id": "w4_grand_glass_lobby",
+      "center": [
+        6.0,
+        13.0,
+        4.25
+      ],
+      "size": [
+        10.0,
+        14.0,
+        0.26
+      ],
+      "color": [
+        0.76,
+        0.75,
+        0.73
+      ],
+      "ceiling": true
+    },
+    {
+      "id": "w4_b3_ceiling",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "center": [
+        23.0,
+        46.0,
+        -0.31999999999999984
+      ],
+      "size": [
+        44.4,
+        26.4,
+        0.18
+      ],
+      "color": [
+        0.46,
+        0.49,
+        0.54
+      ],
+      "ceiling": true
+    },
+    {
+      "id": "w4_b3_wall_west",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "center": [
+        1.0,
+        46.0,
+        -2.08
+      ],
+      "size": [
+        0.28,
+        26.4,
+        3.5
+      ],
+      "color": [
+        0.54,
+        0.57,
+        0.61
+      ]
+    },
+    {
+      "id": "w4_b3_wall_east",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "center": [
+        45.0,
+        46.0,
+        -2.08
+      ],
+      "size": [
+        0.28,
+        26.4,
+        3.5
+      ],
+      "color": [
+        0.54,
+        0.57,
+        0.61
+      ]
+    },
+    {
+      "id": "w4_b3_wall_south",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "center": [
+        23.0,
+        33.0,
+        -2.08
+      ],
+      "size": [
+        44.4,
+        0.28,
+        3.5
+      ],
+      "color": [
+        0.54,
+        0.57,
+        0.61
+      ]
+    },
+    {
+      "id": "w4_b3_wall_north",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "center": [
+        23.0,
+        59.0,
+        -2.08
+      ],
+      "size": [
+        44.4,
+        0.28,
+        3.5
+      ],
+      "color": [
+        0.54,
+        0.57,
+        0.61
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "id": "sun_hyderabad",
+      "type": "SUN",
+      "pos": [
+        10.0,
+        13.0,
+        48.0
+      ],
+      "energy_w": 8.0,
+      "color": [
+        1.0,
+        0.97,
+        0.91
+      ],
+      "role": "sun"
+    },
+    {
+      "id": "streetlamp_w4_portico",
+      "type": "POINT",
+      "pos": [
+        4.5,
+        13.0,
+        3.85
+      ],
+      "energy_w": 360.0,
+      "color": [
+        1.0,
+        0.88,
+        0.68
+      ],
+      "role": "streetlamp"
+    },
+    {
+      "id": "w4_lobby_chandelier_1",
+      "type": "AREA",
+      "pos": [
+        16.5,
+        13.0,
+        4.1
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "energy_w": 240.0,
+      "color": [
+        1.0,
+        0.94,
+        0.82
+      ],
+      "role": "interior"
+    },
+    {
+      "id": "w4_lobby_chandelier_2",
+      "type": "AREA",
+      "pos": [
+        24.5,
+        13.0,
+        4.1
+      ],
+      "size": [
+        2.8,
+        2.8
+      ],
+      "energy_w": 240.0,
+      "color": [
+        1.0,
+        0.94,
+        0.82
+      ],
+      "role": "interior"
+    },
+    {
+      "id": "w4_lobby_lift_wash",
+      "type": "AREA",
+      "pos": [
+        30.0,
+        13.0,
+        4.1
+      ],
+      "size": [
+        1.6,
+        8.0
+      ],
+      "energy_w": 260.0,
+      "color": [
+        1.0,
+        0.96,
+        0.88
+      ],
+      "role": "interior"
+    },
+    {
+      "id": "ramp_daylight_blast",
+      "type": "AREA",
+      "pos": [
+        42.0,
+        46.0,
+        -1.0
+      ],
+      "size": [
+        3.2,
+        4.5
+      ],
+      "energy_w": 2600.0,
+      "color": [
+        1.0,
+        0.96,
+        0.88
+      ],
+      "role": "ramp_blast"
+    },
+    {
+      "id": "w4_b3_tube_1",
+      "type": "AREA",
+      "pos": [
+        10.0,
+        46.0,
+        -0.5499999999999998
+      ],
+      "size": [
+        2.0,
+        0.24
+      ],
+      "energy_w": 72.0,
+      "color": [
+        0.9,
+        0.95,
+        1.0
+      ],
+      "role": "basement_tube"
+    },
+    {
+      "id": "w4_b3_tube_2",
+      "type": "AREA",
+      "pos": [
+        20.0,
+        46.0,
+        -0.5499999999999998
+      ],
+      "size": [
+        2.0,
+        0.24
+      ],
+      "energy_w": 72.0,
+      "color": [
+        0.9,
+        0.95,
+        1.0
+      ],
+      "role": "basement_tube"
+    },
+    {
+      "id": "w4_b3_tube_3",
+      "type": "AREA",
+      "pos": [
+        30.0,
+        46.0,
+        -0.5499999999999998
+      ],
+      "size": [
+        2.0,
+        0.24
+      ],
+      "energy_w": 72.0,
+      "color": [
+        0.9,
+        0.95,
+        1.0
+      ],
+      "role": "basement_tube"
+    }
+  ],
+  "instances": [
+    {
+      "name": "w4_revolving_glass_door",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "revolving_glass_lobby_door",
+      "category": "architecture",
+      "pos": [
+        11.0,
+        12.2,
+        0.015
+      ],
+      "yaw": 0.0,
+      "static": false,
+      "part_states": {
+        "glass_rotor": {
+          "rot_z_deg": 24.0
+        }
+      },
+      "randomize": {
+        "rot_z_deg": [
+          0.0,
+          90.0
+        ]
+      }
+    },
+    {
+      "name": "w4_side_glass_entrance",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "lobby_glass_entrance",
+      "category": "architecture",
+      "pos": [
+        11.0,
+        17.6,
+        0.015
+      ],
+      "yaw": 0.0,
+      "static": false,
+      "part_states": {
+        "glass_leaf_l": {
+          "slide_y": -0.42
+        },
+        "glass_leaf_r": {
+          "slide_y": 0.42
+        }
+      },
+      "randomize": {
+        "door_open_frac": [
+          0.0,
+          0.95
+        ]
+      }
+    },
+    {
+      "name": "w4_multi_lift_bank_6door",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "multi_lift_bank_6door",
+      "category": "architecture",
+      "pos": [
+        33.0,
+        13.0,
+        0.018
+      ],
+      "yaw": -1.5708,
+      "static": false,
+      "part_states": {
+        "lift_a_door": {
+          "slide_y": 0.45
+        },
+        "lift_b_door": {
+          "slide_y": -0.35
+        }
+      },
+      "randomize": {
+        "door_open_frac": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "name": "w4_carpet_runner_1",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "plush_lobby_carpet_runner",
+      "category": "props_society",
+      "pos": [
+        16.8,
+        12.2,
+        0.018
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_carpet_runner_2",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "plush_lobby_carpet_runner",
+      "category": "props_society",
+      "pos": [
+        22.4,
+        12.2,
+        0.018
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_lobby_sofa_south",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "lobby_sofa_and_reception",
+      "category": "props_society",
+      "pos": [
+        18.5,
+        6.8,
+        0.015
+      ],
+      "yaw": 1.5708,
+      "static": true
+    },
+    {
+      "name": "w4_lobby_reception_north",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "lobby_sofa_and_reception",
+      "category": "props_society",
+      "pos": [
+        23.8,
+        20.6,
+        0.015
+      ],
+      "yaw": -1.5708,
+      "static": true
+    },
+    {
+      "name": "w4_wet_floor_aframe_1",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "wet_floor_aframe",
+      "category": "props_society",
+      "pos": [
+        20.4,
+        16.0,
+        0.015
+      ],
+      "yaw": 0.55,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.14,
+        "jitter_yaw": 0.4
+      }
+    },
+    {
+      "name": "w4_wet_floor_aframe_2",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "wet_floor_aframe",
+      "category": "props_society",
+      "pos": [
+        26.8,
+        10.2,
+        0.015
+      ],
+      "yaw": -0.45,
+      "static": true
+    },
+    {
+      "name": "w4_mop_cart_lobby",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "housekeeping_mop_cart",
+      "category": "props_society",
+      "pos": [
+        24.2,
+        17.8,
+        0.015
+      ],
+      "yaw": -1.2,
+      "static": true
+    },
+    {
+      "name": "w4_smart_locker_concierge",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "smart_locker_bank",
+      "category": "props_society",
+      "pos": [
+        36.8,
+        20.4,
+        0.015
+      ],
+      "yaw": 3.1416,
+      "static": true
+    },
+    {
+      "name": "w4_tulsi_planter_1",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "potted_plant_tulsi",
+      "category": "props_corridor",
+      "pos": [
+        13.4,
+        9.6,
+        0.015
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_tulsi_planter_2",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "potted_plant_tulsi",
+      "category": "props_corridor",
+      "pos": [
+        13.4,
+        15.0,
+        0.015
+      ],
+      "yaw": 0.8,
+      "static": true
+    },
+    {
+      "name": "w4_tulsi_planter_3",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "potted_plant_tulsi",
+      "category": "props_corridor",
+      "pos": [
+        28.6,
+        7.6,
+        0.015
+      ],
+      "yaw": 1.2,
+      "static": true
+    },
+    {
+      "name": "w4_tulsi_planter_4",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "potted_plant_tulsi",
+      "category": "props_corridor",
+      "pos": [
+        28.6,
+        18.4,
+        0.015
+      ],
+      "yaw": 2.0,
+      "static": true
+    },
+    {
+      "name": "w4_resident_wheelchair",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "resident_wheelchair",
+      "category": "actors",
+      "pos": [
+        15.8,
+        16.4,
+        0.015
+      ],
+      "yaw": -0.45,
+      "static": false,
+      "randomize": {
+        "jitter_xy": 0.16,
+        "jitter_yaw": 0.25
+      },
+      "waypoints": [
+        [
+          15.8,
+          16.4,
+          0.015
+        ],
+        [
+          19.0,
+          14.5,
+          0.015
+        ],
+        [
+          15.8,
+          16.4,
+          0.015
+        ]
+      ],
+      "speed_mps": 0.55
+    },
+    {
+      "name": "w4_human_saree_lobby",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "human_adult_saree",
+      "category": "actors",
+      "pos": [
+        25.6,
+        13.2,
+        0.015
+      ],
+      "yaw": -2.85,
+      "static": false,
+      "randomize": {
+        "jitter_xy": 0.18,
+        "jitter_yaw": 0.3
+      },
+      "waypoints": [
+        [
+          25.6,
+          13.2,
+          0.015
+        ],
+        [
+          21.5,
+          13.0,
+          0.015
+        ],
+        [
+          25.6,
+          13.2,
+          0.015
+        ]
+      ],
+      "speed_mps": 0.82
+    },
+    {
+      "name": "w4_chatting_group_lifts",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "chatting_neighbors_group",
+      "category": "actors",
+      "pos": [
+        29.4,
+        11.4,
+        0.015
+      ],
+      "yaw": 2.8,
+      "static": false,
+      "randomize": {
+        "jitter_xy": 0.16,
+        "jitter_yaw": 0.3
+      }
+    },
+    {
+      "name": "w4_concierge_guard_stop",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "security_guard_stop_gesture",
+      "category": "actors",
+      "pos": [
+        9.2,
+        14.6,
+        0.015
+      ],
+      "yaw": -2.65,
+      "static": false,
+      "part_states": {
+        "signal_arm": {
+          "raise_deg": 78.0
+        }
+      }
+    },
+    {
+      "name": "w4_portico_suv_vip",
+      "zone_id": "w4_grand_glass_lobby",
+      "asset_id": "indian_suv_creta",
+      "category": "vehicles",
+      "pos": [
+        4.2,
+        8.8,
+        0.0
+      ],
+      "yaw": 1.5708,
+      "static": true,
+      "paint_rgb": [
+        0.08,
+        0.09,
+        0.12
+      ],
+      "headlights_on": true,
+      "randomize": {
+        "paint": true
+      }
+    },
+    {
+      "name": "w4_b3_bay_0_0",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "basement_bay_8x8",
+      "category": "architecture",
+      "pos": [
+        8.0,
+        42.0,
+        -3.8
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_b3_bay_1_0",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "basement_bay_8x8",
+      "category": "architecture",
+      "pos": [
+        16.0,
+        42.0,
+        -3.8
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_b3_bay_2_0",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "basement_bay_8x8",
+      "category": "architecture",
+      "pos": [
+        24.0,
+        42.0,
+        -3.8
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_b3_bay_0_1",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "basement_bay_8x8",
+      "category": "architecture",
+      "pos": [
+        8.0,
+        50.0,
+        -3.8
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_b3_bay_1_1",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "basement_bay_8x8",
+      "category": "architecture",
+      "pos": [
+        16.0,
+        50.0,
+        -3.8
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_b3_bay_2_1",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "basement_bay_8x8",
+      "category": "architecture",
+      "pos": [
+        24.0,
+        50.0,
+        -3.8
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_b3_spiral_helix_ramp",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "b3_spiral_helix_ramp",
+      "category": "architecture",
+      "pos": [
+        36.0,
+        46.0,
+        -3.8
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_b3_convex_mirror",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "convex_blind_corner_mirror",
+      "category": "props_society",
+      "pos": [
+        30.0,
+        49.4,
+        -3.8
+      ],
+      "yaw": -2.25,
+      "static": true
+    },
+    {
+      "name": "w4_b3_suv_1",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "indian_suv_creta",
+      "category": "vehicles",
+      "pos": [
+        12.0,
+        53.5,
+        -3.8
+      ],
+      "yaw": -1.5708,
+      "static": true,
+      "paint_rgb": [
+        0.93,
+        0.94,
+        0.96
+      ],
+      "part_states": {
+        "rear_boot_hatch": {
+          "open_deg": 74.0
+        }
+      },
+      "randomize": {
+        "paint": true,
+        "boot_open_prob": 0.85
+      }
+    },
+    {
+      "name": "w4_b3_suv_2",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "indian_suv_creta",
+      "category": "vehicles",
+      "pos": [
+        19.5,
+        53.5,
+        -3.8
+      ],
+      "yaw": -1.5708,
+      "static": true,
+      "paint_rgb": [
+        0.09,
+        0.1,
+        0.12
+      ],
+      "headlights_on": true,
+      "randomize": {
+        "paint": true
+      }
+    },
+    {
+      "name": "w4_b3_suv_3",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "indian_suv_creta",
+      "category": "vehicles",
+      "pos": [
+        12.0,
+        39.2,
+        -3.8
+      ],
+      "yaw": 1.5708,
+      "static": true,
+      "paint_rgb": [
+        0.32,
+        0.35,
+        0.4
+      ],
+      "randomize": {
+        "paint": true
+      }
+    },
+    {
+      "name": "w4_b3_suv_4_ramp",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "indian_suv_creta",
+      "category": "vehicles",
+      "pos": [
+        27.5,
+        45.6,
+        -3.8
+      ],
+      "yaw": 3.1416,
+      "static": true,
+      "paint_rgb": [
+        0.11,
+        0.25,
+        0.5
+      ],
+      "headlights_on": true,
+      "randomize": {
+        "paint": true,
+        "headlights_prob": 1.0
+      }
+    },
+    {
+      "name": "w4_b3_ev_charger_1",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "ev_wallbox_and_cable",
+      "category": "props_society",
+      "pos": [
+        15.5,
+        51.8,
+        -3.8
+      ],
+      "yaw": 0.4,
+      "static": true
+    },
+    {
+      "name": "w4_b3_ev_charger_2",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "ev_wallbox_and_cable",
+      "category": "props_society",
+      "pos": [
+        15.5,
+        40.4,
+        -3.8
+      ],
+      "yaw": -0.45,
+      "static": true
+    },
+    {
+      "name": "w4_b3_cone_1",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "traffic_cone_set",
+      "category": "props_society",
+      "pos": [
+        29.8,
+        43.2,
+        -3.8
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w4_b3_barricade",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "society_barricade_steel",
+      "category": "props_society",
+      "pos": [
+        21.0,
+        41.2,
+        -3.8
+      ],
+      "yaw": 0.35,
+      "static": true
+    },
+    {
+      "name": "w4_b3_guard",
+      "zone_id": "w4_b3_helix_suv_cellar",
+      "asset_id": "human_security_guard",
+      "category": "actors",
+      "pos": [
+        28.6,
+        48.2,
+        -3.8
+      ],
+      "yaw": -2.2,
+      "static": true
+    }
+  ],
+  "randomization_profile": {
+    "lighting_regimes": [
+      "summer_45c_high_noon",
+      "sunset_blinding_glare",
+      "hdr_ramp_shock",
+      "monsoon_storm_overcast",
+      "basement_low_light_flicker",
+      "night_patrol_streetlamps",
+      "night_suv_highbeam_glare",
+      "dg_blackout_robot_led"
+    ],
+    "camera_pitch_jitter_deg": 3.0,
+    "camera_roll_jitter_deg": 1.8,
+    "camera_xy_jitter_m": 0.16
+  }
+}

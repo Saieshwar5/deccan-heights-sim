@@ -1,0 +1,1698 @@
+{
+  "info": {
+    "description": "DeccanHeights_Sim v6 Stereo+Fisheye Dataset (world_5_heavy_renovation, 55 Classes, 8 Weather Regimes)",
+    "version": "6.0",
+    "engine": "CYCLES",
+    "world": "world_5_heavy_renovation",
+    "stereo_baseline_m": 0.14,
+    "fx": 224.066412
+  },
+  "licenses": [
+    {
+      "id": 1,
+      "name": "DeccanHeights_Sim Research"
+    }
+  ],
+  "categories": [
+    {
+      "id": 0,
+      "name": "pillar",
+      "supercategory": "structure"
+    },
+    {
+      "id": 1,
+      "name": "car",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 2,
+      "name": "scooter",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 3,
+      "name": "auto_rickshaw",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 4,
+      "name": "water_tanker",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 5,
+      "name": "speed_breaker",
+      "supercategory": "road_feature"
+    },
+    {
+      "id": 6,
+      "name": "glass_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 7,
+      "name": "puddle",
+      "supercategory": "weather_hazard"
+    },
+    {
+      "id": 8,
+      "name": "smart_locker",
+      "supercategory": "delivery_infra"
+    },
+    {
+      "id": 9,
+      "name": "human_adult",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 10,
+      "name": "human_child",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 11,
+      "name": "human_toddler",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 12,
+      "name": "human_elderly",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 13,
+      "name": "dog",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 14,
+      "name": "cat",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 15,
+      "name": "pet_leash_pair",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 16,
+      "name": "shoe_rack",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 17,
+      "name": "loose_footwear",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 18,
+      "name": "potted_plant",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 19,
+      "name": "rangoli_nogo",
+      "supercategory": "cultural_nogo"
+    },
+    {
+      "id": 20,
+      "name": "safety_grill_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 21,
+      "name": "fire_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 22,
+      "name": "lift_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 23,
+      "name": "barricade",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 24,
+      "name": "caution_cone",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 25,
+      "name": "water_hose_or_cable",
+      "supercategory": "ground_hazard"
+    },
+    {
+      "id": 26,
+      "name": "bicycle_or_stroller",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 27,
+      "name": "service_cart_or_bin",
+      "supercategory": "service_prop"
+    },
+    {
+      "id": 28,
+      "name": "motorcycle",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 29,
+      "name": "bicycle",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 30,
+      "name": "skateboard",
+      "supercategory": "floor_hazard"
+    },
+    {
+      "id": 31,
+      "name": "rolling_ball",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 32,
+      "name": "golf_cart",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 33,
+      "name": "mini_truck",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 34,
+      "name": "wheelchair_or_pram",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 35,
+      "name": "water_can_20l",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 36,
+      "name": "lpg_cylinder",
+      "supercategory": "service_prop"
+    },
+    {
+      "id": 37,
+      "name": "mud_tree_pot",
+      "supercategory": "podium_clutter"
+    },
+    {
+      "id": 38,
+      "name": "dustbin_small",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 39,
+      "name": "renovation_clutter",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 40,
+      "name": "cloth_drying_stand",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 41,
+      "name": "sleeping_dog",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 42,
+      "name": "tiny_pet_dog",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 43,
+      "name": "pigeon_flock",
+      "supercategory": "harmless_fauna"
+    },
+    {
+      "id": 44,
+      "name": "stair_cliff_nogo",
+      "supercategory": "cliff_hazard"
+    },
+    {
+      "id": 45,
+      "name": "narrow_lift_85cm",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 46,
+      "name": "revolving_glass_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 47,
+      "name": "deep_flood_nogo",
+      "supercategory": "weather_hazard"
+    },
+    {
+      "id": 48,
+      "name": "open_drain_cliff",
+      "supercategory": "cliff_hazard"
+    },
+    {
+      "id": 49,
+      "name": "sprinkler_spray",
+      "supercategory": "weather_hazard"
+    },
+    {
+      "id": 50,
+      "name": "low_hanging_branch",
+      "supercategory": "overhang_hazard"
+    },
+    {
+      "id": 51,
+      "name": "plastic_dust_curtain",
+      "supercategory": "renovation_hazard"
+    },
+    {
+      "id": 52,
+      "name": "scaffolding_or_mixer",
+      "supercategory": "renovation_hazard"
+    },
+    {
+      "id": 53,
+      "name": "chatting_crowd_group",
+      "supercategory": "social_actor"
+    },
+    {
+      "id": 54,
+      "name": "guard_gesture_signal",
+      "supercategory": "social_actor"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "images/frame_0000.png",
+      "stereo_right_file": "stereo_right/frame_0000_right.png",
+      "depth_file": "depth/frame_0000_depth.png",
+      "depth_npy_file": "depth/frame_0000_depth_m.npy",
+      "semantic_file": "semantic/frame_0000_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "summer_45c_high_noon",
+        "lux": 120000.0,
+        "wetness": 0.0,
+        "rain": 0.0,
+        "dust": 0.7,
+        "glare": 0.65,
+        "exposure": 0.057,
+        "robot_led": false,
+        "highbeam": false,
+        "ambient_c": 44.5,
+        "enclosed": false,
+        "world_id": "world_5_heavy_renovation",
+        "zone_id": "w5_renovation_service_yard",
+        "waypoint_tag": "w5_guard_barricade_bamboo_scaffolding",
+        "cam_left_pos": [
+          5.4086,
+          13.0003,
+          0.8805
+        ],
+        "cam_right_pos": [
+          5.425,
+          12.8613,
+          0.8832
+        ],
+        "cam_yaw_rad": 0.1176,
+        "cam_pitch_deg": -8.54,
+        "baseline_m": 0.14,
+        "motion_blur": 0.046,
+        "low_light_noise": 0.0
+      },
+      "fisheye_side_file": "fisheye_side/frame_0000_fisheye.png"
+    },
+    {
+      "id": 2,
+      "file_name": "images/frame_0001.png",
+      "stereo_right_file": "stereo_right/frame_0001_right.png",
+      "depth_file": "depth/frame_0001_depth.png",
+      "depth_npy_file": "depth/frame_0001_depth_m.npy",
+      "semantic_file": "semantic/frame_0001_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "sunset_blinding_glare",
+        "lux": 28000.0,
+        "wetness": 0.0,
+        "rain": 0.0,
+        "dust": 0.6,
+        "glare": 0.98,
+        "exposure": -0.052,
+        "robot_led": false,
+        "highbeam": false,
+        "ambient_c": 36.0,
+        "enclosed": false,
+        "world_id": "world_5_heavy_renovation",
+        "zone_id": "w5_renovation_service_yard",
+        "waypoint_tag": "w5_granite_slabs_concrete_mixer_ladder",
+        "cam_left_pos": [
+          12.4904,
+          12.6245,
+          0.8831
+        ],
+        "cam_right_pos": [
+          12.4909,
+          12.4845,
+          0.8844
+        ],
+        "cam_yaw_rad": 0.004,
+        "cam_pitch_deg": -6.65,
+        "baseline_m": 0.14,
+        "motion_blur": 0.22,
+        "low_light_noise": 0.0
+      },
+      "fisheye_side_file": "fisheye_side/frame_0001_fisheye.png"
+    },
+    {
+      "id": 3,
+      "file_name": "images/frame_0002.png",
+      "stereo_right_file": "stereo_right/frame_0002_right.png",
+      "depth_file": "depth/frame_0002_depth.png",
+      "depth_npy_file": "depth/frame_0002_depth_m.npy",
+      "semantic_file": "semantic/frame_0002_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "hdr_ramp_shock",
+        "lux": 110000.0,
+        "wetness": 0.15,
+        "rain": 0.0,
+        "dust": 0.55,
+        "glare": 0.92,
+        "exposure": 0.32,
+        "robot_led": true,
+        "highbeam": false,
+        "ambient_c": 41.0,
+        "enclosed": false,
+        "world_id": "world_5_heavy_renovation",
+        "zone_id": "w5_renovation_service_yard",
+        "waypoint_tag": "w5_concrete_mixer_tata_ace_mini_truck",
+        "cam_left_pos": [
+          18.2926,
+          13.8152,
+          0.8783
+        ],
+        "cam_right_pos": [
+          18.2835,
+          13.6756,
+          0.8735
+        ],
+        "cam_yaw_rad": -0.0649,
+        "cam_pitch_deg": -4.25,
+        "baseline_m": 0.14,
+        "motion_blur": 0.242,
+        "low_light_noise": 0.0
+      },
+      "fisheye_side_file": "fisheye_side/frame_0002_fisheye.png"
+    },
+    {
+      "id": 4,
+      "file_name": "images/frame_0003.png",
+      "stereo_right_file": "stereo_right/frame_0003_right.png",
+      "depth_file": "depth/frame_0003_depth.png",
+      "depth_npy_file": "depth/frame_0003_depth_m.npy",
+      "semantic_file": "semantic/frame_0003_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "monsoon_storm_overcast",
+        "lux": 6500.0,
+        "wetness": 0.95,
+        "rain": 0.9,
+        "dust": 0.35,
+        "glare": 0.25,
+        "exposure": -0.19,
+        "robot_led": true,
+        "highbeam": false,
+        "ambient_c": 24.0,
+        "enclosed": false,
+        "world_id": "world_5_heavy_renovation",
+        "zone_id": "w5_renovation_service_yard",
+        "waypoint_tag": "w5_tata_ace_guard_stop_bisleri_slabs",
+        "cam_left_pos": [
+          23.9,
+          13.3518,
+          0.8876
+        ],
+        "cam_right_pos": [
+          23.9203,
+          13.2133,
+          0.888
+        ],
+        "cam_yaw_rad": 0.1456,
+        "cam_pitch_deg": -6.9,
+        "baseline_m": 0.14,
+        "motion_blur": 0.079,
+        "low_light_noise": 0.0
+      },
+      "fisheye_side_file": "fisheye_side/frame_0003_fisheye.png"
+    },
+    {
+      "id": 5,
+      "file_name": "images/frame_0004.png",
+      "stereo_right_file": "stereo_right/frame_0004_right.png",
+      "depth_file": "depth/frame_0004_depth.png",
+      "depth_npy_file": "depth/frame_0004_depth_m.npy",
+      "semantic_file": "semantic/frame_0004_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "basement_low_light_flicker",
+        "lux": 95.0,
+        "wetness": 0.25,
+        "rain": 0.0,
+        "dust": 0.8,
+        "glare": 0.2,
+        "exposure": -0.282,
+        "robot_led": true,
+        "highbeam": false,
+        "ambient_c": 29.0,
+        "enclosed": false,
+        "world_id": "world_5_heavy_renovation",
+        "zone_id": "w5_renovation_service_yard",
+        "waypoint_tag": "w5_scaffolding_lpg_mixer_cement_tiles",
+        "cam_left_pos": [
+          29.7084,
+          13.6052,
+          0.8686
+        ],
+        "cam_right_pos": [
+          29.7006,
+          13.4654,
+          0.8683
+        ],
+        "cam_yaw_rad": -0.056,
+        "cam_pitch_deg": -5.3,
+        "baseline_m": 0.14,
+        "motion_blur": 0.337,
+        "low_light_noise": 0.2
+      },
+      "fisheye_side_file": "fisheye_side/frame_0004_fisheye.png"
+    },
+    {
+      "id": 6,
+      "file_name": "images/frame_0005.png",
+      "stereo_right_file": "stereo_right/frame_0005_right.png",
+      "depth_file": "depth/frame_0005_depth.png",
+      "depth_npy_file": "depth/frame_0005_depth_m.npy",
+      "semantic_file": "semantic/frame_0005_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "night_patrol_streetlamps",
+        "lux": 25.0,
+        "wetness": 0.2,
+        "rain": 0.0,
+        "dust": 0.45,
+        "glare": 0.45,
+        "exposure": -0.075,
+        "robot_led": true,
+        "highbeam": false,
+        "ambient_c": 26.0,
+        "enclosed": false,
+        "world_id": "world_5_heavy_renovation",
+        "zone_id": "w5_renovation_service_yard",
+        "waypoint_tag": "w5_tata_ace_2_plywood_liner_trash",
+        "cam_left_pos": [
+          34.7973,
+          12.1943,
+          0.8971
+        ],
+        "cam_right_pos": [
+          34.7634,
+          12.0584,
+          0.8964
+        ],
+        "cam_yaw_rad": -0.2445,
+        "cam_pitch_deg": -6.96,
+        "baseline_m": 0.14,
+        "motion_blur": 0.031,
+        "low_light_noise": 0.379
+      },
+      "fisheye_side_file": "fisheye_side/frame_0005_fisheye.png"
+    },
+    {
+      "id": 7,
+      "file_name": "images/frame_0006.png",
+      "stereo_right_file": "stereo_right/frame_0006_right.png",
+      "depth_file": "depth/frame_0006_depth.png",
+      "depth_npy_file": "depth/frame_0006_depth_m.npy",
+      "semantic_file": "semantic/frame_0006_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "night_suv_highbeam_glare",
+        "lux": 20.0,
+        "wetness": 0.122,
+        "rain": 0.0,
+        "dust": 0.4,
+        "glare": 1.0,
+        "exposure": 0.142,
+        "robot_led": true,
+        "highbeam": true,
+        "ambient_c": 25.0,
+        "enclosed": true,
+        "world_id": "world_5_heavy_renovation",
+        "zone_id": "w5_handover_corridor_f8",
+        "waypoint_tag": "w5_renovation_plywood_lift_liner_guard",
+        "cam_left_pos": [
+          16.3624,
+          39.0105,
+          24.8743
+        ],
+        "cam_right_pos": [
+          16.3582,
+          39.1504,
+          24.8787
+        ],
+        "cam_yaw_rad": 3.1712,
+        "cam_pitch_deg": -5.21,
+        "baseline_m": 0.14,
+        "motion_blur": 0.072,
+        "low_light_noise": 0.422
+      },
+      "fisheye_side_file": "fisheye_side/frame_0006_fisheye.png"
+    },
+    {
+      "id": 8,
+      "file_name": "images/frame_0007.png",
+      "stereo_right_file": "stereo_right/frame_0007_right.png",
+      "depth_file": "depth/frame_0007_depth.png",
+      "depth_npy_file": "depth/frame_0007_depth_m.npy",
+      "semantic_file": "semantic/frame_0007_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "dg_blackout_robot_led",
+        "lux": 2.0,
+        "wetness": 0.035,
+        "rain": 0.0,
+        "dust": 0.65,
+        "glare": 0.3,
+        "exposure": -0.516,
+        "robot_led": true,
+        "highbeam": false,
+        "ambient_c": 31.0,
+        "enclosed": true,
+        "world_id": "world_5_heavy_renovation",
+        "zone_id": "w5_handover_corridor_f8",
+        "waypoint_tag": "w5_granite_slabs_hanging_plastic_curtain",
+        "cam_left_pos": [
+          16.65,
+          38.991,
+          24.8777
+        ],
+        "cam_right_pos": [
+          16.65,
+          38.851,
+          24.879
+        ],
+        "cam_yaw_rad": 0.0006,
+        "cam_pitch_deg": -8.34,
+        "baseline_m": 0.14,
+        "motion_blur": 0.073,
+        "low_light_noise": 0.85
+      },
+      "fisheye_side_file": "fisheye_side/frame_0007_fisheye.png"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 52,
+      "bbox": [
+        215.0,
+        87.0,
+        69.0,
+        86.0
+      ],
+      "area": 5934.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_1",
+      "min_depth_m": 6.6
+    },
+    {
+      "id": 2,
+      "image_id": 1,
+      "category_id": 52,
+      "bbox": [
+        302.0,
+        131.0,
+        16.0,
+        20.0
+      ],
+      "area": 320.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_2",
+      "min_depth_m": 25.7
+    },
+    {
+      "id": 3,
+      "image_id": 1,
+      "category_id": 23,
+      "bbox": [
+        279.0,
+        134.0,
+        47.0,
+        51.0
+      ],
+      "area": 2397.0,
+      "iscrowd": 0,
+      "instance_name": "w5_barricade_yard",
+      "min_depth_m": 4.86
+    },
+    {
+      "id": 4,
+      "image_id": 1,
+      "category_id": 52,
+      "bbox": [
+        354.0,
+        139.0,
+        28.0,
+        23.0
+      ],
+      "area": 644.0,
+      "iscrowd": 0,
+      "instance_name": "w5_concrete_mixer_1",
+      "min_depth_m": 12.41
+    },
+    {
+      "id": 5,
+      "image_id": 1,
+      "category_id": 52,
+      "bbox": [
+        364.0,
+        143.0,
+        18.0,
+        19.0
+      ],
+      "area": 342.0,
+      "iscrowd": 0,
+      "instance_name": "w5_concrete_mixer_2",
+      "min_depth_m": 26.8
+    },
+    {
+      "id": 6,
+      "image_id": 1,
+      "category_id": 39,
+      "bbox": [
+        303.0,
+        137.0,
+        15.0,
+        28.0
+      ],
+      "area": 420.0,
+      "iscrowd": 0,
+      "instance_name": "w5_granite_slabs_yard_1",
+      "min_depth_m": 9.88
+    },
+    {
+      "id": 7,
+      "image_id": 1,
+      "category_id": 9,
+      "bbox": [
+        433.0,
+        91.0,
+        36.0,
+        116.0
+      ],
+      "area": 4176.0,
+      "iscrowd": 0,
+      "instance_name": "w5_guard_gate",
+      "min_depth_m": 3.09
+    },
+    {
+      "id": 8,
+      "image_id": 1,
+      "category_id": 54,
+      "bbox": [
+        314.86,
+        137.42,
+        13.35,
+        18.03
+      ],
+      "area": 240.76,
+      "iscrowd": 0,
+      "instance_name": "w5_guard_stop_yard",
+      "min_depth_m": 22.5
+    },
+    {
+      "id": 9,
+      "image_id": 1,
+      "category_id": 39,
+      "bbox": [
+        389.0,
+        124.0,
+        28.0,
+        46.0
+      ],
+      "area": 1288.0,
+      "iscrowd": 0,
+      "instance_name": "w5_ladder_paint_yard",
+      "min_depth_m": 8.76
+    },
+    {
+      "id": 10,
+      "image_id": 1,
+      "category_id": 51,
+      "bbox": [
+        362.0,
+        138.0,
+        15.0,
+        15.0
+      ],
+      "area": 225.0,
+      "iscrowd": 0,
+      "instance_name": "w5_plywood_liner_staging",
+      "min_depth_m": 33.67
+    },
+    {
+      "id": 11,
+      "image_id": 1,
+      "category_id": 33,
+      "bbox": [
+        337.0,
+        135.0,
+        23.0,
+        22.0
+      ],
+      "area": 506.0,
+      "iscrowd": 0,
+      "instance_name": "w5_tata_ace_1",
+      "min_depth_m": 18.9
+    },
+    {
+      "id": 12,
+      "image_id": 1,
+      "category_id": 33,
+      "bbox": [
+        342.0,
+        139.0,
+        12.0,
+        18.0
+      ],
+      "area": 216.0,
+      "iscrowd": 0,
+      "instance_name": "w5_tata_ace_2",
+      "min_depth_m": 31.05
+    },
+    {
+      "id": 13,
+      "image_id": 1,
+      "category_id": 25,
+      "bbox": [
+        326.71,
+        156.41,
+        48.75,
+        4.32
+      ],
+      "area": 210.75,
+      "iscrowd": 0,
+      "instance_name": "w5_water_hose_yard",
+      "min_depth_m": 14.95
+    },
+    {
+      "id": 14,
+      "image_id": 2,
+      "category_id": 52,
+      "bbox": [
+        0.0,
+        1.0,
+        28.0,
+        239.0
+      ],
+      "area": 6692.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_1",
+      "min_depth_m": 0.23
+    },
+    {
+      "id": 15,
+      "image_id": 2,
+      "category_id": 52,
+      "bbox": [
+        251.0,
+        134.0,
+        28.0,
+        29.0
+      ],
+      "area": 812.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_2",
+      "min_depth_m": 18.5
+    },
+    {
+      "id": 16,
+      "image_id": 2,
+      "category_id": 52,
+      "bbox": [
+        262.0,
+        139.0,
+        23.0,
+        21.0
+      ],
+      "area": 483.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_3",
+      "min_depth_m": 29.06
+    },
+    {
+      "id": 17,
+      "image_id": 2,
+      "category_id": 39,
+      "bbox": [
+        229.0,
+        159.0,
+        20.0,
+        16.0
+      ],
+      "area": 320.0,
+      "iscrowd": 0,
+      "instance_name": "w5_cement_tiles_yard_1",
+      "min_depth_m": 8.78
+    },
+    {
+      "id": 18,
+      "image_id": 2,
+      "category_id": 52,
+      "bbox": [
+        324.0,
+        137.0,
+        55.0,
+        48.0
+      ],
+      "area": 2640.0,
+      "iscrowd": 0,
+      "instance_name": "w5_concrete_mixer_1",
+      "min_depth_m": 5.64
+    },
+    {
+      "id": 19,
+      "image_id": 2,
+      "category_id": 52,
+      "bbox": [
+        339.0,
+        148.0,
+        25.0,
+        31.0
+      ],
+      "area": 775.0,
+      "iscrowd": 0,
+      "instance_name": "w5_concrete_mixer_2",
+      "min_depth_m": 20.41
+    },
+    {
+      "id": 20,
+      "image_id": 2,
+      "category_id": 24,
+      "bbox": [
+        271.0,
+        160.0,
+        17.0,
+        31.0
+      ],
+      "area": 527.0,
+      "iscrowd": 0,
+      "instance_name": "w5_cone_yard_1",
+      "min_depth_m": 5.12
+    },
+    {
+      "id": 21,
+      "image_id": 2,
+      "category_id": 24,
+      "bbox": [
+        274.88,
+        156.56,
+        8.33,
+        14.18
+      ],
+      "area": 118.15,
+      "iscrowd": 0,
+      "instance_name": "w5_cone_yard_2",
+      "min_depth_m": 11.48
+    },
+    {
+      "id": 22,
+      "image_id": 2,
+      "category_id": 39,
+      "bbox": [
+        143.0,
+        117.0,
+        79.0,
+        102.0
+      ],
+      "area": 8058.0,
+      "iscrowd": 0,
+      "instance_name": "w5_granite_slabs_yard_1",
+      "min_depth_m": 2.76
+    },
+    {
+      "id": 23,
+      "image_id": 2,
+      "category_id": 39,
+      "bbox": [
+        339.34,
+        147.63,
+        14.12,
+        18.37
+      ],
+      "area": 259.45,
+      "iscrowd": 0,
+      "instance_name": "w5_granite_slabs_yard_2",
+      "min_depth_m": 16.64
+    },
+    {
+      "id": 24,
+      "image_id": 2,
+      "category_id": 54,
+      "bbox": [
+        273.0,
+        141.0,
+        15.0,
+        25.0
+      ],
+      "area": 375.0,
+      "iscrowd": 0,
+      "instance_name": "w5_guard_stop_yard",
+      "min_depth_m": 15.49
+    },
+    {
+      "id": 25,
+      "image_id": 2,
+      "category_id": 39,
+      "bbox": [
+        425.0,
+        67.0,
+        112.0,
+        172.0
+      ],
+      "area": 19264.0,
+      "iscrowd": 0,
+      "instance_name": "w5_ladder_paint_yard",
+      "min_depth_m": 2.13
+    },
+    {
+      "id": 26,
+      "image_id": 2,
+      "category_id": 51,
+      "bbox": [
+        337.0,
+        143.0,
+        18.0,
+        18.0
+      ],
+      "area": 324.0,
+      "iscrowd": 0,
+      "instance_name": "w5_plywood_liner_staging",
+      "min_depth_m": 27.57
+    },
+    {
+      "id": 27,
+      "image_id": 2,
+      "category_id": 7,
+      "bbox": [
+        251.0,
+        169.0,
+        56.0,
+        5.0
+      ],
+      "area": 280.0,
+      "iscrowd": 0,
+      "instance_name": "w5_puddle_cement_runoff",
+      "min_depth_m": 9.35
+    },
+    {
+      "id": 28,
+      "image_id": 2,
+      "category_id": 33,
+      "bbox": [
+        305.0,
+        135.0,
+        33.0,
+        33.0
+      ],
+      "area": 1089.0,
+      "iscrowd": 0,
+      "instance_name": "w5_tata_ace_1",
+      "min_depth_m": 12.21
+    },
+    {
+      "id": 29,
+      "image_id": 2,
+      "category_id": 33,
+      "bbox": [
+        312.0,
+        144.0,
+        14.0,
+        23.0
+      ],
+      "area": 322.0,
+      "iscrowd": 0,
+      "instance_name": "w5_tata_ace_2",
+      "min_depth_m": 24.51
+    },
+    {
+      "id": 30,
+      "image_id": 2,
+      "category_id": 25,
+      "bbox": [
+        283.0,
+        170.0,
+        78.0,
+        8.0
+      ],
+      "area": 624.0,
+      "iscrowd": 0,
+      "instance_name": "w5_water_hose_yard",
+      "min_depth_m": 8.26
+    },
+    {
+      "id": 31,
+      "image_id": 3,
+      "category_id": 52,
+      "bbox": [
+        223.0,
+        136.0,
+        42.0,
+        45.0
+      ],
+      "area": 1890.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_2",
+      "min_depth_m": 12.59
+    },
+    {
+      "id": 32,
+      "image_id": 3,
+      "category_id": 52,
+      "bbox": [
+        242.0,
+        148.0,
+        29.0,
+        26.0
+      ],
+      "area": 754.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_3",
+      "min_depth_m": 23.01
+    },
+    {
+      "id": 33,
+      "image_id": 3,
+      "category_id": 35,
+      "bbox": [
+        297.99,
+        162.04,
+        9.23,
+        17.19
+      ],
+      "area": 158.62,
+      "iscrowd": 0,
+      "instance_name": "w5_bisleri_yard",
+      "min_depth_m": 12.87
+    },
+    {
+      "id": 34,
+      "image_id": 3,
+      "category_id": 39,
+      "bbox": [
+        123.0,
+        183.0,
+        67.0,
+        50.0
+      ],
+      "area": 3350.0,
+      "iscrowd": 0,
+      "instance_name": "w5_cement_tiles_yard_1",
+      "min_depth_m": 2.85
+    },
+    {
+      "id": 35,
+      "image_id": 3,
+      "category_id": 39,
+      "bbox": [
+        282.0,
+        167.0,
+        10.0,
+        9.0
+      ],
+      "area": 90.0,
+      "iscrowd": 0,
+      "instance_name": "w5_cement_tiles_yard_2",
+      "min_depth_m": 16.64
+    },
+    {
+      "id": 36,
+      "image_id": 3,
+      "category_id": 52,
+      "bbox": [
+        476.0,
+        78.0,
+        164.0,
+        255.0
+      ],
+      "area": 41820.0,
+      "iscrowd": 0,
+      "instance_name": "w5_concrete_mixer_1",
+      "min_depth_m": 0.12
+    },
+    {
+      "id": 37,
+      "image_id": 3,
+      "category_id": 52,
+      "bbox": [
+        357.0,
+        155.0,
+        20.0,
+        19.0
+      ],
+      "area": 380.0,
+      "iscrowd": 0,
+      "instance_name": "w5_concrete_mixer_2",
+      "min_depth_m": 14.94
+    },
+    {
+      "id": 38,
+      "image_id": 3,
+      "category_id": 24,
+      "bbox": [
+        261.0,
+        171.0,
+        15.0,
+        28.0
+      ],
+      "area": 420.0,
+      "iscrowd": 0,
+      "instance_name": "w5_cone_yard_2",
+      "min_depth_m": 5.64
+    },
+    {
+      "id": 39,
+      "image_id": 3,
+      "category_id": 39,
+      "bbox": [
+        358.0,
+        153.0,
+        15.0,
+        26.0
+      ],
+      "area": 390.0,
+      "iscrowd": 0,
+      "instance_name": "w5_granite_slabs_yard_2",
+      "min_depth_m": 11.13
+    },
+    {
+      "id": 40,
+      "image_id": 3,
+      "category_id": 54,
+      "bbox": [
+        256.0,
+        145.0,
+        23.0,
+        40.0
+      ],
+      "area": 920.0,
+      "iscrowd": 0,
+      "instance_name": "w5_guard_stop_yard",
+      "min_depth_m": 9.68
+    },
+    {
+      "id": 41,
+      "image_id": 3,
+      "category_id": 51,
+      "bbox": [
+        335.75,
+        147.97,
+        23.79,
+        23.42
+      ],
+      "area": 557.08,
+      "iscrowd": 0,
+      "instance_name": "w5_plywood_liner_staging",
+      "min_depth_m": 22.12
+    },
+    {
+      "id": 42,
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        192.0,
+        191.0,
+        141.0,
+        33.0
+      ],
+      "area": 4653.0,
+      "iscrowd": 0,
+      "instance_name": "w5_puddle_cement_runoff",
+      "min_depth_m": 3.44
+    },
+    {
+      "id": 43,
+      "image_id": 3,
+      "category_id": 33,
+      "bbox": [
+        308.0,
+        128.0,
+        51.0,
+        62.0
+      ],
+      "area": 3162.0,
+      "iscrowd": 0,
+      "instance_name": "w5_tata_ace_1",
+      "min_depth_m": 6.5
+    },
+    {
+      "id": 44,
+      "image_id": 3,
+      "category_id": 33,
+      "bbox": [
+        308.0,
+        150.0,
+        18.0,
+        39.0
+      ],
+      "area": 702.0,
+      "iscrowd": 0,
+      "instance_name": "w5_tata_ace_2",
+      "min_depth_m": 18.84
+    },
+    {
+      "id": 45,
+      "image_id": 3,
+      "category_id": 38,
+      "bbox": [
+        413.0,
+        174.0,
+        34.0,
+        22.0
+      ],
+      "area": 748.0,
+      "iscrowd": 0,
+      "instance_name": "w5_trash_bags_yard_1",
+      "min_depth_m": 5.09
+    },
+    {
+      "id": 46,
+      "image_id": 3,
+      "category_id": 25,
+      "bbox": [
+        273.0,
+        201.0,
+        244.0,
+        24.0
+      ],
+      "area": 5856.0,
+      "iscrowd": 0,
+      "instance_name": "w5_water_hose_yard",
+      "min_depth_m": 2.64
+    },
+    {
+      "id": 47,
+      "image_id": 4,
+      "category_id": 52,
+      "bbox": [
+        212.0,
+        103.0,
+        70.0,
+        74.0
+      ],
+      "area": 5180.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_2",
+      "min_depth_m": 7.67
+    },
+    {
+      "id": 48,
+      "image_id": 4,
+      "category_id": 52,
+      "bbox": [
+        269.0,
+        131.0,
+        36.0,
+        32.0
+      ],
+      "area": 1152.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_3",
+      "min_depth_m": 18.09
+    },
+    {
+      "id": 49,
+      "image_id": 4,
+      "category_id": 54,
+      "bbox": [
+        243.0,
+        109.0,
+        33.0,
+        86.0
+      ],
+      "area": 2838.0,
+      "iscrowd": 0,
+      "instance_name": "w5_guard_stop_yard",
+      "min_depth_m": 4.38
+    },
+    {
+      "id": 50,
+      "image_id": 4,
+      "category_id": 7,
+      "bbox": [
+        52.0,
+        267.0,
+        290.0,
+        28.0
+      ],
+      "area": 8120.0,
+      "iscrowd": 0,
+      "instance_name": "w5_puddle_cement_runoff",
+      "min_depth_m": 1.39
+    },
+    {
+      "id": 51,
+      "image_id": 4,
+      "category_id": 33,
+      "bbox": [
+        296.0,
+        0.0,
+        324.0,
+        281.0
+      ],
+      "area": 91044.0,
+      "iscrowd": 0,
+      "instance_name": "w5_tata_ace_1",
+      "min_depth_m": 0.73
+    },
+    {
+      "id": 52,
+      "image_id": 4,
+      "category_id": 33,
+      "bbox": [
+        349.0,
+        134.0,
+        27.0,
+        54.0
+      ],
+      "area": 1458.0,
+      "iscrowd": 0,
+      "instance_name": "w5_tata_ace_2",
+      "min_depth_m": 12.84
+    },
+    {
+      "id": 53,
+      "image_id": 5,
+      "category_id": 52,
+      "bbox": [
+        0.0,
+        12.0,
+        140.0,
+        218.0
+      ],
+      "area": 30520.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_2",
+      "min_depth_m": 1.21
+    },
+    {
+      "id": 54,
+      "image_id": 5,
+      "category_id": 52,
+      "bbox": [
+        182.0,
+        127.0,
+        59.0,
+        49.0
+      ],
+      "area": 2891.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_3",
+      "min_depth_m": 11.63
+    },
+    {
+      "id": 55,
+      "image_id": 5,
+      "category_id": 35,
+      "bbox": [
+        240.0,
+        145.0,
+        45.0,
+        132.0
+      ],
+      "area": 5940.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bisleri_yard",
+      "min_depth_m": 1.49
+    },
+    {
+      "id": 56,
+      "image_id": 5,
+      "category_id": 39,
+      "bbox": [
+        227.0,
+        173.0,
+        15.0,
+        21.0
+      ],
+      "area": 315.0,
+      "iscrowd": 0,
+      "instance_name": "w5_cement_tiles_yard_2",
+      "min_depth_m": 5.27
+    },
+    {
+      "id": 57,
+      "image_id": 5,
+      "category_id": 52,
+      "bbox": [
+        450.0,
+        139.0,
+        96.0,
+        62.0
+      ],
+      "area": 5952.0,
+      "iscrowd": 0,
+      "instance_name": "w5_concrete_mixer_2",
+      "min_depth_m": 3.53
+    },
+    {
+      "id": 58,
+      "image_id": 5,
+      "category_id": 36,
+      "bbox": [
+        363.0,
+        166.0,
+        27.0,
+        21.0
+      ],
+      "area": 567.0,
+      "iscrowd": 0,
+      "instance_name": "w5_lpg_crates_yard",
+      "min_depth_m": 6.69
+    },
+    {
+      "id": 59,
+      "image_id": 5,
+      "category_id": 51,
+      "bbox": [
+        362.0,
+        130.0,
+        52.0,
+        46.0
+      ],
+      "area": 2392.0,
+      "iscrowd": 0,
+      "instance_name": "w5_plywood_liner_staging",
+      "min_depth_m": 10.69
+    },
+    {
+      "id": 60,
+      "image_id": 5,
+      "category_id": 33,
+      "bbox": [
+        308.0,
+        129.0,
+        44.0,
+        53.0
+      ],
+      "area": 2332.0,
+      "iscrowd": 0,
+      "instance_name": "w5_tata_ace_2",
+      "min_depth_m": 7.44
+    },
+    {
+      "id": 61,
+      "image_id": 6,
+      "category_id": 52,
+      "bbox": [
+        0.0,
+        88.0,
+        84.0,
+        101.0
+      ],
+      "area": 8484.0,
+      "iscrowd": 0,
+      "instance_name": "w5_bamboo_scaffold_3",
+      "min_depth_m": 4.75
+    },
+    {
+      "id": 62,
+      "image_id": 6,
+      "category_id": 36,
+      "bbox": [
+        309.0,
+        180.0,
+        89.0,
+        77.0
+      ],
+      "area": 6853.0,
+      "iscrowd": 0,
+      "instance_name": "w5_lpg_crates_yard",
+      "min_depth_m": 1.65
+    },
+    {
+      "id": 63,
+      "image_id": 6,
+      "category_id": 51,
+      "bbox": [
+        315.0,
+        98.0,
+        87.0,
+        87.0
+      ],
+      "area": 7569.0,
+      "iscrowd": 0,
+      "instance_name": "w5_plywood_liner_staging",
+      "min_depth_m": 5.64
+    },
+    {
+      "id": 64,
+      "image_id": 6,
+      "category_id": 33,
+      "bbox": [
+        122.0,
+        57.0,
+        154.0,
+        166.0
+      ],
+      "area": 25564.0,
+      "iscrowd": 0,
+      "instance_name": "w5_tata_ace_2",
+      "min_depth_m": 1.94
+    },
+    {
+      "id": 65,
+      "image_id": 7,
+      "category_id": 51,
+      "bbox": [
+        238.0,
+        36.0,
+        186.0,
+        197.0
+      ],
+      "area": 36642.0,
+      "iscrowd": 0,
+      "instance_name": "w5_plywood_lift_liner_f8",
+      "min_depth_m": 2.52
+    },
+    {
+      "id": 66,
+      "image_id": 7,
+      "category_id": 22,
+      "bbox": [
+        245.0,
+        0.0,
+        174.0,
+        240.0
+      ],
+      "area": 41760.0,
+      "iscrowd": 0,
+      "instance_name": "w5_service_lift_f8",
+      "min_depth_m": 2.27
+    },
+    {
+      "id": 67,
+      "image_id": 8,
+      "category_id": 20,
+      "bbox": [
+        247.0,
+        36.0,
+        24.0,
+        163.0
+      ],
+      "area": 3912.0,
+      "iscrowd": 0,
+      "instance_name": "w5_f8_door_801",
+      "min_depth_m": 2.61
+    },
+    {
+      "id": 68,
+      "image_id": 8,
+      "category_id": 51,
+      "bbox": [
+        282.0,
+        77.0,
+        76.0,
+        112.0
+      ],
+      "area": 8512.0,
+      "iscrowd": 0,
+      "instance_name": "w5_f8_dust_curtain_1",
+      "min_depth_m": 4.21
+    },
+    {
+      "id": 69,
+      "image_id": 8,
+      "category_id": 51,
+      "bbox": [
+        308.0,
+        125.0,
+        23.0,
+        36.0
+      ],
+      "area": 828.0,
+      "iscrowd": 0,
+      "instance_name": "w5_f8_dust_curtain_2",
+      "min_depth_m": 13.96
+    },
+    {
+      "id": 70,
+      "image_id": 8,
+      "category_id": 39,
+      "bbox": [
+        189.0,
+        66.0,
+        126.0,
+        208.0
+      ],
+      "area": 26208.0,
+      "iscrowd": 0,
+      "instance_name": "w5_f8_granite_slabs_1",
+      "min_depth_m": 1.25
+    },
+    {
+      "id": 71,
+      "image_id": 8,
+      "category_id": 39,
+      "bbox": [
+        294.0,
+        112.0,
+        16.0,
+        64.0
+      ],
+      "area": 1024.0,
+      "iscrowd": 0,
+      "instance_name": "w5_f8_ladder_paint_1",
+      "min_depth_m": 6.37
+    }
+  ]
+}

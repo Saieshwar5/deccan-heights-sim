@@ -1,0 +1,28 @@
+{
+  "id": "villa_curved_road_segment",
+  "category": "architecture",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    8.0,
+    5.2,
+    3.6
+  ],
+  "actual_bbox_m": [
+    8.0,
+    5.20073,
+    3.61143
+  ],
+  "semantic_id": -1,
+  "semantic_name": "structural_background",
+  "triangle_count": 2308,
+  "collision_triangle_count": 456,
+  "vertex_count": 2812,
+  "movable_parts": [],
+  "traps": [
+    "curved_tree_lined_villa_street",
+    "sloped_driveway_apron"
+  ],
+  "friction": 0.82,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

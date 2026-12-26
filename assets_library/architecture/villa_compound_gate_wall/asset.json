@@ -1,0 +1,30 @@
+{
+  "id": "villa_compound_gate_wall",
+  "category": "architecture",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    5.5,
+    0.55,
+    2.2
+  ],
+  "actual_bbox_m": [
+    5.53,
+    0.52487,
+    2.2
+  ],
+  "semantic_id": 23,
+  "semantic_name": "barricade",
+  "triangle_count": 3558,
+  "collision_triangle_count": 48,
+  "vertex_count": 3329,
+  "movable_parts": [
+    "iron_gate_leaf"
+  ],
+  "traps": [
+    "blind_villa_exit_car",
+    "overhanging_bougainvillea"
+  ],
+  "friction": 0.72,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

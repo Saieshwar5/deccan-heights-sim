@@ -1,0 +1,28 @@
+{
+  "id": "stilt_parking_low_240cm",
+  "category": "architecture",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    6.0,
+    5.5,
+    2.45
+  ],
+  "actual_bbox_m": [
+    6.0,
+    5.5025,
+    2.45
+  ],
+  "semantic_id": 0,
+  "semantic_name": "pillar",
+  "triangle_count": 946,
+  "collision_triangle_count": 96,
+  "vertex_count": 1704,
+  "movable_parts": [],
+  "traps": [
+    "low_240cm_ceiling",
+    "dense_550cm_columns"
+  ],
+  "friction": 0.74,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

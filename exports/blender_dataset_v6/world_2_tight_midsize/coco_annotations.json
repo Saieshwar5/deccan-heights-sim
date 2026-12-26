@@ -1,0 +1,2883 @@
+{
+  "info": {
+    "description": "DeccanHeights_Sim v6 Stereo+Fisheye Dataset (world_2_tight_midsize, 55 Classes, 8 Weather Regimes)",
+    "version": "6.0",
+    "engine": "CYCLES",
+    "world": "world_2_tight_midsize",
+    "stereo_baseline_m": 0.14,
+    "fx": 224.066412
+  },
+  "licenses": [
+    {
+      "id": 1,
+      "name": "DeccanHeights_Sim Research"
+    }
+  ],
+  "categories": [
+    {
+      "id": 0,
+      "name": "pillar",
+      "supercategory": "structure"
+    },
+    {
+      "id": 1,
+      "name": "car",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 2,
+      "name": "scooter",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 3,
+      "name": "auto_rickshaw",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 4,
+      "name": "water_tanker",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 5,
+      "name": "speed_breaker",
+      "supercategory": "road_feature"
+    },
+    {
+      "id": 6,
+      "name": "glass_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 7,
+      "name": "puddle",
+      "supercategory": "weather_hazard"
+    },
+    {
+      "id": 8,
+      "name": "smart_locker",
+      "supercategory": "delivery_infra"
+    },
+    {
+      "id": 9,
+      "name": "human_adult",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 10,
+      "name": "human_child",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 11,
+      "name": "human_toddler",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 12,
+      "name": "human_elderly",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 13,
+      "name": "dog",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 14,
+      "name": "cat",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 15,
+      "name": "pet_leash_pair",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 16,
+      "name": "shoe_rack",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 17,
+      "name": "loose_footwear",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 18,
+      "name": "potted_plant",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 19,
+      "name": "rangoli_nogo",
+      "supercategory": "cultural_nogo"
+    },
+    {
+      "id": 20,
+      "name": "safety_grill_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 21,
+      "name": "fire_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 22,
+      "name": "lift_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 23,
+      "name": "barricade",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 24,
+      "name": "caution_cone",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 25,
+      "name": "water_hose_or_cable",
+      "supercategory": "ground_hazard"
+    },
+    {
+      "id": 26,
+      "name": "bicycle_or_stroller",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 27,
+      "name": "service_cart_or_bin",
+      "supercategory": "service_prop"
+    },
+    {
+      "id": 28,
+      "name": "motorcycle",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 29,
+      "name": "bicycle",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 30,
+      "name": "skateboard",
+      "supercategory": "floor_hazard"
+    },
+    {
+      "id": 31,
+      "name": "rolling_ball",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 32,
+      "name": "golf_cart",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 33,
+      "name": "mini_truck",
+      "supercategory": "vehicle"
+    },
+    {
+      "id": 34,
+      "name": "wheelchair_or_pram",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 35,
+      "name": "water_can_20l",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 36,
+      "name": "lpg_cylinder",
+      "supercategory": "service_prop"
+    },
+    {
+      "id": 37,
+      "name": "mud_tree_pot",
+      "supercategory": "podium_clutter"
+    },
+    {
+      "id": 38,
+      "name": "dustbin_small",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 39,
+      "name": "renovation_clutter",
+      "supercategory": "dynamic_hazard"
+    },
+    {
+      "id": 40,
+      "name": "cloth_drying_stand",
+      "supercategory": "corridor_clutter"
+    },
+    {
+      "id": 41,
+      "name": "sleeping_dog",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 42,
+      "name": "tiny_pet_dog",
+      "supercategory": "living_actor"
+    },
+    {
+      "id": 43,
+      "name": "pigeon_flock",
+      "supercategory": "harmless_fauna"
+    },
+    {
+      "id": 44,
+      "name": "stair_cliff_nogo",
+      "supercategory": "cliff_hazard"
+    },
+    {
+      "id": 45,
+      "name": "narrow_lift_85cm",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 46,
+      "name": "revolving_glass_door",
+      "supercategory": "building_interface"
+    },
+    {
+      "id": 47,
+      "name": "deep_flood_nogo",
+      "supercategory": "weather_hazard"
+    },
+    {
+      "id": 48,
+      "name": "open_drain_cliff",
+      "supercategory": "cliff_hazard"
+    },
+    {
+      "id": 49,
+      "name": "sprinkler_spray",
+      "supercategory": "weather_hazard"
+    },
+    {
+      "id": 50,
+      "name": "low_hanging_branch",
+      "supercategory": "overhang_hazard"
+    },
+    {
+      "id": 51,
+      "name": "plastic_dust_curtain",
+      "supercategory": "renovation_hazard"
+    },
+    {
+      "id": 52,
+      "name": "scaffolding_or_mixer",
+      "supercategory": "renovation_hazard"
+    },
+    {
+      "id": 53,
+      "name": "chatting_crowd_group",
+      "supercategory": "social_actor"
+    },
+    {
+      "id": 54,
+      "name": "guard_gesture_signal",
+      "supercategory": "social_actor"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "images/frame_0000.png",
+      "stereo_right_file": "stereo_right/frame_0000_right.png",
+      "depth_file": "depth/frame_0000_depth.png",
+      "depth_npy_file": "depth/frame_0000_depth_m.npy",
+      "semantic_file": "semantic/frame_0000_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "summer_45c_high_noon",
+        "lux": 120000.0,
+        "wetness": 0.0,
+        "rain": 0.0,
+        "dust": 0.45,
+        "glare": 0.65,
+        "exposure": 0.073,
+        "robot_led": false,
+        "highbeam": false,
+        "ambient_c": 44.5,
+        "enclosed": false,
+        "world_id": "world_2_tight_midsize",
+        "zone_id": "w2_shared_driveway",
+        "waypoint_tag": "w2_gate_security_stop_gesture",
+        "cam_left_pos": [
+          1.3238,
+          8.9003,
+          0.8805
+        ],
+        "cam_right_pos": [
+          1.3263,
+          8.7603,
+          0.8832
+        ],
+        "cam_yaw_rad": 0.0176,
+        "cam_pitch_deg": -8.38,
+        "baseline_m": 0.14,
+        "motion_blur": 0.052,
+        "low_light_noise": 0.0
+      },
+      "fisheye_side_file": "fisheye_side/frame_0000_fisheye.png"
+    },
+    {
+      "id": 2,
+      "file_name": "images/frame_0001.png",
+      "stereo_right_file": "stereo_right/frame_0001_right.png",
+      "depth_file": "depth/frame_0001_depth.png",
+      "depth_npy_file": "depth/frame_0001_depth_m.npy",
+      "semantic_file": "semantic/frame_0001_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "sunset_blinding_glare",
+        "lux": 28000.0,
+        "wetness": 0.0,
+        "rain": 0.0,
+        "dust": 0.35,
+        "glare": 0.98,
+        "exposure": -0.052,
+        "robot_led": false,
+        "highbeam": false,
+        "ambient_c": 36.0,
+        "enclosed": false,
+        "world_id": "world_2_tight_midsize",
+        "zone_id": "w2_shared_driveway",
+        "waypoint_tag": "w2_broken_paver_unpainted_speedbump",
+        "cam_left_pos": [
+          8.1906,
+          8.8465,
+          0.8987
+        ],
+        "cam_right_pos": [
+          8.2038,
+          8.7072,
+          0.9029
+        ],
+        "cam_yaw_rad": 0.0948,
+        "cam_pitch_deg": -9.13,
+        "baseline_m": 0.14,
+        "motion_blur": 0.191,
+        "low_light_noise": 0.0
+      },
+      "fisheye_side_file": "fisheye_side/frame_0001_fisheye.png"
+    },
+    {
+      "id": 3,
+      "file_name": "images/frame_0002.png",
+      "stereo_right_file": "stereo_right/frame_0002_right.png",
+      "depth_file": "depth/frame_0002_depth.png",
+      "depth_npy_file": "depth/frame_0002_depth_m.npy",
+      "semantic_file": "semantic/frame_0002_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "hdr_ramp_shock",
+        "lux": 110000.0,
+        "wetness": 0.15,
+        "rain": 0.0,
+        "dust": 0.3,
+        "glare": 0.92,
+        "exposure": 0.299,
+        "robot_led": true,
+        "highbeam": false,
+        "ambient_c": 41.0,
+        "enclosed": false,
+        "world_id": "world_2_tight_midsize",
+        "zone_id": "w2_shared_driveway",
+        "waypoint_tag": "w2_shared_4m_hatchback_scooter",
+        "cam_left_pos": [
+          13.2593,
+          8.9797,
+          0.8926
+        ],
+        "cam_right_pos": [
+          13.2838,
+          8.8419,
+          0.8882
+        ],
+        "cam_yaw_rad": 0.1757,
+        "cam_pitch_deg": -8.61,
+        "baseline_m": 0.14,
+        "motion_blur": 0.093,
+        "low_light_noise": 0.0
+      },
+      "fisheye_side_file": "fisheye_side/frame_0002_fisheye.png"
+    },
+    {
+      "id": 4,
+      "file_name": "images/frame_0003.png",
+      "stereo_right_file": "stereo_right/frame_0003_right.png",
+      "depth_file": "depth/frame_0003_depth.png",
+      "depth_npy_file": "depth/frame_0003_depth_m.npy",
+      "semantic_file": "semantic/frame_0003_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "monsoon_storm_overcast",
+        "lux": 6500.0,
+        "wetness": 0.95,
+        "rain": 0.9,
+        "dust": 0.1,
+        "glare": 0.25,
+        "exposure": -0.215,
+        "robot_led": true,
+        "highbeam": false,
+        "ambient_c": 24.0,
+        "enclosed": false,
+        "world_id": "world_2_tight_midsize",
+        "zone_id": "w2_shared_driveway",
+        "waypoint_tag": "w2_open_drain_sleeping_dog_convex_mirror",
+        "cam_left_pos": [
+          19.6368,
+          8.8397,
+          0.8702
+        ],
+        "cam_right_pos": [
+          19.615,
+          8.7014,
+          0.8724
+        ],
+        "cam_yaw_rad": -0.1564,
+        "cam_pitch_deg": -12.86,
+        "baseline_m": 0.14,
+        "motion_blur": 0.261,
+        "low_light_noise": 0.0
+      },
+      "fisheye_side_file": "fisheye_side/frame_0003_fisheye.png"
+    },
+    {
+      "id": 5,
+      "file_name": "images/frame_0004.png",
+      "stereo_right_file": "stereo_right/frame_0004_right.png",
+      "depth_file": "depth/frame_0004_depth.png",
+      "depth_npy_file": "depth/frame_0004_depth_m.npy",
+      "semantic_file": "semantic/frame_0004_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "basement_low_light_flicker",
+        "lux": 95.0,
+        "wetness": 0.087,
+        "rain": 0.0,
+        "dust": 0.632,
+        "glare": 0.2,
+        "exposure": -0.357,
+        "robot_led": true,
+        "highbeam": false,
+        "ambient_c": 29.0,
+        "enclosed": true,
+        "world_id": "world_2_tight_midsize",
+        "zone_id": "w2_stilt_parking",
+        "waypoint_tag": "w2_stilt_240cm_pulsars_activas",
+        "cam_left_pos": [
+          28.127,
+          9.5598,
+          0.8746
+        ],
+        "cam_right_pos": [
+          28.1024,
+          9.422,
+          0.8716
+        ],
+        "cam_yaw_rad": -0.1769,
+        "cam_pitch_deg": -4.32,
+        "baseline_m": 0.14,
+        "motion_blur": 0.003,
+        "low_light_noise": 0.2
+      },
+      "fisheye_side_file": "fisheye_side/frame_0004_fisheye.png"
+    },
+    {
+      "id": 6,
+      "file_name": "images/frame_0005.png",
+      "stereo_right_file": "stereo_right/frame_0005_right.png",
+      "depth_file": "depth/frame_0005_depth.png",
+      "depth_npy_file": "depth/frame_0005_depth_m.npy",
+      "semantic_file": "semantic/frame_0005_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "night_patrol_streetlamps",
+        "lux": 25.0,
+        "wetness": 0.07,
+        "rain": 0.0,
+        "dust": 0.23,
+        "glare": 0.45,
+        "exposure": -0.069,
+        "robot_led": true,
+        "highbeam": false,
+        "ambient_c": 26.0,
+        "enclosed": true,
+        "world_id": "world_2_tight_midsize",
+        "zone_id": "w2_stilt_parking",
+        "waypoint_tag": "w2_stilt_sleeping_dog_open_boot_hatch",
+        "cam_left_pos": [
+          34.2502,
+          9.7892,
+          0.8819
+        ],
+        "cam_right_pos": [
+          34.2689,
+          9.6505,
+          0.8855
+        ],
+        "cam_yaw_rad": 0.1343,
+        "cam_pitch_deg": -6.31,
+        "baseline_m": 0.14,
+        "motion_blur": 0.071,
+        "low_light_noise": 0.379
+      },
+      "fisheye_side_file": "fisheye_side/frame_0005_fisheye.png"
+    },
+    {
+      "id": 7,
+      "file_name": "images/frame_0006.png",
+      "stereo_right_file": "stereo_right/frame_0006_right.png",
+      "depth_file": "depth/frame_0006_depth.png",
+      "depth_npy_file": "depth/frame_0006_depth_m.npy",
+      "semantic_file": "semantic/frame_0006_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "night_suv_highbeam_glare",
+        "lux": 20.0,
+        "wetness": 0.122,
+        "rain": 0.0,
+        "dust": 0.172,
+        "glare": 1.0,
+        "exposure": 0.089,
+        "robot_led": true,
+        "highbeam": true,
+        "ambient_c": 25.0,
+        "enclosed": true,
+        "world_id": "world_2_tight_midsize",
+        "zone_id": "w2_stilt_parking",
+        "waypoint_tag": "w2_stilt_open_drain_convex_mirror",
+        "cam_left_pos": [
+          38.8321,
+          9.8321,
+          0.8704
+        ],
+        "cam_right_pos": [
+          38.8274,
+          9.6922,
+          0.8669
+        ],
+        "cam_yaw_rad": -0.0332,
+        "cam_pitch_deg": -9.02,
+        "baseline_m": 0.14,
+        "motion_blur": 0.268,
+        "low_light_noise": 0.422
+      },
+      "fisheye_side_file": "fisheye_side/frame_0006_fisheye.png"
+    },
+    {
+      "id": 8,
+      "file_name": "images/frame_0007.png",
+      "stereo_right_file": "stereo_right/frame_0007_right.png",
+      "depth_file": "depth/frame_0007_depth.png",
+      "depth_npy_file": "depth/frame_0007_depth_m.npy",
+      "semantic_file": "semantic/frame_0007_sem.png",
+      "width": 640,
+      "height": 360,
+      "meta": {
+        "lighting_regime": "dg_blackout_robot_led",
+        "lux": 2.0,
+        "wetness": 0.035,
+        "rain": 0.0,
+        "dust": 0.46,
+        "glare": 0.3,
+        "exposure": -0.558,
+        "robot_led": true,
+        "highbeam": false,
+        "ambient_c": 31.0,
+        "enclosed": true,
+        "world_id": "world_2_tight_midsize",
+        "zone_id": "w2_stilt_parking",
+        "waypoint_tag": "w2_narrow_passenger_lift_85cm_ground",
+        "cam_left_pos": [
+          47.3883,
+          9.8619,
+          0.886
+        ],
+        "cam_right_pos": [
+          47.381,
+          9.7221,
+          0.8881
+        ],
+        "cam_yaw_rad": -0.0524,
+        "cam_pitch_deg": -3.54,
+        "baseline_m": 0.14,
+        "motion_blur": 0.006,
+        "low_light_noise": 0.85
+      },
+      "fisheye_side_file": "fisheye_side/frame_0007_fisheye.png"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 3,
+      "bbox": [
+        265.0,
+        126.0,
+        41.0,
+        38.0
+      ],
+      "area": 1558.0,
+      "iscrowd": 0,
+      "instance_name": "w2_auto_gate",
+      "min_depth_m": 7.26
+    },
+    {
+      "id": 2,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        299.78,
+        132.88,
+        8.5,
+        21.96
+      ],
+      "area": 186.65,
+      "iscrowd": 0,
+      "instance_name": "w2_convex_mirror_entry",
+      "min_depth_m": 23.98
+    },
+    {
+      "id": 3,
+      "image_id": 1,
+      "category_id": 8,
+      "bbox": [
+        0.0,
+        0.0,
+        511.0,
+        360.0
+      ],
+      "area": 183960.0,
+      "iscrowd": 0,
+      "instance_name": "w2_gate_hub",
+      "min_depth_m": 0.09
+    },
+    {
+      "id": 4,
+      "image_id": 1,
+      "category_id": 54,
+      "bbox": [
+        343.0,
+        114.0,
+        20.0,
+        65.0
+      ],
+      "area": 1300.0,
+      "iscrowd": 0,
+      "instance_name": "w2_guard_stop_gate",
+      "min_depth_m": 5.87
+    },
+    {
+      "id": 5,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        304.0,
+        137.0,
+        18.0,
+        23.0
+      ],
+      "area": 414.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_oncoming_4m",
+      "min_depth_m": 14.29
+    },
+    {
+      "id": 6,
+      "image_id": 1,
+      "category_id": 9,
+      "bbox": [
+        331.95,
+        132.52,
+        8.49,
+        29.3
+      ],
+      "area": 248.86,
+      "iscrowd": 0,
+      "instance_name": "w2_pedestrian_4m",
+      "min_depth_m": 13.59
+    },
+    {
+      "id": 7,
+      "image_id": 1,
+      "category_id": 28,
+      "bbox": [
+        325.25,
+        145.26,
+        16.55,
+        8.87
+      ],
+      "area": 146.76,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_1",
+      "min_depth_m": 29.47
+    },
+    {
+      "id": 8,
+      "image_id": 1,
+      "category_id": 28,
+      "bbox": [
+        326.21,
+        145.36,
+        15.77,
+        8.46
+      ],
+      "area": 133.43,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_2",
+      "min_depth_m": 30.9
+    },
+    {
+      "id": 9,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        335.6,
+        133.21,
+        52.62,
+        22.92
+      ],
+      "area": 1205.9,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_0",
+      "min_depth_m": 25.07
+    },
+    {
+      "id": 10,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        304.0,
+        133.0,
+        35.0,
+        22.0
+      ],
+      "area": 770.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_1",
+      "min_depth_m": 25.15
+    },
+    {
+      "id": 11,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        335.6,
+        135.85,
+        40.32,
+        18.56
+      ],
+      "area": 748.23,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_0",
+      "min_depth_m": 31.0
+    },
+    {
+      "id": 12,
+      "image_id": 1,
+      "category_id": 0,
+      "bbox": [
+        304.0,
+        135.0,
+        32.0,
+        18.0
+      ],
+      "area": 576.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_1",
+      "min_depth_m": 31.08
+    },
+    {
+      "id": 13,
+      "image_id": 1,
+      "category_id": 2,
+      "bbox": [
+        339.0,
+        138.0,
+        15.0,
+        26.0
+      ],
+      "area": 390.0,
+      "iscrowd": 0,
+      "instance_name": "w2_swiggy_driveway",
+      "min_depth_m": 11.38
+    },
+    {
+      "id": 14,
+      "image_id": 1,
+      "category_id": 5,
+      "bbox": [
+        277.13,
+        163.55,
+        88.69,
+        4.37
+      ],
+      "area": 387.7,
+      "iscrowd": 0,
+      "instance_name": "w2_unpainted_bump_1",
+      "min_depth_m": 9.93
+    },
+    {
+      "id": 15,
+      "image_id": 2,
+      "category_id": 2,
+      "bbox": [
+        343.72,
+        142.44,
+        16.77,
+        10.71
+      ],
+      "area": 179.51,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_1",
+      "min_depth_m": 25.59
+    },
+    {
+      "id": 16,
+      "image_id": 2,
+      "category_id": 3,
+      "bbox": [
+        0.0,
+        0.0,
+        280.0,
+        319.0
+      ],
+      "area": 89320.0,
+      "iscrowd": 0,
+      "instance_name": "w2_auto_gate",
+      "min_depth_m": 0.47
+    },
+    {
+      "id": 17,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        307.32,
+        124.82,
+        12.18,
+        30.51
+      ],
+      "area": 371.6,
+      "iscrowd": 0,
+      "instance_name": "w2_convex_mirror_entry",
+      "min_depth_m": 17.24
+    },
+    {
+      "id": 18,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        291.0,
+        128.0,
+        47.0,
+        40.0
+      ],
+      "area": 1880.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_oncoming_4m",
+      "min_depth_m": 7.46
+    },
+    {
+      "id": 19,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        291.0,
+        137.0,
+        25.0,
+        25.0
+      ],
+      "area": 625.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_stilt_1",
+      "min_depth_m": 24.69
+    },
+    {
+      "id": 20,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        292.0,
+        138.0,
+        28.0,
+        12.0
+      ],
+      "area": 336.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_stilt_2",
+      "min_depth_m": 30.79
+    },
+    {
+      "id": 21,
+      "image_id": 2,
+      "category_id": 48,
+      "bbox": [
+        362.0,
+        154.0,
+        10.0,
+        7.0
+      ],
+      "area": 70.0,
+      "iscrowd": 0,
+      "instance_name": "w2_open_drain_driveway",
+      "min_depth_m": 12.57
+    },
+    {
+      "id": 22,
+      "image_id": 2,
+      "category_id": 9,
+      "bbox": [
+        358.0,
+        117.0,
+        14.0,
+        58.0
+      ],
+      "area": 812.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pedestrian_4m",
+      "min_depth_m": 6.71
+    },
+    {
+      "id": 23,
+      "image_id": 2,
+      "category_id": 7,
+      "bbox": [
+        328.0,
+        160.0,
+        41.0,
+        6.0
+      ],
+      "area": 246.0,
+      "iscrowd": 0,
+      "instance_name": "w2_puddle_driveway",
+      "min_depth_m": 9.68
+    },
+    {
+      "id": 24,
+      "image_id": 2,
+      "category_id": 28,
+      "bbox": [
+        344.0,
+        143.0,
+        11.0,
+        10.0
+      ],
+      "area": 110.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_1",
+      "min_depth_m": 22.45
+    },
+    {
+      "id": 25,
+      "image_id": 2,
+      "category_id": 28,
+      "bbox": [
+        342.0,
+        143.0,
+        13.0,
+        10.0
+      ],
+      "area": 130.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_2",
+      "min_depth_m": 23.63
+    },
+    {
+      "id": 26,
+      "image_id": 2,
+      "category_id": 28,
+      "bbox": [
+        342.0,
+        143.0,
+        12.0,
+        7.0
+      ],
+      "area": 84.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_3",
+      "min_depth_m": 34.21
+    },
+    {
+      "id": 27,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        355.0,
+        126.0,
+        13.0,
+        30.0
+      ],
+      "area": 390.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_0",
+      "min_depth_m": 17.62
+    },
+    {
+      "id": 28,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        311.0,
+        125.0,
+        51.0,
+        31.0
+      ],
+      "area": 1581.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_1",
+      "min_depth_m": 18.11
+    },
+    {
+      "id": 29,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        353.0,
+        130.0,
+        12.0,
+        25.0
+      ],
+      "area": 300.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_0",
+      "min_depth_m": 23.52
+    },
+    {
+      "id": 30,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        320.0,
+        129.0,
+        37.0,
+        24.0
+      ],
+      "area": 888.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_1",
+      "min_depth_m": 24.01
+    },
+    {
+      "id": 31,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        352.0,
+        133.0,
+        13.0,
+        20.0
+      ],
+      "area": 260.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_0",
+      "min_depth_m": 29.42
+    },
+    {
+      "id": 32,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        320.0,
+        132.0,
+        34.0,
+        19.0
+      ],
+      "area": 646.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_1",
+      "min_depth_m": 29.91
+    },
+    {
+      "id": 33,
+      "image_id": 2,
+      "category_id": 0,
+      "bbox": [
+        352.0,
+        135.0,
+        13.0,
+        16.0
+      ],
+      "area": 208.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_0",
+      "min_depth_m": 35.32
+    },
+    {
+      "id": 34,
+      "image_id": 2,
+      "category_id": 2,
+      "bbox": [
+        373.0,
+        122.0,
+        63.0,
+        64.0
+      ],
+      "area": 4032.0,
+      "iscrowd": 0,
+      "instance_name": "w2_swiggy_driveway",
+      "min_depth_m": 4.41
+    },
+    {
+      "id": 35,
+      "image_id": 2,
+      "category_id": 5,
+      "bbox": [
+        256.0,
+        195.0,
+        215.0,
+        20.0
+      ],
+      "area": 4300.0,
+      "iscrowd": 0,
+      "instance_name": "w2_unpainted_bump_1",
+      "min_depth_m": 3.0
+    },
+    {
+      "id": 36,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        234.0,
+        107.0,
+        126.0,
+        98.0
+      ],
+      "area": 12348.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_oncoming_4m",
+      "min_depth_m": 2.44
+    },
+    {
+      "id": 37,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        285.0,
+        138.0,
+        44.0,
+        36.0
+      ],
+      "area": 1584.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_stilt_1",
+      "min_depth_m": 19.75
+    },
+    {
+      "id": 38,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        302.0,
+        140.0,
+        34.0,
+        14.0
+      ],
+      "area": 476.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_stilt_2",
+      "min_depth_m": 25.78
+    },
+    {
+      "id": 39,
+      "image_id": 3,
+      "category_id": 48,
+      "bbox": [
+        396.0,
+        158.0,
+        23.0,
+        12.0
+      ],
+      "area": 276.0,
+      "iscrowd": 0,
+      "instance_name": "w2_open_drain_driveway",
+      "min_depth_m": 7.32
+    },
+    {
+      "id": 40,
+      "image_id": 3,
+      "category_id": 9,
+      "bbox": [
+        434.0,
+        33.0,
+        57.0,
+        219.0
+      ],
+      "area": 12483.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pedestrian_4m",
+      "min_depth_m": 1.62
+    },
+    {
+      "id": 41,
+      "image_id": 3,
+      "category_id": 7,
+      "bbox": [
+        357.0,
+        171.0,
+        73.0,
+        16.0
+      ],
+      "area": 1168.0,
+      "iscrowd": 0,
+      "instance_name": "w2_puddle_driveway",
+      "min_depth_m": 4.5
+    },
+    {
+      "id": 42,
+      "image_id": 3,
+      "category_id": 28,
+      "bbox": [
+        363.0,
+        143.0,
+        27.0,
+        12.0
+      ],
+      "area": 324.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_1",
+      "min_depth_m": 17.04
+    },
+    {
+      "id": 43,
+      "image_id": 3,
+      "category_id": 28,
+      "bbox": [
+        364.0,
+        143.0,
+        26.0,
+        12.0
+      ],
+      "area": 312.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_2",
+      "min_depth_m": 18.2
+    },
+    {
+      "id": 44,
+      "image_id": 3,
+      "category_id": 28,
+      "bbox": [
+        363.0,
+        143.0,
+        15.0,
+        8.0
+      ],
+      "area": 120.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_3",
+      "min_depth_m": 28.71
+    },
+    {
+      "id": 45,
+      "image_id": 3,
+      "category_id": 41,
+      "bbox": [
+        364.0,
+        159.0,
+        14.0,
+        6.0
+      ],
+      "area": 84.0,
+      "iscrowd": 0,
+      "instance_name": "w2_sleeping_dog_entry",
+      "min_depth_m": 9.67
+    },
+    {
+      "id": 46,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        380.0,
+        116.0,
+        19.0,
+        43.0
+      ],
+      "area": 817.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_0",
+      "min_depth_m": 11.85
+    },
+    {
+      "id": 47,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        319.0,
+        117.0,
+        71.0,
+        43.0
+      ],
+      "area": 3053.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_1",
+      "min_depth_m": 12.83
+    },
+    {
+      "id": 48,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        376.0,
+        121.0,
+        23.0,
+        33.0
+      ],
+      "area": 759.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_0",
+      "min_depth_m": 17.69
+    },
+    {
+      "id": 49,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        319.0,
+        125.0,
+        62.0,
+        31.0
+      ],
+      "area": 1922.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_1",
+      "min_depth_m": 18.66
+    },
+    {
+      "id": 50,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        373.0,
+        127.0,
+        26.0,
+        25.0
+      ],
+      "area": 650.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_0",
+      "min_depth_m": 23.52
+    },
+    {
+      "id": 51,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        354.0,
+        129.0,
+        22.0,
+        24.0
+      ],
+      "area": 528.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_1",
+      "min_depth_m": 24.5
+    },
+    {
+      "id": 52,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        373.0,
+        130.0,
+        26.0,
+        20.0
+      ],
+      "area": 520.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_0",
+      "min_depth_m": 29.36
+    },
+    {
+      "id": 53,
+      "image_id": 3,
+      "category_id": 0,
+      "bbox": [
+        354.0,
+        132.0,
+        19.0,
+        20.0
+      ],
+      "area": 380.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_1",
+      "min_depth_m": 30.33
+    },
+    {
+      "id": 54,
+      "image_id": 3,
+      "category_id": 2,
+      "bbox": [
+        585.0,
+        207.0,
+        55.0,
+        123.0
+      ],
+      "area": 6765.0,
+      "iscrowd": 0,
+      "instance_name": "w2_swiggy_driveway",
+      "min_depth_m": 0.14
+    },
+    {
+      "id": 55,
+      "image_id": 4,
+      "category_id": 2,
+      "bbox": [
+        289.0,
+        124.0,
+        13.0,
+        17.0
+      ],
+      "area": 221.0,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_1",
+      "min_depth_m": 14.47
+    },
+    {
+      "id": 56,
+      "image_id": 4,
+      "category_id": 2,
+      "bbox": [
+        289.0,
+        124.0,
+        13.0,
+        17.0
+      ],
+      "area": 221.0,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_2",
+      "min_depth_m": 15.74
+    },
+    {
+      "id": 57,
+      "image_id": 4,
+      "category_id": 2,
+      "bbox": [
+        251.0,
+        125.0,
+        11.0,
+        11.0
+      ],
+      "area": 121.0,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_3",
+      "min_depth_m": 23.48
+    },
+    {
+      "id": 58,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        180.0,
+        66.0,
+        39.0,
+        94.0
+      ],
+      "area": 3666.0,
+      "iscrowd": 0,
+      "instance_name": "w2_convex_mirror_entry",
+      "min_depth_m": 5.2
+    },
+    {
+      "id": 59,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        255.0,
+        113.0,
+        9.0,
+        23.0
+      ],
+      "area": 207.0,
+      "iscrowd": 0,
+      "instance_name": "w2_convex_mirror_stilt",
+      "min_depth_m": 24.02
+    },
+    {
+      "id": 60,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        222.0,
+        119.0,
+        13.0,
+        22.0
+      ],
+      "area": 286.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_stilt_1",
+      "min_depth_m": 11.78
+    },
+    {
+      "id": 61,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        222.0,
+        119.0,
+        27.0,
+        19.0
+      ],
+      "area": 513.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_stilt_2",
+      "min_depth_m": 17.75
+    },
+    {
+      "id": 62,
+      "image_id": 4,
+      "category_id": 45,
+      "bbox": [
+        271.0,
+        119.0,
+        10.0,
+        15.0
+      ],
+      "area": 150.0,
+      "iscrowd": 0,
+      "instance_name": "w2_narrow_lift_ground",
+      "min_depth_m": 29.99
+    },
+    {
+      "id": 63,
+      "image_id": 4,
+      "category_id": 48,
+      "bbox": [
+        384.0,
+        173.0,
+        130.0,
+        71.0
+      ],
+      "area": 9230.0,
+      "iscrowd": 0,
+      "instance_name": "w2_open_drain_driveway",
+      "min_depth_m": 1.66
+    },
+    {
+      "id": 64,
+      "image_id": 4,
+      "category_id": 7,
+      "bbox": [
+        183.0,
+        262.0,
+        290.0,
+        26.0
+      ],
+      "area": 7540.0,
+      "iscrowd": 0,
+      "instance_name": "w2_puddle_driveway",
+      "min_depth_m": 1.22
+    },
+    {
+      "id": 65,
+      "image_id": 4,
+      "category_id": 28,
+      "bbox": [
+        286.0,
+        124.0,
+        30.0,
+        21.0
+      ],
+      "area": 630.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_1",
+      "min_depth_m": 11.07
+    },
+    {
+      "id": 66,
+      "image_id": 4,
+      "category_id": 28,
+      "bbox": [
+        289.0,
+        124.0,
+        27.0,
+        20.0
+      ],
+      "area": 540.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_2",
+      "min_depth_m": 12.27
+    },
+    {
+      "id": 67,
+      "image_id": 4,
+      "category_id": 28,
+      "bbox": [
+        286.0,
+        125.0,
+        19.0,
+        12.0
+      ],
+      "area": 228.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_3",
+      "min_depth_m": 22.97
+    },
+    {
+      "id": 68,
+      "image_id": 4,
+      "category_id": 41,
+      "bbox": [
+        263.0,
+        162.0,
+        42.0,
+        17.0
+      ],
+      "area": 714.0,
+      "iscrowd": 0,
+      "instance_name": "w2_sleeping_dog_entry",
+      "min_depth_m": 3.84
+    },
+    {
+      "id": 69,
+      "image_id": 4,
+      "category_id": 8,
+      "bbox": [
+        253.0,
+        120.0,
+        12.0,
+        14.0
+      ],
+      "area": 168.0,
+      "iscrowd": 0,
+      "instance_name": "w2_smart_locker_stilt",
+      "min_depth_m": 30.38
+    },
+    {
+      "id": 70,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        311.0,
+        77.0,
+        38.0,
+        78.0
+      ],
+      "area": 2964.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_0",
+      "min_depth_m": 6.98
+    },
+    {
+      "id": 71,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        180.0,
+        66.0,
+        154.0,
+        90.0
+      ],
+      "area": 13860.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_1",
+      "min_depth_m": 6.13
+    },
+    {
+      "id": 72,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        52.92,
+        212.81,
+        103.86
+      ],
+      "area": 22102.39,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_2",
+      "min_depth_m": 5.27
+    },
+    {
+      "id": 73,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        302.0,
+        100.0,
+        45.0,
+        44.0
+      ],
+      "area": 1980.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_0",
+      "min_depth_m": 12.76
+    },
+    {
+      "id": 74,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        209.0,
+        96.0,
+        102.0,
+        47.0
+      ],
+      "area": 4794.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_1",
+      "min_depth_m": 11.9
+    },
+    {
+      "id": 75,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        185.0,
+        92.0,
+        50.0,
+        51.0
+      ],
+      "area": 2550.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_2",
+      "min_depth_m": 11.05
+    },
+    {
+      "id": 76,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        298.0,
+        108.0,
+        49.0,
+        31.0
+      ],
+      "area": 1519.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_0",
+      "min_depth_m": 18.53
+    },
+    {
+      "id": 77,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        233.0,
+        106.0,
+        69.0,
+        33.0
+      ],
+      "area": 2277.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_1",
+      "min_depth_m": 17.68
+    },
+    {
+      "id": 78,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        191.0,
+        104.0,
+        55.0,
+        34.0
+      ],
+      "area": 1870.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_2",
+      "min_depth_m": 16.82
+    },
+    {
+      "id": 79,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        295.0,
+        113.0,
+        52.0,
+        24.0
+      ],
+      "area": 1248.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_0",
+      "min_depth_m": 24.31
+    },
+    {
+      "id": 80,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        245.0,
+        112.0,
+        53.0,
+        24.0
+      ],
+      "area": 1272.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_1",
+      "min_depth_m": 23.45
+    },
+    {
+      "id": 81,
+      "image_id": 4,
+      "category_id": 0,
+      "bbox": [
+        192.0,
+        110.0,
+        62.0,
+        26.0
+      ],
+      "area": 1612.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_2",
+      "min_depth_m": 22.6
+    },
+    {
+      "id": 82,
+      "image_id": 4,
+      "category_id": 27,
+      "bbox": [
+        27.0,
+        101.0,
+        125.0,
+        113.0
+      ],
+      "area": 14125.0,
+      "iscrowd": 0,
+      "instance_name": "w2_waste_bin_entry",
+      "min_depth_m": 1.96
+    },
+    {
+      "id": 83,
+      "image_id": 5,
+      "category_id": 2,
+      "bbox": [
+        314.0,
+        153.0,
+        33.0,
+        36.0
+      ],
+      "area": 1188.0,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_1",
+      "min_depth_m": 6.73
+    },
+    {
+      "id": 84,
+      "image_id": 5,
+      "category_id": 2,
+      "bbox": [
+        312.0,
+        153.0,
+        35.0,
+        34.0
+      ],
+      "area": 1190.0,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_2",
+      "min_depth_m": 7.74
+    },
+    {
+      "id": 85,
+      "image_id": 5,
+      "category_id": 2,
+      "bbox": [
+        241.0,
+        160.0,
+        18.0,
+        16.0
+      ],
+      "area": 288.0,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_3",
+      "min_depth_m": 15.57
+    },
+    {
+      "id": 86,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        248.0,
+        144.0,
+        13.0,
+        32.0
+      ],
+      "area": 416.0,
+      "iscrowd": 0,
+      "instance_name": "w2_convex_mirror_stilt",
+      "min_depth_m": 16.47
+    },
+    {
+      "id": 87,
+      "image_id": 5,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        136.0,
+        193.0,
+        75.0
+      ],
+      "area": 14475.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_stilt_1",
+      "min_depth_m": 3.8
+    },
+    {
+      "id": 88,
+      "image_id": 5,
+      "category_id": 1,
+      "bbox": [
+        145.0,
+        151.0,
+        92.0,
+        35.0
+      ],
+      "area": 3220.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_stilt_2",
+      "min_depth_m": 9.89
+    },
+    {
+      "id": 89,
+      "image_id": 5,
+      "category_id": 45,
+      "bbox": [
+        270.0,
+        152.0,
+        14.0,
+        20.0
+      ],
+      "area": 280.0,
+      "iscrowd": 0,
+      "instance_name": "w2_narrow_lift_ground",
+      "min_depth_m": 22.59
+    },
+    {
+      "id": 90,
+      "image_id": 5,
+      "category_id": 48,
+      "bbox": [
+        289.0,
+        172.0,
+        11.0,
+        6.0
+      ],
+      "area": 66.0,
+      "iscrowd": 0,
+      "instance_name": "w2_open_drain_stilt",
+      "min_depth_m": 12.43
+    },
+    {
+      "id": 91,
+      "image_id": 5,
+      "category_id": 28,
+      "bbox": [
+        331.0,
+        148.0,
+        125.0,
+        65.0
+      ],
+      "area": 8125.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_1",
+      "min_depth_m": 3.18
+    },
+    {
+      "id": 92,
+      "image_id": 5,
+      "category_id": 28,
+      "bbox": [
+        331.0,
+        149.0,
+        94.0,
+        58.0
+      ],
+      "area": 5452.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_2",
+      "min_depth_m": 4.27
+    },
+    {
+      "id": 93,
+      "image_id": 5,
+      "category_id": 28,
+      "bbox": [
+        292.0,
+        160.0,
+        24.0,
+        15.0
+      ],
+      "area": 360.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_3",
+      "min_depth_m": 15.02
+    },
+    {
+      "id": 94,
+      "image_id": 5,
+      "category_id": 41,
+      "bbox": [
+        263.0,
+        179.0,
+        17.0,
+        6.0
+      ],
+      "area": 102.0,
+      "iscrowd": 0,
+      "instance_name": "w2_sleeping_dog_stilt",
+      "min_depth_m": 8.89
+    },
+    {
+      "id": 95,
+      "image_id": 5,
+      "category_id": 8,
+      "bbox": [
+        246.0,
+        154.0,
+        16.0,
+        19.0
+      ],
+      "area": 304.0,
+      "iscrowd": 0,
+      "instance_name": "w2_smart_locker_stilt",
+      "min_depth_m": 22.87
+    },
+    {
+      "id": 96,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        381.0,
+        0.0,
+        259.0,
+        360.0
+      ],
+      "area": 93240.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_0",
+      "min_depth_m": 0.13
+    },
+    {
+      "id": 97,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        0.0,
+        640.0,
+        360.0
+      ],
+      "area": 230400.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_1",
+      "min_depth_m": 0.32
+    },
+    {
+      "id": 98,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        0.0,
+        112.0,
+        360.0
+      ],
+      "area": 40320.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_0_2",
+      "min_depth_m": 0.34
+    },
+    {
+      "id": 99,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        326.0,
+        91.0,
+        246.0,
+        108.0
+      ],
+      "area": 26568.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_0",
+      "min_depth_m": 5.07
+    },
+    {
+      "id": 100,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        100.0,
+        81.0,
+        281.0,
+        132.0
+      ],
+      "area": 37092.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_1",
+      "min_depth_m": 4.11
+    },
+    {
+      "id": 101,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        65.0,
+        209.0,
+        170.0
+      ],
+      "area": 35530.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_2",
+      "min_depth_m": 3.15
+    },
+    {
+      "id": 102,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        310.0,
+        130.0,
+        117.0,
+        50.0
+      ],
+      "area": 5850.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_0",
+      "min_depth_m": 10.96
+    },
+    {
+      "id": 103,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        206.0,
+        130.0,
+        121.0,
+        54.0
+      ],
+      "area": 6534.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_1",
+      "min_depth_m": 10.0
+    },
+    {
+      "id": 104,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        59.0,
+        129.0,
+        176.0,
+        60.0
+      ],
+      "area": 10560.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_2",
+      "min_depth_m": 9.05
+    },
+    {
+      "id": 105,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        302.0,
+        141.0,
+        77.0,
+        33.0
+      ],
+      "area": 2541.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_0",
+      "min_depth_m": 16.85
+    },
+    {
+      "id": 106,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        233.0,
+        142.0,
+        78.0,
+        35.0
+      ],
+      "area": 2730.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_1",
+      "min_depth_m": 15.89
+    },
+    {
+      "id": 107,
+      "image_id": 5,
+      "category_id": 0,
+      "bbox": [
+        146.0,
+        142.0,
+        101.0,
+        37.0
+      ],
+      "area": 3737.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_2",
+      "min_depth_m": 14.94
+    },
+    {
+      "id": 108,
+      "image_id": 5,
+      "category_id": 1,
+      "bbox": [
+        319.0,
+        145.58,
+        90.37,
+        35.06
+      ],
+      "area": 3168.45,
+      "iscrowd": 0,
+      "instance_name": "w2_suv_stilt_tight",
+      "min_depth_m": 10.69
+    },
+    {
+      "id": 109,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        578.0,
+        121.0,
+        62.0,
+        135.0
+      ],
+      "area": 8370.0,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_1",
+      "min_depth_m": 0.23
+    },
+    {
+      "id": 110,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        498.0,
+        121.0,
+        142.0,
+        135.0
+      ],
+      "area": 19170.0,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_2",
+      "min_depth_m": 1.08
+    },
+    {
+      "id": 111,
+      "image_id": 6,
+      "category_id": 2,
+      "bbox": [
+        286.0,
+        149.0,
+        35.0,
+        24.0
+      ],
+      "area": 840.0,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_3",
+      "min_depth_m": 10.31
+    },
+    {
+      "id": 112,
+      "image_id": 6,
+      "category_id": 35,
+      "bbox": [
+        371.67,
+        155.0,
+        10.1,
+        16.73
+      ],
+      "area": 168.99,
+      "iscrowd": 0,
+      "instance_name": "w2_bisleri_stilt",
+      "min_depth_m": 13.19
+    },
+    {
+      "id": 113,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        310.0,
+        125.0,
+        18.0,
+        47.0
+      ],
+      "area": 846.0,
+      "iscrowd": 0,
+      "instance_name": "w2_convex_mirror_stilt",
+      "min_depth_m": 11.02
+    },
+    {
+      "id": 114,
+      "image_id": 6,
+      "category_id": 1,
+      "bbox": [
+        125.0,
+        126.0,
+        156.0,
+        57.0
+      ],
+      "area": 8892.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_stilt_2",
+      "min_depth_m": 5.21
+    },
+    {
+      "id": 115,
+      "image_id": 6,
+      "category_id": 45,
+      "bbox": [
+        341.0,
+        139.0,
+        19.0,
+        29.0
+      ],
+      "area": 551.0,
+      "iscrowd": 0,
+      "instance_name": "w2_narrow_lift_ground",
+      "min_depth_m": 16.66
+    },
+    {
+      "id": 116,
+      "image_id": 6,
+      "category_id": 48,
+      "bbox": [
+        373.0,
+        173.0,
+        24.0,
+        15.0
+      ],
+      "area": 360.0,
+      "iscrowd": 0,
+      "instance_name": "w2_open_drain_stilt",
+      "min_depth_m": 6.19
+    },
+    {
+      "id": 117,
+      "image_id": 6,
+      "category_id": 28,
+      "bbox": [
+        373.0,
+        151.0,
+        53.0,
+        26.0
+      ],
+      "area": 1378.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_3",
+      "min_depth_m": 8.44
+    },
+    {
+      "id": 118,
+      "image_id": 6,
+      "category_id": 41,
+      "bbox": [
+        340.0,
+        203.0,
+        44.0,
+        18.0
+      ],
+      "area": 792.0,
+      "iscrowd": 0,
+      "instance_name": "w2_sleeping_dog_stilt",
+      "min_depth_m": 2.76
+    },
+    {
+      "id": 119,
+      "image_id": 6,
+      "category_id": 8,
+      "bbox": [
+        301.0,
+        141.0,
+        30.0,
+        25.0
+      ],
+      "area": 750.0,
+      "iscrowd": 0,
+      "instance_name": "w2_smart_locker_stilt",
+      "min_depth_m": 17.83
+    },
+    {
+      "id": 120,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        477.0,
+        0.0,
+        163.0,
+        360.0
+      ],
+      "area": 58680.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_0",
+      "min_depth_m": 0.25
+    },
+    {
+      "id": 121,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        52.0,
+        0.0,
+        588.0,
+        360.0
+      ],
+      "area": 211680.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_1",
+      "min_depth_m": 0.47
+    },
+    {
+      "id": 122,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        0.0,
+        219.0,
+        360.0
+      ],
+      "area": 78840.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_2",
+      "min_depth_m": 0.09
+    },
+    {
+      "id": 123,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        404.0,
+        67.0,
+        236.0,
+        155.0
+      ],
+      "area": 36580.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_0",
+      "min_depth_m": 3.46
+    },
+    {
+      "id": 124,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        216.0,
+        75.0,
+        275.0,
+        129.0
+      ],
+      "area": 35475.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_1",
+      "min_depth_m": 4.18
+    },
+    {
+      "id": 125,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        12.0,
+        80.0,
+        277.0,
+        111.0
+      ],
+      "area": 30747.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_2",
+      "min_depth_m": 4.89
+    },
+    {
+      "id": 126,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        385.0,
+        122.0,
+        160.0,
+        59.0
+      ],
+      "area": 9440.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_0",
+      "min_depth_m": 9.37
+    },
+    {
+      "id": 127,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        289.0,
+        121.0,
+        119.0,
+        55.0
+      ],
+      "area": 6545.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_1",
+      "min_depth_m": 10.09
+    },
+    {
+      "id": 128,
+      "image_id": 6,
+      "category_id": 0,
+      "bbox": [
+        185.0,
+        120.0,
+        126.0,
+        52.0
+      ],
+      "area": 6552.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_2",
+      "min_depth_m": 10.81
+    },
+    {
+      "id": 129,
+      "image_id": 6,
+      "category_id": 1,
+      "bbox": [
+        524.0,
+        119.0,
+        116.0,
+        84.0
+      ],
+      "area": 9744.0,
+      "iscrowd": 0,
+      "instance_name": "w2_suv_stilt_tight",
+      "min_depth_m": 3.41
+    },
+    {
+      "id": 130,
+      "image_id": 7,
+      "category_id": 2,
+      "bbox": [
+        196.0,
+        134.0,
+        63.0,
+        44.0
+      ],
+      "area": 2772.0,
+      "iscrowd": 0,
+      "instance_name": "w2_activa_3",
+      "min_depth_m": 5.49
+    },
+    {
+      "id": 131,
+      "image_id": 7,
+      "category_id": 35,
+      "bbox": [
+        347.0,
+        141.0,
+        11.0,
+        23.0
+      ],
+      "area": 253.0,
+      "iscrowd": 0,
+      "instance_name": "w2_bisleri_stilt",
+      "min_depth_m": 8.93
+    },
+    {
+      "id": 132,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        242.0,
+        92.0,
+        35.0,
+        84.0
+      ],
+      "area": 2940.0,
+      "iscrowd": 0,
+      "instance_name": "w2_convex_mirror_stilt",
+      "min_depth_m": 6.17
+    },
+    {
+      "id": 133,
+      "image_id": 7,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        146.0,
+        87.0,
+        98.0
+      ],
+      "area": 8526.0,
+      "iscrowd": 0,
+      "instance_name": "w2_hatch_stilt_2",
+      "min_depth_m": 0.22
+    },
+    {
+      "id": 134,
+      "image_id": 7,
+      "category_id": 45,
+      "bbox": [
+        300.0,
+        121.0,
+        25.0,
+        39.0
+      ],
+      "area": 975.0,
+      "iscrowd": 0,
+      "instance_name": "w2_narrow_lift_ground",
+      "min_depth_m": 12.16
+    },
+    {
+      "id": 135,
+      "image_id": 7,
+      "category_id": 48,
+      "bbox": [
+        374.0,
+        181.0,
+        99.0,
+        58.0
+      ],
+      "area": 5742.0,
+      "iscrowd": 0,
+      "instance_name": "w2_open_drain_stilt",
+      "min_depth_m": 1.9
+    },
+    {
+      "id": 136,
+      "image_id": 7,
+      "category_id": 28,
+      "bbox": [
+        361.0,
+        132.0,
+        103.0,
+        49.0
+      ],
+      "area": 5047.0,
+      "iscrowd": 0,
+      "instance_name": "w2_pulsar_3",
+      "min_depth_m": 4.14
+    },
+    {
+      "id": 137,
+      "image_id": 7,
+      "category_id": 8,
+      "bbox": [
+        243.0,
+        126.0,
+        44.0,
+        34.0
+      ],
+      "area": 1496.0,
+      "iscrowd": 0,
+      "instance_name": "w2_smart_locker_stilt",
+      "min_depth_m": 12.96
+    },
+    {
+      "id": 138,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        66.0,
+        640.0,
+        294.0
+      ],
+      "area": 188160.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_1_1",
+      "min_depth_m": 0.11
+    },
+    {
+      "id": 139,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        405.0,
+        0.0,
+        235.0,
+        360.0
+      ],
+      "area": 84600.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_0",
+      "min_depth_m": 0.14
+    },
+    {
+      "id": 140,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        0.0,
+        640.0,
+        360.0
+      ],
+      "area": 230400.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_1",
+      "min_depth_m": 0.13
+    },
+    {
+      "id": 141,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        0.0,
+        206.0,
+        360.0
+      ],
+      "area": 74160.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_2_2",
+      "min_depth_m": 0.09
+    },
+    {
+      "id": 142,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        360.0,
+        78.0,
+        248.0,
+        95.0
+      ],
+      "area": 23560.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_0",
+      "min_depth_m": 5.92
+    },
+    {
+      "id": 143,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        196.0,
+        81.0,
+        212.0,
+        98.0
+      ],
+      "area": 20776.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_1",
+      "min_depth_m": 5.76
+    },
+    {
+      "id": 144,
+      "image_id": 7,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        85.0,
+        258.0,
+        100.0
+      ],
+      "area": 25800.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_2",
+      "min_depth_m": 5.6
+    },
+    {
+      "id": 145,
+      "image_id": 8,
+      "category_id": 35,
+      "bbox": [
+        592.0,
+        253.0,
+        48.0,
+        107.0
+      ],
+      "area": 5136.0,
+      "iscrowd": 0,
+      "instance_name": "w2_bisleri_stilt",
+      "min_depth_m": 0.54
+    },
+    {
+      "id": 146,
+      "image_id": 8,
+      "category_id": 45,
+      "bbox": [
+        273.0,
+        87.0,
+        78.0,
+        127.0
+      ],
+      "area": 9906.0,
+      "iscrowd": 0,
+      "instance_name": "w2_narrow_lift_ground",
+      "min_depth_m": 3.89
+    },
+    {
+      "id": 147,
+      "image_id": 8,
+      "category_id": 8,
+      "bbox": [
+        149.0,
+        110.0,
+        96.0,
+        95.0
+      ],
+      "area": 9120.0,
+      "iscrowd": 0,
+      "instance_name": "w2_smart_locker_stilt",
+      "min_depth_m": 4.57
+    },
+    {
+      "id": 148,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        462.0,
+        0.0,
+        178.0,
+        360.0
+      ],
+      "area": 64080.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_0",
+      "min_depth_m": 0.09
+    },
+    {
+      "id": 149,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        114.0,
+        0.0,
+        526.0,
+        360.0
+      ],
+      "area": 189360.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_1",
+      "min_depth_m": 0.28
+    },
+    {
+      "id": 150,
+      "image_id": 8,
+      "category_id": 0,
+      "bbox": [
+        0.0,
+        0.0,
+        122.0,
+        360.0
+      ],
+      "area": 43920.0,
+      "iscrowd": 0,
+      "instance_name": "w2_stilt_bay_3_2",
+      "min_depth_m": 0.2
+    }
+  ]
+}

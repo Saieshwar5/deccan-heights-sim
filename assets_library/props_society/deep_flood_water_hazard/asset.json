@@ -1,0 +1,27 @@
+{
+  "id": "deep_flood_water_hazard",
+  "category": "props_society",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    3.6,
+    2.8,
+    0.08
+  ],
+  "actual_bbox_m": [
+    3.59831,
+    2.716,
+    0.081
+  ],
+  "semantic_id": 47,
+  "semantic_name": "deep_flood_nogo",
+  "triangle_count": 1496,
+  "collision_triangle_count": 12,
+  "vertex_count": 1442,
+  "movable_parts": [],
+  "traps": [
+    "deep_6cm_flood_motor_damage_abort"
+  ],
+  "friction": 0.14,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

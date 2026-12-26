@@ -1,0 +1,115 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="chatting_neighbors_group">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.8679 0 0 0</pose>
+        <mass>195.000</mass>
+        <inertia>
+          <ixx>76.11777</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>79.98295</iyy><iyz>0</iyz>
+          <izz>58.17591</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.650</mu>
+              <mu2>0.650</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="person_left_link">
+      <inertial>
+        <pose>0.4267 0.4410 0.8600 0 0 0</pose>
+        <mass>11.700</mass>
+        <inertia>
+          <ixx>0.28544</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.29994</iyy><iyz>0</iyz>
+          <izz>0.21816</izz>
+        </inertia>
+      </inertial>
+      <visual name="person_left_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>person_left</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="person_left_joint" type="prismatic">
+      <pose relative_to="base_link">0.4267 0.4410 0.8600 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>person_left_link</child>
+      <axis>
+        <xyz>0.0000 1.0000 0.0000</xyz>
+        <limit>
+          <lower>0.0000</lower>
+          <upper>0.6500</upper>
+          <effort>120.0</effort>
+          <velocity>0.80</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="person_right_link">
+      <inertial>
+        <pose>0.4267 -0.4190 0.8300 0 0 0</pose>
+        <mass>11.700</mass>
+        <inertia>
+          <ixx>0.28544</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.29994</iyy><iyz>0</iyz>
+          <izz>0.21816</izz>
+        </inertia>
+      </inertial>
+      <visual name="person_right_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>person_right</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="person_right_joint" type="prismatic">
+      <pose relative_to="base_link">0.4267 -0.4190 0.8300 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>person_right_link</child>
+      <axis>
+        <xyz>0.0000 -1.0000 0.0000</xyz>
+        <limit>
+          <lower>0.0000</lower>
+          <upper>0.6500</upper>
+          <effort>120.0</effort>
+          <velocity>0.80</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

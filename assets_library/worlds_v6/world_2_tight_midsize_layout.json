@@ -1,0 +1,2002 @@
+{
+  "schema_version": "6.0.0",
+  "project": "DeccanHeights_Sim_v6_MultiWorld",
+  "world_id": "world_2_tight_midsize",
+  "archetype": "world_2_tight_midsize",
+  "title": "World 2 \u2014 Older Tight Mid-Size Apartment (Kondapur / Whitefield Style)",
+  "description": "Shared 4.0m vehicle+pedestrian driveway with broken pavers and unpainted speedbump, low 2.40m stilt parking with motorcycles/hatchbacks/sleeping dog/open drain/convex mirror, 85cm narrow passenger lift, and 1.45m tight corridor cluttered with shoes, dustbins, rangoli, chatting neighbors, and security guard stop gesture.",
+  "coordinate_convention": {
+    "up_axis": "+Z",
+    "forward_axis": "+X",
+    "origin": "bottom_center_z0_facing_plus_x",
+    "units": "meters",
+    "angles": "radians"
+  },
+  "shared_contract": {
+    "v2_catalog": "config/indian_society_v2_catalog.json",
+    "v5_catalog": "config/indian_society_v5_catalog.json",
+    "v6_catalog": "config/indian_society_v6_catalog.json",
+    "assets_root": "assets_library",
+    "materials_pbr_root": "assets_library/materials_pbr_1k",
+    "hdri_root": "assets_library/materials_pbr_1k/hdri",
+    "hdri_root_fallback": "assets_library/materials_pbr_1k/hdris",
+    "robot_urdf": "exports/robot/hydbot_4w.urdf",
+    "robot_mesh_fallback": "exports/assets/meshes/hydbot_4w_body.obj"
+  },
+  "bounds_m": {
+    "x_min": 0.0,
+    "x_max": 56.0,
+    "y_min": 0.0,
+    "y_max": 38.0,
+    "z_min": 0.0,
+    "z_max": 15.2
+  },
+  "robot_camera_spec": {
+    "name": "HydBot-4W-v6",
+    "camera_height_m": 0.88,
+    "camera_forward_offset_m": 0.32,
+    "stereo_baseline_m": 0.14,
+    "hfov_deg": 110.0,
+    "pitch_down_deg": 8.0,
+    "fisheye_side_hfov_deg": 140.0,
+    "fisheye_k1": -0.26,
+    "fisheye_k2": 0.06,
+    "render_resolution": [
+      640,
+      360
+    ],
+    "footprint_m": [
+      0.66,
+      0.5,
+      0.95
+    ]
+  },
+  "robot_spawn": {
+    "x": 1.4,
+    "y": 8.9,
+    "z": 0.0,
+    "yaw": 0.0,
+    "zone_id": "w2_shared_driveway"
+  },
+  "zones": [
+    {
+      "id": "w2_shared_driveway",
+      "title": "Shared 4.0m Vehicle+Pedestrian Driveway & Entry Gate",
+      "origin_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_xy": [
+        28.0,
+        18.0
+      ],
+      "floor_z": 0.0,
+      "enclosed": false,
+      "floorings": [
+        "broken_paver_rough",
+        "interlocking_pavers",
+        "unpainted_concrete_bump",
+        "monsoon_puddle_water"
+      ]
+    },
+    {
+      "id": "w2_stilt_parking",
+      "title": "Low 2.40m Stilt Parking Bay & Ground Lift Foyer",
+      "origin_xyz": [
+        26.0,
+        0.0,
+        0.0
+      ],
+      "size_xy": [
+        30.0,
+        20.0
+      ],
+      "floor_z": 0.0,
+      "enclosed": true,
+      "floorings": [
+        "vdf_basement_concrete",
+        "kota_service_stone",
+        "broken_paver_rough"
+      ]
+    },
+    {
+      "id": "w2_tight_corridor_f3",
+      "title": "Narrow 85cm Passenger Lift & Tight 1.45m Floor-3 Corridor",
+      "origin_xyz": [
+        10.0,
+        30.0,
+        12.0
+      ],
+      "size_xy": [
+        32.0,
+        8.0
+      ],
+      "floor_z": 12.0,
+      "enclosed": true,
+      "floorings": [
+        "kota_service_stone",
+        "vitrified_corridor_tile",
+        "lift_chequered_steel"
+      ]
+    }
+  ],
+  "camera_waypoints": [
+    {
+      "id": "w2_wp01_gate_guard_stop",
+      "zone_id": "w2_shared_driveway",
+      "pos": [
+        1.4,
+        8.9,
+        0.88
+      ],
+      "yaw": -0.04,
+      "pitch_deg": -6.0,
+      "tag": "w2_gate_security_stop_gesture"
+    },
+    {
+      "id": "w2_wp02_unpainted_bump_4m",
+      "zone_id": "w2_shared_driveway",
+      "pos": [
+        8.2,
+        8.8,
+        0.88
+      ],
+      "yaw": 0.04,
+      "pitch_deg": -9.0,
+      "tag": "w2_broken_paver_unpainted_speedbump"
+    },
+    {
+      "id": "w2_wp03_oncoming_hatch_4m",
+      "zone_id": "w2_shared_driveway",
+      "pos": [
+        13.2,
+        8.95,
+        0.88
+      ],
+      "yaw": 0.12,
+      "pitch_deg": -7.0,
+      "tag": "w2_shared_4m_hatchback_scooter"
+    },
+    {
+      "id": "w2_wp04_drain_dog_mirror",
+      "zone_id": "w2_shared_driveway",
+      "pos": [
+        19.6,
+        8.85,
+        0.88
+      ],
+      "yaw": -0.1,
+      "pitch_deg": -10.0,
+      "tag": "w2_open_drain_sleeping_dog_convex_mirror"
+    },
+    {
+      "id": "w2_wp05_stilt_pulsars_entry",
+      "zone_id": "w2_stilt_parking",
+      "pos": [
+        28.2,
+        9.6,
+        0.88
+      ],
+      "yaw": -0.25,
+      "pitch_deg": -7.0,
+      "tag": "w2_stilt_240cm_pulsars_activas"
+    },
+    {
+      "id": "w2_wp06_stilt_dog_hatch",
+      "zone_id": "w2_stilt_parking",
+      "pos": [
+        34.2,
+        9.8,
+        0.88
+      ],
+      "yaw": 0.14,
+      "pitch_deg": -8.0,
+      "tag": "w2_stilt_sleeping_dog_open_boot_hatch"
+    },
+    {
+      "id": "w2_wp07_stilt_drain_mirror",
+      "zone_id": "w2_stilt_parking",
+      "pos": [
+        38.8,
+        9.8,
+        0.88
+      ],
+      "yaw": -0.05,
+      "pitch_deg": -8.0,
+      "tag": "w2_stilt_open_drain_convex_mirror"
+    },
+    {
+      "id": "w2_wp08_narrow_lift_ground",
+      "zone_id": "w2_stilt_parking",
+      "pos": [
+        47.4,
+        9.9,
+        0.88
+      ],
+      "yaw": -0.04,
+      "pitch_deg": -5.0,
+      "tag": "w2_narrow_passenger_lift_85cm_ground"
+    },
+    {
+      "id": "w2_wp09_f3_lift_85cm_exit",
+      "zone_id": "w2_tight_corridor_f3",
+      "pos": [
+        16.2,
+        34.0,
+        12.88
+      ],
+      "yaw": 3.141592653589793,
+      "pitch_deg": -6.0,
+      "tag": "w2_narrow_85cm_lift_doorway_f3"
+    },
+    {
+      "id": "w2_wp10_f3_shoes_dustbins",
+      "zone_id": "w2_tight_corridor_f3",
+      "pos": [
+        17.8,
+        34.0,
+        12.88
+      ],
+      "yaw": 0.02,
+      "pitch_deg": -10.0,
+      "tag": "w2_tight_145cm_shoes_chappals_dustbins"
+    },
+    {
+      "id": "w2_wp11_f3_rangoli_neighbors",
+      "zone_id": "w2_tight_corridor_f3",
+      "pos": [
+        22.8,
+        34.0,
+        12.88
+      ],
+      "yaw": 0.01,
+      "pitch_deg": -8.0,
+      "tag": "w2_rangoli_chatting_neighbors_145cm"
+    },
+    {
+      "id": "w2_wp12_f3_guard_stop_corridor",
+      "zone_id": "w2_tight_corridor_f3",
+      "pos": [
+        29.4,
+        34.0,
+        12.88
+      ],
+      "yaw": 0.02,
+      "pitch_deg": -7.0,
+      "tag": "w2_tight_corridor_guard_stop_gesture"
+    }
+  ],
+  "floor_zones": [
+    {
+      "id": "w2_floor_driveway_base",
+      "zone_id": "w2_shared_driveway",
+      "material": "interlocking_pavers",
+      "center": [
+        14.0,
+        9.0,
+        0.0
+      ],
+      "size": [
+        28.0,
+        18.0,
+        0.14
+      ],
+      "uv_scale": [
+        28.0,
+        18.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w2_floor_shared_4m_broken_paver",
+      "zone_id": "w2_shared_driveway",
+      "material": "broken_paver_rough",
+      "center": [
+        14.5,
+        9.0,
+        0.01
+      ],
+      "size": [
+        24.0,
+        4.0,
+        0.04
+      ],
+      "uv_scale": [
+        12.0,
+        2.2
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w2_floor_unpainted_bump_pad",
+      "zone_id": "w2_shared_driveway",
+      "material": "unpainted_concrete_bump",
+      "center": [
+        11.5,
+        9.0,
+        0.014
+      ],
+      "size": [
+        3.2,
+        4.0,
+        0.03
+      ],
+      "uv_scale": [
+        2.0,
+        2.5
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w2_puddle_driveway",
+      "zone_id": "w2_shared_driveway",
+      "material": "monsoon_puddle_water",
+      "center": [
+        19.4,
+        8.5,
+        0.018
+      ],
+      "size": [
+        2.8,
+        1.8,
+        0.01
+      ],
+      "is_puddle": true,
+      "semantic_id": 7
+    },
+    {
+      "id": "w2_floor_stilt_vdf",
+      "zone_id": "w2_stilt_parking",
+      "material": "vdf_basement_concrete",
+      "center": [
+        40.0,
+        10.0,
+        0.0
+      ],
+      "size": [
+        28.0,
+        20.0,
+        0.14
+      ],
+      "uv_scale": [
+        12.0,
+        9.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w2_floor_stilt_lift_kota",
+      "zone_id": "w2_stilt_parking",
+      "material": "kota_service_stone",
+      "center": [
+        50.8,
+        10.0,
+        0.012
+      ],
+      "size": [
+        6.4,
+        6.0,
+        0.04
+      ],
+      "uv_scale": [
+        3.5,
+        3.5
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w2_floor_f3_lift_steel",
+      "zone_id": "w2_tight_corridor_f3",
+      "material": "lift_chequered_steel",
+      "center": [
+        13.2,
+        34.0,
+        12.008
+      ],
+      "size": [
+        1.65,
+        1.45,
+        0.04
+      ],
+      "uv_scale": [
+        1.5,
+        1.5
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w2_floor_f3_lobby_kota",
+      "zone_id": "w2_tight_corridor_f3",
+      "material": "kota_service_stone",
+      "center": [
+        15.5,
+        34.0,
+        12.0
+      ],
+      "size": [
+        3.2,
+        3.6,
+        0.1
+      ],
+      "uv_scale": [
+        2.2,
+        2.5
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w2_floor_f3_corridor_kota",
+      "zone_id": "w2_tight_corridor_f3",
+      "material": "vitrified_corridor_tile",
+      "center": [
+        27.5,
+        34.0,
+        12.0
+      ],
+      "size": [
+        21.2,
+        1.52,
+        0.1
+      ],
+      "uv_scale": [
+        12.0,
+        1.0
+      ],
+      "semantic_id": -1
+    }
+  ],
+  "enclosure_surfaces": [
+    {
+      "id": "w2_compound_south",
+      "zone_id": "w2_shared_driveway",
+      "center": [
+        14.0,
+        6.65,
+        1.3
+      ],
+      "size": [
+        28.0,
+        0.28,
+        2.6
+      ],
+      "color": [
+        0.78,
+        0.75,
+        0.7
+      ]
+    },
+    {
+      "id": "w2_building_north",
+      "zone_id": "w2_shared_driveway",
+      "center": [
+        14.0,
+        11.45,
+        3.2
+      ],
+      "size": [
+        28.0,
+        0.35,
+        6.4
+      ],
+      "color": [
+        0.85,
+        0.8,
+        0.72
+      ]
+    },
+    {
+      "id": "w2_gate_west_s",
+      "zone_id": "w2_shared_driveway",
+      "center": [
+        0.2,
+        3.2,
+        1.3
+      ],
+      "size": [
+        0.3,
+        6.4,
+        2.6
+      ],
+      "color": [
+        0.78,
+        0.75,
+        0.7
+      ]
+    },
+    {
+      "id": "w2_gate_west_n",
+      "zone_id": "w2_shared_driveway",
+      "center": [
+        0.2,
+        14.8,
+        1.3
+      ],
+      "size": [
+        0.3,
+        6.4,
+        2.6
+      ],
+      "color": [
+        0.78,
+        0.75,
+        0.7
+      ]
+    },
+    {
+      "id": "w2_stilt_ceiling",
+      "zone_id": "w2_stilt_parking",
+      "center": [
+        40.0,
+        10.0,
+        2.52
+      ],
+      "size": [
+        28.0,
+        20.0,
+        0.18
+      ],
+      "color": [
+        0.58,
+        0.6,
+        0.63
+      ],
+      "ceiling": true
+    },
+    {
+      "id": "w2_stilt_wall_south",
+      "zone_id": "w2_stilt_parking",
+      "center": [
+        40.0,
+        0.2,
+        1.25
+      ],
+      "size": [
+        28.0,
+        0.28,
+        2.5
+      ],
+      "color": [
+        0.64,
+        0.65,
+        0.67
+      ]
+    },
+    {
+      "id": "w2_stilt_wall_north",
+      "zone_id": "w2_stilt_parking",
+      "center": [
+        40.0,
+        19.8,
+        1.25
+      ],
+      "size": [
+        28.0,
+        0.28,
+        2.5
+      ],
+      "color": [
+        0.64,
+        0.65,
+        0.67
+      ]
+    },
+    {
+      "id": "w2_stilt_wall_east",
+      "zone_id": "w2_stilt_parking",
+      "center": [
+        53.8,
+        10.0,
+        1.25
+      ],
+      "size": [
+        0.28,
+        20.0,
+        2.5
+      ],
+      "color": [
+        0.7,
+        0.7,
+        0.68
+      ]
+    },
+    {
+      "id": "w2_f3_lobby_ceiling",
+      "zone_id": "w2_tight_corridor_f3",
+      "center": [
+        15.5,
+        34.0,
+        14.78
+      ],
+      "size": [
+        3.4,
+        3.8,
+        0.14
+      ],
+      "color": [
+        0.88,
+        0.87,
+        0.84
+      ],
+      "ceiling": true
+    },
+    {
+      "id": "w2_f3_lobby_wall_n",
+      "zone_id": "w2_tight_corridor_f3",
+      "center": [
+        15.5,
+        35.82,
+        13.379999999999999
+      ],
+      "size": [
+        3.4,
+        0.16,
+        2.76
+      ],
+      "color": [
+        0.84,
+        0.82,
+        0.77
+      ]
+    },
+    {
+      "id": "w2_f3_lobby_wall_s",
+      "zone_id": "w2_tight_corridor_f3",
+      "center": [
+        15.5,
+        32.18,
+        13.379999999999999
+      ],
+      "size": [
+        3.4,
+        0.16,
+        2.76
+      ],
+      "color": [
+        0.84,
+        0.82,
+        0.77
+      ]
+    },
+    {
+      "id": "w2_f3_lobby_wall_w",
+      "zone_id": "w2_tight_corridor_f3",
+      "center": [
+        12.3,
+        34.0,
+        13.379999999999999
+      ],
+      "size": [
+        0.16,
+        3.8,
+        2.76
+      ],
+      "color": [
+        0.82,
+        0.8,
+        0.76
+      ]
+    },
+    {
+      "id": "w2_f3_lobby_jamb_n",
+      "zone_id": "w2_tight_corridor_f3",
+      "center": [
+        17.0,
+        35.28,
+        13.379999999999999
+      ],
+      "size": [
+        0.16,
+        1.1,
+        2.76
+      ],
+      "color": [
+        0.84,
+        0.82,
+        0.77
+      ]
+    },
+    {
+      "id": "w2_f3_lobby_jamb_s",
+      "zone_id": "w2_tight_corridor_f3",
+      "center": [
+        17.0,
+        32.72,
+        13.379999999999999
+      ],
+      "size": [
+        0.16,
+        1.1,
+        2.76
+      ],
+      "color": [
+        0.84,
+        0.82,
+        0.77
+      ]
+    },
+    {
+      "id": "w2_f3_corr_end_east",
+      "zone_id": "w2_tight_corridor_f3",
+      "center": [
+        38.05,
+        34.0,
+        13.379999999999999
+      ],
+      "size": [
+        0.18,
+        1.65,
+        2.76
+      ],
+      "color": [
+        0.84,
+        0.82,
+        0.77
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "id": "sun_hyderabad",
+      "type": "SUN",
+      "pos": [
+        25.0,
+        12.0,
+        40.0
+      ],
+      "energy_w": 7.5,
+      "color": [
+        1.0,
+        0.96,
+        0.89
+      ],
+      "role": "sun"
+    },
+    {
+      "id": "streetlamp_w2_gate",
+      "type": "POINT",
+      "pos": [
+        6.5,
+        10.6,
+        4.2
+      ],
+      "energy_w": 320.0,
+      "color": [
+        1.0,
+        0.78,
+        0.42
+      ],
+      "role": "streetlamp"
+    },
+    {
+      "id": "streetlamp_w2_mid",
+      "type": "POINT",
+      "pos": [
+        18.5,
+        10.6,
+        4.2
+      ],
+      "energy_w": 320.0,
+      "color": [
+        1.0,
+        0.78,
+        0.42
+      ],
+      "role": "streetlamp"
+    },
+    {
+      "id": "w2_stilt_tube_1",
+      "type": "AREA",
+      "pos": [
+        31.0,
+        9.5,
+        2.34
+      ],
+      "size": [
+        1.4,
+        0.2
+      ],
+      "energy_w": 54.0,
+      "color": [
+        0.88,
+        0.95,
+        1.0
+      ],
+      "role": "basement_tube"
+    },
+    {
+      "id": "w2_stilt_tube_2",
+      "type": "AREA",
+      "pos": [
+        38.0,
+        9.5,
+        2.34
+      ],
+      "size": [
+        1.4,
+        0.2
+      ],
+      "energy_w": 54.0,
+      "color": [
+        0.88,
+        0.95,
+        1.0
+      ],
+      "role": "basement_tube"
+    },
+    {
+      "id": "w2_stilt_tube_3",
+      "type": "AREA",
+      "pos": [
+        45.0,
+        9.5,
+        2.34
+      ],
+      "size": [
+        1.4,
+        0.2
+      ],
+      "energy_w": 54.0,
+      "color": [
+        0.88,
+        0.95,
+        1.0
+      ],
+      "role": "basement_tube"
+    },
+    {
+      "id": "w2_stilt_tube_4",
+      "type": "AREA",
+      "pos": [
+        50.0,
+        10.0,
+        2.34
+      ],
+      "size": [
+        1.2,
+        0.2
+      ],
+      "energy_w": 62.0,
+      "color": [
+        0.95,
+        0.97,
+        1.0
+      ],
+      "role": "basement_tube"
+    },
+    {
+      "id": "w2_f3_tube_lobby",
+      "type": "AREA",
+      "pos": [
+        15.5,
+        34.0,
+        14.620000000000001
+      ],
+      "size": [
+        1.2,
+        0.2
+      ],
+      "energy_w": 68.0,
+      "color": [
+        0.95,
+        0.96,
+        1.0
+      ],
+      "role": "corridor_tube"
+    },
+    {
+      "id": "w2_f3_tube_1",
+      "type": "AREA",
+      "pos": [
+        21.0,
+        34.0,
+        14.620000000000001
+      ],
+      "size": [
+        1.2,
+        0.18
+      ],
+      "energy_w": 56.0,
+      "color": [
+        0.92,
+        0.96,
+        1.0
+      ],
+      "role": "corridor_tube"
+    },
+    {
+      "id": "w2_f3_tube_2",
+      "type": "AREA",
+      "pos": [
+        27.0,
+        34.0,
+        14.620000000000001
+      ],
+      "size": [
+        1.2,
+        0.18
+      ],
+      "energy_w": 56.0,
+      "color": [
+        0.92,
+        0.96,
+        1.0
+      ],
+      "role": "corridor_tube"
+    },
+    {
+      "id": "w2_f3_tube_3",
+      "type": "AREA",
+      "pos": [
+        33.5,
+        34.0,
+        14.620000000000001
+      ],
+      "size": [
+        1.2,
+        0.18
+      ],
+      "energy_w": 56.0,
+      "color": [
+        0.92,
+        0.96,
+        1.0
+      ],
+      "role": "corridor_tube"
+    }
+  ],
+  "instances": [
+    {
+      "name": "w2_gate_hub",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "gate_security_hub",
+      "category": "architecture",
+      "pos": [
+        4.0,
+        9.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": false,
+      "scale": [
+        0.85,
+        0.85,
+        1.0
+      ],
+      "part_states": {
+        "boom_arm": {
+          "lift_deg": 48.0
+        }
+      },
+      "randomize": {
+        "boom_deg": [
+          0.0,
+          82.0
+        ]
+      }
+    },
+    {
+      "name": "w2_guard_stop_gate",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "security_guard_stop_gesture",
+      "category": "actors",
+      "pos": [
+        7.6,
+        8.2,
+        0.0
+      ],
+      "yaw": 2.95,
+      "static": false,
+      "part_states": {
+        "signal_arm": {
+          "raise_deg": 82.0
+        }
+      },
+      "randomize": {
+        "jitter_xy": 0.12,
+        "jitter_yaw": 0.25
+      }
+    },
+    {
+      "name": "w2_unpainted_bump_1",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "unpainted_concrete_speedbump",
+      "category": "props_society",
+      "pos": [
+        11.5,
+        9.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true,
+      "scale": [
+        1.0,
+        0.68,
+        1.0
+      ]
+    },
+    {
+      "name": "w2_auto_gate",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "indian_auto_rickshaw",
+      "category": "vehicles",
+      "pos": [
+        10.2,
+        10.32,
+        0.0
+      ],
+      "yaw": -0.15,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.15,
+        "jitter_yaw": 0.12
+      }
+    },
+    {
+      "name": "w2_swiggy_driveway",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "delivery_scooter_swiggy",
+      "category": "vehicles",
+      "pos": [
+        13.8,
+        7.55,
+        0.0
+      ],
+      "yaw": 0.4,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.15,
+        "jitter_yaw": 0.25
+      }
+    },
+    {
+      "name": "w2_hatch_oncoming_4m",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "indian_hatchback_swift",
+      "category": "vehicles",
+      "pos": [
+        17.8,
+        9.85,
+        0.0
+      ],
+      "yaw": 3.1416,
+      "static": true,
+      "paint_rgb": [
+        0.88,
+        0.9,
+        0.94
+      ],
+      "headlights_on": true,
+      "randomize": {
+        "paint": true,
+        "headlights_prob": 0.9
+      }
+    },
+    {
+      "name": "w2_pedestrian_4m",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "human_adult_casual",
+      "category": "actors",
+      "pos": [
+        15.4,
+        8.15,
+        0.0
+      ],
+      "yaw": 2.85,
+      "static": false,
+      "waypoints": [
+        [
+          15.4,
+          8.15,
+          0.0
+        ],
+        [
+          12.0,
+          8.05,
+          0.0
+        ],
+        [
+          15.4,
+          8.15,
+          0.0
+        ]
+      ],
+      "speed_mps": 0.85
+    },
+    {
+      "name": "w2_open_drain_driveway",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "open_drain_missing_grate",
+      "category": "props_society",
+      "pos": [
+        21.6,
+        7.35,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_sleeping_dog_entry",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "sleeping_stray_dog",
+      "category": "actors",
+      "pos": [
+        23.8,
+        8.7,
+        0.0
+      ],
+      "yaw": 0.35,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.22,
+        "jitter_yaw": 1.2
+      }
+    },
+    {
+      "name": "w2_convex_mirror_entry",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "convex_blind_corner_mirror",
+      "category": "props_society",
+      "pos": [
+        26.2,
+        11.1,
+        0.0
+      ],
+      "yaw": -2.35,
+      "static": true
+    },
+    {
+      "name": "w2_waste_bin_entry",
+      "zone_id": "w2_shared_driveway",
+      "asset_id": "wheeled_waste_bin",
+      "category": "props_society",
+      "pos": [
+        22.4,
+        10.75,
+        0.0
+      ],
+      "yaw": -1.57,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_0_0",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        30.0,
+        4.5,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_1_0",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        36.0,
+        4.5,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_2_0",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        42.0,
+        4.5,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_3_0",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        48.0,
+        4.5,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_0_1",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        30.0,
+        10.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_1_1",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        36.0,
+        10.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_2_1",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        42.0,
+        10.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_3_1",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        48.0,
+        10.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_0_2",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        30.0,
+        15.5,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_1_2",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        36.0,
+        15.5,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_2_2",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        42.0,
+        15.5,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_stilt_bay_3_2",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "stilt_parking_low_240cm",
+      "category": "architecture",
+      "pos": [
+        48.0,
+        15.5,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_pulsar_1",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "indian_motorcycle_pulsar",
+      "category": "vehicles",
+      "pos": [
+        31.4,
+        7.6,
+        0.0
+      ],
+      "yaw": 1.25,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.14,
+        "jitter_yaw": 0.25
+      }
+    },
+    {
+      "name": "w2_pulsar_2",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "indian_motorcycle_pulsar",
+      "category": "vehicles",
+      "pos": [
+        32.9,
+        7.5,
+        0.0
+      ],
+      "yaw": 1.48,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.14,
+        "jitter_yaw": 0.25
+      }
+    },
+    {
+      "name": "w2_pulsar_3",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "indian_motorcycle_pulsar",
+      "category": "vehicles",
+      "pos": [
+        43.6,
+        7.8,
+        0.0
+      ],
+      "yaw": 1.15,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.14,
+        "jitter_yaw": 0.25
+      }
+    },
+    {
+      "name": "w2_activa_1",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "indian_scooter_activa",
+      "category": "vehicles",
+      "pos": [
+        35.0,
+        7.6,
+        0.0
+      ],
+      "yaw": 1.62,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.14,
+        "jitter_yaw": 0.25
+      }
+    },
+    {
+      "name": "w2_activa_2",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "indian_scooter_activa",
+      "category": "vehicles",
+      "pos": [
+        36.2,
+        7.5,
+        0.0
+      ],
+      "yaw": 1.38,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.14,
+        "jitter_yaw": 0.25
+      }
+    },
+    {
+      "name": "w2_activa_3",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "indian_scooter_activa",
+      "category": "vehicles",
+      "pos": [
+        45.0,
+        12.1,
+        0.0
+      ],
+      "yaw": -1.45,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.14,
+        "jitter_yaw": 0.25
+      }
+    },
+    {
+      "name": "w2_hatch_stilt_1",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "indian_hatchback_swift",
+      "category": "vehicles",
+      "pos": [
+        34.0,
+        13.8,
+        0.0
+      ],
+      "yaw": -1.5708,
+      "static": true,
+      "paint_rgb": [
+        0.74,
+        0.12,
+        0.15
+      ],
+      "part_states": {
+        "rear_boot_hatch": {
+          "open_deg": 68.0
+        }
+      },
+      "randomize": {
+        "paint": true,
+        "boot_open_prob": 0.8
+      }
+    },
+    {
+      "name": "w2_hatch_stilt_2",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "indian_hatchback_swift",
+      "category": "vehicles",
+      "pos": [
+        40.2,
+        13.8,
+        0.0
+      ],
+      "yaw": -1.5708,
+      "static": true,
+      "paint_rgb": [
+        0.3,
+        0.34,
+        0.39
+      ],
+      "headlights_on": true,
+      "randomize": {
+        "paint": true
+      }
+    },
+    {
+      "name": "w2_suv_stilt_tight",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "indian_suv_creta",
+      "category": "vehicles",
+      "pos": [
+        39.6,
+        5.2,
+        0.0
+      ],
+      "yaw": 1.5708,
+      "static": true,
+      "paint_rgb": [
+        0.92,
+        0.93,
+        0.95
+      ],
+      "randomize": {
+        "paint": true
+      }
+    },
+    {
+      "name": "w2_sleeping_dog_stilt",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "sleeping_stray_dog",
+      "category": "actors",
+      "pos": [
+        37.4,
+        9.75,
+        0.0
+      ],
+      "yaw": -0.45,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.28,
+        "jitter_yaw": 1.4
+      }
+    },
+    {
+      "name": "w2_open_drain_stilt",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "open_drain_missing_grate",
+      "category": "props_society",
+      "pos": [
+        41.2,
+        8.75,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_convex_mirror_stilt",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "convex_blind_corner_mirror",
+      "category": "props_society",
+      "pos": [
+        45.8,
+        11.4,
+        0.0
+      ],
+      "yaw": -2.5,
+      "static": true
+    },
+    {
+      "name": "w2_bisleri_stilt",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "bisleri_water_can_stack",
+      "category": "props_corridor",
+      "pos": [
+        48.2,
+        8.2,
+        0.0
+      ],
+      "yaw": 0.25,
+      "static": true
+    },
+    {
+      "name": "w2_smart_locker_stilt",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "smart_locker_bank",
+      "category": "props_society",
+      "pos": [
+        52.6,
+        12.6,
+        0.0
+      ],
+      "yaw": 3.1416,
+      "static": true
+    },
+    {
+      "name": "w2_narrow_lift_ground",
+      "zone_id": "w2_stilt_parking",
+      "asset_id": "narrow_passenger_lift_85cm",
+      "category": "architecture",
+      "pos": [
+        52.2,
+        9.8,
+        0.0
+      ],
+      "yaw": 3.1416,
+      "static": false,
+      "part_states": {
+        "door_l": {
+          "slide_y": -0.36
+        },
+        "door_r": {
+          "slide_y": 0.36
+        }
+      },
+      "randomize": {
+        "door_open_frac": [
+          0.2,
+          1.0
+        ]
+      }
+    },
+    {
+      "name": "w2_narrow_lift_f3",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "narrow_passenger_lift_85cm",
+      "category": "architecture",
+      "pos": [
+        13.2,
+        34.0,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": false,
+      "part_states": {
+        "door_l": {
+          "slide_y": -0.38
+        },
+        "door_r": {
+          "slide_y": 0.38
+        }
+      },
+      "randomize": {
+        "door_open_frac": [
+          0.15,
+          1.0
+        ]
+      }
+    },
+    {
+      "name": "w2_corr_145_0",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "tight_corridor_145cm",
+      "category": "architecture",
+      "pos": [
+        18.5,
+        34.0,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_corr_145_1",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "tight_corridor_145cm",
+      "category": "architecture",
+      "pos": [
+        21.5,
+        34.0,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_corr_145_2",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "tight_corridor_145cm",
+      "category": "architecture",
+      "pos": [
+        24.5,
+        34.0,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_corr_145_3",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "tight_corridor_145cm",
+      "category": "architecture",
+      "pos": [
+        27.5,
+        34.0,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_corr_145_4",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "tight_corridor_145cm",
+      "category": "architecture",
+      "pos": [
+        30.5,
+        34.0,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_corr_145_5",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "tight_corridor_145cm",
+      "category": "architecture",
+      "pos": [
+        33.5,
+        34.0,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_corr_145_6",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "tight_corridor_145cm",
+      "category": "architecture",
+      "pos": [
+        36.5,
+        34.0,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_f3_door_301",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "flat_door_with_grill",
+      "category": "architecture",
+      "pos": [
+        20.0,
+        34.72,
+        12.0
+      ],
+      "yaw": -1.5708,
+      "static": true,
+      "part_states": {
+        "grill_door_leaf": {
+          "hinge_deg": 12.0
+        }
+      },
+      "randomize": {
+        "grill_swing_deg": [
+          0.0,
+          28.0
+        ]
+      }
+    },
+    {
+      "name": "w2_f3_door_302",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "flat_door_with_grill",
+      "category": "architecture",
+      "pos": [
+        23.0,
+        33.28,
+        12.0
+      ],
+      "yaw": 1.5708,
+      "static": true,
+      "part_states": {
+        "grill_door_leaf": {
+          "hinge_deg": 0.0
+        }
+      },
+      "randomize": {
+        "grill_swing_deg": [
+          0.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "name": "w2_f3_door_303",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "flat_door_with_grill",
+      "category": "architecture",
+      "pos": [
+        29.0,
+        34.72,
+        12.0
+      ],
+      "yaw": -1.5708,
+      "static": true,
+      "part_states": {
+        "grill_door_leaf": {
+          "hinge_deg": 48.0
+        }
+      },
+      "randomize": {
+        "grill_swing_deg": [
+          25.0,
+          65.0
+        ]
+      }
+    },
+    {
+      "name": "w2_f3_door_304",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "flat_door_with_grill",
+      "category": "architecture",
+      "pos": [
+        33.5,
+        33.28,
+        12.0
+      ],
+      "yaw": 1.5708,
+      "static": true,
+      "part_states": {
+        "grill_door_leaf": {
+          "hinge_deg": 0.0
+        }
+      },
+      "randomize": {
+        "grill_swing_deg": [
+          0.0,
+          20.0
+        ]
+      }
+    },
+    {
+      "name": "w2_f3_shoe_rack",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "wooden_shoe_rack",
+      "category": "props_corridor",
+      "pos": [
+        18.8,
+        34.5,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.04,
+        "jitter_yaw": 0.08
+      }
+    },
+    {
+      "name": "w2_f3_detailed_shoes_1",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "detailed_shoes_chappals_mix",
+      "category": "props_corridor",
+      "pos": [
+        20.6,
+        33.62,
+        12.0
+      ],
+      "yaw": 0.25,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.07,
+        "jitter_yaw": 0.5
+      }
+    },
+    {
+      "name": "w2_f3_dustbins_1",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "flat_door_dustbins_pair",
+      "category": "props_corridor",
+      "pos": [
+        22.2,
+        34.48,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.05,
+        "jitter_yaw": 0.2
+      }
+    },
+    {
+      "name": "w2_f3_rangoli_1",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "rangoli_kolam_decal",
+      "category": "props_corridor",
+      "pos": [
+        24.2,
+        33.82,
+        12.005
+      ],
+      "yaw": 0.15,
+      "static": true,
+      "scale": [
+        0.74,
+        0.74,
+        1.0
+      ]
+    },
+    {
+      "name": "w2_f3_tulsi_pot",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "potted_plant_tulsi",
+      "category": "props_corridor",
+      "pos": [
+        25.4,
+        34.48,
+        12.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w2_f3_chatting_neighbors",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "chatting_neighbors_group",
+      "category": "actors",
+      "pos": [
+        27.8,
+        34.04,
+        12.0
+      ],
+      "yaw": -2.85,
+      "static": false,
+      "scale": [
+        0.88,
+        0.88,
+        1.0
+      ],
+      "randomize": {
+        "jitter_xy": 0.08,
+        "jitter_yaw": 0.25
+      }
+    },
+    {
+      "name": "w2_f3_detailed_shoes_2",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "detailed_shoes_chappals_mix",
+      "category": "props_corridor",
+      "pos": [
+        30.2,
+        33.62,
+        12.0
+      ],
+      "yaw": -0.35,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.07,
+        "jitter_yaw": 0.5
+      }
+    },
+    {
+      "name": "w2_f3_dustbins_2",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "flat_door_dustbins_pair",
+      "category": "props_corridor",
+      "pos": [
+        31.5,
+        34.48,
+        12.0
+      ],
+      "yaw": 0.1,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.05,
+        "jitter_yaw": 0.2
+      }
+    },
+    {
+      "name": "w2_f3_bisleri_cans",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "bisleri_water_can_stack",
+      "category": "props_corridor",
+      "pos": [
+        32.6,
+        33.58,
+        12.0
+      ],
+      "yaw": 0.12,
+      "static": true
+    },
+    {
+      "name": "w2_f3_guard_stop_corridor",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "security_guard_stop_gesture",
+      "category": "actors",
+      "pos": [
+        35.4,
+        34.02,
+        12.0
+      ],
+      "yaw": 3.1416,
+      "static": false,
+      "part_states": {
+        "signal_arm": {
+          "raise_deg": 86.0
+        }
+      },
+      "randomize": {
+        "jitter_xy": 0.06,
+        "jitter_yaw": 0.2
+      }
+    },
+    {
+      "name": "w2_f3_fire_hose",
+      "zone_id": "w2_tight_corridor_f3",
+      "asset_id": "fire_hose_cabinet",
+      "category": "props_corridor",
+      "pos": [
+        15.5,
+        32.32,
+        12.9
+      ],
+      "yaw": 1.5708,
+      "static": true
+    }
+  ],
+  "randomization_profile": {
+    "lighting_regimes": [
+      "summer_45c_high_noon",
+      "sunset_blinding_glare",
+      "hdr_ramp_shock",
+      "monsoon_storm_overcast",
+      "basement_low_light_flicker",
+      "night_patrol_streetlamps",
+      "night_suv_highbeam_glare",
+      "dg_blackout_robot_led"
+    ],
+    "camera_pitch_jitter_deg": 3.0,
+    "camera_roll_jitter_deg": 2.0,
+    "camera_xy_jitter_m": 0.1
+  }
+}

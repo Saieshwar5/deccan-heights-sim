@@ -1,0 +1,49 @@
+# Material library for hanging_plastic_dust_curtain
+
+newmtl hazard_yellow
+Ka 0.2375 0.1900 0.0200
+Kd 0.9500 0.7600 0.0800
+Ks 0.3500 0.3500 0.3000
+Ns 64.00
+d 1.0000
+illum 2
+
+newmtl masking_tape_beige
+Ka 0.2225 0.2100 0.1700
+Kd 0.8900 0.8400 0.6800
+Ks 0.1800 0.1800 0.1500
+Ns 28.00
+d 1.0000
+illum 2
+
+newmtl plastic_dust_sheet
+Ka 0.2100 0.2200 0.2275
+Kd 0.8400 0.8800 0.9100
+Ks 0.7200 0.7400 0.7800
+Ns 160.00
+d 0.4600
+illum 2
+
+newmtl plywood_raw
+Ka 0.1800 0.1375 0.0875
+Kd 0.7200 0.5500 0.3500
+Ks 0.0900 0.0800 0.0700
+Ns 16.00
+d 1.0000
+illum 2
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl teak_wood
+Ka 0.1050 0.0600 0.0300
+Kd 0.4200 0.2400 0.1200
+Ks 0.2500 0.2000 0.1600
+Ns 44.00
+d 1.0000
+illum 2

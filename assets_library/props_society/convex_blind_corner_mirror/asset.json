@@ -1,0 +1,27 @@
+{
+  "id": "convex_blind_corner_mirror",
+  "category": "props_society",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    0.55,
+    0.72,
+    2.35
+  ],
+  "actual_bbox_m": [
+    0.55364,
+    0.72327,
+    2.338
+  ],
+  "semantic_id": 0,
+  "semantic_name": "pillar",
+  "triangle_count": 1228,
+  "collision_triangle_count": 44,
+  "vertex_count": 1084,
+  "movable_parts": [],
+  "traps": [
+    "blind_turn_mirror_landmark"
+  ],
+  "friction": 0.78,
+  "mass_kg": 18.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "concrete_mixer_drum",
+  "category": "props_society",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    1.95,
+    1.35,
+    1.55
+  ],
+  "actual_bbox_m": [
+    1.95,
+    1.35,
+    1.52151
+  ],
+  "semantic_id": 52,
+  "semantic_name": "scaffolding_or_mixer",
+  "triangle_count": 3024,
+  "collision_triangle_count": 12,
+  "vertex_count": 2538,
+  "movable_parts": [
+    "mixer_drum"
+  ],
+  "traps": [
+    "renovation_driveway_blocker_and_dust"
+  ],
+  "friction": 0.78,
+  "mass_kg": 340.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

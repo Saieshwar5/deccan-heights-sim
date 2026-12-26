@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="security_guard_stop_gesture">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0.8869 0 0 0</pose>
+        <mass>76.000</mass>
+        <inertia>
+          <ixx>21.86072</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>22.36287</iyy><iyz>0</iyz>
+          <izz>4.36691</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.650</mu>
+              <mu2>0.650</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="signal_arm_link">
+      <inertial>
+        <pose>-0.1713 -0.1993 1.4485 0 0 0</pose>
+        <mass>4.560</mass>
+        <inertia>
+          <ixx>0.08328</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.08386</iyy><iyz>0</iyz>
+          <izz>0.01768</izz>
+        </inertia>
+      </inertial>
+      <visual name="signal_arm_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>signal_arm</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="signal_arm_joint" type="revolute">
+      <pose relative_to="base_link">-0.1713 -0.1993 1.4485 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>signal_arm_link</child>
+      <axis>
+        <xyz>1.0000 0.0000 0.0000</xyz>
+        <limit>
+          <lower>-1.3500</lower>
+          <upper>1.3500</upper>
+          <effort>45.0</effort>
+          <velocity>3.00</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

@@ -1,0 +1,27 @@
+{
+  "id": "bamboo_scaffolding_barricade",
+  "category": "props_society",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    2.8,
+    1.15,
+    2.6
+  ],
+  "actual_bbox_m": [
+    2.776,
+    1.13425,
+    2.60064
+  ],
+  "semantic_id": 52,
+  "semantic_name": "scaffolding_or_mixer",
+  "triangle_count": 1686,
+  "collision_triangle_count": 24,
+  "vertex_count": 2000,
+  "movable_parts": [],
+  "traps": [
+    "thin_bamboo_poles_and_rope_cordon"
+  ],
+  "friction": 0.78,
+  "mass_kg": 85.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "renovation_plywood_lift_liner",
+  "category": "props_corridor",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    1.56,
+    2.12,
+    2.25
+  ],
+  "actual_bbox_m": [
+    1.562,
+    2.12,
+    2.25
+  ],
+  "semantic_id": 51,
+  "semantic_name": "plastic_dust_curtain",
+  "triangle_count": 516,
+  "collision_triangle_count": 48,
+  "vertex_count": 801,
+  "movable_parts": [],
+  "traps": [
+    "handover_raw_plywood_low_contrast_lift"
+  ],
+  "friction": 0.62,
+  "mass_kg": 45.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

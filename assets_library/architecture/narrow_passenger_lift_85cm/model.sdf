@@ -1,0 +1,152 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="narrow_passenger_lift_85cm">
+    <static>false</static>
+    <link name="base_link">
+      <kinematic>true</kinematic>
+      <inertial>
+        <pose>0 0 1.2000 0 0 0</pose>
+        <mass>50.000</mass>
+        <inertia>
+          <ixx>31.93500</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>34.24427</iyy><iyz>0</iyz>
+          <izz>18.17927</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.640</mu>
+              <mu2>0.640</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="cabin_link">
+      <inertial>
+        <pose>-0.0090 0.0000 0.0000 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.11976</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.12842</iyy><iyz>0</iyz>
+          <izz>0.06817</izz>
+        </inertia>
+      </inertial>
+      <visual name="cabin_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>cabin</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="cabin_joint" type="prismatic">
+      <pose relative_to="base_link">-0.0090 0.0000 0.0000 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>cabin_link</child>
+      <axis>
+        <xyz>0.0000 0.0000 1.0000</xyz>
+        <limit>
+          <lower>0.0000</lower>
+          <upper>24.0000</upper>
+          <effort>5000.0</effort>
+          <velocity>1.20</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="door_l_link">
+      <inertial>
+        <pose>0.6660 0.2120 1.0300 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.11976</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.12842</iyy><iyz>0</iyz>
+          <izz>0.06817</izz>
+        </inertia>
+      </inertial>
+      <visual name="door_l_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>door_l</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="door_l_joint" type="prismatic">
+      <pose relative_to="base_link">0.6660 0.2120 1.0300 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>door_l_link</child>
+      <axis>
+        <xyz>0.0000 1.0000 0.0000</xyz>
+        <limit>
+          <lower>0.0000</lower>
+          <upper>0.4200</upper>
+          <effort>100.0</effort>
+          <velocity>0.45</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="door_r_link">
+      <inertial>
+        <pose>0.6660 -0.2120 1.0300 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.11976</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.12842</iyy><iyz>0</iyz>
+          <izz>0.06817</izz>
+        </inertia>
+      </inertial>
+      <visual name="door_r_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>door_r</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="door_r_joint" type="prismatic">
+      <pose relative_to="base_link">0.6660 -0.2120 1.0300 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>door_r_link</child>
+      <axis>
+        <xyz>0.0000 -1.0000 0.0000</xyz>
+        <limit>
+          <lower>0.0000</lower>
+          <upper>0.4200</upper>
+          <effort>100.0</effort>
+          <velocity>0.45</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

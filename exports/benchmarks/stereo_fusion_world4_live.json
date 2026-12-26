@@ -1,0 +1,127 @@
+{
+  "schema_version": "6.0.0",
+  "mode": "dataset_benchmark",
+  "dataset_dir": "exports\\blender_dataset_v6\\world_4_luxury_glass_tower",
+  "pairs_evaluated": 8,
+  "mean_stereo_sgbm_ms": 48.585,
+  "mean_fusion_ms": 5.87,
+  "mean_costmap_2d_ms": 4.007,
+  "costmap_throughput_hz": 249.5,
+  "mean_raw_mae_m": 1.9135,
+  "mean_fused_mae_m": 2.4363,
+  "frames": [
+    {
+      "stem": "frame_0000",
+      "valid_disparity_ratio": 0.7842,
+      "overrides": [
+        "glass_hard_stop"
+      ],
+      "nearest_obstacle_m": 1.251,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 89.377,
+      "costmap_ms": 5.605,
+      "raw_mae_m": 0.3963,
+      "fused_mae_m": 1.3317
+    },
+    {
+      "stem": "frame_0001",
+      "valid_disparity_ratio": 0.6677,
+      "overrides": [
+        "glass_hard_stop"
+      ],
+      "nearest_obstacle_m": 1.251,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 51.266,
+      "costmap_ms": 4.918,
+      "raw_mae_m": 0.5607,
+      "fused_mae_m": 2.3858
+    },
+    {
+      "stem": "frame_0002",
+      "valid_disparity_ratio": 0.683,
+      "overrides": [
+        "glass_hard_stop",
+        "puddle_reflection_clamp"
+      ],
+      "nearest_obstacle_m": 0.652,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 46.376,
+      "costmap_ms": 3.295,
+      "raw_mae_m": 0.5823,
+      "fused_mae_m": 0.5816
+    },
+    {
+      "stem": "frame_0003",
+      "valid_disparity_ratio": 0.4924,
+      "overrides": [
+        "glass_hard_stop",
+        "puddle_reflection_clamp"
+      ],
+      "nearest_obstacle_m": 0.752,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 42.186,
+      "costmap_ms": 5.968,
+      "raw_mae_m": 2.0812,
+      "fused_mae_m": 2.0492
+    },
+    {
+      "stem": "frame_0004",
+      "valid_disparity_ratio": 0.238,
+      "overrides": [
+        "glass_ultrasonic_fallback",
+        "puddle_reflection_clamp"
+      ],
+      "nearest_obstacle_m": 0.919,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 45.589,
+      "costmap_ms": 4.086,
+      "raw_mae_m": 3.1471,
+      "fused_mae_m": 4.6593
+    },
+    {
+      "stem": "frame_0005",
+      "valid_disparity_ratio": 0.3068,
+      "overrides": [
+        "glass_hard_stop",
+        "puddle_reflection_clamp"
+      ],
+      "nearest_obstacle_m": 1.012,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 38.556,
+      "costmap_ms": 2.627,
+      "raw_mae_m": 2.3388,
+      "fused_mae_m": 2.2811
+    },
+    {
+      "stem": "frame_0006",
+      "valid_disparity_ratio": 0.2354,
+      "overrides": [],
+      "nearest_obstacle_m": 0.765,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 36.948,
+      "costmap_ms": 2.93,
+      "raw_mae_m": 2.9269,
+      "fused_mae_m": 2.9269
+    },
+    {
+      "stem": "frame_0007",
+      "valid_disparity_ratio": 0.0909,
+      "overrides": [],
+      "nearest_obstacle_m": 0.652,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 38.383,
+      "costmap_ms": 2.63,
+      "raw_mae_m": 3.2746,
+      "fused_mae_m": 3.2746
+    }
+  ],
+  "overall_pass": true
+}

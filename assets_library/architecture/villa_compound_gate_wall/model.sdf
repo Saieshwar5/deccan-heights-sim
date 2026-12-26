@@ -1,0 +1,80 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="villa_compound_gate_wall">
+    <static>false</static>
+    <link name="base_link">
+      <kinematic>true</kinematic>
+      <inertial>
+        <pose>0 0 1.1000 0 0 0</pose>
+        <mass>50.000</mass>
+        <inertia>
+          <ixx>21.31454</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>147.58708</iyy><iyz>0</iyz>
+          <izz>128.56829</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.720</mu>
+              <mu2>0.720</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="iron_gate_leaf_link">
+      <inertial>
+        <pose>0.7400 -0.0324 0.8200 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.08125</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.55345</iyy><iyz>0</iyz>
+          <izz>0.48345</izz>
+        </inertia>
+      </inertial>
+      <visual name="iron_gate_leaf_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>iron_gate_leaf</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="iron_gate_leaf_joint" type="revolute">
+      <pose relative_to="base_link">0.7400 -0.0324 0.8200 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>iron_gate_leaf_link</child>
+      <axis>
+        <xyz>0.0000 0.0000 1.0000</xyz>
+        <limit>
+          <lower>-1.6500</lower>
+          <upper>1.6500</upper>
+          <effort>120.0</effort>
+          <velocity>1.40</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

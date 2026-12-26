@@ -1,0 +1,106 @@
+{
+  "schema_version": "6.0.0",
+  "project": "DeccanHeights_Sim_v6_MultiWorld",
+  "description": "Single source of truth for DeccanHeights_Sim v6: 55-class Indian taxonomy, 96 independent modular Smart Assets (39 v4 + 36 v5 + 21 v6), 5 distinct Indian Society World Archetypes + Procedural Random Society Generator, 6-camera Stereo+Fisheye rig specs, interactive social psychology, mission ops failure modes, and hardware fault injection profiles.",
+  "gpu_budget": {
+    "target_gpu": "NVIDIA GeForce RTX 3050 Laptop 4GB",
+    "max_tris_hero_asset": 15000,
+    "max_tris_prop_asset": 4000,
+    "max_texture_px_prop": 1024,
+    "max_texture_px_floor": 2048,
+    "origin_convention": "bottom_center_z0_facing_plus_x",
+    "units": "meters"
+  },
+  "camera_rig_6cam": {
+    "front_stereo_left":  { "xyz_m": [0.32,  0.07, 0.88], "rpy_deg": [0, 8, 0],    "hfov_deg": 110.0, "fisheye_k1": -0.08, "fisheye_k2": 0.01 },
+    "front_stereo_right": { "xyz_m": [0.32, -0.07, 0.88], "rpy_deg": [0, 8, 0],    "hfov_deg": 110.0, "fisheye_k1": -0.08, "fisheye_k2": 0.01 },
+    "rear_stereo_left":   { "xyz_m": [-0.32,-0.07, 0.88], "rpy_deg": [0, 8, 180],  "hfov_deg": 110.0, "fisheye_k1": -0.08, "fisheye_k2": 0.01 },
+    "rear_stereo_right":  { "xyz_m": [-0.32, 0.07, 0.88], "rpy_deg": [0, 8, 180],  "hfov_deg": 110.0, "fisheye_k1": -0.08, "fisheye_k2": 0.01 },
+    "side_bev_left":      { "xyz_m": [0.00,  0.245,0.86], "rpy_deg": [0, 12, 90],  "hfov_deg": 140.0, "fisheye_k1": -0.26, "fisheye_k2": 0.06 },
+    "side_bev_right":     { "xyz_m": [0.00, -0.245,0.86], "rpy_deg": [0, 12, -90], "hfov_deg": 140.0, "fisheye_k1": -0.26, "fisheye_k2": 0.06 },
+    "stereo_baseline_m": 0.14
+  },
+  "v6_extra_semantic_classes": [
+    { "id": 45, "name": "narrow_lift_85cm",     "rgb": [79, 70, 229],   "category": "building_interface", "traversable": false },
+    { "id": 46, "name": "revolving_glass_door", "rgb": [14, 165, 233],  "category": "building_interface", "traversable": false },
+    { "id": 47, "name": "deep_flood_nogo",      "rgb": [3, 105, 161],   "category": "weather_hazard",     "traversable": false },
+    { "id": 48, "name": "open_drain_cliff",     "rgb": [225, 29, 72],   "category": "cliff_hazard",       "traversable": false },
+    { "id": 49, "name": "sprinkler_spray",      "rgb": [56, 189, 248],  "category": "weather_hazard",     "traversable": true  },
+    { "id": 50, "name": "low_hanging_branch",   "rgb": [22, 163, 74],   "category": "overhang_hazard",    "traversable": false },
+    { "id": 51, "name": "plastic_dust_curtain", "rgb": [203, 213, 225], "category": "renovation_hazard",  "traversable": false },
+    { "id": 52, "name": "scaffolding_or_mixer", "rgb": [217, 119, 6],   "category": "renovation_hazard",  "traversable": false },
+    { "id": 53, "name": "chatting_crowd_group", "rgb": [234, 88, 12],   "category": "social_actor",       "traversable": false },
+    { "id": 54, "name": "guard_gesture_signal", "rgb": [15, 118, 110],  "category": "social_actor",       "traversable": false }
+  ],
+  "v6_expansion_assets": {
+    "architecture": [
+      { "id": "narrow_passenger_lift_85cm",   "dims_m": [1.55, 1.38, 2.40], "semantic_id": 45, "mass_kg": 0.0, "movable_parts": ["cabin", "door_l", "door_r"], "traps": ["tight_85cm_door_margin_35cm", "shared_passenger_full_cabin"] },
+      { "id": "tight_corridor_145cm",         "dims_m": [3.00, 1.45, 2.75], "semantic_id": -1, "mass_kg": 0.0, "movable_parts": [], "traps": ["ultra_narrow_145cm_old_apartment", "blind_90deg_corner"] },
+      { "id": "stilt_parking_low_240cm",      "dims_m": [6.00, 5.50, 2.45], "semantic_id": 0,  "mass_kg": 0.0, "movable_parts": [], "traps": ["low_240cm_ceiling", "dense_550cm_columns"] },
+      { "id": "villa_curved_road_segment",    "dims_m": [8.00, 5.20, 3.60], "semantic_id": -1, "mass_kg": 0.0, "movable_parts": [], "traps": ["curved_tree_lined_villa_street", "sloped_driveway_apron"] },
+      { "id": "villa_compound_gate_wall",     "dims_m": [5.50, 0.55, 2.20], "semantic_id": 23, "mass_kg": 0.0, "movable_parts": ["iron_gate_leaf"], "traps": ["blind_villa_exit_car", "overhanging_bougainvillea"] },
+      { "id": "multi_lift_bank_6door",        "dims_m": [9.60, 2.60, 3.20], "semantic_id": 22, "mass_kg": 0.0, "movable_parts": ["lift_a_door", "lift_b_door"], "traps": ["6_door_bank_indicator_rush", "mirror_marble_reflection"] },
+      { "id": "revolving_glass_lobby_door",   "dims_m": [2.80, 2.80, 2.60], "semantic_id": 46, "mass_kg": 0.0, "movable_parts": ["glass_rotor"], "traps": ["revolving_glass_no_go_use_side_door", "transparent_curved_glass"] },
+      { "id": "b3_spiral_helix_ramp",         "dims_m": [10.0, 6.20, 3.40], "semantic_id": 0,  "mass_kg": 0.0, "movable_parts": [], "traps": ["steep_1_to_8_helix_turn", "chevron_blind_wall"] }
+    ],
+    "props_society": [
+      { "id": "convex_blind_corner_mirror",   "dims_m": [0.55, 0.72, 2.35], "semantic_id": 0,  "mass_kg": 18.0, "movable_parts": [], "traps": ["blind_turn_mirror_landmark"] },
+      { "id": "lawn_sprinkler_water_spray",   "dims_m": [1.80, 1.80, 0.55], "semantic_id": 49, "mass_kg": 2.0,  "movable_parts": [], "traps": ["wet_spray_lens_droplets"] },
+      { "id": "deep_flood_water_hazard",      "dims_m": [3.60, 2.80, 0.08], "semantic_id": 47, "mass_kg": 0.0,  "movable_parts": [], "traps": ["deep_6cm_flood_motor_damage_abort"] },
+      { "id": "open_drain_missing_grate",     "dims_m": [1.10, 0.55, 0.35], "semantic_id": 48, "mass_kg": 0.0,  "movable_parts": [], "traps": ["missing_iron_grate_wheel_trap_cliff"] },
+      { "id": "hanging_tree_branch_low",      "dims_m": [2.40, 1.60, 2.30], "semantic_id": 50, "mass_kg": 0.0,  "movable_parts": [], "traps": ["head_height_090m_foliage_overhang"] },
+      { "id": "plush_lobby_carpet_runner",    "dims_m": [4.50, 1.80, 0.025],"semantic_id": 5,  "mass_kg": 0.0,  "movable_parts": [], "traps": ["high_rolling_drag_and_brass_trim_lip"] },
+      { "id": "bamboo_scaffolding_barricade", "dims_m": [2.80, 1.15, 2.60], "semantic_id": 52, "mass_kg": 85.0, "movable_parts": [], "traps": ["thin_bamboo_poles_and_rope_cordon"] },
+      { "id": "concrete_mixer_drum",          "dims_m": [1.95, 1.35, 1.55], "semantic_id": 52, "mass_kg": 340.0,"movable_parts": ["mixer_drum"], "traps": ["renovation_driveway_blocker_and_dust"] }
+    ],
+    "props_corridor": [
+      { "id": "renovation_plywood_lift_liner","dims_m": [1.56, 2.12, 2.25], "semantic_id": 51, "mass_kg": 45.0, "movable_parts": [], "traps": ["handover_raw_plywood_low_contrast_lift"] },
+      { "id": "hanging_plastic_dust_curtain", "dims_m": [0.16, 1.45, 2.20], "semantic_id": 51, "mass_kg": 3.0,  "movable_parts": ["curtain_flap"], "traps": ["translucent_flapping_sheet_blocks_corridor"] },
+      { "id": "stacked_granite_marble_slabs", "dims_m": [1.65, 0.72, 1.35], "semantic_id": 39, "mass_kg": 420.0,"movable_parts": [], "traps": ["heavy_narrow_corridor_slab_rack"] }
+    ],
+    "actors": [
+      { "id": "chatting_neighbors_group",     "dims_m": [1.45, 1.35, 1.72], "semantic_id": 53, "mass_kg": 195.0,"movable_parts": ["person_left", "person_right"], "traps": ["blocks_hallway_until_polite_voice_chime"] },
+      { "id": "security_guard_stop_gesture",  "dims_m": [0.62, 0.56, 1.78], "semantic_id": 54, "mass_kg": 76.0, "movable_parts": ["signal_arm"], "traps": ["raised_palm_stop_or_detour_wave"] }
+    ]
+  },
+  "society_world_archetypes": {
+    "world_1_deccan_highrise": {
+      "title": "World 1 — West Hyderabad Mega High-Rise (My Home / Aparna Style)",
+      "corridor_width_m": 1.80, "lift_door_m": 1.05, "shared_vehicle_road": false,
+      "primary_floors": ["vdf_basement_concrete", "interlocking_pavers", "flamed_podium_granite", "polished_lobby_marble", "vitrified_corridor_tile"],
+      "key_challenges": ["service_lift_f12", "b1_b2_ramps", "kids_park_balls", "rangoli_and_leashes"]
+    },
+    "world_2_tight_midsize": {
+      "title": "World 2 — Older Tight Mid-Size Apartment (Kondapur / Whitefield Style)",
+      "corridor_width_m": 1.45, "lift_door_m": 0.85, "shared_vehicle_road": true,
+      "primary_floors": ["broken_paver_rough", "vdf_basement_concrete", "kota_service_stone", "unpainted_concrete_bump"],
+      "key_challenges": ["narrow_85cm_passenger_lift", "tight_145cm_corridor", "stilt_parking_240cm", "shared_4m_road_with_cars"]
+    },
+    "world_3_villa_community": {
+      "title": "World 3 — Gated Villa & Row-House Streets (Kokapet / Tellapur Style)",
+      "corridor_width_m": 2.40, "lift_door_m": 0.0, "shared_vehicle_road": true,
+      "primary_floors": ["interlocking_pavers", "gravel_mud_soil", "flamed_podium_granite", "monsoon_puddle_water"],
+      "key_challenges": ["curved_villa_streets", "sprinklers_and_low_branches", "deep_flood_abort", "open_drain_cliff", "stray_dogs_and_cyclists"]
+    },
+    "world_4_luxury_glass_tower": {
+      "title": "World 4 — Ultra-Luxury Glass & Marble Tower (Neopolis / Mumbai Style)",
+      "corridor_width_m": 2.10, "lift_door_m": 1.10, "shared_vehicle_road": false,
+      "primary_floors": ["polished_lobby_marble", "vitrified_corridor_tile", "grooved_ramp_concrete", "lift_chequered_steel"],
+      "key_challenges": ["6_door_multi_lift_bank", "revolving_glass_no_go", "mirror_marble_glare", "plush_carpet_drag", "b3_helix_ramp"]
+    },
+    "world_5_heavy_renovation": {
+      "title": "World 5 — Newly Handed-Over Heavy Renovation Society",
+      "corridor_width_m": 1.65, "lift_door_m": 1.05, "shared_vehicle_road": true,
+      "primary_floors": ["vdf_basement_concrete", "gravel_mud_soil", "broken_paver_rough", "kota_service_stone"],
+      "key_challenges": ["plywood_lift_liner", "hanging_plastic_dust_curtain", "granite_slabs_and_scaffolding", "concrete_mixer", "heavy_plaster_dust"]
+    }
+  },
+  "hardware_fault_profiles": {
+    "nominal":            { "tire_bias_l": 1.00, "tire_bias_r": 1.00, "dead_ultra_idx": -1, "torque_scale": 1.00, "payload_shift_kg": 0.0, "low_soc_pct": 82.0 },
+    "flat_tire_pull":     { "tire_bias_l": 0.91, "tire_bias_r": 1.00, "dead_ultra_idx": -1, "torque_scale": 0.92, "payload_shift_kg": 0.0, "low_soc_pct": 68.0 },
+    "dead_ultrasonic":    { "tire_bias_l": 1.00, "tire_bias_r": 1.00, "dead_ultra_idx": 0,  "torque_scale": 1.00, "payload_shift_kg": 0.0, "low_soc_pct": 74.0 },
+    "summer_45c_derate":  { "tire_bias_l": 1.00, "tire_bias_r": 1.00, "dead_ultra_idx": -1, "torque_scale": 0.74, "payload_shift_kg": 4.0, "low_soc_pct": 45.0 },
+    "shifting_25kg_load": { "tire_bias_l": 0.98, "tire_bias_r": 1.02, "dead_ultra_idx": -1, "torque_scale": 0.95, "payload_shift_kg": 9.5, "low_soc_pct": 60.0 },
+    "low_battery_sag":    { "tire_bias_l": 1.00, "tire_bias_r": 1.00, "dead_ultra_idx": -1, "torque_scale": 0.78, "payload_shift_kg": 0.0, "low_soc_pct": 14.5 }
+  }
+}

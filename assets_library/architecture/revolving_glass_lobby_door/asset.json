@@ -1,0 +1,30 @@
+{
+  "id": "revolving_glass_lobby_door",
+  "category": "architecture",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    2.8,
+    2.8,
+    2.6
+  ],
+  "actual_bbox_m": [
+    2.8,
+    2.852,
+    2.6
+  ],
+  "semantic_id": 46,
+  "semantic_name": "revolving_glass_door",
+  "triangle_count": 2752,
+  "collision_triangle_count": 156,
+  "vertex_count": 3456,
+  "movable_parts": [
+    "glass_rotor"
+  ],
+  "traps": [
+    "revolving_glass_no_go_use_side_door",
+    "transparent_curved_glass"
+  ],
+  "friction": 0.56,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

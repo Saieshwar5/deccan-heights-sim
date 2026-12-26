@@ -1,0 +1,116 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="multi_lift_bank_6door">
+    <static>false</static>
+    <link name="base_link">
+      <kinematic>true</kinematic>
+      <inertial>
+        <pose>0 0 1.6000 0 0 0</pose>
+        <mass>50.000</mass>
+        <inertia>
+          <ixx>70.83333</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>426.66667</iyy><iyz>0</iyz>
+          <izz>412.16667</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.520</mu>
+              <mu2>0.520</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="lift_a_door_link">
+      <inertial>
+        <pose>-2.3400 -0.9000 1.1300 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.26563</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>1.60000</iyy><iyz>0</iyz>
+          <izz>1.54563</izz>
+        </inertia>
+      </inertial>
+      <visual name="lift_a_door_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>lift_a_door</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="lift_a_door_joint" type="prismatic">
+      <pose relative_to="base_link">-2.3400 -0.9000 1.1300 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>lift_a_door_link</child>
+      <axis>
+        <xyz>1.0000 0.0000 0.0000</xyz>
+        <limit>
+          <lower>0.0000</lower>
+          <upper>0.5600</upper>
+          <effort>140.0</effort>
+          <velocity>0.60</velocity>
+        </limit>
+      </axis>
+    </joint>
+    <link name="lift_b_door_link">
+      <inertial>
+        <pose>2.3400 -0.9000 1.1300 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.26563</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>1.60000</iyy><iyz>0</iyz>
+          <izz>1.54563</izz>
+        </inertia>
+      </inertial>
+      <visual name="lift_b_door_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>lift_b_door</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="lift_b_door_joint" type="prismatic">
+      <pose relative_to="base_link">2.3400 -0.9000 1.1300 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>lift_b_door_link</child>
+      <axis>
+        <xyz>1.0000 0.0000 0.0000</xyz>
+        <limit>
+          <lower>0.0000</lower>
+          <upper>0.5600</upper>
+          <effort>140.0</effort>
+          <velocity>0.60</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

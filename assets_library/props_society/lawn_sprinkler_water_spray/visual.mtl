@@ -1,0 +1,41 @@
+# Material library for lawn_sprinkler_water_spray
+
+newmtl brass
+Ka 0.2050 0.1650 0.0650
+Kd 0.8200 0.6600 0.2600
+Ks 0.8500 0.7500 0.4200
+Ns 180.00
+d 1.0000
+illum 2
+
+newmtl hose_green
+Ka 0.0350 0.1550 0.0650
+Kd 0.1400 0.6200 0.2600
+Ks 0.4800 0.5200 0.4800
+Ns 90.00
+d 1.0000
+illum 2
+
+newmtl plastic_dark
+Ka 0.0400 0.0425 0.0475
+Kd 0.1600 0.1700 0.1900
+Ks 0.2200 0.2200 0.2400
+Ns 36.00
+d 1.0000
+illum 2
+
+newmtl sprinkler_lime
+Ka 0.0600 0.1650 0.0500
+Kd 0.2400 0.6600 0.2000
+Ks 0.3600 0.4200 0.3400
+Ns 76.00
+d 1.0000
+illum 2
+
+newmtl water_spray_mist
+Ka 0.1900 0.2325 0.2475
+Kd 0.7600 0.9300 0.9900
+Ks 0.9600 0.9800 1.0000
+Ns 340.00
+d 0.4000
+illum 2

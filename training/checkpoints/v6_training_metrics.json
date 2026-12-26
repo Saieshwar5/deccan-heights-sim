@@ -1,0 +1,410 @@
+{
+  "schema_version": "6.0.0",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 4GB Laptop GPU",
+  "obs_dim": 224,
+  "act_dim": 3,
+  "architecture": "HydBotV6MultiWorldNet (224 -> 256 -> 256 -> 128 -> 3, LayerNorm + SiLU)",
+  "demo_collection": {
+    "episodes": 300,
+    "attempts": 321,
+    "frames": 161421,
+    "world_counts": {
+      "world_1_deccan_highrise": 60,
+      "world_2_tight_midsize": 60,
+      "world_3_villa_community": 60,
+      "world_4_luxury_glass_tower": 60,
+      "world_5_heavy_renovation": 60
+    },
+    "fault_counts": {
+      "nominal": 47,
+      "flat_tire_pull": 52,
+      "dead_ultrasonic": 52,
+      "summer_45c_derate": 50,
+      "shifting_25kg_load": 49,
+      "low_battery_sag": 50
+    },
+    "wall_time_s": 409.66,
+    "path": "C:\\my_folder\\deccan-heights-sim\\training\\demos\\v6_multiworld_demos.npz"
+  },
+  "bc_training": {
+    "epochs": 35,
+    "train_frames": 141391,
+    "val_frames": 20030,
+    "best_val_huber": 0.005816,
+    "final_train_huber": 0.005542,
+    "final_val_mae": 0.01413,
+    "wall_time_s": 144.93
+  },
+  "bc_val": {
+    "n_val": 50,
+    "pass_rate_pct": 98.0,
+    "per_world_pass": {
+      "world_1_deccan_highrise": "9/10",
+      "world_2_tight_midsize": "10/10",
+      "world_3_villa_community": "10/10",
+      "world_4_luxury_glass_tower": "10/10",
+      "world_5_heavy_renovation": "10/10"
+    },
+    "collisions": 1,
+    "cliff_falls": 0,
+    "deep_flood_entries": 0,
+    "rangoli_violations": 0,
+    "leash_violations": 1,
+    "guard_stop_violated": 0,
+    "chatting_crowd_chime_passes": 31,
+    "lift_full_waits": 18,
+    "guard_stop_obeyed": 13,
+    "p95_spill": 19.02,
+    "mean_return": 195.14,
+    "selection_score": 337.3
+  },
+  "dagger_rounds": [
+    {
+      "round": 1,
+      "rollout_pass_pct": 98.33,
+      "hard_episodes_mined": 2,
+      "total_frames": 192773,
+      "train_info": {
+        "epochs": 22,
+        "train_frames": 169613,
+        "val_frames": 23160,
+        "best_val_huber": 0.007318,
+        "final_train_huber": 0.004883,
+        "final_val_mae": 0.01618,
+        "wall_time_s": 41.44
+      },
+      "val_info": {
+        "n_val": 50,
+        "pass_rate_pct": 98.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "10/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "9/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 1,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 18.95,
+        "mean_return": 193.98,
+        "selection_score": 361.89
+      },
+      "wall_time_s": 172.92
+    },
+    {
+      "round": 2,
+      "rollout_pass_pct": 95.83,
+      "hard_episodes_mined": 5,
+      "total_frames": 225589,
+      "train_info": {
+        "epochs": 22,
+        "train_frames": 198309,
+        "val_frames": 27280,
+        "best_val_huber": 0.007167,
+        "final_train_huber": 0.004579,
+        "final_val_mae": 0.01596,
+        "wall_time_s": 49.12
+      },
+      "val_info": {
+        "n_val": 50,
+        "pass_rate_pct": 98.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "10/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "9/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 1,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 19.16,
+        "mean_return": 194.02,
+        "selection_score": 361.91
+      },
+      "wall_time_s": 155.55
+    }
+  ],
+  "ppo_finetuning": {
+    "total_timesteps": 151552,
+    "n_envs": 8,
+    "episodes_completed": 274,
+    "best_val": {
+      "n_val": 50,
+      "pass_rate_pct": 100.0,
+      "per_world_pass": {
+        "world_1_deccan_highrise": "10/10",
+        "world_2_tight_midsize": "10/10",
+        "world_3_villa_community": "10/10",
+        "world_4_luxury_glass_tower": "10/10",
+        "world_5_heavy_renovation": "10/10"
+      },
+      "collisions": 0,
+      "cliff_falls": 0,
+      "deep_flood_entries": 0,
+      "rangoli_violations": 0,
+      "leash_violations": 0,
+      "guard_stop_violated": 0,
+      "chatting_crowd_chime_passes": 31,
+      "lift_full_waits": 18,
+      "guard_stop_obeyed": 13,
+      "p95_spill": 19.4,
+      "mean_return": 198.1,
+      "selection_score": 369.33
+    },
+    "val_history": [
+      {
+        "step": 0,
+        "n_val": 50,
+        "pass_rate_pct": 98.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "10/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "9/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 1,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 19.16,
+        "mean_return": 194.02,
+        "selection_score": 361.91
+      },
+      {
+        "step": 8192,
+        "n_val": 50,
+        "pass_rate_pct": 98.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "10/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "9/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 1,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 19.16,
+        "mean_return": 194.02,
+        "selection_score": 361.91
+      },
+      {
+        "step": 24576,
+        "n_val": 50,
+        "pass_rate_pct": 100.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "10/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "10/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 0,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 19.4,
+        "mean_return": 198.1,
+        "selection_score": 369.33
+      },
+      {
+        "step": 49152,
+        "n_val": 50,
+        "pass_rate_pct": 98.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "10/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "9/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 1,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 19.27,
+        "mean_return": 193.97,
+        "selection_score": 361.89
+      },
+      {
+        "step": 73728,
+        "n_val": 50,
+        "pass_rate_pct": 98.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "10/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "9/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 1,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 19.33,
+        "mean_return": 194.03,
+        "selection_score": 361.91
+      },
+      {
+        "step": 98304,
+        "n_val": 50,
+        "pass_rate_pct": 98.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "9/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "10/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 1,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 20.1,
+        "mean_return": 195.66,
+        "selection_score": 362.48
+      },
+      {
+        "step": 122880,
+        "n_val": 50,
+        "pass_rate_pct": 96.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "10/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "8/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 2,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 20.16,
+        "mean_return": 189.89,
+        "selection_score": 354.46
+      },
+      {
+        "step": 147456,
+        "n_val": 50,
+        "pass_rate_pct": 98.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "10/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "9/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 1,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 20.77,
+        "mean_return": 193.93,
+        "selection_score": 361.87
+      },
+      {
+        "step": 151552,
+        "n_val": 50,
+        "pass_rate_pct": 100.0,
+        "per_world_pass": {
+          "world_1_deccan_highrise": "10/10",
+          "world_2_tight_midsize": "10/10",
+          "world_3_villa_community": "10/10",
+          "world_4_luxury_glass_tower": "10/10",
+          "world_5_heavy_renovation": "10/10"
+        },
+        "collisions": 0,
+        "cliff_falls": 0,
+        "deep_flood_entries": 0,
+        "rangoli_violations": 0,
+        "leash_violations": 0,
+        "guard_stop_violated": 0,
+        "chatting_crowd_chime_passes": 31,
+        "lift_full_waits": 18,
+        "guard_stop_obeyed": 13,
+        "p95_spill": 20.71,
+        "mean_return": 197.84,
+        "selection_score": 369.25
+      }
+    ],
+    "wall_time_s": 405.75
+  },
+  "onnx_export": {
+    "onnx_path": "C:\\my_folder\\deccan-heights-sim\\exports\\jetson_models\\nav_policy_v6_multiworld.onnx",
+    "size_kb": 619.27,
+    "sha256": "8482e4fe1c7f9f7d43a649d89c5998691ddfffbe417f5566bdc33dc94547b9a7",
+    "opset": 17,
+    "input_shape": [
+      "batch",
+      224
+    ],
+    "output_shape": [
+      "batch",
+      3
+    ],
+    "onnx_checker_passed": true,
+    "dummy_action_out": [
+      0.12131,
+      -0.01089,
+      0.2446
+    ]
+  },
+  "total_wall_time_s": 1542.49
+}

@@ -1,0 +1,30 @@
+{
+  "id": "chatting_neighbors_group",
+  "category": "actors",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    1.45,
+    1.35,
+    1.72
+  ],
+  "actual_bbox_m": [
+    1.38165,
+    1.29271,
+    1.73582
+  ],
+  "semantic_id": 53,
+  "semantic_name": "chatting_crowd_group",
+  "triangle_count": 6256,
+  "collision_triangle_count": 120,
+  "vertex_count": 4281,
+  "movable_parts": [
+    "person_left",
+    "person_right"
+  ],
+  "traps": [
+    "blocks_hallway_until_polite_voice_chime"
+  ],
+  "friction": 0.65,
+  "mass_kg": 195.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

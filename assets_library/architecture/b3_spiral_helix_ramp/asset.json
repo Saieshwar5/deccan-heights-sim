@@ -1,0 +1,28 @@
+{
+  "id": "b3_spiral_helix_ramp",
+  "category": "architecture",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    10.0,
+    6.2,
+    3.4
+  ],
+  "actual_bbox_m": [
+    10.16518,
+    6.2,
+    3.4
+  ],
+  "semantic_id": 0,
+  "semantic_name": "pillar",
+  "triangle_count": 2048,
+  "collision_triangle_count": 72,
+  "vertex_count": 3850,
+  "movable_parts": [],
+  "traps": [
+    "steep_1_to_8_helix_turn",
+    "chevron_blind_wall"
+  ],
+  "friction": 0.88,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

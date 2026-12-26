@@ -1,0 +1,82 @@
+# Material library for deep_flood_water_hazard
+
+newmtl bark_brown
+Ka 0.0750 0.0525 0.0350
+Kd 0.3000 0.2100 0.1400
+Ks 0.0600 0.0600 0.0500
+Ns 10.00
+d 1.0000
+illum 2
+
+newmtl bisleri_blue
+Ka 0.0500 0.1650 0.2300
+Kd 0.2000 0.6600 0.9200
+Ks 0.8600 0.9000 0.9600
+Ns 240.00
+d 0.5800
+illum 2
+
+newmtl bisleri_cap
+Ka 0.0150 0.0800 0.1950
+Kd 0.0600 0.3200 0.7800
+Ks 0.4500 0.4800 0.5400
+Ns 100.00
+d 1.0000
+illum 2
+
+newmtl dry_leaf_brown
+Ka 0.1450 0.0900 0.0400
+Kd 0.5800 0.3600 0.1600
+Ks 0.0800 0.0700 0.0500
+Ns 12.00
+d 1.0000
+illum 2
+
+newmtl dry_leaf_gold
+Ka 0.1900 0.1400 0.0500
+Kd 0.7600 0.5600 0.2000
+Ks 0.1000 0.0900 0.0600
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl flood_foam_scum
+Ka 0.1850 0.1750 0.1550
+Kd 0.7400 0.7000 0.6200
+Ks 0.2400 0.2400 0.2200
+Ns 36.00
+d 1.0000
+illum 2
+
+newmtl flood_mud_rim
+Ka 0.0800 0.0600 0.0425
+Kd 0.3200 0.2400 0.1700
+Ks 0.3600 0.3400 0.3200
+Ns 70.00
+d 1.0000
+illum 2
+
+newmtl flood_murky_water
+Ka 0.0600 0.0725 0.0700
+Kd 0.2400 0.2900 0.2800
+Ks 0.9200 0.9400 0.9500
+Ns 310.00
+d 0.8600
+illum 2
+
+newmtl flood_water_tex_mat
+Ka 0.2050 0.2150 0.2150
+Kd 0.8200 0.8600 0.8600
+Ks 0.9400 0.9600 0.9800
+Ns 320.00
+d 0.8800
+illum 2
+map_Kd flood_water.png
+
+newmtl leaf_green
+Ka 0.0400 0.1250 0.0500
+Kd 0.1600 0.5000 0.2000
+Ks 0.1800 0.2200 0.1600
+Ns 28.00
+d 1.0000
+illum 2

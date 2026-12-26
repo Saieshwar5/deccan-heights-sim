@@ -1,0 +1,39 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="hanging_tree_branch_low">
+    <static>true</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 1.1488 0 0 0</pose>
+        <mass>50.000</mass>
+        <inertia>
+          <ixx>31.96243</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>46.81249</iyy><iyz>0</iyz>
+          <izz>34.78239</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.780</mu>
+              <mu2>0.780</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

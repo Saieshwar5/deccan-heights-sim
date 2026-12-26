@@ -10,9 +10,11 @@ tools/blender/
 runs/
 training/runs_vision/
 training/runs_vision_v5/
+training/runs_vision_v6/
 training/checkpoints/yolo11n_base.pt
 training/checkpoints/hydbot_vision_best.onnx
 training/checkpoints/hydbot_vision_45cls_best.onnx
+training/checkpoints/hydbot_vision_55cls_best.onnx
 exports/yolo_dataset_28cls/
 exports/real_video_v5_selftest/
 *.blend1

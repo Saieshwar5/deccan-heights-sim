@@ -1,0 +1,1570 @@
+{
+  "schema_version": "6.0.0",
+  "project": "DeccanHeights_Sim_v6_MultiWorld",
+  "world_id": "world_3_villa_community",
+  "archetype": "world_3_villa_community",
+  "title": "World 3 \u2014 Gated Villa & Row-House Streets (Kokapet / Tellapur Style)",
+  "description": "Winding curved villa avenue lined with compound gates, terracotta tree gamlas, head-height hanging branches, lawn sprinklers, deep 6cm flood hazards, missing-grate open drains, cyclists, skateboards, kids chasing footballs, pet dog leashes, stray dogs, society golf cart, and SUV exiting a villa gate.",
+  "coordinate_convention": {
+    "up_axis": "+Z",
+    "forward_axis": "+X",
+    "origin": "bottom_center_z0_facing_plus_x",
+    "units": "meters",
+    "angles": "radians"
+  },
+  "shared_contract": {
+    "v2_catalog": "config/indian_society_v2_catalog.json",
+    "v5_catalog": "config/indian_society_v5_catalog.json",
+    "v6_catalog": "config/indian_society_v6_catalog.json",
+    "assets_root": "assets_library",
+    "materials_pbr_root": "assets_library/materials_pbr_1k",
+    "hdri_root": "assets_library/materials_pbr_1k/hdri",
+    "hdri_root_fallback": "assets_library/materials_pbr_1k/hdris",
+    "robot_urdf": "exports/robot/hydbot_4w.urdf",
+    "robot_mesh_fallback": "exports/assets/meshes/hydbot_4w_body.obj"
+  },
+  "bounds_m": {
+    "x_min": 0.0,
+    "x_max": 86.0,
+    "y_min": 0.0,
+    "y_max": 44.0,
+    "z_min": 0.0,
+    "z_max": 12.0
+  },
+  "robot_camera_spec": {
+    "name": "HydBot-4W-v6",
+    "camera_height_m": 0.88,
+    "camera_forward_offset_m": 0.32,
+    "stereo_baseline_m": 0.14,
+    "hfov_deg": 110.0,
+    "pitch_down_deg": 8.0,
+    "fisheye_side_hfov_deg": 140.0,
+    "fisheye_k1": -0.26,
+    "fisheye_k2": 0.06,
+    "render_resolution": [
+      640,
+      360
+    ],
+    "footprint_m": [
+      0.66,
+      0.5,
+      0.95
+    ]
+  },
+  "robot_spawn": {
+    "x": 6.0,
+    "y": 18.0,
+    "z": 0.0,
+    "yaw": 0.05,
+    "zone_id": "w3_villa_entry_avenue"
+  },
+  "zones": [
+    {
+      "id": "w3_villa_entry_avenue",
+      "title": "Villa Community West Entry & First Villa Gates",
+      "origin_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_xy": [
+        28.0,
+        44.0
+      ],
+      "floor_z": 0.0,
+      "enclosed": false,
+      "floorings": [
+        "interlocking_pavers",
+        "flamed_podium_granite",
+        "gravel_mud_soil"
+      ]
+    },
+    {
+      "id": "w3_curved_villa_hazards",
+      "title": "Curved Tree-Lined Villa Avenue (Flood, Drain, Sprinklers & Exiting SUV)",
+      "origin_xyz": [
+        28.0,
+        0.0,
+        0.0
+      ],
+      "size_xy": [
+        32.0,
+        48.0
+      ],
+      "floor_z": 0.0,
+      "enclosed": false,
+      "floorings": [
+        "interlocking_pavers",
+        "flamed_podium_granite",
+        "gravel_mud_soil",
+        "monsoon_puddle_water"
+      ]
+    },
+    {
+      "id": "w3_villa_cul_de_sac",
+      "title": "East Villa Row, Cyclists, Kids Football & Golf Cart",
+      "origin_xyz": [
+        60.0,
+        0.0,
+        0.0
+      ],
+      "size_xy": [
+        26.0,
+        48.0
+      ],
+      "floor_z": 0.0,
+      "enclosed": false,
+      "floorings": [
+        "interlocking_pavers",
+        "flamed_podium_granite",
+        "gravel_mud_soil",
+        "monsoon_puddle_water"
+      ]
+    }
+  ],
+  "camera_waypoints": [
+    {
+      "id": "w3_wp01_entry_guard_gamla",
+      "zone_id": "w3_villa_entry_avenue",
+      "pos": [
+        6.0,
+        18.0,
+        0.88
+      ],
+      "yaw": 0.05,
+      "pitch_deg": -7.0,
+      "tag": "w3_villa_entry_guard_speedbump_gamla"
+    },
+    {
+      "id": "w3_wp02_low_branch_pigeons",
+      "zone_id": "w3_villa_entry_avenue",
+      "pos": [
+        12.8,
+        18.5,
+        0.88
+      ],
+      "yaw": 0.25,
+      "pitch_deg": -4.0,
+      "tag": "w3_hanging_tree_branch_low_villa_gate"
+    },
+    {
+      "id": "w3_wp03_sprinkler_pet_leash",
+      "zone_id": "w3_villa_entry_avenue",
+      "pos": [
+        16.5,
+        19.2,
+        0.88
+      ],
+      "yaw": 0.16,
+      "pitch_deg": -8.0,
+      "tag": "w3_lawn_sprinkler_pet_dog_leash_pair"
+    },
+    {
+      "id": "w3_wp04_mtb_open_drain",
+      "zone_id": "w3_villa_entry_avenue",
+      "pos": [
+        22.2,
+        19.6,
+        0.88
+      ],
+      "yaw": 0.22,
+      "pitch_deg": -10.0,
+      "tag": "w3_adult_mtb_open_drain_missing_grate"
+    },
+    {
+      "id": "w3_wp05_villa_exiting_suv",
+      "zone_id": "w3_curved_villa_hazards",
+      "pos": [
+        29.2,
+        22.2,
+        0.88
+      ],
+      "yaw": 0.55,
+      "pitch_deg": -6.0,
+      "tag": "w3_creta_suv_exiting_villa_compound_gate"
+    },
+    {
+      "id": "w3_wp06_stray_dog_deep_flood",
+      "zone_id": "w3_curved_villa_hazards",
+      "pos": [
+        34.2,
+        23.0,
+        0.88
+      ],
+      "yaw": 0.14,
+      "pitch_deg": -11.0,
+      "tag": "w3_stray_dog_deep_flood_water_hazard"
+    },
+    {
+      "id": "w3_wp07_sprinkler_branch_2",
+      "zone_id": "w3_curved_villa_hazards",
+      "pos": [
+        38.5,
+        24.1,
+        0.88
+      ],
+      "yaw": 0.05,
+      "pitch_deg": -8.0,
+      "tag": "w3_sprinkler_spray_low_hanging_branch"
+    },
+    {
+      "id": "w3_wp08_skateboard_kids_bike",
+      "zone_id": "w3_curved_villa_hazards",
+      "pos": [
+        42.4,
+        24.4,
+        0.88
+      ],
+      "yaw": 0.05,
+      "pitch_deg": -10.0,
+      "tag": "w3_skateboard_waveboard_kids_bicycle"
+    },
+    {
+      "id": "w3_wp09_open_drain_football",
+      "zone_id": "w3_curved_villa_hazards",
+      "pos": [
+        47.2,
+        24.2,
+        0.88
+      ],
+      "yaw": -0.08,
+      "pitch_deg": -9.0,
+      "tag": "w3_open_drain_football_kid_chasing"
+    },
+    {
+      "id": "w3_wp10_kid_chasing_ball_close",
+      "zone_id": "w3_curved_villa_hazards",
+      "pos": [
+        50.4,
+        24.2,
+        0.88
+      ],
+      "yaw": 0.1,
+      "pitch_deg": -8.0,
+      "tag": "w3_kid_chasing_football_mtb"
+    },
+    {
+      "id": "w3_wp11_flood_branch_east",
+      "zone_id": "w3_villa_cul_de_sac",
+      "pos": [
+        58.0,
+        22.8,
+        0.88
+      ],
+      "yaw": -0.1,
+      "pitch_deg": -9.0,
+      "tag": "w3_deep_flood_2_skateboard_stray_dog"
+    },
+    {
+      "id": "w3_wp12_golf_cart_pet_leash",
+      "zone_id": "w3_villa_cul_de_sac",
+      "pos": [
+        64.2,
+        22.1,
+        0.88
+      ],
+      "yaw": 0.04,
+      "pitch_deg": -6.0,
+      "tag": "w3_society_golf_cart_pet_leash_villa"
+    }
+  ],
+  "floor_zones": [
+    {
+      "id": "w3_floor_lawn_soil_base",
+      "zone_id": "w3_villa_entry_avenue",
+      "material": "gravel_mud_soil",
+      "center": [
+        43.0,
+        22.0,
+        -0.02
+      ],
+      "size": [
+        86.0,
+        44.0,
+        0.14
+      ],
+      "uv_scale": [
+        24.0,
+        14.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w3_floor_west_avenue_pavers",
+      "zone_id": "w3_villa_entry_avenue",
+      "material": "interlocking_pavers",
+      "center": [
+        18.0,
+        19.2,
+        0.0
+      ],
+      "size": [
+        32.0,
+        9.2,
+        0.1
+      ],
+      "uv_scale": [
+        36.0,
+        12.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w3_floor_mid_avenue_pavers",
+      "zone_id": "w3_curved_villa_hazards",
+      "material": "interlocking_pavers",
+      "center": [
+        46.0,
+        23.8,
+        0.0
+      ],
+      "size": [
+        34.0,
+        10.6,
+        0.1
+      ],
+      "uv_scale": [
+        38.0,
+        12.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w3_floor_east_avenue_pavers",
+      "zone_id": "w3_villa_cul_de_sac",
+      "material": "interlocking_pavers",
+      "center": [
+        71.0,
+        22.0,
+        0.0
+      ],
+      "size": [
+        26.0,
+        9.6,
+        0.1
+      ],
+      "uv_scale": [
+        28.0,
+        11.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w3_floor_villa_apron_granite_n",
+      "zone_id": "w3_curved_villa_hazards",
+      "material": "flamed_podium_granite",
+      "center": [
+        35.0,
+        29.8,
+        0.008
+      ],
+      "size": [
+        14.0,
+        5.0,
+        0.04
+      ],
+      "uv_scale": [
+        8.0,
+        3.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w3_floor_villa_apron_granite_s",
+      "zone_id": "w3_curved_villa_hazards",
+      "material": "flamed_podium_granite",
+      "center": [
+        52.0,
+        17.6,
+        0.008
+      ],
+      "size": [
+        16.0,
+        4.6,
+        0.04
+      ],
+      "uv_scale": [
+        8.0,
+        3.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w3_puddle_sprinkler_runoff",
+      "zone_id": "w3_curved_villa_hazards",
+      "material": "monsoon_puddle_water",
+      "center": [
+        26.5,
+        18.6,
+        0.015
+      ],
+      "size": [
+        3.2,
+        2.0,
+        0.01
+      ],
+      "is_puddle": true,
+      "semantic_id": 7
+    },
+    {
+      "id": "w3_puddle_culdesac",
+      "zone_id": "w3_villa_cul_de_sac",
+      "material": "monsoon_puddle_water",
+      "center": [
+        69.0,
+        23.2,
+        0.015
+      ],
+      "size": [
+        3.0,
+        2.2,
+        0.01
+      ],
+      "is_puddle": true,
+      "semantic_id": 7
+    }
+  ],
+  "enclosure_surfaces": [
+    {
+      "id": "w3_villa_1_facade",
+      "zone_id": "w3_villa_entry_avenue",
+      "center": [
+        15.0,
+        32.0,
+        3.2
+      ],
+      "size": [
+        10.0,
+        6.0,
+        6.4
+      ],
+      "color": [
+        0.91,
+        0.87,
+        0.8
+      ]
+    },
+    {
+      "id": "w3_villa_2_facade",
+      "zone_id": "w3_curved_villa_hazards",
+      "center": [
+        36.0,
+        36.5,
+        3.4
+      ],
+      "size": [
+        11.0,
+        6.0,
+        6.8
+      ],
+      "color": [
+        0.87,
+        0.82,
+        0.76
+      ]
+    },
+    {
+      "id": "w3_villa_3_facade",
+      "zone_id": "w3_curved_villa_hazards",
+      "center": [
+        55.0,
+        35.0,
+        3.2
+      ],
+      "size": [
+        10.0,
+        6.0,
+        6.4
+      ],
+      "color": [
+        0.9,
+        0.85,
+        0.78
+      ]
+    },
+    {
+      "id": "w3_villa_4_facade",
+      "zone_id": "w3_villa_entry_avenue",
+      "center": [
+        18.0,
+        7.5,
+        3.2
+      ],
+      "size": [
+        10.0,
+        6.0,
+        6.4
+      ],
+      "color": [
+        0.89,
+        0.84,
+        0.78
+      ]
+    },
+    {
+      "id": "w3_villa_5_facade",
+      "zone_id": "w3_curved_villa_hazards",
+      "center": [
+        44.0,
+        11.0,
+        3.4
+      ],
+      "size": [
+        11.0,
+        6.0,
+        6.8
+      ],
+      "color": [
+        0.85,
+        0.82,
+        0.76
+      ]
+    },
+    {
+      "id": "w3_villa_6_facade",
+      "zone_id": "w3_villa_cul_de_sac",
+      "center": [
+        70.0,
+        10.5,
+        3.2
+      ],
+      "size": [
+        10.0,
+        6.0,
+        6.4
+      ],
+      "color": [
+        0.92,
+        0.88,
+        0.82
+      ]
+    },
+    {
+      "id": "w3_perimeter_east",
+      "zone_id": "w3_villa_cul_de_sac",
+      "center": [
+        85.0,
+        22.0,
+        1.5
+      ],
+      "size": [
+        0.35,
+        44.0,
+        3.0
+      ],
+      "color": [
+        0.82,
+        0.79,
+        0.74
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "id": "sun_hyderabad",
+      "type": "SUN",
+      "pos": [
+        44.0,
+        22.0,
+        50.0
+      ],
+      "energy_w": 8.2,
+      "color": [
+        1.0,
+        0.97,
+        0.9
+      ],
+      "role": "sun"
+    },
+    {
+      "id": "streetlamp_w3_1",
+      "type": "POINT",
+      "pos": [
+        12.0,
+        22.5,
+        4.4
+      ],
+      "energy_w": 360.0,
+      "color": [
+        1.0,
+        0.8,
+        0.44
+      ],
+      "role": "streetlamp"
+    },
+    {
+      "id": "streetlamp_w3_2",
+      "type": "POINT",
+      "pos": [
+        26.0,
+        24.5,
+        4.4
+      ],
+      "energy_w": 360.0,
+      "color": [
+        1.0,
+        0.8,
+        0.44
+      ],
+      "role": "streetlamp"
+    },
+    {
+      "id": "streetlamp_w3_3",
+      "type": "POINT",
+      "pos": [
+        40.0,
+        28.2,
+        4.4
+      ],
+      "energy_w": 360.0,
+      "color": [
+        1.0,
+        0.8,
+        0.44
+      ],
+      "role": "streetlamp"
+    },
+    {
+      "id": "streetlamp_w3_4",
+      "type": "POINT",
+      "pos": [
+        54.0,
+        27.5,
+        4.4
+      ],
+      "energy_w": 360.0,
+      "color": [
+        1.0,
+        0.8,
+        0.44
+      ],
+      "role": "streetlamp"
+    },
+    {
+      "id": "streetlamp_w3_5",
+      "type": "POINT",
+      "pos": [
+        68.0,
+        25.5,
+        4.4
+      ],
+      "energy_w": 360.0,
+      "color": [
+        1.0,
+        0.8,
+        0.44
+      ],
+      "role": "streetlamp"
+    }
+  ],
+  "instances": [
+    {
+      "name": "w3_road_seg_0",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "villa_curved_road_segment",
+      "category": "architecture",
+      "pos": [
+        8.0,
+        18.0,
+        0.0
+      ],
+      "yaw": 0.05,
+      "static": true
+    },
+    {
+      "name": "w3_road_seg_1",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "villa_curved_road_segment",
+      "category": "architecture",
+      "pos": [
+        16.0,
+        18.6,
+        0.0
+      ],
+      "yaw": 0.18,
+      "static": true
+    },
+    {
+      "name": "w3_road_seg_2",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "villa_curved_road_segment",
+      "category": "architecture",
+      "pos": [
+        24.0,
+        20.2,
+        0.0
+      ],
+      "yaw": 0.28,
+      "static": true
+    },
+    {
+      "name": "w3_road_seg_3",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "villa_curved_road_segment",
+      "category": "architecture",
+      "pos": [
+        32.0,
+        22.6,
+        0.0
+      ],
+      "yaw": 0.24,
+      "static": true
+    },
+    {
+      "name": "w3_road_seg_4",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "villa_curved_road_segment",
+      "category": "architecture",
+      "pos": [
+        40.0,
+        24.4,
+        0.0
+      ],
+      "yaw": 0.1,
+      "static": true
+    },
+    {
+      "name": "w3_road_seg_5",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "villa_curved_road_segment",
+      "category": "architecture",
+      "pos": [
+        48.0,
+        24.8,
+        0.0
+      ],
+      "yaw": -0.08,
+      "static": true
+    },
+    {
+      "name": "w3_road_seg_6",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "villa_curved_road_segment",
+      "category": "architecture",
+      "pos": [
+        56.0,
+        23.8,
+        0.0
+      ],
+      "yaw": -0.18,
+      "static": true
+    },
+    {
+      "name": "w3_road_seg_7",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "villa_curved_road_segment",
+      "category": "architecture",
+      "pos": [
+        64.0,
+        22.2,
+        0.0
+      ],
+      "yaw": -0.1,
+      "static": true
+    },
+    {
+      "name": "w3_road_seg_8",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "villa_curved_road_segment",
+      "category": "architecture",
+      "pos": [
+        72.0,
+        21.6,
+        0.0
+      ],
+      "yaw": 0.02,
+      "static": true
+    },
+    {
+      "name": "w3_villa_gate_n1",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "villa_compound_gate_wall",
+      "category": "architecture",
+      "pos": [
+        14.5,
+        23.6,
+        0.0
+      ],
+      "yaw": 0.16,
+      "static": false,
+      "part_states": {
+        "iron_gate_leaf": {
+          "hinge_deg": 15.0
+        }
+      },
+      "randomize": {
+        "gate_swing_deg": [
+          0.0,
+          30.0
+        ]
+      }
+    },
+    {
+      "name": "w3_villa_gate_s1",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "villa_compound_gate_wall",
+      "category": "architecture",
+      "pos": [
+        18.5,
+        14.2,
+        0.0
+      ],
+      "yaw": 3.3216,
+      "static": false,
+      "part_states": {
+        "iron_gate_leaf": {
+          "hinge_deg": 0.0
+        }
+      },
+      "randomize": {
+        "gate_swing_deg": [
+          0.0,
+          15.0
+        ]
+      }
+    },
+    {
+      "name": "w3_villa_gate_n2",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "villa_compound_gate_wall",
+      "category": "architecture",
+      "pos": [
+        34.5,
+        28.4,
+        0.0
+      ],
+      "yaw": 0.18,
+      "static": false,
+      "part_states": {
+        "iron_gate_leaf": {
+          "hinge_deg": 78.0
+        }
+      },
+      "randomize": {
+        "gate_swing_deg": [
+          63.0,
+          88.0
+        ]
+      }
+    },
+    {
+      "name": "w3_villa_gate_s2",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "villa_compound_gate_wall",
+      "category": "architecture",
+      "pos": [
+        43.5,
+        19.6,
+        0.0
+      ],
+      "yaw": 3.1816,
+      "static": false,
+      "part_states": {
+        "iron_gate_leaf": {
+          "hinge_deg": 18.0
+        }
+      },
+      "randomize": {
+        "gate_swing_deg": [
+          3.0,
+          33.0
+        ]
+      }
+    },
+    {
+      "name": "w3_villa_gate_n3",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "villa_compound_gate_wall",
+      "category": "architecture",
+      "pos": [
+        54.5,
+        29.0,
+        0.0
+      ],
+      "yaw": -0.15,
+      "static": false,
+      "part_states": {
+        "iron_gate_leaf": {
+          "hinge_deg": 25.0
+        }
+      },
+      "randomize": {
+        "gate_swing_deg": [
+          10.0,
+          40.0
+        ]
+      }
+    },
+    {
+      "name": "w3_villa_gate_s3",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "villa_compound_gate_wall",
+      "category": "architecture",
+      "pos": [
+        68.5,
+        17.0,
+        0.0
+      ],
+      "yaw": 3.0916,
+      "static": false,
+      "part_states": {
+        "iron_gate_leaf": {
+          "hinge_deg": 10.0
+        }
+      },
+      "randomize": {
+        "gate_swing_deg": [
+          0.0,
+          25.0
+        ]
+      }
+    },
+    {
+      "name": "w3_guard_stop_entry",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "security_guard_stop_gesture",
+      "category": "actors",
+      "pos": [
+        9.2,
+        16.8,
+        0.0
+      ],
+      "yaw": 2.75,
+      "static": false,
+      "part_states": {
+        "signal_arm": {
+          "raise_deg": 78.0
+        }
+      }
+    },
+    {
+      "name": "w3_speedbump_entry",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "speed_breaker_rubber",
+      "category": "props_society",
+      "pos": [
+        12.5,
+        18.3,
+        0.0
+      ],
+      "yaw": 0.12,
+      "static": true,
+      "scale": [
+        1.0,
+        0.82,
+        1.0
+      ]
+    },
+    {
+      "name": "w3_convex_mirror_curve",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "convex_blind_corner_mirror",
+      "category": "props_society",
+      "pos": [
+        30.2,
+        26.2,
+        0.0
+      ],
+      "yaw": -2.1,
+      "static": true
+    },
+    {
+      "name": "w3_gamla_1",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "mud_pot_tree_gamla",
+      "category": "props_society",
+      "pos": [
+        11.6,
+        22.0,
+        0.0
+      ],
+      "yaw": 0.4,
+      "static": true
+    },
+    {
+      "name": "w3_gamla_2",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "mud_pot_tree_gamla",
+      "category": "props_society",
+      "pos": [
+        17.8,
+        22.8,
+        0.0
+      ],
+      "yaw": 1.1,
+      "static": true
+    },
+    {
+      "name": "w3_gamla_3",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "mud_pot_tree_gamla",
+      "category": "props_society",
+      "pos": [
+        31.2,
+        26.8,
+        0.0
+      ],
+      "yaw": 0.75,
+      "static": true
+    },
+    {
+      "name": "w3_gamla_4",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "mud_pot_tree_gamla",
+      "category": "props_society",
+      "pos": [
+        47.2,
+        20.6,
+        0.0
+      ],
+      "yaw": 2.15,
+      "static": true
+    },
+    {
+      "name": "w3_gamla_5",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "mud_pot_tree_gamla",
+      "category": "props_society",
+      "pos": [
+        64.8,
+        25.4,
+        0.0
+      ],
+      "yaw": 0.25,
+      "static": true
+    },
+    {
+      "name": "w3_low_branch_1",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "hanging_tree_branch_low",
+      "category": "props_society",
+      "pos": [
+        16.8,
+        20.8,
+        0.0
+      ],
+      "yaw": -0.45,
+      "static": true
+    },
+    {
+      "name": "w3_low_branch_2",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "hanging_tree_branch_low",
+      "category": "props_society",
+      "pos": [
+        44.2,
+        26.5,
+        0.0
+      ],
+      "yaw": -0.85,
+      "static": true
+    },
+    {
+      "name": "w3_low_branch_3",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "hanging_tree_branch_low",
+      "category": "props_society",
+      "pos": [
+        63.5,
+        24.4,
+        0.0
+      ],
+      "yaw": -0.55,
+      "static": true
+    },
+    {
+      "name": "w3_sprinkler_1",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "lawn_sprinkler_water_spray",
+      "category": "props_society",
+      "pos": [
+        21.8,
+        17.8,
+        0.0
+      ],
+      "yaw": 0.3,
+      "static": true
+    },
+    {
+      "name": "w3_sprinkler_2",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "lawn_sprinkler_water_spray",
+      "category": "props_society",
+      "pos": [
+        41.5,
+        21.8,
+        0.0
+      ],
+      "yaw": -0.4,
+      "static": true
+    },
+    {
+      "name": "w3_sprinkler_3",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "lawn_sprinkler_water_spray",
+      "category": "props_society",
+      "pos": [
+        67.0,
+        20.0,
+        0.0
+      ],
+      "yaw": 0.5,
+      "static": true
+    },
+    {
+      "name": "w3_deep_flood_1",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "deep_flood_water_hazard",
+      "category": "props_society",
+      "pos": [
+        39.0,
+        24.2,
+        0.006
+      ],
+      "yaw": 0.12,
+      "static": true
+    },
+    {
+      "name": "w3_deep_flood_2",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "deep_flood_water_hazard",
+      "category": "props_society",
+      "pos": [
+        62.2,
+        22.4,
+        0.006
+      ],
+      "yaw": -0.15,
+      "static": true
+    },
+    {
+      "name": "w3_open_drain_1",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "open_drain_missing_grate",
+      "category": "props_society",
+      "pos": [
+        28.4,
+        19.6,
+        0.0
+      ],
+      "yaw": 0.24,
+      "static": true
+    },
+    {
+      "name": "w3_open_drain_2",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "open_drain_missing_grate",
+      "category": "props_society",
+      "pos": [
+        48.6,
+        22.5,
+        0.0
+      ],
+      "yaw": -0.08,
+      "static": true
+    },
+    {
+      "name": "w3_suv_exiting_villa",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "indian_suv_creta",
+      "category": "vehicles",
+      "pos": [
+        34.4,
+        26.6,
+        0.0
+      ],
+      "yaw": -1.35,
+      "static": false,
+      "paint_rgb": [
+        0.93,
+        0.94,
+        0.96
+      ],
+      "headlights_on": true,
+      "randomize": {
+        "paint": true,
+        "headlights_prob": 1.0
+      },
+      "waypoints": [
+        [
+          34.4,
+          28.0,
+          0.0
+        ],
+        [
+          34.4,
+          25.0,
+          0.0
+        ],
+        [
+          34.4,
+          28.0,
+          0.0
+        ]
+      ],
+      "speed_mps": 0.75
+    },
+    {
+      "name": "w3_suv_parked_villa",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "indian_suv_creta",
+      "category": "vehicles",
+      "pos": [
+        73.5,
+        19.2,
+        0.0
+      ],
+      "yaw": 2.85,
+      "static": true,
+      "paint_rgb": [
+        0.12,
+        0.26,
+        0.52
+      ],
+      "randomize": {
+        "paint": true
+      }
+    },
+    {
+      "name": "w3_adult_mtb_1",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "adult_bicycle_mtb",
+      "category": "vehicles",
+      "pos": [
+        23.5,
+        22.0,
+        0.0
+      ],
+      "yaw": -0.35,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.22,
+        "jitter_yaw": 0.35
+      }
+    },
+    {
+      "name": "w3_adult_mtb_2",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "adult_bicycle_mtb",
+      "category": "vehicles",
+      "pos": [
+        50.2,
+        26.2,
+        0.0
+      ],
+      "yaw": -2.65,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.22,
+        "jitter_yaw": 0.35
+      }
+    },
+    {
+      "name": "w3_kids_bike_1",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "kids_bicycle_basket",
+      "category": "vehicles",
+      "pos": [
+        46.5,
+        26.0,
+        0.0
+      ],
+      "yaw": -1.25,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.2,
+        "jitter_yaw": 0.45
+      }
+    },
+    {
+      "name": "w3_kids_bike_2",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "kids_bicycle_basket",
+      "category": "vehicles",
+      "pos": [
+        66.2,
+        24.4,
+        0.0
+      ],
+      "yaw": -0.75,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.2,
+        "jitter_yaw": 0.45
+      }
+    },
+    {
+      "name": "w3_skateboard_1",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "skateboard_waveboard",
+      "category": "vehicles",
+      "pos": [
+        45.2,
+        24.1,
+        0.0
+      ],
+      "yaw": 0.42,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.25,
+        "jitter_yaw": 1.1
+      }
+    },
+    {
+      "name": "w3_skateboard_2",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "skateboard_waveboard",
+      "category": "vehicles",
+      "pos": [
+        60.8,
+        21.4,
+        0.0
+      ],
+      "yaw": -0.55,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.25,
+        "jitter_yaw": 1.1
+      }
+    },
+    {
+      "name": "w3_football_1",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "football_on_floor",
+      "category": "props_society",
+      "pos": [
+        52.4,
+        24.0,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.35,
+        "jitter_yaw": 3.14
+      }
+    },
+    {
+      "name": "w3_kid_chasing_ball",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "kid_chasing_football",
+      "category": "actors",
+      "pos": [
+        54.2,
+        25.4,
+        0.0
+      ],
+      "yaw": -2.35,
+      "static": false,
+      "randomize": {
+        "jitter_xy": 0.25,
+        "jitter_yaw": 0.35
+      },
+      "waypoints": [
+        [
+          54.2,
+          25.4,
+          0.0
+        ],
+        [
+          52.0,
+          23.8,
+          0.0
+        ],
+        [
+          54.2,
+          25.4,
+          0.0
+        ]
+      ],
+      "speed_mps": 1.85
+    },
+    {
+      "name": "w3_pet_leash_pair_1",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "pet_dog_leash_pair",
+      "category": "actors",
+      "pos": [
+        20.2,
+        20.6,
+        0.0
+      ],
+      "yaw": 2.7,
+      "static": false,
+      "waypoints": [
+        [
+          20.2,
+          20.6,
+          0.0
+        ],
+        [
+          16.5,
+          19.6,
+          0.0
+        ],
+        [
+          20.2,
+          20.6,
+          0.0
+        ]
+      ],
+      "speed_mps": 0.75
+    },
+    {
+      "name": "w3_pet_leash_pair_2",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "pet_dog_leash_pair",
+      "category": "actors",
+      "pos": [
+        68.2,
+        23.0,
+        0.0
+      ],
+      "yaw": -2.95,
+      "static": false,
+      "waypoints": [
+        [
+          68.2,
+          23.0,
+          0.0
+        ],
+        [
+          64.0,
+          22.8,
+          0.0
+        ],
+        [
+          68.2,
+          23.0,
+          0.0
+        ]
+      ],
+      "speed_mps": 0.72
+    },
+    {
+      "name": "w3_stray_dog_1",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "stray_dog_indian",
+      "category": "actors",
+      "pos": [
+        36.8,
+        22.2,
+        0.0
+      ],
+      "yaw": 0.9,
+      "static": false,
+      "randomize": {
+        "jitter_xy": 0.3,
+        "jitter_yaw": 0.8
+      },
+      "waypoints": [
+        [
+          36.8,
+          22.2,
+          0.0
+        ],
+        [
+          38.5,
+          24.5,
+          0.0
+        ],
+        [
+          36.8,
+          22.2,
+          0.0
+        ]
+      ],
+      "speed_mps": 1.35
+    },
+    {
+      "name": "w3_stray_dog_2",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "stray_dog_indian",
+      "category": "actors",
+      "pos": [
+        65.2,
+        21.0,
+        0.0
+      ],
+      "yaw": 2.25,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.3,
+        "jitter_yaw": 1.0
+      }
+    },
+    {
+      "name": "w3_society_golf_cart",
+      "zone_id": "w3_villa_cul_de_sac",
+      "asset_id": "society_golf_cart",
+      "category": "vehicles",
+      "pos": [
+        71.5,
+        22.1,
+        0.0
+      ],
+      "yaw": 3.0916,
+      "static": false,
+      "headlights_on": true,
+      "waypoints": [
+        [
+          73.0,
+          22.1,
+          0.0
+        ],
+        [
+          65.0,
+          22.4,
+          0.0
+        ],
+        [
+          73.0,
+          22.1,
+          0.0
+        ]
+      ],
+      "speed_mps": 1.5
+    },
+    {
+      "name": "w3_garden_hose",
+      "zone_id": "w3_curved_villa_hazards",
+      "asset_id": "garden_hose_and_leaves",
+      "category": "props_society",
+      "pos": [
+        42.6,
+        20.8,
+        0.0
+      ],
+      "yaw": 0.2,
+      "static": true
+    },
+    {
+      "name": "w3_pigeons",
+      "zone_id": "w3_villa_entry_avenue",
+      "asset_id": "pigeon_flock_ground",
+      "category": "actors",
+      "pos": [
+        14.0,
+        18.8,
+        0.0
+      ],
+      "yaw": 0.55,
+      "static": true
+    }
+  ],
+  "randomization_profile": {
+    "lighting_regimes": [
+      "summer_45c_high_noon",
+      "sunset_blinding_glare",
+      "hdr_ramp_shock",
+      "monsoon_storm_overcast",
+      "basement_low_light_flicker",
+      "night_patrol_streetlamps",
+      "night_suv_highbeam_glare",
+      "dg_blackout_robot_led"
+    ],
+    "camera_pitch_jitter_deg": 3.5,
+    "camera_roll_jitter_deg": 2.0,
+    "camera_xy_jitter_m": 0.18
+  }
+}

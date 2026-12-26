@@ -1,0 +1,31 @@
+{
+  "id": "multi_lift_bank_6door",
+  "category": "architecture",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    9.6,
+    2.6,
+    3.2
+  ],
+  "actual_bbox_m": [
+    9.6,
+    2.6,
+    3.2
+  ],
+  "semantic_id": 22,
+  "semantic_name": "lift_door",
+  "triangle_count": 1710,
+  "collision_triangle_count": 36,
+  "vertex_count": 2988,
+  "movable_parts": [
+    "lift_a_door",
+    "lift_b_door"
+  ],
+  "traps": [
+    "6_door_bank_indicator_rush",
+    "mirror_marble_reflection"
+  ],
+  "friction": 0.52,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

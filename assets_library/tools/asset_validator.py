@@ -1,26 +1,18 @@
 #!/usr/bin/env python3
 """
-Modular 3D Asset & 1K PBR Material Validator for DeccanHeights_Sim v5 (Full 75-Asset Suite).
+Modular 3D Asset & 1K PBR Material Validator for DeccanHeights_Sim (v4 / v5 / v6).
 
-Audits EVERY modular asset (39 v4 base assets + 36 v5 expansion assets = 75 total) and
-EVERY 1K PBR flooring material (all 14 Indian rough-to-smooth flooring materials) against:
+Default mode audits all 75 v5 assets (39 v4 base + 36 v5 expansion) and all 14 1K PBR
+flooring materials, writing `assets_library/validation_report.json` (100% backwards-
+compatible with `tests/verify_v5_full_stack.py`).
+
+`--v6` mode audits ALL 96 modular Smart Assets (39 v4 + 36 v5 + 21 v6) and all 14 1K PBR
+flooring materials against:
   - `config/indian_society_v2_catalog.json` (39 v4 base modular_assets)
   - `config/indian_society_v5_catalog.json` (36 v5_expansion_assets + 14 flooring_materials)
-
-Checks performed per asset:
-  - Existence & non-empty checks for visual.obj, visual.mtl, collision.obj, model.sdf, asset.json
-  - OBJ geometry validation: vertices, vt UVs, vn normals, valid 1-based face indices,
-    triangle budget (<=15k hero / <=3.5k v4 prop / <=4.0k v5 prop)
-  - Spatial origin & dimension check: |Z_min| <= 0.05m, X/Y centered near 0,
-    actual bbox within 10% tolerance of catalog dims_m
-  - Movable subpart audit: every movable_parts entry exists as a named `g <part>` OBJ group
-    with >0 faces AND has a valid matching `<joint>` with valid parent/child links in model.sdf
-  - MTL & texture check: every `usemtl` exists in visual.mtl and every `map_Kd` image exists on disk
-  - Gazebo Harmonic SDF 1.9 XML validation: valid XML, version 1.9, links, visuals, collisions, friction
-  - 1K PBR material validation: albedo.png, roughness.png, normal.png open cleanly at 1024x1024 (or 2K <= max_texture_px_floor)
-
-Writes `assets_library/validation_report.json` with `assets_passed: 75`, `v4_assets_passed: 39`,
-`v5_assets_passed: 36`, `materials_passed: 14`, and exits non-zero if any check fails.
+  - `config/indian_society_v6_catalog.json` (21 v6_expansion_assets + 10 extra semantic classes)
+and writes `assets_library/validation_report_v6.json` with `assets_passed: 96`,
+`v4_assets_passed: 39`, `v5_assets_passed: 36`, `v6_assets_passed: 21`, `materials_passed: 14`.
 """
 
 from __future__ import annotations
@@ -37,10 +29,12 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent.parent
 V4_CATALOG_PATH = ROOT / "config" / "indian_society_v2_catalog.json"
 V5_CATALOG_PATH = ROOT / "config" / "indian_society_v5_catalog.json"
+V6_CATALOG_PATH = ROOT / "config" / "indian_society_v6_catalog.json"
 CATALOG_PATH = V5_CATALOG_PATH
 ASSETS_LIB = ROOT / "assets_library"
 MAT_PBR_DIR = ASSETS_LIB / "materials_pbr_1k"
 REPORT_PATH = ASSETS_LIB / "validation_report.json"
+REPORT_V6_PATH = ASSETS_LIB / "validation_report_v6.json"
 
 HERO_CATEGORIES = {"architecture", "vehicles", "actors"}
 PROP_CATEGORIES = {"props_corridor", "props_society"}
@@ -290,15 +284,22 @@ def _validate_single_asset(
     }
 
 
-def validate_all(v4_only: bool = False) -> tuple[dict, bool]:
+def validate_all(v4_only: bool = False, include_v6: bool = False) -> tuple[dict, bool]:
     v4_catalog = json.loads(V4_CATALOG_PATH.read_text(encoding="utf-8"))
     v5_catalog = None if v4_only or not V5_CATALOG_PATH.exists() else json.loads(V5_CATALOG_PATH.read_text(encoding="utf-8"))
+    v6_catalog = None
+    if include_v6 and not v4_only:
+        if not V6_CATALOG_PATH.exists():
+            raise FileNotFoundError(f"v6 catalog not found: {V6_CATALOG_PATH}")
+        v6_catalog = json.loads(V6_CATALOG_PATH.read_text(encoding="utf-8"))
 
     active_catalog = v5_catalog if v5_catalog is not None else v4_catalog
     budget_hero_v4 = int(v4_catalog["gpu_budget"]["max_tris_hero_asset"])
     budget_prop_v4 = int(v4_catalog["gpu_budget"]["max_tris_prop_asset"])
     budget_hero_v5 = int(active_catalog["gpu_budget"]["max_tris_hero_asset"])
     budget_prop_v5 = int(active_catalog["gpu_budget"]["max_tris_prop_asset"])
+    budget_hero_v6 = int(v6_catalog["gpu_budget"]["max_tris_hero_asset"]) if v6_catalog is not None else budget_hero_v5
+    budget_prop_v6 = int(v6_catalog["gpu_budget"]["max_tris_prop_asset"]) if v6_catalog is not None else budget_prop_v5
     max_tex_floor = int(active_catalog["gpu_budget"]["max_texture_px_floor"])
 
     asset_results: list[dict] = []
@@ -317,7 +318,7 @@ def validate_all(v4_only: bool = False) -> tuple[dict, bool]:
                 all_passed = False
             asset_results.append(res)
 
-    # 2. Validate all 36 v5 expansion modular assets (when validating v5)
+    # 2. Validate all 36 v5 expansion modular assets (when validating v5 or v6)
     if v5_catalog is not None:
         for cat, items in v5_catalog.get("v5_expansion_assets", {}).items():
             if cat not in categories_seen:
@@ -329,7 +330,19 @@ def validate_all(v4_only: bool = False) -> tuple[dict, bool]:
                     all_passed = False
                 asset_results.append(res)
 
-    # 3. Validate all flooring PBR materials (14 in v5, 10 in v4-only)
+    # 3. Validate all 21 v6 reliability & multi-world expansion assets (when --v6 is enabled)
+    if v6_catalog is not None:
+        for cat, items in v6_catalog.get("v6_expansion_assets", {}).items():
+            if cat not in categories_seen:
+                categories_seen.append(cat)
+            tri_budget = budget_hero_v6 if cat in HERO_CATEGORIES else budget_prop_v6
+            for entry in items:
+                res = _validate_single_asset(cat, entry, tri_budget=tri_budget, catalog_version="v6")
+                if not res["passed"]:
+                    all_passed = False
+                asset_results.append(res)
+
+    # 4. Validate all flooring PBR materials (14 in v5/v6, 10 in v4-only)
     for mat_id, spec in active_catalog["flooring_materials"].items():
         mat_dir = MAT_PBR_DIR / mat_id
         errors = []
@@ -367,7 +380,7 @@ def validate_all(v4_only: bool = False) -> tuple[dict, bool]:
     for cat in categories_seen:
         rows = [r for r in asset_results if r["category"] == cat]
         tris = [r["triangle_count"] for r in rows]
-        cat_stats[cat] = {
+        c_entry = {
             "count": len(rows),
             "passed": sum(1 for r in rows if r["passed"]),
             "failed": sum(1 for r in rows if not r["passed"]),
@@ -378,85 +391,113 @@ def validate_all(v4_only: bool = False) -> tuple[dict, bool]:
             "max_triangles": max(tris) if tris else 0,
             "avg_triangles": round(sum(tris) / len(tris), 1) if tris else 0.0,
         }
+        if v6_catalog is not None:
+            c_entry["v6_count"] = sum(1 for r in rows if r["catalog_version"] == "v6")
+        cat_stats[cat] = c_entry
 
     v4_rows = [r for r in asset_results if r["catalog_version"] == "v4"]
     v5_rows = [r for r in asset_results if r["catalog_version"] == "v5"]
+    v6_rows = [r for r in asset_results if r["catalog_version"] == "v6"]
     assets_passed = sum(1 for r in asset_results if r["passed"])
     v4_assets_passed = sum(1 for r in v4_rows if r["passed"])
     v5_assets_passed = sum(1 for r in v5_rows if r["passed"])
+    v6_assets_passed = sum(1 for r in v6_rows if r["passed"])
     materials_passed = sum(1 for m in material_results if m["passed"])
 
+    summary_block = {
+        "total_assets": len(asset_results),
+        "assets_passed": assets_passed,
+        "assets_failed": len(asset_results) - assets_passed,
+        "v4_total_assets": len(v4_rows),
+        "v4_assets_passed": v4_assets_passed,
+        "v4_assets_failed": len(v4_rows) - v4_assets_passed,
+        "v5_total_assets": len(v5_rows),
+        "v5_assets_passed": v5_assets_passed,
+        "v5_assets_failed": len(v5_rows) - v5_assets_passed,
+        "total_pbr_materials": len(material_results),
+        "materials_passed": materials_passed,
+        "materials_failed": len(material_results) - materials_passed,
+        "total_visual_triangles": sum(r["triangle_count"] for r in asset_results),
+        "total_collision_triangles": sum(r["collision_triangle_count"] for r in asset_results),
+        "v4_visual_triangles": sum(r["triangle_count"] for r in v4_rows),
+        "v5_visual_triangles": sum(r["triangle_count"] for r in v5_rows),
+        "by_category": cat_stats,
+    }
+    if v6_catalog is not None:
+        summary_block["v6_total_assets"] = len(v6_rows)
+        summary_block["v6_assets_passed"] = v6_assets_passed
+        summary_block["v6_assets_failed"] = len(v6_rows) - v6_assets_passed
+        summary_block["v6_visual_triangles"] = sum(r["triangle_count"] for r in v6_rows)
+
     report = {
-        "schema_version": active_catalog.get("schema_version", "5.0.0"),
+        "schema_version": v6_catalog.get("schema_version", "6.0.0") if v6_catalog is not None else active_catalog.get("schema_version", "5.0.0"),
         "validated_utc": datetime.now(timezone.utc).isoformat(),
         "overall_passed": all_passed,
         "assets_passed": assets_passed,
         "v4_assets_passed": v4_assets_passed,
         "v5_assets_passed": v5_assets_passed,
         "materials_passed": materials_passed,
-        "summary": {
-            "total_assets": len(asset_results),
-            "assets_passed": assets_passed,
-            "assets_failed": len(asset_results) - assets_passed,
-            "v4_total_assets": len(v4_rows),
-            "v4_assets_passed": v4_assets_passed,
-            "v4_assets_failed": len(v4_rows) - v4_assets_passed,
-            "v5_total_assets": len(v5_rows),
-            "v5_assets_passed": v5_assets_passed,
-            "v5_assets_failed": len(v5_rows) - v5_assets_passed,
-            "total_pbr_materials": len(material_results),
-            "materials_passed": materials_passed,
-            "materials_failed": len(material_results) - materials_passed,
-            "total_visual_triangles": sum(r["triangle_count"] for r in asset_results),
-            "total_collision_triangles": sum(r["collision_triangle_count"] for r in asset_results),
-            "v4_visual_triangles": sum(r["triangle_count"] for r in v4_rows),
-            "v5_visual_triangles": sum(r["triangle_count"] for r in v5_rows),
-            "by_category": cat_stats,
-        },
+        "summary": summary_block,
         "assets": asset_results,
         "materials": material_results,
     }
+    if v6_catalog is not None:
+        report["v6_assets_passed"] = v6_assets_passed
 
-    REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_PATH.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    out_path = REPORT_V6_PATH if v6_catalog is not None else REPORT_PATH
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report, all_passed
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Validate all DeccanHeights_Sim modular assets & 1K PBR materials.")
     parser.add_argument("--v4-only", action="store_true", help="Validate only the 39 v4 base assets and 10 v4 materials")
+    parser.add_argument("--v6", action="store_true", help="Validate ALL 96 assets (39 v4 + 36 v5 + 21 v6) and write validation_report_v6.json")
     args = parser.parse_args()
 
-    report, passed = validate_all(v4_only=args.v4_only)
+    report, passed = validate_all(v4_only=args.v4_only, include_v6=args.v6)
     s = report["summary"]
-    label = "v4" if args.v4_only else "v5 (39 v4 + 36 v5 = 75 ASSETS)"
-    print("=" * 94)
+    if args.v4_only:
+        label = "v4"
+    elif args.v6:
+        label = "v6 (39 v4 + 36 v5 + 21 v6 = 96 ASSETS)"
+    else:
+        label = "v5 (39 v4 + 36 v5 = 75 ASSETS)"
+    out_path = REPORT_V6_PATH if (args.v6 and not args.v4_only) else REPORT_PATH
+
+    print("=" * 98)
     print(f"DECCAN HEIGHTS SIM {label} — MODULAR ASSET & 1K PBR MATERIAL VALIDATION REPORT")
-    print("=" * 94)
+    print("=" * 98)
     for r in report["assets"]:
         status = "PASS" if r["passed"] else "FAIL"
         ver = r["catalog_version"]
         print(
-            f"  [{status}] [{ver}] {r['category']:15s}/{r['id']:28s} | tris={r['triangle_count']:5d}/{r['triangle_budget']:5d} "
+            f"  [{status}] [{ver}] {r['category']:15s}/{r['id']:30s} | tris={r['triangle_count']:5d}/{r['triangle_budget']:5d} "
             f"| zmin={r['z_min_m']:+.4f} | dims={r['actual_dims_m']}"
         )
         for err in r["errors"]:
             print(f"         ERROR: {err}")
-    print("-" * 94)
+    print("-" * 98)
     for m in report["materials"]:
         status = "PASS" if m["passed"] else "FAIL"
-        print(f"  [{status}] material/{m['id']:28s} | sizes={m['sizes']}")
+        print(f"  [{status}] material/{m['id']:30s} | sizes={m['sizes']}")
         for err in m["errors"]:
             print(f"         ERROR: {err}")
-    print("=" * 94)
+    print("=" * 98)
+    v6_str = (
+        f", v6: {s['v6_assets_passed']}/{s['v6_total_assets']}"
+        if "v6_total_assets" in s else ""
+    )
+    v6_tri_str = f", v6 new: {s['v6_visual_triangles']:,}" if "v6_visual_triangles" in s else ""
     print(
         f"ASSETS: {s['assets_passed']}/{s['total_assets']} passed "
-        f"(v4: {s['v4_assets_passed']}/{s['v4_total_assets']}, v5: {s['v5_assets_passed']}/{s['v5_total_assets']}) | "
+        f"(v4: {s['v4_assets_passed']}/{s['v4_total_assets']}, v5: {s['v5_assets_passed']}/{s['v5_total_assets']}{v6_str}) | "
         f"MATERIALS: {s['materials_passed']}/{s['total_pbr_materials']} passed | "
         f"TOTAL VISUAL TRIS: {s['total_visual_triangles']:,} "
-        f"(v5 new: {s['v5_visual_triangles']:,})"
+        f"(v5 new: {s['v5_visual_triangles']:,}{v6_tri_str})"
     )
-    print(f"Report written: {REPORT_PATH}")
+    print(f"Report written: {out_path}")
     return 0 if passed else 1
 
 

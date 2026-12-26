@@ -1,0 +1,32 @@
+{
+  "id": "narrow_passenger_lift_85cm",
+  "category": "architecture",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    1.55,
+    1.38,
+    2.4
+  ],
+  "actual_bbox_m": [
+    1.568,
+    1.38,
+    2.4
+  ],
+  "semantic_id": 45,
+  "semantic_name": "narrow_lift_85cm",
+  "triangle_count": 972,
+  "collision_triangle_count": 60,
+  "vertex_count": 1576,
+  "movable_parts": [
+    "cabin",
+    "door_l",
+    "door_r"
+  ],
+  "traps": [
+    "tight_85cm_door_margin_35cm",
+    "shared_passenger_full_cabin"
+  ],
+  "friction": 0.64,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

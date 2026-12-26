@@ -1,0 +1,80 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <model name="revolving_glass_lobby_door">
+    <static>false</static>
+    <link name="base_link">
+      <kinematic>true</kinematic>
+      <inertial>
+        <pose>0 0 1.3000 0 0 0</pose>
+        <mass>50.000</mass>
+        <inertia>
+          <ixx>62.05793</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>60.83333</iyy><iyz>0</iyz>
+          <izz>66.55793</izz>
+        </inertia>
+      </inertial>
+      <visual name="base_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>base_body</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="base_collision">
+        <geometry>
+          <mesh>
+            <uri>collision.obj</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.560</mu>
+              <mu2>0.560</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="glass_rotor_link">
+      <inertial>
+        <pose>0.0000 -0.4340 1.1250 0 0 0</pose>
+        <mass>3.000</mass>
+        <inertia>
+          <ixx>0.23272</ixx><ixy>0</ixy><ixz>0</ixz>
+          <iyy>0.22812</iyy><iyz>0</iyz>
+          <izz>0.24959</izz>
+        </inertia>
+      </inertial>
+      <visual name="glass_rotor_visual">
+        <geometry>
+          <mesh>
+            <uri>visual.obj</uri>
+            <submesh>
+              <name>glass_rotor</name>
+              <center>false</center>
+            </submesh>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="glass_rotor_joint" type="continuous">
+      <pose relative_to="base_link">0.0000 -0.4340 1.1250 0 0 0</pose>
+      <parent>base_link</parent>
+      <child>glass_rotor_link</child>
+      <axis>
+        <xyz>0.0000 0.0000 1.0000</xyz>
+        <limit>
+          <lower>-6.2830</lower>
+          <upper>6.2830</upper>
+          <effort>90.0</effort>
+          <velocity>0.80</velocity>
+        </limit>
+      </axis>
+    </joint>
+  </model>
+</sdf>

@@ -1,0 +1,132 @@
+{
+  "schema_version": "6.0.0",
+  "mode": "dataset_benchmark",
+  "dataset_dir": "exports\\blender_dataset_v6\\world_3_villa_community",
+  "pairs_evaluated": 8,
+  "mean_stereo_sgbm_ms": 39.109,
+  "mean_fusion_ms": 4.98,
+  "mean_costmap_2d_ms": 3.029,
+  "costmap_throughput_hz": 330.2,
+  "mean_raw_mae_m": 1.5233,
+  "mean_fused_mae_m": 1.4232,
+  "frames": [
+    {
+      "stem": "frame_0000",
+      "valid_disparity_ratio": 0.535,
+      "overrides": [
+        "cliff_nogo_wall"
+      ],
+      "nearest_obstacle_m": 1.451,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 51.216,
+      "costmap_ms": 4.703,
+      "raw_mae_m": 0.4226,
+      "fused_mae_m": 0.4226
+    },
+    {
+      "stem": "frame_0001",
+      "valid_disparity_ratio": 0.5225,
+      "overrides": [
+        "cliff_nogo_wall"
+      ],
+      "nearest_obstacle_m": 1.366,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 10,
+      "stereo_ms": 35.111,
+      "costmap_ms": 3.299,
+      "raw_mae_m": 0.386,
+      "fused_mae_m": 0.3904
+    },
+    {
+      "stem": "frame_0002",
+      "valid_disparity_ratio": 0.4285,
+      "overrides": [
+        "cliff_nogo_wall"
+      ],
+      "nearest_obstacle_m": 1.07,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 32.746,
+      "costmap_ms": 2.677,
+      "raw_mae_m": 0.4096,
+      "fused_mae_m": 0.4109
+    },
+    {
+      "stem": "frame_0003",
+      "valid_disparity_ratio": 0.4257,
+      "overrides": [
+        "glass_ultrasonic_fallback",
+        "puddle_reflection_clamp",
+        "deep_flood_nogo_abort",
+        "cliff_nogo_wall"
+      ],
+      "nearest_obstacle_m": 0.875,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 33.041,
+      "costmap_ms": 2.948,
+      "raw_mae_m": 2.7255,
+      "fused_mae_m": 2.8284
+    },
+    {
+      "stem": "frame_0004",
+      "valid_disparity_ratio": 0.3962,
+      "overrides": [
+        "deep_flood_nogo_abort"
+      ],
+      "nearest_obstacle_m": 0.982,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 35.261,
+      "costmap_ms": 2.252,
+      "raw_mae_m": 1.9386,
+      "fused_mae_m": 1.8947
+    },
+    {
+      "stem": "frame_0005",
+      "valid_disparity_ratio": 0.3505,
+      "overrides": [
+        "deep_flood_nogo_abort"
+      ],
+      "nearest_obstacle_m": 0.552,
+      "flood_abort_cells": 62,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 40.067,
+      "costmap_ms": 2.367,
+      "raw_mae_m": 2.2841,
+      "fused_mae_m": 2.0028
+    },
+    {
+      "stem": "frame_0006",
+      "valid_disparity_ratio": 0.3797,
+      "overrides": [
+        "deep_flood_nogo_abort",
+        "cliff_nogo_wall"
+      ],
+      "nearest_obstacle_m": 0.696,
+      "flood_abort_cells": 1336,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 44.636,
+      "costmap_ms": 3.31,
+      "raw_mae_m": 2.5086,
+      "fused_mae_m": 1.9093
+    },
+    {
+      "stem": "frame_0007",
+      "valid_disparity_ratio": 0.2262,
+      "overrides": [
+        "deep_flood_nogo_abort",
+        "cliff_nogo_wall"
+      ],
+      "nearest_obstacle_m": 0.652,
+      "flood_abort_cells": 0,
+      "cliff_nogo_cells": 0,
+      "stereo_ms": 40.794,
+      "costmap_ms": 2.675,
+      "raw_mae_m": 1.5115,
+      "fused_mae_m": 1.5263
+    }
+  ],
+  "overall_pass": true
+}

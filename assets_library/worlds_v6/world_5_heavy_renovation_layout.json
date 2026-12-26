@@ -1,0 +1,1450 @@
+{
+  "schema_version": "6.0.0",
+  "project": "DeccanHeights_Sim_v6_MultiWorld",
+  "world_id": "world_5_heavy_renovation",
+  "archetype": "world_5_heavy_renovation",
+  "title": "World 5 \u2014 Newly Handed-Over Heavy Renovation Society",
+  "description": "Newly handed-over dusty high-rise featuring raw plywood lift liner, hanging translucent plastic dust curtains, stacked granite/marble slabs, bamboo scaffolding barricades, concrete mixer drums, renovation ladders, cement/tile stacks, Tata Ace mini trucks, Bisleri water cans, LPG cylinders, overflowing trash bags, and security guards.",
+  "coordinate_convention": {
+    "up_axis": "+Z",
+    "forward_axis": "+X",
+    "origin": "bottom_center_z0_facing_plus_x",
+    "units": "meters",
+    "angles": "radians"
+  },
+  "shared_contract": {
+    "v2_catalog": "config/indian_society_v2_catalog.json",
+    "v5_catalog": "config/indian_society_v5_catalog.json",
+    "v6_catalog": "config/indian_society_v6_catalog.json",
+    "assets_root": "assets_library",
+    "materials_pbr_root": "assets_library/materials_pbr_1k",
+    "hdri_root": "assets_library/materials_pbr_1k/hdri",
+    "hdri_root_fallback": "assets_library/materials_pbr_1k/hdris",
+    "robot_urdf": "exports/robot/hydbot_4w.urdf",
+    "robot_mesh_fallback": "exports/assets/meshes/hydbot_4w_body.obj"
+  },
+  "bounds_m": {
+    "x_min": 0.0,
+    "x_max": 46.0,
+    "y_min": 0.0,
+    "y_max": 44.0,
+    "z_min": 0.0,
+    "z_max": 27.4
+  },
+  "robot_camera_spec": {
+    "name": "HydBot-4W-v6",
+    "camera_height_m": 0.88,
+    "camera_forward_offset_m": 0.32,
+    "stereo_baseline_m": 0.14,
+    "hfov_deg": 110.0,
+    "pitch_down_deg": 8.0,
+    "fisheye_side_hfov_deg": 140.0,
+    "fisheye_k1": -0.26,
+    "fisheye_k2": 0.06,
+    "render_resolution": [
+      640,
+      360
+    ],
+    "footprint_m": [
+      0.66,
+      0.5,
+      0.95
+    ]
+  },
+  "robot_spawn": {
+    "x": 5.5,
+    "y": 13.0,
+    "z": 0.0,
+    "yaw": 0.0,
+    "zone_id": "w5_renovation_service_yard"
+  },
+  "zones": [
+    {
+      "id": "w5_renovation_service_yard",
+      "title": "Dusty Handover Construction Yard, Scaffolding, Mixer & Tata Ace",
+      "origin_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "size_xy": [
+        46.0,
+        26.0
+      ],
+      "floor_z": 0.0,
+      "enclosed": false,
+      "floorings": [
+        "vdf_basement_concrete",
+        "broken_paver_rough",
+        "gravel_mud_soil",
+        "kota_service_stone",
+        "monsoon_puddle_water"
+      ]
+    },
+    {
+      "id": "w5_handover_corridor_f8",
+      "title": "Floor 8 Plywood-Lined Service Lift & Dust-Curtain Renovation Corridor",
+      "origin_xyz": [
+        10.0,
+        34.0,
+        24.0
+      ],
+      "size_xy": [
+        34.0,
+        10.0
+      ],
+      "floor_z": 24.0,
+      "enclosed": true,
+      "floorings": [
+        "kota_service_stone",
+        "vdf_basement_concrete",
+        "lift_chequered_steel"
+      ]
+    }
+  ],
+  "camera_waypoints": [
+    {
+      "id": "w5_wp01_yard_guard_scaffold",
+      "zone_id": "w5_renovation_service_yard",
+      "pos": [
+        5.5,
+        13.0,
+        0.88
+      ],
+      "yaw": 0.06,
+      "pitch_deg": -6.0,
+      "tag": "w5_guard_barricade_bamboo_scaffolding"
+    },
+    {
+      "id": "w5_wp02_slabs_mixer_ladder",
+      "zone_id": "w5_renovation_service_yard",
+      "pos": [
+        12.4,
+        12.6,
+        0.88
+      ],
+      "yaw": 0.08,
+      "pitch_deg": -8.0,
+      "tag": "w5_granite_slabs_concrete_mixer_ladder"
+    },
+    {
+      "id": "w5_wp03_mixer_tata_ace",
+      "zone_id": "w5_renovation_service_yard",
+      "pos": [
+        18.2,
+        13.8,
+        0.88
+      ],
+      "yaw": -0.06,
+      "pitch_deg": -7.0,
+      "tag": "w5_concrete_mixer_tata_ace_mini_truck"
+    },
+    {
+      "id": "w5_wp04_tata_ace_bisleri_guard",
+      "zone_id": "w5_renovation_service_yard",
+      "pos": [
+        23.8,
+        13.4,
+        0.88
+      ],
+      "yaw": 0.1,
+      "pitch_deg": -7.0,
+      "tag": "w5_tata_ace_guard_stop_bisleri_slabs"
+    },
+    {
+      "id": "w5_wp05_scaffold_lpg_mixer",
+      "zone_id": "w5_renovation_service_yard",
+      "pos": [
+        29.8,
+        13.6,
+        0.88
+      ],
+      "yaw": -0.05,
+      "pitch_deg": -7.0,
+      "tag": "w5_scaffolding_lpg_mixer_cement_tiles"
+    },
+    {
+      "id": "w5_wp06_plywood_liner_porch",
+      "zone_id": "w5_renovation_service_yard",
+      "pos": [
+        34.8,
+        12.2,
+        0.88
+      ],
+      "yaw": -0.22,
+      "pitch_deg": -6.0,
+      "tag": "w5_tata_ace_2_plywood_liner_trash"
+    },
+    {
+      "id": "w5_wp07_f8_plywood_lift_liner",
+      "zone_id": "w5_handover_corridor_f8",
+      "pos": [
+        16.4,
+        39.0,
+        24.88
+      ],
+      "yaw": 3.141592653589793,
+      "pitch_deg": -6.0,
+      "tag": "w5_renovation_plywood_lift_liner_guard"
+    },
+    {
+      "id": "w5_wp08_f8_slabs_dust_curtain",
+      "zone_id": "w5_handover_corridor_f8",
+      "pos": [
+        16.6,
+        39.0,
+        24.88
+      ],
+      "yaw": 0.02,
+      "pitch_deg": -8.0,
+      "tag": "w5_granite_slabs_hanging_plastic_curtain"
+    },
+    {
+      "id": "w5_wp09_f8_curtain_ladder_tiles",
+      "zone_id": "w5_handover_corridor_f8",
+      "pos": [
+        21.8,
+        39.0,
+        24.88
+      ],
+      "yaw": 0.02,
+      "pitch_deg": -8.0,
+      "tag": "w5_renovation_ladder_cement_tiles_f8"
+    },
+    {
+      "id": "w5_wp10_f8_slabs_bisleri_curtain2",
+      "zone_id": "w5_handover_corridor_f8",
+      "pos": [
+        25.6,
+        39.0,
+        24.88
+      ],
+      "yaw": 0.01,
+      "pitch_deg": -8.0,
+      "tag": "w5_granite_slabs_bisleri_dust_curtain_2"
+    },
+    {
+      "id": "w5_wp11_f8_lpg_trash_bags",
+      "zone_id": "w5_handover_corridor_f8",
+      "pos": [
+        31.5,
+        39.0,
+        24.88
+      ],
+      "yaw": 0.0,
+      "pitch_deg": -8.0,
+      "tag": "w5_lpg_cylinder_overflowing_trash_ladder"
+    },
+    {
+      "id": "w5_wp12_f8_corridor_reverse",
+      "zone_id": "w5_handover_corridor_f8",
+      "pos": [
+        35.2,
+        39.0,
+        24.88
+      ],
+      "yaw": 3.141592653589793,
+      "pitch_deg": -8.0,
+      "tag": "w5_f8_renovation_gauntlet_reverse"
+    }
+  ],
+  "floor_zones": [
+    {
+      "id": "w5_floor_yard_broken_paver",
+      "zone_id": "w5_renovation_service_yard",
+      "material": "broken_paver_rough",
+      "center": [
+        23.0,
+        13.0,
+        0.0
+      ],
+      "size": [
+        46.0,
+        26.0,
+        0.14
+      ],
+      "uv_scale": [
+        22.0,
+        13.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w5_floor_yard_gravel_sand",
+      "zone_id": "w5_renovation_service_yard",
+      "material": "gravel_mud_soil",
+      "center": [
+        19.0,
+        10.5,
+        0.012
+      ],
+      "size": [
+        14.0,
+        8.0,
+        0.04
+      ],
+      "uv_scale": [
+        6.0,
+        3.5
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w5_floor_yard_vdf_apron",
+      "zone_id": "w5_renovation_service_yard",
+      "material": "vdf_basement_concrete",
+      "center": [
+        35.0,
+        13.0,
+        0.01
+      ],
+      "size": [
+        14.0,
+        12.0,
+        0.04
+      ],
+      "uv_scale": [
+        6.0,
+        5.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w5_floor_yard_kota_porch",
+      "zone_id": "w5_renovation_service_yard",
+      "material": "kota_service_stone",
+      "center": [
+        42.0,
+        13.0,
+        0.016
+      ],
+      "size": [
+        6.0,
+        10.0,
+        0.04
+      ],
+      "uv_scale": [
+        3.0,
+        5.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w5_puddle_cement_runoff",
+      "zone_id": "w5_renovation_service_yard",
+      "material": "monsoon_puddle_water",
+      "center": [
+        23.5,
+        14.5,
+        0.018
+      ],
+      "size": [
+        3.4,
+        2.2,
+        0.01
+      ],
+      "is_puddle": true,
+      "semantic_id": 7
+    },
+    {
+      "id": "w5_floor_f8_lift_steel",
+      "zone_id": "w5_handover_corridor_f8",
+      "material": "lift_chequered_steel",
+      "center": [
+        12.8,
+        39.0,
+        24.008
+      ],
+      "size": [
+        2.2,
+        1.8,
+        0.04
+      ],
+      "uv_scale": [
+        2.0,
+        2.0
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w5_floor_f8_lobby_kota",
+      "zone_id": "w5_handover_corridor_f8",
+      "material": "kota_service_stone",
+      "center": [
+        15.4,
+        39.0,
+        24.0
+      ],
+      "size": [
+        3.2,
+        5.4,
+        0.1
+      ],
+      "uv_scale": [
+        2.2,
+        3.5
+      ],
+      "semantic_id": -1
+    },
+    {
+      "id": "w5_floor_f8_corridor_vdf",
+      "zone_id": "w5_handover_corridor_f8",
+      "material": "vdf_basement_concrete",
+      "center": [
+        28.0,
+        39.0,
+        24.0
+      ],
+      "size": [
+        22.0,
+        1.9,
+        0.1
+      ],
+      "uv_scale": [
+        12.0,
+        1.2
+      ],
+      "semantic_id": -1
+    }
+  ],
+  "enclosure_surfaces": [
+    {
+      "id": "w5_wall_south",
+      "zone_id": "w5_renovation_service_yard",
+      "center": [
+        23.0,
+        0.3,
+        1.5
+      ],
+      "size": [
+        46.0,
+        0.3,
+        3.0
+      ],
+      "color": [
+        0.68,
+        0.67,
+        0.64
+      ]
+    },
+    {
+      "id": "w5_wall_north",
+      "zone_id": "w5_renovation_service_yard",
+      "center": [
+        23.0,
+        25.7,
+        1.5
+      ],
+      "size": [
+        46.0,
+        0.3,
+        3.0
+      ],
+      "color": [
+        0.68,
+        0.67,
+        0.64
+      ]
+    },
+    {
+      "id": "w5_tower_facade_east",
+      "zone_id": "w5_renovation_service_yard",
+      "center": [
+        45.6,
+        13.0,
+        6.0
+      ],
+      "size": [
+        0.4,
+        26.0,
+        12.0
+      ],
+      "color": [
+        0.74,
+        0.72,
+        0.68
+      ]
+    },
+    {
+      "id": "w5_f8_lobby_ceiling",
+      "zone_id": "w5_handover_corridor_f8",
+      "center": [
+        15.4,
+        39.0,
+        26.94
+      ],
+      "size": [
+        3.4,
+        5.6,
+        0.14
+      ],
+      "color": [
+        0.76,
+        0.75,
+        0.72
+      ],
+      "ceiling": true
+    },
+    {
+      "id": "w5_f8_lobby_wall_n",
+      "zone_id": "w5_handover_corridor_f8",
+      "center": [
+        15.4,
+        41.75,
+        25.46
+      ],
+      "size": [
+        3.4,
+        0.18,
+        2.92
+      ],
+      "color": [
+        0.74,
+        0.73,
+        0.7
+      ]
+    },
+    {
+      "id": "w5_f8_lobby_wall_s",
+      "zone_id": "w5_handover_corridor_f8",
+      "center": [
+        15.4,
+        36.25,
+        25.46
+      ],
+      "size": [
+        3.4,
+        0.18,
+        2.92
+      ],
+      "color": [
+        0.74,
+        0.73,
+        0.7
+      ]
+    },
+    {
+      "id": "w5_f8_lobby_jamb_n",
+      "zone_id": "w5_handover_corridor_f8",
+      "center": [
+        17.0,
+        40.82,
+        25.46
+      ],
+      "size": [
+        0.18,
+        1.85,
+        2.92
+      ],
+      "color": [
+        0.74,
+        0.73,
+        0.7
+      ]
+    },
+    {
+      "id": "w5_f8_lobby_jamb_s",
+      "zone_id": "w5_handover_corridor_f8",
+      "center": [
+        17.0,
+        37.18,
+        25.46
+      ],
+      "size": [
+        0.18,
+        1.85,
+        2.92
+      ],
+      "color": [
+        0.74,
+        0.73,
+        0.7
+      ]
+    },
+    {
+      "id": "w5_f8_corr_end_east",
+      "zone_id": "w5_handover_corridor_f8",
+      "center": [
+        39.05,
+        39.0,
+        25.46
+      ],
+      "size": [
+        0.2,
+        2.0,
+        2.92
+      ],
+      "color": [
+        0.74,
+        0.73,
+        0.7
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "id": "sun_hyderabad",
+      "type": "SUN",
+      "pos": [
+        22.0,
+        13.0,
+        45.0
+      ],
+      "energy_w": 7.8,
+      "color": [
+        1.0,
+        0.96,
+        0.88
+      ],
+      "role": "sun"
+    },
+    {
+      "id": "streetlamp_w5_1",
+      "type": "POINT",
+      "pos": [
+        12.0,
+        18.0,
+        4.6
+      ],
+      "energy_w": 340.0,
+      "color": [
+        1.0,
+        0.8,
+        0.44
+      ],
+      "role": "streetlamp"
+    },
+    {
+      "id": "streetlamp_w5_2",
+      "type": "POINT",
+      "pos": [
+        30.0,
+        18.0,
+        4.6
+      ],
+      "energy_w": 340.0,
+      "color": [
+        1.0,
+        0.8,
+        0.44
+      ],
+      "role": "streetlamp"
+    },
+    {
+      "id": "w5_f8_tube_lobby",
+      "type": "AREA",
+      "pos": [
+        15.4,
+        39.0,
+        26.78
+      ],
+      "size": [
+        1.2,
+        0.2
+      ],
+      "energy_w": 66.0,
+      "color": [
+        0.92,
+        0.96,
+        1.0
+      ],
+      "role": "corridor_tube"
+    },
+    {
+      "id": "w5_f8_tube_1",
+      "type": "AREA",
+      "pos": [
+        20.5,
+        39.0,
+        26.78
+      ],
+      "size": [
+        1.2,
+        0.18
+      ],
+      "energy_w": 52.0,
+      "color": [
+        0.9,
+        0.94,
+        1.0
+      ],
+      "role": "corridor_tube"
+    },
+    {
+      "id": "w5_f8_tube_2",
+      "type": "AREA",
+      "pos": [
+        26.5,
+        39.0,
+        26.78
+      ],
+      "size": [
+        1.2,
+        0.18
+      ],
+      "energy_w": 52.0,
+      "color": [
+        0.9,
+        0.94,
+        1.0
+      ],
+      "role": "corridor_tube"
+    },
+    {
+      "id": "w5_f8_tube_3",
+      "type": "AREA",
+      "pos": [
+        33.5,
+        39.0,
+        26.78
+      ],
+      "size": [
+        1.2,
+        0.18
+      ],
+      "energy_w": 52.0,
+      "color": [
+        0.9,
+        0.94,
+        1.0
+      ],
+      "role": "corridor_tube"
+    }
+  ],
+  "instances": [
+    {
+      "name": "w5_guard_gate",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "human_security_guard",
+      "category": "actors",
+      "pos": [
+        9.2,
+        11.4,
+        0.0
+      ],
+      "yaw": 2.65,
+      "static": false,
+      "part_states": {
+        "arm_r": {
+          "raise_deg": 72.0
+        }
+      }
+    },
+    {
+      "name": "w5_guard_stop_yard",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "security_guard_stop_gesture",
+      "category": "actors",
+      "pos": [
+        28.4,
+        15.2,
+        0.0
+      ],
+      "yaw": -2.55,
+      "static": false,
+      "part_states": {
+        "signal_arm": {
+          "raise_deg": 84.0
+        }
+      }
+    },
+    {
+      "name": "w5_bamboo_scaffold_1",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "bamboo_scaffolding_barricade",
+      "category": "props_society",
+      "pos": [
+        13.5,
+        16.4,
+        0.0
+      ],
+      "yaw": -0.18,
+      "static": true
+    },
+    {
+      "name": "w5_bamboo_scaffold_2",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "bamboo_scaffolding_barricade",
+      "category": "props_society",
+      "pos": [
+        32.8,
+        17.6,
+        0.0
+      ],
+      "yaw": -0.35,
+      "static": true
+    },
+    {
+      "name": "w5_bamboo_scaffold_3",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "bamboo_scaffolding_barricade",
+      "category": "props_society",
+      "pos": [
+        42.5,
+        18.8,
+        0.0
+      ],
+      "yaw": 1.5708,
+      "static": true
+    },
+    {
+      "name": "w5_concrete_mixer_1",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "concrete_mixer_drum",
+      "category": "props_society",
+      "pos": [
+        19.4,
+        11.8,
+        0.0
+      ],
+      "yaw": 0.45,
+      "static": false,
+      "part_states": {
+        "mixer_drum": {
+          "spin_deg": 28.0
+        }
+      },
+      "randomize": {
+        "spin_deg": [
+          0.0,
+          360.0
+        ]
+      }
+    },
+    {
+      "name": "w5_concrete_mixer_2",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "concrete_mixer_drum",
+      "category": "props_society",
+      "pos": [
+        34.2,
+        9.6,
+        0.0
+      ],
+      "yaw": 2.15,
+      "static": false,
+      "part_states": {
+        "mixer_drum": {
+          "spin_deg": 110.0
+        }
+      },
+      "randomize": {
+        "spin_deg": [
+          0.0,
+          360.0
+        ]
+      }
+    },
+    {
+      "name": "w5_granite_slabs_yard_1",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "stacked_granite_marble_slabs",
+      "category": "props_corridor",
+      "pos": [
+        16.2,
+        14.8,
+        0.0
+      ],
+      "yaw": 0.25,
+      "static": true
+    },
+    {
+      "name": "w5_granite_slabs_yard_2",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "stacked_granite_marble_slabs",
+      "category": "props_corridor",
+      "pos": [
+        30.2,
+        10.6,
+        0.0
+      ],
+      "yaw": -0.35,
+      "static": true
+    },
+    {
+      "name": "w5_tata_ace_1",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "tata_ace_mini_truck",
+      "category": "vehicles",
+      "pos": [
+        26.8,
+        12.6,
+        0.0
+      ],
+      "yaw": 2.95,
+      "static": true,
+      "headlights_on": true,
+      "part_states": {
+        "rear_tailgate": {
+          "open_deg": 75.0
+        }
+      },
+      "randomize": {
+        "jitter_xy": 0.16,
+        "jitter_yaw": 0.08
+      }
+    },
+    {
+      "name": "w5_tata_ace_2",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "tata_ace_mini_truck",
+      "category": "vehicles",
+      "pos": [
+        39.2,
+        12.8,
+        0.0
+      ],
+      "yaw": 3.1416,
+      "static": true,
+      "part_states": {
+        "rear_tailgate": {
+          "open_deg": 85.0
+        }
+      }
+    },
+    {
+      "name": "w5_cement_tiles_yard_1",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "corridor_cement_tiles_stack",
+      "category": "props_corridor",
+      "pos": [
+        21.8,
+        16.0,
+        0.0
+      ],
+      "yaw": 0.12,
+      "static": true
+    },
+    {
+      "name": "w5_cement_tiles_yard_2",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "corridor_cement_tiles_stack",
+      "category": "props_corridor",
+      "pos": [
+        35.6,
+        15.2,
+        0.0
+      ],
+      "yaw": -0.22,
+      "static": true
+    },
+    {
+      "name": "w5_ladder_paint_yard",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "renovation_ladder_paint",
+      "category": "props_corridor",
+      "pos": [
+        15.4,
+        10.6,
+        0.0
+      ],
+      "yaw": 0.55,
+      "static": true
+    },
+    {
+      "name": "w5_bisleri_yard",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "bisleri_water_can_stack",
+      "category": "props_corridor",
+      "pos": [
+        31.6,
+        14.0,
+        0.0
+      ],
+      "yaw": 0.3,
+      "static": true
+    },
+    {
+      "name": "w5_lpg_crates_yard",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "lpg_cylinder_and_crates",
+      "category": "props_society",
+      "pos": [
+        36.8,
+        11.4,
+        0.0
+      ],
+      "yaw": 0.45,
+      "static": true
+    },
+    {
+      "name": "w5_trash_bags_yard_1",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "overflowing_trash_bags",
+      "category": "props_corridor",
+      "pos": [
+        23.6,
+        10.8,
+        0.0
+      ],
+      "yaw": 0.25,
+      "static": true
+    },
+    {
+      "name": "w5_trash_bags_yard_2",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "overflowing_trash_bags",
+      "category": "props_corridor",
+      "pos": [
+        38.2,
+        15.8,
+        0.0
+      ],
+      "yaw": -0.45,
+      "static": true
+    },
+    {
+      "name": "w5_barricade_yard",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "society_barricade_steel",
+      "category": "props_society",
+      "pos": [
+        11.2,
+        14.2,
+        0.0
+      ],
+      "yaw": 0.55,
+      "static": true
+    },
+    {
+      "name": "w5_cone_yard_1",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "traffic_cone_set",
+      "category": "props_society",
+      "pos": [
+        17.8,
+        13.6,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_cone_yard_2",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "traffic_cone_set",
+      "category": "props_society",
+      "pos": [
+        24.2,
+        14.8,
+        0.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_water_hose_yard",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "water_tanker_hose",
+      "category": "props_society",
+      "pos": [
+        22.0,
+        12.8,
+        0.0
+      ],
+      "yaw": 0.95,
+      "static": true
+    },
+    {
+      "name": "w5_plywood_liner_staging",
+      "zone_id": "w5_renovation_service_yard",
+      "asset_id": "renovation_plywood_lift_liner",
+      "category": "props_corridor",
+      "pos": [
+        41.2,
+        9.5,
+        0.018
+      ],
+      "yaw": 3.1416,
+      "static": true
+    },
+    {
+      "name": "w5_service_lift_f8",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "service_lift_module",
+      "category": "architecture",
+      "pos": [
+        12.8,
+        39.0,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": false,
+      "part_states": {
+        "cabin_door_l": {
+          "slide_y": -0.46
+        },
+        "cabin_door_r": {
+          "slide_y": 0.46
+        },
+        "landing_door_l": {
+          "slide_y": -0.46
+        },
+        "landing_door_r": {
+          "slide_y": 0.46
+        }
+      },
+      "randomize": {
+        "door_open_frac": [
+          0.35,
+          1.0
+        ]
+      }
+    },
+    {
+      "name": "w5_plywood_lift_liner_f8",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "renovation_plywood_lift_liner",
+      "category": "props_corridor",
+      "pos": [
+        12.9,
+        39.0,
+        24.01
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_f8_corr_0",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "corridor_segment_f12",
+      "category": "architecture",
+      "pos": [
+        18.5,
+        39.0,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_f8_corr_1",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "corridor_segment_f12",
+      "category": "architecture",
+      "pos": [
+        21.5,
+        39.0,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_f8_corr_2",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "corridor_segment_f12",
+      "category": "architecture",
+      "pos": [
+        24.5,
+        39.0,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_f8_corr_3",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "corridor_segment_f12",
+      "category": "architecture",
+      "pos": [
+        27.5,
+        39.0,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_f8_corr_4",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "corridor_segment_f12",
+      "category": "architecture",
+      "pos": [
+        30.5,
+        39.0,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_f8_corr_5",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "corridor_segment_f12",
+      "category": "architecture",
+      "pos": [
+        33.5,
+        39.0,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_f8_corr_6",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "corridor_segment_f12",
+      "category": "architecture",
+      "pos": [
+        36.5,
+        39.0,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_f8_door_801",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "flat_door_with_grill",
+      "category": "architecture",
+      "pos": [
+        20.0,
+        39.9,
+        24.0
+      ],
+      "yaw": -1.5708,
+      "static": true
+    },
+    {
+      "name": "w5_f8_door_802",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "flat_door_with_grill",
+      "category": "architecture",
+      "pos": [
+        26.0,
+        38.1,
+        24.0
+      ],
+      "yaw": 1.5708,
+      "static": true
+    },
+    {
+      "name": "w5_f8_door_803",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "flat_door_with_grill",
+      "category": "architecture",
+      "pos": [
+        32.0,
+        39.9,
+        24.0
+      ],
+      "yaw": -1.5708,
+      "static": true,
+      "part_states": {
+        "grill_door_leaf": {
+          "hinge_deg": 45.0
+        }
+      },
+      "randomize": {
+        "grill_swing_deg": [
+          20.0,
+          70.0
+        ]
+      }
+    },
+    {
+      "name": "w5_f8_dust_curtain_1",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "hanging_plastic_dust_curtain",
+      "category": "props_corridor",
+      "pos": [
+        21.2,
+        39.0,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": false,
+      "part_states": {
+        "curtain_flap": {
+          "swing_deg": 10.0
+        }
+      },
+      "randomize": {
+        "swing_deg": [
+          -12.0,
+          18.0
+        ]
+      }
+    },
+    {
+      "name": "w5_f8_dust_curtain_2",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "hanging_plastic_dust_curtain",
+      "category": "props_corridor",
+      "pos": [
+        31.0,
+        39.0,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": false,
+      "part_states": {
+        "curtain_flap": {
+          "swing_deg": -8.0
+        }
+      },
+      "randomize": {
+        "swing_deg": [
+          -15.0,
+          15.0
+        ]
+      }
+    },
+    {
+      "name": "w5_f8_granite_slabs_1",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "stacked_granite_marble_slabs",
+      "category": "props_corridor",
+      "pos": [
+        18.8,
+        39.5,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.05,
+        "jitter_yaw": 0.08
+      }
+    },
+    {
+      "name": "w5_f8_granite_slabs_2",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "stacked_granite_marble_slabs",
+      "category": "props_corridor",
+      "pos": [
+        27.4,
+        38.5,
+        24.0
+      ],
+      "yaw": 0.05,
+      "static": true
+    },
+    {
+      "name": "w5_f8_ladder_paint_1",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "renovation_ladder_paint",
+      "category": "props_corridor",
+      "pos": [
+        23.8,
+        39.46,
+        24.0
+      ],
+      "yaw": 0.12,
+      "static": true,
+      "randomize": {
+        "jitter_xy": 0.08,
+        "jitter_yaw": 0.18
+      }
+    },
+    {
+      "name": "w5_f8_cement_tiles_1",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "corridor_cement_tiles_stack",
+      "category": "props_corridor",
+      "pos": [
+        25.4,
+        38.52,
+        24.0
+      ],
+      "yaw": 0.0,
+      "static": true
+    },
+    {
+      "name": "w5_f8_bisleri_f8",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "bisleri_water_can_stack",
+      "category": "props_corridor",
+      "pos": [
+        29.0,
+        39.56,
+        24.0
+      ],
+      "yaw": 0.15,
+      "static": true
+    },
+    {
+      "name": "w5_f8_lpg_crates_f8",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "lpg_cylinder_and_crates",
+      "category": "props_society",
+      "pos": [
+        32.8,
+        38.54,
+        24.0
+      ],
+      "yaw": 0.1,
+      "static": true
+    },
+    {
+      "name": "w5_f8_trash_bags_f8",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "overflowing_trash_bags",
+      "category": "props_corridor",
+      "pos": [
+        34.4,
+        39.5,
+        24.0
+      ],
+      "yaw": -0.25,
+      "static": true
+    },
+    {
+      "name": "w5_f8_ladder_paint_2",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "renovation_ladder_paint",
+      "category": "props_corridor",
+      "pos": [
+        35.8,
+        38.56,
+        24.0
+      ],
+      "yaw": -0.15,
+      "static": true
+    },
+    {
+      "name": "w5_f8_guard_floor",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "human_security_guard",
+      "category": "actors",
+      "pos": [
+        16.0,
+        40.3,
+        24.0
+      ],
+      "yaw": -1.35,
+      "static": false
+    },
+    {
+      "name": "w5_f8_worker_corridor",
+      "zone_id": "w5_handover_corridor_f8",
+      "asset_id": "human_adult_casual",
+      "category": "actors",
+      "pos": [
+        36.8,
+        39.15,
+        24.0
+      ],
+      "yaw": 3.1416,
+      "static": false
+    }
+  ],
+  "randomization_profile": {
+    "lighting_regimes": [
+      "summer_45c_high_noon",
+      "sunset_blinding_glare",
+      "hdr_ramp_shock",
+      "monsoon_storm_overcast",
+      "basement_low_light_flicker",
+      "night_patrol_streetlamps",
+      "night_suv_highbeam_glare",
+      "dg_blackout_robot_led"
+    ],
+    "camera_pitch_jitter_deg": 3.2,
+    "camera_roll_jitter_deg": 2.0,
+    "camera_xy_jitter_m": 0.12
+  }
+}

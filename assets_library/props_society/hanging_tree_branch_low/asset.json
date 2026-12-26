@@ -1,0 +1,27 @@
+{
+  "id": "hanging_tree_branch_low",
+  "category": "props_society",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    2.4,
+    1.6,
+    2.3
+  ],
+  "actual_bbox_m": [
+    2.44047,
+    1.54657,
+    2.29763
+  ],
+  "semantic_id": 50,
+  "semantic_name": "low_hanging_branch",
+  "triangle_count": 1440,
+  "collision_triangle_count": 44,
+  "vertex_count": 1158,
+  "movable_parts": [],
+  "traps": [
+    "head_height_090m_foliage_overhang"
+  ],
+  "friction": 0.78,
+  "mass_kg": 0.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

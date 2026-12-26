@@ -1,0 +1,29 @@
+{
+  "id": "hanging_plastic_dust_curtain",
+  "category": "props_corridor",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    0.16,
+    1.45,
+    2.2
+  ],
+  "actual_bbox_m": [
+    0.16,
+    1.45,
+    2.2
+  ],
+  "semantic_id": 51,
+  "semantic_name": "plastic_dust_curtain",
+  "triangle_count": 1108,
+  "collision_triangle_count": 12,
+  "vertex_count": 2216,
+  "movable_parts": [
+    "curtain_flap"
+  ],
+  "traps": [
+    "translucent_flapping_sheet_blocks_corridor"
+  ],
+  "friction": 0.68,
+  "mass_kg": 3.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

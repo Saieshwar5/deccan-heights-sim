@@ -1,0 +1,117 @@
+# Material library for multi_lift_bank_6door
+
+newmtl amber_signal
+Ka 0.2400 0.1450 0.0150
+Kd 0.9600 0.5800 0.0600
+Ks 0.6000 0.4000 0.1000
+Ns 140.00
+d 1.0000
+Ke 0.5500 0.3000 0.0200
+illum 2
+
+newmtl ceiling_white
+Ka 0.2400 0.2400 0.2375
+Kd 0.9600 0.9600 0.9500
+Ks 0.0800 0.0800 0.0800
+Ns 16.00
+d 1.0000
+illum 2
+
+newmtl champagne_metal
+Ka 0.2000 0.1850 0.1550
+Kd 0.8000 0.7400 0.6200
+Ks 0.7600 0.7200 0.6200
+Ns 140.00
+d 1.0000
+illum 2
+
+newmtl dispatch_kiosk_mat
+Ka 0.2450 0.2450 0.2450
+Kd 0.9800 0.9800 0.9800
+Ks 0.6000 0.6000 0.6500
+Ns 140.00
+d 1.0000
+illum 2
+map_Kd dispatch_kiosk.png
+
+newmtl emperador_marble
+Ka 0.0900 0.0650 0.0475
+Kd 0.3600 0.2600 0.1900
+Ks 0.8200 0.7800 0.7400
+Ns 220.00
+d 1.0000
+illum 2
+
+newmtl led_green
+Ka 0.0350 0.2150 0.0850
+Kd 0.1400 0.8600 0.3400
+Ks 0.4000 0.6000 0.4000
+Ns 120.00
+d 1.0000
+Ke 0.1500 0.7800 0.2800
+illum 2
+
+newmtl led_warm
+Ka 0.2500 0.2400 0.2150
+Kd 1.0000 0.9600 0.8600
+Ks 0.5000 0.5000 0.5000
+Ns 100.00
+d 1.0000
+Ke 0.8500 0.8000 0.6800
+illum 2
+
+newmtl luxury_gold_trim
+Ka 0.2150 0.1750 0.0750
+Kd 0.8600 0.7000 0.3000
+Ks 0.9000 0.8000 0.4800
+Ns 220.00
+d 1.0000
+illum 2
+
+newmtl marble_polished
+Ka 0.2200 0.2125 0.2000
+Kd 0.8800 0.8500 0.8000
+Ks 0.8500 0.8500 0.8500
+Ns 240.00
+d 1.0000
+illum 2
+
+newmtl metal_dark
+Ka 0.0450 0.0475 0.0525
+Kd 0.1800 0.1900 0.2100
+Ks 0.4500 0.4500 0.4800
+Ns 80.00
+d 1.0000
+illum 2
+
+newmtl mirror_glass
+Ka 0.2050 0.2200 0.2300
+Kd 0.8200 0.8800 0.9200
+Ks 0.9800 0.9800 1.0000
+Ns 400.00
+d 1.0000
+illum 2
+
+newmtl plastic_grey
+Ka 0.1150 0.1225 0.1325
+Kd 0.4600 0.4900 0.5300
+Ks 0.2400 0.2400 0.2600
+Ns 40.00
+d 1.0000
+illum 2
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2
+
+newmtl steel_chequered
+Ka 0.1450 0.1550 0.1650
+Kd 0.5800 0.6200 0.6600
+Ks 0.7200 0.7200 0.7600
+Ns 120.00
+d 1.0000
+illum 2

@@ -1,0 +1,57 @@
+# Material library for hanging_tree_branch_low
+
+newmtl bark_brown
+Ka 0.0750 0.0525 0.0350
+Kd 0.3000 0.2100 0.1400
+Ks 0.0600 0.0600 0.0500
+Ns 10.00
+d 1.0000
+illum 2
+
+newmtl bark_dark
+Ka 0.0550 0.0375 0.0250
+Kd 0.2200 0.1500 0.1000
+Ks 0.0600 0.0500 0.0500
+Ns 10.00
+d 1.0000
+illum 2
+
+newmtl concrete_raw
+Ka 0.1400 0.1450 0.1500
+Kd 0.5600 0.5800 0.6000
+Ks 0.1200 0.1200 0.1200
+Ns 18.00
+d 1.0000
+illum 2
+
+newmtl leaf_green
+Ka 0.0400 0.1250 0.0500
+Kd 0.1600 0.5000 0.2000
+Ks 0.1800 0.2200 0.1600
+Ns 28.00
+d 1.0000
+illum 2
+
+newmtl leaf_tulsi_dark
+Ka 0.0300 0.0950 0.0400
+Kd 0.1200 0.3800 0.1600
+Ks 0.1600 0.2000 0.1400
+Ns 26.00
+d 1.0000
+illum 2
+
+newmtl palm_frond
+Ka 0.0450 0.1400 0.0550
+Kd 0.1800 0.5600 0.2200
+Ks 0.2200 0.2600 0.1800
+Ns 32.00
+d 1.0000
+illum 2
+
+newmtl soil_dark
+Ka 0.0550 0.0400 0.0275
+Kd 0.2200 0.1600 0.1100
+Ks 0.0400 0.0400 0.0400
+Ns 8.00
+d 1.0000
+illum 2

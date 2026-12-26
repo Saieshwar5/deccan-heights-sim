@@ -1,0 +1,29 @@
+{
+  "id": "security_guard_stop_gesture",
+  "category": "actors",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    0.62,
+    0.56,
+    1.78
+  ],
+  "actual_bbox_m": [
+    0.62,
+    0.55237,
+    1.77386
+  ],
+  "semantic_id": 54,
+  "semantic_name": "guard_gesture_signal",
+  "triangle_count": 2424,
+  "collision_triangle_count": 52,
+  "vertex_count": 2000,
+  "movable_parts": [
+    "signal_arm"
+  ],
+  "traps": [
+    "raised_palm_stop_or_detour_wave"
+  ],
+  "friction": 0.65,
+  "mass_kg": 76.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

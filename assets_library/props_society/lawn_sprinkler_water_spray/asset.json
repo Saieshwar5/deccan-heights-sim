@@ -1,0 +1,27 @@
+{
+  "id": "lawn_sprinkler_water_spray",
+  "category": "props_society",
+  "catalog_version": "6.0.0",
+  "dims_m": [
+    1.8,
+    1.8,
+    0.55
+  ],
+  "actual_bbox_m": [
+    1.824,
+    1.81543,
+    0.5394
+  ],
+  "semantic_id": 49,
+  "semantic_name": "sprinkler_spray",
+  "triangle_count": 3154,
+  "collision_triangle_count": 12,
+  "vertex_count": 2152,
+  "movable_parts": [],
+  "traps": [
+    "wet_spray_lens_droplets"
+  ],
+  "friction": 0.38,
+  "mass_kg": 2.0,
+  "origin": "bottom_center_z0_facing_plus_x"
+}

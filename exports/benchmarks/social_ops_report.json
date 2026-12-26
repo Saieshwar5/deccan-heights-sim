@@ -1,0 +1,155 @@
+{
+  "schema_version": "6.0.0",
+  "module": "sim_core/social_ops_engine.py",
+  "total_checks": 17,
+  "passed_checks": 17,
+  "overall_pass": true,
+  "results": {
+    "social_psychology": {
+      "chatting_corridor_crowd": {
+        "passed": true,
+        "blocked_without_chime": true,
+        "still_reacting_at_1s": true,
+        "final_clear_lane_m": 0.95,
+        "final_state": "PARTED"
+      },
+      "full_lift_occupancy": {
+        "passed": true,
+        "tight_85cm_rejected_full_then_boarded": true,
+        "luxury_6door_rejections": 2,
+        "luxury_6door_switched_doors": [
+          "L1",
+          "L3"
+        ],
+        "luxury_6door_boarded_clear": true
+      },
+      "curious_kids_surround": {
+        "passed": true,
+        "initial_state": "SURROUNDING",
+        "final_state": "CLEARED",
+        "cleared_in_s": 1.5
+      },
+      "security_guard_gesture": {
+        "passed": true,
+        "stop_halt": true,
+        "detour_left_m": 0.75,
+        "detour_right_m": -0.75
+      },
+      "corridor_deadlock_145cm": {
+        "passed": true,
+        "resolution": {
+          "deadlock_detected": true,
+          "corridor_width_m": 1.45,
+          "proceed_robot_id": "HydBot-02",
+          "yield_robot_id": "HydBot-05",
+          "yield_action": "REVERSE_INTO_FLAT_DOOR_ALCOVE",
+          "target_alcove_id": "flat_1203",
+          "target_alcove_x_m": 11.4,
+          "target_alcove_y_m": -0.85,
+          "reverse_distance_m": 1.2,
+          "passing_clearance_m": 1.1,
+          "priority_reason": "loaded_delivery_beats_empty_return"
+        }
+      }
+    },
+    "mission_ops_fsm": {
+      "happy_path_with_lift_retry": {
+        "passed": true,
+        "state_history": [
+          "GATE_LOAD",
+          "DISPATCH",
+          "NAVIGATE",
+          "LIFT_CALL",
+          "LIFT_FULL_RETRY",
+          "NAVIGATE",
+          "DOORSTEP_ARRIVE",
+          "OTP_WAIT",
+          "HANDOFF_COMPLETE"
+        ]
+      },
+      "resident_noshow_smart_locker": {
+        "passed": true,
+        "final_state": "SMART_LOCKER_FALLBACK",
+        "otp_wait_elapsed_s": 240.0,
+        "sms_sent": 1
+      },
+      "broken_lift_lobby_fallback": {
+        "passed": true,
+        "final_state": "LOBBY_HANDOFF_FALLBACK",
+        "sms_sent": 1
+      },
+      "deep_monsoon_flood_abort": {
+        "passed": true,
+        "final_state": "FLOOD_ABORT_REROUTE"
+      },
+      "cellular_4g_deadzone_queue": {
+        "passed": true,
+        "buffered_while_offline": 3,
+        "flushed_on_reconnect": 3,
+        "remaining_offline_queue": 0
+      },
+      "stuck_8s_teleop_escalation": {
+        "passed": true,
+        "ticket_id": "TKT-HydBot-05-001",
+        "stuck_duration_s": 9.0,
+        "resumed_state": "NAVIGATE"
+      }
+    },
+    "hardware_faults": {
+      "nominal": {
+        "passed": true,
+        "v_actual_mps": 1.0,
+        "yaw_pull_bias_rps": 0.0,
+        "dead_ultra_idx": -1,
+        "soc_pct": 82.0,
+        "low_battery_return_required": false,
+        "thermal_derate_active": false
+      },
+      "flat_tire_pull": {
+        "passed": true,
+        "v_actual_mps": 0.8505,
+        "yaw_pull_bias_rps": 0.2143,
+        "dead_ultra_idx": -1,
+        "soc_pct": 68.0,
+        "low_battery_return_required": false,
+        "thermal_derate_active": false
+      },
+      "dead_ultrasonic": {
+        "passed": true,
+        "v_actual_mps": 1.0,
+        "yaw_pull_bias_rps": 0.0,
+        "dead_ultra_idx": 0,
+        "soc_pct": 74.0,
+        "low_battery_return_required": false,
+        "thermal_derate_active": false
+      },
+      "summer_45c_derate": {
+        "passed": true,
+        "v_actual_mps": 0.663,
+        "yaw_pull_bias_rps": 0.0134,
+        "dead_ultra_idx": -1,
+        "soc_pct": 45.0,
+        "low_battery_return_required": false,
+        "thermal_derate_active": true
+      },
+      "shifting_25kg_load": {
+        "passed": true,
+        "v_actual_mps": 0.931,
+        "yaw_pull_bias_rps": 0.127,
+        "dead_ultra_idx": -1,
+        "soc_pct": 60.0,
+        "low_battery_return_required": false,
+        "thermal_derate_active": false
+      },
+      "low_battery_sag": {
+        "passed": true,
+        "v_actual_mps": 0.7114,
+        "yaw_pull_bias_rps": 0.0,
+        "dead_ultra_idx": -1,
+        "soc_pct": 14.5,
+        "low_battery_return_required": true,
+        "thermal_derate_active": true
+      }
+    }
+  }
+}

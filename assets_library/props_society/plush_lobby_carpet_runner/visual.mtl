@@ -1,0 +1,50 @@
+# Material library for plush_lobby_carpet_runner
+
+newmtl brass
+Ka 0.2050 0.1650 0.0650
+Kd 0.8200 0.6600 0.2600
+Ks 0.8500 0.7500 0.4200
+Ns 180.00
+d 1.0000
+illum 2
+
+newmtl carpet_crimson
+Ka 0.1400 0.0175 0.0300
+Kd 0.5600 0.0700 0.1200
+Ks 0.0800 0.0600 0.0600
+Ns 12.00
+d 1.0000
+illum 2
+
+newmtl carpet_gold_border
+Ka 0.2100 0.1650 0.0550
+Kd 0.8400 0.6600 0.2200
+Ks 0.1800 0.1600 0.1000
+Ns 24.00
+d 1.0000
+illum 2
+
+newmtl crimson_carpet_mat
+Ka 0.2400 0.2350 0.2350
+Kd 0.9600 0.9400 0.9400
+Ks 0.0800 0.0600 0.0600
+Ns 14.00
+d 1.0000
+illum 2
+map_Kd crimson_carpet.png
+
+newmtl luxury_gold_trim
+Ka 0.2150 0.1750 0.0750
+Kd 0.8600 0.7000 0.3000
+Ks 0.9000 0.8000 0.4800
+Ns 220.00
+d 1.0000
+illum 2
+
+newmtl rubber_black
+Ka 0.0250 0.0250 0.0275
+Kd 0.1000 0.1000 0.1100
+Ks 0.0800 0.0800 0.0800
+Ns 14.00
+d 1.0000
+illum 2

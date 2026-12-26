@@ -1,0 +1,166 @@
+{
+  "schema_version": "6.0.0",
+  "world_id": "world_5_heavy_renovation",
+  "width": 640,
+  "height": 360,
+  "hfov_deg": 110.0,
+  "fx": 224.066412,
+  "fy": 224.066412,
+  "cx": 320.0,
+  "cy": 180.0,
+  "baseline_m": 0.14,
+  "max_depth_m": 36.0,
+  "disparity_convention": "d = u_left - u_right = fx * baseline_m / Z_meters",
+  "K": [
+    [
+      224.066412,
+      0.0,
+      320.0
+    ],
+    [
+      0.0,
+      224.066412,
+      180.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "Q": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      -320.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      -180.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      224.066412
+    ],
+    [
+      0.0,
+      0.0,
+      7.142857,
+      0.0
+    ]
+  ],
+  "fisheye_side": {
+    "enabled": true,
+    "hfov_deg": 140.0,
+    "k1": -0.26,
+    "k2": 0.06,
+    "mount_xyz_m": [
+      0.0,
+      0.245,
+      0.86
+    ],
+    "mount_rpy_deg": [
+      0.0,
+      12.0,
+      90.0
+    ]
+  },
+  "camera_rig_6cam": {
+    "front_stereo_left": {
+      "xyz_m": [
+        0.32,
+        0.07,
+        0.88
+      ],
+      "rpy_deg": [
+        0,
+        8,
+        0
+      ],
+      "hfov_deg": 110.0,
+      "fisheye_k1": -0.08,
+      "fisheye_k2": 0.01
+    },
+    "front_stereo_right": {
+      "xyz_m": [
+        0.32,
+        -0.07,
+        0.88
+      ],
+      "rpy_deg": [
+        0,
+        8,
+        0
+      ],
+      "hfov_deg": 110.0,
+      "fisheye_k1": -0.08,
+      "fisheye_k2": 0.01
+    },
+    "rear_stereo_left": {
+      "xyz_m": [
+        -0.32,
+        -0.07,
+        0.88
+      ],
+      "rpy_deg": [
+        0,
+        8,
+        180
+      ],
+      "hfov_deg": 110.0,
+      "fisheye_k1": -0.08,
+      "fisheye_k2": 0.01
+    },
+    "rear_stereo_right": {
+      "xyz_m": [
+        -0.32,
+        0.07,
+        0.88
+      ],
+      "rpy_deg": [
+        0,
+        8,
+        180
+      ],
+      "hfov_deg": 110.0,
+      "fisheye_k1": -0.08,
+      "fisheye_k2": 0.01
+    },
+    "side_bev_left": {
+      "xyz_m": [
+        0.0,
+        0.245,
+        0.86
+      ],
+      "rpy_deg": [
+        0,
+        12,
+        90
+      ],
+      "hfov_deg": 140.0,
+      "fisheye_k1": -0.26,
+      "fisheye_k2": 0.06
+    },
+    "side_bev_right": {
+      "xyz_m": [
+        0.0,
+        -0.245,
+        0.86
+      ],
+      "rpy_deg": [
+        0,
+        12,
+        -90
+      ],
+      "hfov_deg": 140.0,
+      "fisheye_k1": -0.26,
+      "fisheye_k2": 0.06
+    },
+    "stereo_baseline_m": 0.14
+  }
+}
